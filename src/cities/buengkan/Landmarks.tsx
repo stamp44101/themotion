@@ -266,7 +266,7 @@ const Trade: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 // ------------------------------------------------------------------ rubber: the first plot, the monk, the planters, the gardens
 const Seedling: React.FC<{k: number; i: number}> = ({k, i}) =>
   k < 0.02 ? null : (
-    <group scale={k * 1.7}>
+    <group scale={k * 1.9}>
       <mesh position={[0, 0.45, 0]} castShadow>
         <cylinderGeometry args={[0.04, 0.06, 0.9, 5]} />
         <meshStandardMaterial color="#7d786c" />
@@ -290,7 +290,7 @@ const FirstPlot: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const first = r === 1 && c === 2;
         const k = seedK(r, c, t, Y);
         return (
-          <group key={n} position={[x, 0, z]} scale={first ? 1 + smooth((Y - 1958) / 6) * 1.4 : 1}>
+          <group key={n} position={[x, 0, z]} scale={first ? 1 + smooth((Y - 1958) / 6) * 0.6 : 1}>
             <Seedling k={k} i={n} />
           </group>
         );

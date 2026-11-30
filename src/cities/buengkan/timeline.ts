@@ -23,8 +23,8 @@ const MO_END: Key = [13.8, -0.2, 1, -3.6, 32, 332, 41, 30];
 const TR_IN: Key = [15.8, -10.6, 1, -16.6, 34, 315, 40, 30];
 const TR_END: Key = [19.2, -10.0, 1, -16.8, 29, 296, 41, 30];
 // rubber: the first plot at the south-west edge, from the south-east
-const RU_IN: Key = [22.0, FIRST_RUBBER[0] - 0.6, 1, FIRST_RUBBER[1] - 0.6, 21, 320, 38, 30];
-const RU_END: Key = [24.8, FIRST_RUBBER[0], 1, FIRST_RUBBER[1] - 0.2, 17, 300, 38, 30];
+const RU_IN: Key = [22.0, FIRST_RUBBER[0] + 0.6, 1, FIRST_RUBBER[1] - 0.6, 24, 320, 42, 30];
+const RU_END: Key = [24.8, FIRST_RUBBER[0] + 0.8, 1, FIRST_RUBBER[1] - 0.4, 21, 300, 42, 30];
 // phutok: the tower from the north-west, the walkway winding up its cliffs (callback)
 const PT_IN: Key = [27.6, PHU_TOK[0], 12, PHU_TOK[1], 74, 230, 24, 30];
 const PT_END: Key = [31.8, PHU_TOK[0], 15, PHU_TOK[1], 68, 205, 26, 30];

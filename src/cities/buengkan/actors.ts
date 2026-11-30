@@ -158,15 +158,15 @@ export const porterAt = (i: number, t: number) => {
 // ------------------------------------------------------------------ rubber: the first rubber of the province, from southern seed
 export const PLOT_ROWS = 3;
 export const PLOT_COLS = 5;
-export const seedAt = (r: number, c: number): P => [FIRST_RUBBER[0] + (c - (PLOT_COLS - 1) / 2) * 1.0, FIRST_RUBBER[1] + (r - 1) * 1.0];
+export const seedAt = (r: number, c: number): P => [FIRST_RUBBER[0] + (c - (PLOT_COLS - 1) / 2) * 1.3, FIRST_RUBBER[1] + (r - 1) * 1.3];
 /** each seed goes in through the first half of the beat; then they sprout and the first tree grows tall */
 export const seedK = (r: number, c: number, t: number, Y: number) => {
-  if (Y > 1964) return 1;
+  if (Y > 1964) return 0.75;
   if (Y < 1956) return 0;
   const k = beatK('rubber', t);
   const n = r * PLOT_COLS + c;
   const planted = smooth((k - 0.12 - (n / (PLOT_ROWS * PLOT_COLS)) * 0.4) / 0.05);
-  return planted * (0.15 + 0.85 * smooth((k - 0.55) / 0.4));
+  return planted * (0.3 + 0.45 * smooth((k - 0.5) / 0.4));
 };
 /** the monk walks in from the west with the seed bag; then he stands by the plot */
 export const monkAt = (t: number) => {

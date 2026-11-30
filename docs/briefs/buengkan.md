@@ -74,3 +74,25 @@ Kinds: legend / arrive / procession / trade / arrive / build / grow / celebrate 
 `build` (the limit), the spectacle by 12 s (the procession at 8.5 s). Far places: Phu Tok and the first rubber only.
 No year is named on screen that the counter does not hold for 1 s: 2459, 2460, 2482, 2503, 2512 stay out of the subs.
 Tagline: "ภูทอก ยางพารา สะพานข้ามโขง" (a line of local pride; the provincial slogan's wording was not verified).
+
+## v1 build (cloud, 30 Nov; stills pass by cloud under the owner's delegation)
+`src/cities/buengkan/`, 140 m/unit, origin the clock tower, a square 116-unit tile (the engine scatters trees over a square of
+the tile's width; a 114 x 82 tile spilled trees off its south edge). Score `scripts/soundtrack_buengkan.py` (khaen, phin, pong
+lang as wooden bars, klong and ching; planks knocked home for the walkway), -16.0 LUFS, score +1.6 LU over the effects,
+ambience -11.6 LU under the score. `npm run check`: 0 errors. Stills: `buengkan_v1_contact.jpg`.
+- The Mekong (with the Nam Xan's notch) and the lakes are flat shapes in Landmarks.tsx with a 2-unit grid of clearings and
+  sites over them (Nong Khai's pattern); the 5th Friendship Bridge, every boat and the Lao road's bridge over the Nam Xan are
+  drawn by Landmarks.tsx.
+- Phu Tok is a legend-scale tower (32 high, radius 5.4) on a 9-unit talus peak (`peaks`), so the clip ends on something big
+  (the grandeur check); its walkway is one helix of planks, rewound as the cover's camera leaves and built again by hand in
+  the 2509-2514 beat.
+- Captions shortened to one line: "บ้านริมโขงตรงข้ามปากซัน", "เรือข้ามฟากไปปากซัน", "ยางต้นแรกของบึงกาฬ", "สร้างสะพานไม้รอบภูทอก",
+  "ยางพาราเต็มแผ่นดิน", "จังหวัดน้องใหม่ล่าสุด", "สะพานมิตรภาพแห่งที่ 5".
+- Fixed on the stills before passing them: the walkway read as a thin line (now a wide honey-coloured deck with posts and a
+  rail); the engine's market parasols were giant next to the people (now four people-scale stalls drawn by hand); the Pakxan
+  callout pointed at empty forest (houses at the Lao landing, the callout on them); the 1890s stilt houses still stood in the
+  2554 town (they go by 2519, built over); the first rubber plot was dots and then a forest (spacing, growth capped, the
+  camera pulled back); the settle shot was too far for the canoes; the bridge shot too close to see both banks; the camera
+  lurched on the two long crossings (rubber and Phu Tok, now lifted over the land with more time).
+- Left as it is: the grandeur warning (the old town is 1.0% of the tile) is the town's true size; the landing shows the town
+  along the river with Phu Tok big in front.
