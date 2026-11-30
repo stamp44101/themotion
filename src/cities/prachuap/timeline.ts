@@ -47,7 +47,7 @@ export const STORY = buildStory({
   after: 2026,
   camera: [
     ...between(C1, EC_IN, 4),
-    ...between(EC_END, KO_IN, 3),
+    ...between(EC_END, KO_IN, 3, 0.3),
     ...between(KO_END, RA_IN, 3),
     ...between(RA_END, MA_IN, 3),
     ...between(MA_END, RE_IN, 3),
