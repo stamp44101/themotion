@@ -66,6 +66,7 @@ import {SURAT_A1, SURAT_A2, SURAT_B} from './styleframes/suratthani';
 import {KANCH_A1, KANCH_A2, KANCH_B} from './styleframes/kanchanaburi';
 import {SAKON_A1, SAKON_A2, SAKON_B} from './styleframes/sakonnakhon';
 import {KALASIN_A1, KALASIN_A2, KALASIN_B} from './styleframes/kalasin';
+import {PHICHIT_A1, PHICHIT_A2, PHICHIT_B} from './styleframes/phichit';
 import {LOEI_A1, LOEI_A2} from './styleframes/loei';
 import {SAMUTPRAKAN_A, SAMUTPRAKAN_B} from './styleframes/samutprakan';
 import {TRANG_A1, TRANG_A2, TRANG_B} from './styleframes/trang';
@@ -173,6 +174,9 @@ const SakonStyleA1: React.FC = () => <DioramaComposition city={SAKON_A1} />;
 const KalasinStyleA1: React.FC = () => <DioramaComposition city={KALASIN_A1} />;
 const KalasinStyleA2: React.FC = () => <DioramaComposition city={KALASIN_A2} />;
 const KalasinStyleB: React.FC = () => <DioramaComposition city={KALASIN_B} />;
+const PhichitStyleA1: React.FC = () => <DioramaComposition city={PHICHIT_A1} />;
+const PhichitStyleA2: React.FC = () => <DioramaComposition city={PHICHIT_A2} />;
+const PhichitStyleB: React.FC = () => <DioramaComposition city={PHICHIT_B} />;
 const LoeiStyleA1: React.FC = () => <DioramaComposition city={LOEI_A1} />;
 const LoeiStyleA2: React.FC = () => <DioramaComposition city={LOEI_A2} />;
 const SamutPrakanStyleA: React.FC = () => <DioramaComposition city={SAMUTPRAKAN_A} />;
@@ -271,6 +275,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="KalasinStyleA1" component={KalasinStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="KalasinStyleA2" component={KalasinStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="KalasinStyleB" component={KalasinStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="PhichitStyleA1" component={PhichitStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="PhichitStyleA2" component={PhichitStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="PhichitStyleB" component={PhichitStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="LoeiStyleA1" component={LoeiStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="LoeiStyleA2" component={LoeiStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SamutPrakanStyleA" component={SamutPrakanStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
