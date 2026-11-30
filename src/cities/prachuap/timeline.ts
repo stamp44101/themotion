@@ -26,17 +26,17 @@ const KO_END: Key = [15.2, 0.4, 1, 1.4, 30, 96, 41, 30];
 const RA_IN: Key = [16.8, -5.0, 1, -4.0, 44, -24, 41, 30];
 const RA_END: Key = [21.6, STATION[0], 1, STATION[1] - 1.2, 34, -12, 41, 30];
 // อ่าวมะนาว: the bay from the south, the airfield behind the landing beach
-const MA_IN: Key = [23.4, MANAO_BEACH[0] + 2.0, 1, MANAO_BEACH[1] + 0.8, 52, 8, 41, 30];
-const MA_END: Key = [28.0, MANAO_BEACH[0] + 1.0, 1, MANAO_BEACH[1] - 0.6, 42, 22, 41, 30];
+const MA_IN: Key = [23.4, MANAO_BEACH[0] + 2.0, 1, MANAO_BEACH[1] + 1.4, 42, 8, 41, 30];
+const MA_END: Key = [28.0, MANAO_BEACH[0] + 2.0, 1.4, MANAO_BEACH[1] + 0.6, 36, 20, 41, 30];
 // the relics: the procession up เขาช่องกระจก to the chedi on its crown, from over the bay (south-east)
-const RE_IN: Key = [29.8, CHONG_KRACHOK[0] - 0.4, 1.0, CHONG_KRACHOK[1] + 0.8, 30, 128, 41, 30];
-const RE_END: Key = [34.4, CHONG_KRACHOK[0], 1.2, CHONG_KRACHOK[1] + 0.2, 24, 150, 41, 30];
+const RE_IN: Key = [29.8, CHONG_KRACHOK[0] - 0.4, 1.6, CHONG_KRACHOK[1] + 0.6, 30, 140, 38, 30];
+const RE_END: Key = [34.4, CHONG_KRACHOK[0], 1.9, CHONG_KRACHOK[1] + 0.2, 24, 158, 38, 30];
 // the grow shot: the whole town along the bay, swinging from the south to the south-east
 const GR_IN: Key = [36.4, 0, 1, 8, 175, 6, 37, 30];
 const GR_END: Key = [43.0, 2, 1, 6, 200, 36, 37, 30];
 // the payoff: Science Day at หว้ากอ, the telescope back on the shore, from the sea (east-south-east)
 const SC_IN: Key = [44.6, WAKO[0] + 0.6, 1.2, WAKO[1] - 0.4, 34, 64, 38, 30];
-const SC_END: Key = [54.0, WAKO[0] + 0.2, 1.6, WAKO[1] - 0.8, 28, 40, 36, 30];
+const SC_END: Key = [53.6, WAKO[0] + 0.2, 1.6, WAKO[1] - 0.8, 28, 40, 36, 30];
 // the landing: the whole tile again at the cover's distance, now a town along the bay
 const END: Key = [56.4, SCOPE_AT[0] + 13, 6, SCOPE_AT[1] - 1, 300, COVER_AZ, COVER_EL, 30];
 
@@ -74,7 +74,7 @@ export const STORY = buildStory({
       kind: 'procession',
       t: [3.0, 9.4],
       year: {hold: 1868},
-      caption: {t0: 3.2, title: 'ร.4 ทอดพระเนตรสุริยุปราคา', sub: 'ทรงคำนวณไว้ล่วงหน้า 2 ปี ที่หว้ากอ'},
+      caption: {t0: 3.2, title: 'สุริยุปราคาที่หว้ากอ', sub: 'ร.4 ทรงคำนวณไว้ล่วงหน้า 2 ปี แม่นยำ'},
       era: 'รัตนโกสินทร์',
       callouts: [{label: 'ค่ายหลวงหว้ากอ', dx: -120, dy: -150, p: [WAKO[0], 1.2, WAKO[1]], t0: 6.6, t1: 9.2}],
       camera: [EC_IN, EC_END],
@@ -84,8 +84,8 @@ export const STORY = buildStory({
       id: 'kolak',
       kind: 'arrive',
       t: [9.7, 15.6],
-      year: [1869, 1898.6],
-      caption: {t0: 9.8, title: 'ย้ายเมืองมาตั้งที่อ่าวเกาะหลัก', sub: 'ที่ว่าการเมืองลงมาอยู่ริมอ่าวประจวบ'},
+      year: [1888, 1898.6],
+      caption: {t0: 9.8, title: 'ย้ายเมืองมาอ่าวเกาะหลัก', sub: 'ที่ว่าการเมืองลงมาอยู่ริมอ่าวประจวบ'},
       camera: [KO_IN, KO_END],
     },
     {
@@ -106,7 +106,7 @@ export const STORY = buildStory({
       kind: 'fight',
       t: [22.3, 28.6],
       year: {hold: 1941},
-      caption: {t0: 22.4, title: 'ญี่ปุ่นยกพลขึ้นบกที่อ่าวมะนาว', sub: 'ทหารอากาศกองบินน้อยที่ 5 ยืนหยัดต้านไว้'},
+      caption: {t0: 22.4, title: 'ญี่ปุ่นขึ้นบกที่อ่าวมะนาว', sub: 'ทหารอากาศกองบินน้อยที่ 5 ยืนหยัดต้านไว้'},
       era: 'สงครามโลกครั้งที่ 2',
       callouts: [{label: 'กองบินน้อยที่ 5', dx: -120, dy: -150, p: [MEMORIAL[0] - 4, 1.0, MEMORIAL[1]], t0: 25.6, t1: 28.4}],
       camera: [MA_IN, MA_END],
@@ -117,9 +117,9 @@ export const STORY = buildStory({
       kind: 'procession',
       t: [28.9, 35.2],
       year: {hold: 1958},
-      caption: {t0: 29.0, title: 'พระธาตุบนยอดเขาช่องกระจก', sub: 'ร.9 เสด็จฯ บรรจุพระบรมสารีริกธาตุ'},
+      caption: {t0: 29.0, title: 'พระธาตุบนเขาช่องกระจก', sub: 'ร.9 เสด็จฯ บรรจุพระบรมสารีริกธาตุ'},
       era: 'ปัจจุบัน',
-      callouts: [{label: 'วัดธรรมิการาม', dx: 120, dy: -150, p: [CHONG_KRACHOK[0], 1.8, CHONG_KRACHOK[1]], t0: 32.4, t1: 35.0}],
+      callouts: [{label: 'วัดธรรมิการาม', dx: 120, dy: -150, p: [CHONG_KRACHOK[0], 3.2, CHONG_KRACHOK[1]], t0: 32.4, t1: 35.0}],
       camera: [RE_IN, RE_END],
     },
     {
@@ -128,7 +128,7 @@ export const STORY = buildStory({
       kind: 'grow',
       t: [35.5, 43.6],
       year: [1959, 2016],
-      caption: {t0: 35.6, title: 'เมืองโตเลียบอ่าวประจวบ', sub: 'ใกล้จุดที่ไทยแคบที่สุด จากทะเลถึงชายแดนราว 12 กม.'},
+      caption: {t0: 35.6, title: 'เมืองโตเลียบอ่าวประจวบ', sub: 'ใกล้จุดที่ไทยแคบที่สุด กว้างราว 12 กม.'},
       callouts: [{label: 'สะพานปลา', dx: 120, dy: -150, p: [FISH_PIER[0] + 1.6, 0.6, FISH_PIER[1]], t0: 40.4, t1: 43.2}],
       camera: [GR_IN, GR_END],
     },
@@ -137,13 +137,13 @@ export const STORY = buildStory({
       // the shore again and the sun goes black over it
       id: 'science',
       kind: 'celebrate',
-      t: [43.9, 54.4],
+      t: [44.0, 53.9],
       year: [2017, 2025.5],
-      caption: {t0: 44.0, t1: 53.8, title: 'วันวิทยาศาสตร์ที่หว้ากอ', sub: '18 สิงหาฯ ระลึกถึงพระบิดาแห่งวิทยาศาสตร์ไทย'},
-      callouts: [{label: 'กล้องของ ร.4', dx: 130, dy: -160, p: [WAKO[0] + 0.6, 3.0, WAKO[1] - 1.4], t0: 46.8, t1: 53.6}],
+      caption: {t0: 44.1, t1: 53.5, title: 'วันวิทยาศาสตร์ที่หว้ากอ', sub: '18 สิงหาฯ ระลึกถึงพระบิดาแห่งวิทยาศาสตร์ไทย'},
+      callouts: [{label: 'กล้องของ ร.4', dx: 130, dy: -160, p: [WAKO[0] + 1.4, 2.3, WAKO[1] - 2.2], t0: 46.8, t1: 53.4}],
       camera: [SC_IN, SC_END],
     },
-    {id: 'today', kind: 'today', t: [54.6, 56.4], year: [2025.6, 2026]},
+    {id: 'today', kind: 'today', t: [54.1, 56.4], year: [2025.6, 2026]},
   ],
 });
 

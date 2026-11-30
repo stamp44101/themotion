@@ -42,7 +42,7 @@ export const PRACHUAP: CityConfig = {
     tile: TILE,
     peaks: [
       // [x, z, height, radius]: เขาช่องกระจก, เขาล้อมหมวก, เขาตาม่องล่าย, เขาคลองวาฬ, the islands, the border hills (W edge)
-      [CHONG_KRACHOK[0], CHONG_KRACHOK[1], CK_H, 1.3],
+      [CHONG_KRACHOK[0], CHONG_KRACHOK[1], CK_H, 1.2],
       [LOM_MUAK[0], LOM_MUAK[1], 2.4, 2.4],
       [TA_MONG_LAI[0], TA_MONG_LAI[1], 2.4, 3.0],
       [KHLONG_WAN_HILL[0], KHLONG_WAN_HILL[1], 1.5, 2.2],
@@ -61,17 +61,17 @@ export const PRACHUAP: CityConfig = {
       hz: 9,
       outline: OLD_TOWN,
       // no wall is drawn (noWall); these years only clear the old town's ground with the move to อ่าวเกาะหลัก
-      moat: [1896.3, 1896.4],
-      wall: [1896.3, 1896.4],
-      gates: [1896.3, 1896.4],
-      groundFrom: 1896.2,
+      moat: [1888.3, 1888.4],
+      wall: [1888.3, 1888.4],
+      gates: [1888.3, 1888.4],
+      groundFrom: 1888.2,
     },
     gates: [],
     rail: undefined,
     trains: [],
     houses: {
       // the old town fills through the kolak and rail beats (the counter runs 2412-2457)
-      built: [1897, 45],
+      built: [1893, 45],
       // engine work-around (Pattani): a house never abandoned gets gone = Infinity and its fade turns NaN, which hides it
       abandon: {prob: 1, from: 1e8, spread: 1, rebuild: 1e9, rebuildSpread: 1},
       modern: [1960, 45],
@@ -90,7 +90,7 @@ export const PRACHUAP: CityConfig = {
       centers: [[-6, -18], [6, -24], [28, -40], [-20, 4], [-8, 30], [-4, 38], [-24, 26], [-28, -36]],
       built: [1700, 1800],
     },
-    forestCity: 1896,
+    forestCity: 1888,
     clearings: [
       ...SEA_CLEARINGS,
       SCOPE_GROUND,
@@ -98,7 +98,7 @@ export const PRACHUAP: CityConfig = {
       [WAKO[0], WAKO[1], 3.6, -1e9],
       [WAKO[0] + 2.4, WAKO[1] + 0.6, 2.0, -1e9],
       // the old town's strip along the beach, cleared before the move (so trees are gone by the kolak beat)
-      ...Array.from({length: 9}, (_, k) => [0.4, -3 + k * 2.0, 1.8, 1893] as [number, number, number, number]),
+      ...Array.from({length: 9}, (_, k) => [0.4, -3 + k * 2.0, 1.8, 1885] as [number, number, number, number]),
       // the railway's corridor, cleared before the line is laid in the rail beat
       ...strip(RAIL.slice(0, 5), 0.9, 1910),
       ...strip(RAIL.slice(4), 0.9, 1936),
@@ -145,13 +145,14 @@ export const PRACHUAP: CityConfig = {
       // the airfield of กองบิน 5 and the base round it
       {x0: -7.5, x1: 16.5, z0: 19.5, z1: 31.5},
       // the science park at หว้ากอ
-      {x0: WAKO[0] - 4.5, x1: WAKO[0] + 3.5, z0: WAKO[1] - 3.5, z1: WAKO[1] + 2.5},
+      {x0: WAKO[0] - 4.5, x1: WAKO[0] + 8.0, z0: WAKO[1] - 3.5, z1: WAKO[1] + 4.0},
       // เขาช่องกระจก
       {x0: CHONG_KRACHOK[0] - 1.4, x1: CHONG_KRACHOK[0] + 1.4, z0: CHONG_KRACHOK[1] - 1.4, z1: CHONG_KRACHOK[1] + 1.4},
     ],
-    urban: {from: 1960, rate: 0.5},
-    // the built-up land today: the strip between ทล.4 and the bay, from อ่าวน้อย's shore to the base
-    urbanBox: {x0: -22, x1: 8, z0: -24, z1: 22},
+    urban: {from: 1960, rate: 0.2},
+    // the built-up land today: the town and อ่าวน้อย, the plain out to ทล.4 and the ribbon south to คลองวาฬ (the base and
+    // the hills stay open: openGround, sites)
+    urbanBox: {x0: -36, x1: 12, z0: -46, z1: 48},
     // a low provincial town: no towers
     sprawl: {height: 0.45, tall: 0.02},
     highRise: 1e9,

@@ -53,44 +53,48 @@ export const SEA_CLEARINGS: [number, number, number, number][] = (() => {
   return out;
 })();
 
-// ---- hills (OSM peaks; heights at true scale except เขาช่องกระจก, drawn 1.3 for 94 m so its crown and chedi read)
+// ---- hills (OSM peaks; heights at true scale except เขาช่องกระจก, drawn 2.4 for 94 m: a steep limestone knoll whose crown
+// and chedi must read over the town's roofs)
 export const CHONG_KRACHOK: P = [1.6, -4.8]; // เขาช่องกระจก, วัดธรรมิการาม on its crown
-export const CK_H = 1.3;
+export const CK_H = 2.4;
 export const LOM_MUAK: P = [21.4, 30.0]; // เขาล้อมหมวก (OSM 21.8, 28.6; the peak drawn on the headland's middle)
 export const TA_MONG_LAI: P = [35.9, -38.0]; // เขาตาม่องล่าย
 export const KHLONG_WAN_HILL: P = [-0.6, 41.6]; // เขาคลองวาฬ, closing อ่าวมะนาว on the south
 
 // ---- the town on อ่าวประจวบ (OSM pins)
 export const PILLAR: P = [0, 0]; // ศาลหลักเมือง (origin)
-export const HALL: P = [1.2, -1.6]; // ศาลากลางจังหวัด (OSM 1.4, -1.1; drawn 0.5 N, clear of the old street)
+export const HALL: P = [1.0, -1.8]; // ศาลากลางจังหวัด (OSM 1.4, -1.1; drawn 0.7 N, between the long street and the beach road)
 /** ที่ว่าการเมือง (2441), by the beach where the town began (estimate: the old seat is not in OSM) */
-export const SEAT: P = [1.3, 1.6];
+export const SEAT: P = [0.8, 1.8];
 export const STATION: P = [-3.4, 3.8]; // สถานีรถไฟประจวบฯ, the old station (terminus 2457)
 export const NIGHT_MARKET: P = [-0.5, 3.2]; // ตลาดโต้รุ่ง
 export const FISH_PIER: P = [2.8, 2.6]; // สะพานปลา (its deck runs out into the bay to (6.4, 2.6))
 /** the old town between the railway and the beach (imagery; not a legal boundary): the houses fill it */
 export const OLD_TOWN: P[] = [
-  [-1.6, -3.6], [1.2, -3.4], [2.2, -1.6], [2.2, 3.0], [2.4, 7.0], [3.0, 11.0], [3.4, 13.6], [-0.4, 14.4], [-1.6, 10.0],
-  [-2.2, 6.0], [-2.4, 1.0],
+  [-2.4, 1.0], [2.2, 1.0], [2.4, 7.0], [3.0, 11.0], [3.4, 13.6], [-0.4, 14.4], [-1.6, 10.0], [-2.2, 6.0],
 ];
+// (the house grid starts at z = 1: the engine levels the ground ~5 units round it, and เขาช่องกระจก must keep its height;
+// the strip north of z = 1, the pillar, the hall and the seat, is drawn by hand in Landmarks.tsx)
 
 // ---- the railway (OSM, the Southern Line): from the north edge down the plain, through the town past the station, then
 // south-west inland past the base toward หว้ากอ. Hand-drawn in Landmarks.tsx (the engine's rail is straight only).
 export const RAIL: P[] = [
   [11.7, -48.0], [1.2, -32.0], [-8.3, -14.9], [-8.2, -10.1], [-3.4, 3.8], [-2.2, 6.8], [-2.0, 10.2], [-12.1, 33.2],
-  [-14.0, 36.5], [-21.5, 41.4], [-23.2, 46.6], [-23.8, 51.0], [-30.0, 56.0],
+  [-14.0, 36.5], [-21.5, 41.4], [-26.6, 45.6], [-29.0, 49.6], [-33.0, 56.0],
 ];
+// (south of the base the line is drawn ~2 units west of its warped OSM line: the real line passes ~0.9 km inland of the
+// science park, and the south warp would otherwise run it through the park)
 
 
 // ---- roads (OSM)
 /** ทล.4 เพชรเกษม, down the plain west of the town */
 export const HWY4: P[] = [[-14.4, -48.0], [-17.0, -34.3], [-16.3, -18.3], [-26.9, 34.0], [-27.3, 37.9], [-26.8, 42.1], [-29.5, 44.4], [-38.0, 47.8]];
 /** road 326 west from the town toward ด่านสิงขร */
-export const RD326: P[] = [[0.6, -1.4], [-12.6, -6.8], [-18.2, -8.0], [-40.0, -12.0]];
+export const RD326: P[] = [[-1.2, -2.0], [-12.6, -6.8], [-18.2, -8.0], [-40.0, -12.0]];
 /** ถนนพิทักษ์ชาติ, the town's long street */
-export const OLD_STREET: P[] = [[-0.6, -2.6], [-0.6, 3.0], [-1.0, 8.0], [-1.9, 14.6]];
+export const OLD_STREET: P[] = [[-1.2, -2.6], [-1.2, 3.0], [-1.3, 8.0], [-1.9, 14.6]];
 /** the beach road along the bay */
-export const BEACH_RD: P[] = [[1.6, -3.0], [2.0, 1.0], [2.1, 4.8], [2.8, 9.6], [3.8, 12.6], [5.6, 15.8], [8.4, 19.2], [12.0, 22.0]];
+export const BEACH_RD: P[] = [[1.9, -3.0], [2.3, 1.0], [2.4, 4.8], [2.9, 9.4], [3.8, 12.4], [5.4, 15.4], [7.6, 19.4], [10.4, 22.4]];
 /** ถนนเกาะหลัก, south-west out of the town */
 export const KOLAK_RD: P[] = [[-1.9, 14.6], [-4.0, 15.4], [-9.2, 15.6], [-13.8, 17.1], [-23.6, 18.7]];
 
@@ -99,16 +103,18 @@ export const RUNWAY: [P, P] = [[-6.6, 28.6], [12.2, 24.4]];
 export const RUNWAY2: [P, P] = [[8.8, 30.2], [8.6, 20.6]];
 export const HANGARS: P = [11.4, 27.6];
 export const MEMORIAL: P = [15.3, 27.1]; // อนุสาวรีย์วีรชน 8 ธันวาคม 2484
-export const MANAO_BEACH: P = [8.0, 32.6]; // the landing beach on อ่าวมะนาว's north shore below the airfield
+export const MANAO_BEACH: P = [8.4, 30.2]; // the landing beach on อ่าวมะนาว's north shore below the airfield (on land)
+/** the line the landed soldiers stand on, ~0.5 unit inland of the waterline */
+export const BEACH_LINE: [P, P] = [[6.0, 32.2], [10.6, 29.3]];
 /** the transports anchored in อ่าวมะนาว (2484) */
-export const TRANSPORTS: P[] = [[12.0, 37.4], [16.0, 38.0], [9.0, 38.6]];
+export const TRANSPORTS: P[] = [[11.0, 35.4], [14.8, 34.2], [7.0, 36.2]];
 
 // ---- หว้ากอ (far place, drawn at the south edge on its real bearing): the 2411 camp, today's science park
 export const WAKO: P = [-23.4, 48.9];
 /** the beach in front of the camp, where the King's boat lands */
 export const WAKO_BEACH: P = [-21.6, 49.8];
 /** the King's steamer anchored off หว้ากอ */
-export const STEAMER: P = [-17.0, 51.6];
+export const STEAMER: P = [-28.0, 54.6];
 
 // ---- the cover: the giant telescope on the plain west of the town (open ground; the town reaches it only in the grow
 // beat, after it has gone)

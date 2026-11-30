@@ -6,7 +6,7 @@ import {Biplane} from '../nan/figures';
 import {EclipseSun, Telescope, sideDir, viewDir} from './Cover';
 import {
   AIRMEN, BACK_AT, BACK_S, BARGES, CAMP_SUN, CAMP_SUN_R, FIRST_HOUSES, FISH_BOATS, KOLAK_BOATS, MONKS, PARKED, PARTY, PORTERS,
-  SCOPE_PITCH, SCOPE_YAW, SOLDIERS, STAIR, TRAIN_CARS, VISITORS, airfieldK, airmanAt, backK, backMoonK, bargeAt, campK,
+  SCOPE_PITCH, SCOPE_YAW, SOLDIERS, STAIR, TRAIN_CARS, VISITORS, airfieldK, airmanAt, backK, bargeAt, campK,
   campMoonK, carAt, chediK, climberAt, clamp01, coverMoonK, fairK, firstHouseK, firstTrainAt, fishBoatAt, growTrainAt,
   kolakBoatAt, parkK, partyAt, planeAt, porterAt, railLaidTo, relicGlow, royalBoatAt, scopeK, seatK, smooth, soldierAt,
   stationK, visitorAt,
@@ -143,13 +143,16 @@ const RowBoat: React.FC<{c?: string; canopy?: string; rowers?: number; step?: nu
 /** a sailing boat (เรือใบ) ~2 units long */
 const SailBoat: React.FC<{sail?: string}> = ({sail = '#c86a3a'}) => (
   <group>
-    <Box p={[0, 0.1, 0]} s={[0.5, 0.2, 2.0]} c="#6b4325" />
-    <mesh position={[0, 0.95, 0.1]}>
-      <cylinderGeometry args={[0.03, 0.03, 1.7, 5]} />
+    <Box p={[0, 0.16, 0]} s={[0.6, 0.32, 1.7]} c="#8a5a32" />
+    <Box p={[0, 0.3, 0.92]} s={[0.4, 0.5, 0.3]} c="#7a4a2a" />
+    <Box p={[0, 0.3, -0.92]} s={[0.46, 0.46, 0.26]} c="#7a4a2a" />
+    <Box p={[0, 0.33, 0]} s={[0.5, 0.04, 1.4]} c="#c8a878" />
+    <mesh position={[0, 1.1, 0.1]}>
+      <cylinderGeometry args={[0.04, 0.04, 1.8, 5]} />
       <meshStandardMaterial color="#4a3020" />
     </mesh>
-    <mesh position={[0, 1.0, -0.2]} rotation-y={Math.PI / 2}>
-      <planeGeometry args={[0.9, 1.3]} />
+    <mesh position={[0.03, 1.15, -0.15]} rotation-y={Math.PI / 2}>
+      <planeGeometry args={[1.2, 1.4]} />
       <meshStandardMaterial color={sail} side={THREE.DoubleSide} roughness={0.9} />
     </mesh>
   </group>
@@ -186,8 +189,13 @@ const Transport: React.FC = () => (
 /** a landing craft, ~1.8 units, bow ramp to +z */
 const Barge: React.FC = () => (
   <group>
-    <Box p={[0, 0.15, 0]} s={[0.7, 0.3, 1.8]} c="#5c6058" />
-    <Box p={[0, 0.3, 0.9]} s={[0.66, 0.4, 0.06]} c="#4c504a" />
+    <Box p={[0, 0.18, 0]} s={[0.7, 0.36, 1.5]} c="#4e5a4a" />
+    <Box p={[0, 0.34, 0.78]} s={[0.66, 0.5, 0.08]} c="#3e463a" />
+    <Box p={[0, 0.46, -0.62]} s={[0.4, 0.34, 0.3]} c="#6a7460" />
+    <mesh position={[0, 0.02, -0.9]} rotation-x={-Math.PI / 2}>
+      <circleGeometry args={[0.3, 10]} />
+      <meshBasicMaterial color="#e8f0f4" transparent opacity={0.7} />
+    </mesh>
   </group>
 );
 
@@ -222,8 +230,8 @@ const Tent: React.FC = () => (
     <meshStandardMaterial color={WHITE} roughness={0.9} />
   </mesh>
 );
-const CAMP_VIEW = viewDir(40, 40);
-const CAMP_SIDE = sideDir(40);
+const CAMP_VIEW = viewDir(43, 40);
+const CAMP_SIDE = sideDir(43);
 const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   if (campK(Y) < 0.5) return null;
   const b = royalBoatAt(t);
@@ -244,7 +252,7 @@ const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       ))}
       {[[0.9, 1.0], [1.5, 1.6], [0.2, 1.4]].map(([dx, dz], i) => (
         <group key={i} position={[WAKO[0] + dx, 0, WAKO[1] + dz]}>
-          <Telescope t={0} S={0.9} yaw={0.6} pitch1={0.9} done />
+          <Telescope t={0} S={1.3} yaw={-0.75} pitch1={0.6} done />
         </group>
       ))}
       {/* the flagpole */}
@@ -298,14 +306,14 @@ const StiltHouse: React.FC<{k: number; i: number}> = ({k, i}) =>
   );
 const Kolak: React.FC<{t: number; Y: number}> = ({t, Y}) => (
   <group>
-    {Y >= 1897 && (
+    {Y >= 1880 && (
       <group position={[SEAT[0], 0, SEAT[1]]} scale={[1, Math.max(0.001, seatK(t, Y)), 1]}>
         {seatK(t, Y) > 0.02 && <Pavilion w={1.4} l={0.9} c="#e8dcc4" roof="#8a3a2a" />}
       </group>
     )}
     {FIRST_HOUSES.map(([x, z], j) => (
       <group key={j} position={[x, 0, z]} rotation-y={0.1 * j}>
-        <StiltHouse k={Y < 1897 ? 0 : firstHouseK(j, t, Y)} i={j} />
+        <StiltHouse k={firstHouseK(j, t, Y)} i={j} />
       </group>
     ))}
     {t > 9 && t < 17 &&
@@ -468,12 +476,12 @@ const Airfield: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       ))}
       {Y < 1990 &&
         PARKED.map(([x, z], i) => (
-          <group key={i} position={[x, 0, z]} rotation-y={Math.PI * 0.6} scale={0.7}>
+          <group key={i} position={[x, 0, z]} rotation-y={Math.PI * 0.6} scale={0.9}>
             <Biplane prop={t * 30} pitch={0} />
           </group>
         ))}
       {pl && (
-        <group position={[pl.x, pl.y, pl.z]} rotation-y={pl.rot} scale={0.8}>
+        <group position={[pl.x, pl.y, pl.z]} rotation-y={pl.rot} scale={1.1}>
           <Biplane prop={t * 30} pitch={pl.climb * 0.35} />
         </group>
       )}
@@ -485,7 +493,7 @@ const Landing: React.FC<{t: number}> = ({t}) => {
   return (
     <group>
       {TRANSPORTS.map(([x, z], i) => (
-        <group key={i} position={[x, 0.05, z]} rotation-y={1.2 + i * 0.2}>
+        <group key={i} position={[x, 0.05, z]} rotation-y={1.35 + i * 0.12} scale={0.62}>
           <Transport />
         </group>
       ))}
@@ -493,8 +501,14 @@ const Landing: React.FC<{t: number}> = ({t}) => {
         const p = bargeAt(i, t);
         if (!p) return null;
         return (
-          <group key={i} position={[p.x, 0.06, p.z]} rotation-y={p.rot}>
+          <group key={i} position={[p.x, 0.06, p.z]} rotation-y={p.rot} scale={1.15}>
             <Barge />
+            {t < 25.0 &&
+              [-0.45, 0, 0.45].map((z, j) => (
+                <group key={j} position={[0, 0.3, z]} scale={0.3}>
+                  <Figure c={KHAKI} hat={KHAKI} />
+                </group>
+              ))}
           </group>
         );
       })}
@@ -613,8 +627,6 @@ const ProvHall: React.FC<{Y: number}> = ({Y}) =>
   );
 
 // ------------------------------------------------------------------ the payoff: Science Day at หว้ากอ
-const SCI_VIEW = viewDir(50, 37);
-const SCI_SIDE = sideDir(50);
 const SciencePark: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const pk = parkK(Y);
   if (pk < 0.02) return null;
@@ -639,12 +651,7 @@ const SciencePark: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {/* the cover's telescope back on the shore, aimed at the sun (the callback) */}
       {bk > 0.02 && (
         <group position={[BACK_AT[0], 0, BACK_AT[1]]} scale={bk}>
-          <Telescope t={10} S={BACK_S} yaw={2.3} pitch1={0.75} done />
-        </group>
-      )}
-      {bk > 0.02 && (
-        <group position={[BACK_AT[0] - 6, 7.5, BACK_AT[1] - 7]}>
-          <EclipseSun R={1.3} cover={backMoonK(t)} view={SCI_VIEW} side={SCI_SIDE} />
+          <Telescope t={10} S={BACK_S} yaw={0.9} pitch1={0.55} done />
         </group>
       )}
       {/* the crowd round it, small telescopes on stands, stalls */}

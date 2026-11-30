@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  CHONG_KRACHOK, FISH_PIER, HANGARS, MANAO_BEACH, RAIL, RUNWAY, SCOPE_AT, SCOPE_S, SEAT, STATION, STEAMER, SUN_AT, TRANSPORTS,
+  BEACH_LINE, CHONG_KRACHOK, FISH_PIER, HANGARS, RAIL, RUNWAY, SCOPE_AT, SCOPE_S, SEAT, STATION, STEAMER, SUN_AT, TRANSPORTS,
   WAKO, WAKO_BEACH, inSea,
 } from './places';
 import {STORY} from './timeline';
@@ -65,7 +65,7 @@ export const coverMoonK = (t: number) => 0.45 + 0.55 * smooth(t / 2.4);
 /** the camp (the royal pavilion, the French party's tents and instruments) stands for the eclipse only */
 export const campK = (Y: number) => (Y >= 1867.5 && Y < 1870 ? 1 : 0);
 /** the King's boat: rowed from the steamer to the beach in the first half of the beat */
-const BOAT_PATH: P[] = [[STEAMER[0] - 0.6, STEAMER[1] - 0.4], [-19.6, 51.0], [WAKO_BEACH[0] + 0.3, WAKO_BEACH[1] + 0.9]];
+const BOAT_PATH: P[] = [[STEAMER[0] + 0.8, STEAMER[1] - 0.6], [-24.5, 52.4], [WAKO_BEACH[0] + 0.3, WAKO_BEACH[1] + 0.9]];
 const BOAT_L = lengthOf(BOAT_PATH);
 export const royalBoatAt = (t: number) => {
   const k = beatK('eclipse', t);
@@ -86,16 +86,17 @@ export const partyAt = (i: number, t: number) => {
 };
 /** the moon across the sun over the camp: totality as the beat ends */
 export const campMoonK = (t: number) => smooth((beatK('eclipse', t) - 0.1) / 0.8);
-/** the sun over the camp, placed in the sky behind it as seen from the beat's camera */
-export const CAMP_SUN: [number, number, number] = [WAKO[0] - 10, 9, WAKO[1] - 9];
-export const CAMP_SUN_R = 1.5;
+/** the sun over the camp: hung between the beat's camera and the camp, so it shows in the upper frame above the camp
+ *  (a camera looking down at 40 degrees sees no sky behind its target) */
+export const CAMP_SUN: [number, number, number] = [-21.0, 6.1, 52.3];
+export const CAMP_SUN_R = 0.45;
 
 // ------------------------------------------------------------------ the move to อ่าวเกาะหลัก (2441)
 /** boats sail in from the bay to the beach in front of the town and are drawn up */
 export const KOLAK_BOATS: P[][] = [
-  [[16.0, 4.0], [9.0, 3.4], [3.9, 1.6]],
-  [[18.0, -2.0], [10.0, -1.0], [3.7, -0.6]],
-  [[17.0, 9.0], [10.0, 7.0], [4.4, 5.6]],
+  [[9.0, 2.4], [6.0, 2.0], [3.6, 1.6]],
+  [[8.6, -1.4], [6.0, -0.9], [3.5, -0.4]],
+  [[8.0, 3.6], [5.8, 3.3], [3.6, 3.0]],
 ];
 export const kolakBoatAt = (i: number, t: number) => {
   const k = beatK('kolak', t);
@@ -113,10 +114,10 @@ export const porterAt = (i: number, t: number) => {
   return {x: lerp(b[0] - 0.5, SEAT[0] + 0.6, u), z: lerp(b[1], SEAT[1] + (i % 3) * 0.3 - 0.3, u), rot: -Math.PI / 2};
 };
 /** the seat (ที่ว่าการ) rises in the second half of the beat */
-export const seatK = (t: number, Y: number) => (Y > 1899 ? 1 : smooth((beatK('kolak', t) - 0.35) / 0.35));
+export const seatK = (t: number, Y: number) => (Y > 1899 ? 1 : Y < 1880 ? 0 : smooth((beatK('kolak', t) - 0.3) / 0.35));
 /** the first houses along the beach go up behind it */
-export const FIRST_HOUSES: P[] = [[0.6, -0.8], [0.4, 0.9], [-0.2, 2.2], [1.0, 3.6], [0.2, 5.0], [1.4, 6.4], [0.8, 8.0], [-0.6, -2.0]];
-export const firstHouseK = (j: number, t: number, Y: number) => (Y > 1899 ? 1 : smooth((beatK('kolak', t) - 0.5 - j * 0.05) / 0.2));
+export const FIRST_HOUSES: P[] = [[1.3, -0.5], [0.0, 3.4], [1.2, 3.9], [0.2, 5.2], [1.4, 6.4], [0.6, 8.0], [1.6, 9.6], [0.4, 10.8]];
+export const firstHouseK = (j: number, t: number, Y: number) => (Y > 1899 ? 1 : Y < 1880 ? 0 : smooth((beatK('kolak', t) - 0.4 - j * 0.05) / 0.2));
 
 // ------------------------------------------------------------------ the railway (2457)
 const RAIL_L = lengthOf(RAIL);
@@ -151,16 +152,19 @@ export const carAt = (d: number, j: number) => along(RAIL, Math.max(0, d - (j + 
 export const airfieldK = (Y: number) => smooth((Y - 1936) / 2);
 /** the landing craft: from the transports to the beach in the first half, then held at the waterline */
 export const BARGES = 4;
-const bargePath = (i: number): P[] => {
-  const s = TRANSPORTS[i % TRANSPORTS.length];
-  const end: P = [MANAO_BEACH[0] - 1.6 + i * 1.1, MANAO_BEACH[1] + 1.6 - i * 0.35];
+/** where each landing craft grounds, ~0.9 unit off the waterline */
+const BARGE_ENDS: P[] = [[5.6, 34.0], [7.4, 32.6], [9.2, 31.6], [11.0, 30.9]];
+export const bargePath = (i: number): P[] => {
+  const t0 = TRANSPORTS[i % TRANSPORTS.length];
+  const s: P = [t0[0] + (i - 1.5) * 0.9, t0[1] - 0.8];
+  const end = BARGE_ENDS[i];
   return [s, [lerp(s[0], end[0], 0.5), lerp(s[1], end[1], 0.5) + 0.4], end];
 };
 export const bargeAt = (i: number, t: number) => {
   const k = beatK('manao', t);
   if (k < -0.1 || k > 1.1) return null;
   const p = bargePath(i);
-  return along(p, smooth((k + 0.1 - i * 0.05) / 0.5) * lengthOf(p));
+  return along(p, smooth((k + 0.1 - i * 0.1) / 0.45) * lengthOf(p));
 };
 /** the soldiers come up off the barges and stand in a line on the beach */
 export const SOLDIERS = 16;
@@ -170,8 +174,10 @@ export const soldierAt = (i: number, t: number): P | null => {
   const j = i % BARGES;
   const b = bargePath(j)[2];
   const u = smooth((k - 0.42 - (i % 4) * 0.03) / 0.3);
-  const line: P = [MANAO_BEACH[0] - 2.4 + (i / (SOLDIERS - 1)) * 5.0, MANAO_BEACH[1] - 0.3 + ((i * 7) % 3) * 0.12];
-  return [lerp(b[0], line[0], u), lerp(b[1] - 0.6, line[1], u)];
+  const v = i / (SOLDIERS - 1);
+  const [[l0x, l0z], [l1x, l1z]] = BEACH_LINE;
+  const line: P = [lerp(l0x, l1x, v), lerp(l0z, l1z, v)];
+  return [lerp(b[0], line[0], u), lerp(b[1] - 1.0, line[1], u)];
 };
 /** the airmen of กองบินน้อยที่ 5 stand to in a line south of the runway, facing the beach */
 export const AIRMEN = 12;
@@ -180,7 +186,9 @@ export const airmanAt = (i: number, t: number): P | null => {
   if (k < 0.05 || k > 1.05) return null;
   const u = smooth((k - 0.05) / 0.3);
   const home: P = [HANGARS[0] - 1.0 + (i % 4) * 0.4, HANGARS[1] - 1.2];
-  const line: P = [MANAO_BEACH[0] - 2.6 + (i / (AIRMEN - 1)) * 5.4, MANAO_BEACH[1] - 2.4];
+  const v = i / (AIRMEN - 1);
+  const [[l0x, l0z], [l1x, l1z]] = BEACH_LINE;
+  const line: P = [lerp(l0x, l1x, v) - 0.3, lerp(l0z, l1z, v) - 1.8];
   return [lerp(home[0], line[0], u), lerp(home[1], line[1], u)];
 };
 /** the Hawk III that got away: it runs down the runway and climbs out over the bay */
@@ -189,11 +197,13 @@ export const planeAt = (t: number) => {
   if (k < 0.45 || k > 1.0) return null;
   const [[ax, az], [bx, bz]] = RUNWAY;
   const u = (k - 0.45) / 0.55;
-  const run = smooth(u / 0.55);
-  const climb = smooth((u - 0.4) / 0.6);
-  const x = lerp(bx - 2, ax + 4, run) - climb * 6;
-  const z = lerp(bz, az, run) - climb * 4;
-  return {x, y: 0.3 + climb * 5, z, rot: Math.atan2(ax - bx, az - bz), climb};
+  const run = smooth(u / 0.6);
+  const climb = smooth((u - 0.45) / 0.55);
+  // down the runway from its west half toward the east, then up and round to the south over the bay
+  const x = lerp(lerp(ax, bx, 0.25), lerp(ax, bx, 0.62), run) + climb * 2.0;
+  const z = lerp(lerp(az, bz, 0.25), lerp(az, bz, 0.62), run) + climb * 6.0;
+  const rot = lerp(Math.atan2(bx - ax, bz - az), 0.25, climb);
+  return {x, y: 0.3 + climb * 3.2, z, rot, climb};
 };
 export const PARKED: P[] = [[HANGARS[0] - 2.6, HANGARS[1] - 0.2], [HANGARS[0] - 4.0, HANGARS[1]], [HANGARS[0] - 5.4, HANGARS[1] + 0.2]];
 
@@ -219,9 +229,8 @@ export const parkK = (Y: number) => smooth((Y - 2005) / 3);
 export const fairK = (t: number, Y: number) => (Y < 2016 ? 0 : smooth((beatK('science', t) + 0.15) / 0.2));
 /** the cover's telescope on the shore again: it is wheeled up and aimed (the callback) */
 export const BACK_AT: P = [WAKO[0] + 0.6, WAKO[1] - 1.4];
-export const BACK_S = 5.2;
+export const BACK_S = 4.2;
 export const backK = (t: number, Y: number) => (Y < 2016 ? 0 : smooth((beatK('science', t) - 0.05) / 0.2));
-export const backMoonK = (t: number) => smooth((beatK('science', t) - 0.3) / 0.55);
 export const VISITORS = 22;
 export const visitorAt = (i: number, t: number): P => {
   const a = (i / VISITORS) * Math.PI * 2 + Math.sin(t * 0.3 + i) * 0.15;
@@ -271,6 +280,28 @@ export const ACTORS: Actor[] = [
   })),
   {id: 'seat', during: [12.4, 15.0], size: 0.8, at: (t, c) => (seatK(t, c.Y) > 0.05 ? [SEAT[0], 0.5, SEAT[1]] : null)},
   {
+    id: 'porters',
+    during: [12.6, 15.4],
+    size: 0.8,
+    minInFrame: 0.6,
+    at: (t) => {
+      const p = porterAt(0, t);
+      return p ? [p.x, 0.4, p.z] : null;
+    },
+  },
+  {
+    id: 'railhead',
+    during: [16.2, 18.8],
+    size: 1.0,
+    minInFrame: 0.6,
+    at: (t, c) => {
+      const d = railLaidTo(t, c.Y);
+      if (d < 0.5 || d >= STATION_D - 0.01) return null;
+      const p = along(RAIL, d);
+      return [p.x, 0.3, p.z];
+    },
+  },
+  {
     id: 'first-train',
     during: [18.8, 21.6],
     size: 1.2,
@@ -283,7 +314,7 @@ export const ACTORS: Actor[] = [
   {
     id: 'barge0',
     during: [22.8, 25.4],
-    size: 0.8,
+    size: 1.2,
     minInFrame: 0.6,
     at: (t) => {
       const p = bargeAt(0, t);
