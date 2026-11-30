@@ -1,0 +1,473 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7967124,
+     11.8111717
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมืองประจวบฯ",
+    "era": "-",
+    "why": "origin; town centre on Ao Prachuap",
+    "source": "OSM node 2401119016",
+    "pin": "osm",
+    "dist_m": 0,
+    "bearing": 0,
+    "octant": "N",
+    "east_m": 0,
+    "north_m": 0,
+    "drawn_units": [
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7979812,
+     11.8121497
+    ]
+   },
+   "properties": {
+    "name": "ศาลากลางจังหวัด",
+    "era": "-",
+    "why": "provincial hall at the foot of Khao Chong Krachok",
+    "source": "OSM way 231876758",
+    "pin": "osm",
+    "dist_m": 176,
+    "bearing": 52,
+    "octant": "NE",
+    "east_m": 138,
+    "north_m": 108,
+    "drawn_units": [
+     1.4,
+     -1.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.798198,
+     11.8155076
+    ]
+   },
+   "properties": {
+    "name": "เขาช่องกระจก (วัดธรรมิการาม)",
+    "era": "2473 footprint, 2501 relics",
+    "why": "temple on the crown, 94 m",
+    "source": "OSM node 2501370842",
+    "pin": "osm",
+    "dist_m": 506,
+    "bearing": 19,
+    "octant": "N",
+    "east_m": 162,
+    "north_m": 479,
+    "drawn_units": [
+     1.6,
+     -4.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7937417,
+     11.8077762
+    ]
+   },
+   "properties": {
+    "name": "สถานีรถไฟประจวบฯ (เดิม)",
+    "era": "2457-",
+    "why": "terminus 1 Jun 2457",
+    "source": "OSM node station",
+    "pin": "osm",
+    "dist_m": 496,
+    "bearing": 221,
+    "octant": "SW",
+    "east_m": -324,
+    "north_m": -375,
+    "drawn_units": [
+     -3.2,
+     3.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7962395,
+     11.8082825
+    ]
+   },
+   "properties": {
+    "name": "ตลาดโต้รุ่ง",
+    "era": "today",
+    "why": "night market on the bay",
+    "source": "OSM node 6044388303",
+    "pin": "osm",
+    "dist_m": 324,
+    "bearing": 189,
+    "octant": "S",
+    "east_m": -52,
+    "north_m": -319,
+    "drawn_units": [
+     -0.5,
+     3.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7990879,
+     11.809135
+    ]
+   },
+   "properties": {
+    "name": "สะพานปลา",
+    "era": "today",
+    "why": "fishing pier into the bay",
+    "source": "OSM way 641921329",
+    "pin": "osm",
+    "dist_m": 343,
+    "bearing": 131,
+    "octant": "SE",
+    "east_m": 259,
+    "north_m": -225,
+    "drawn_units": [
+     2.6,
+     2.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8154111,
+     11.7977724
+    ]
+   },
+   "properties": {
+    "name": "เกาะหลัก (เกาะในอ่าว)",
+    "era": "-",
+    "why": "island on the provincial seal; the bay named for it (อ่าวเกาะหลัก), the 2441 seat",
+    "source": "OSM way 157701270",
+    "pin": "osm",
+    "dist_m": 2519,
+    "bearing": 126,
+    "octant": "SE",
+    "east_m": 2037,
+    "north_m": -1482,
+    "drawn_units": [
+     20.4,
+     14.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8166977,
+     11.7852841
+    ]
+   },
+   "properties": {
+    "name": "เขาล้อมหมวก",
+    "era": "-",
+    "why": "limestone headland between Ao Prachuap and Ao Manao, 275 m",
+    "source": "OSM node 1902788387",
+    "pin": "osm",
+    "dist_m": 3597,
+    "bearing": 143,
+    "octant": "SE",
+    "east_m": 2178,
+    "north_m": -2862,
+    "drawn_units": [
+     21.8,
+     28.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.799,
+     11.7875
+    ]
+   },
+   "properties": {
+    "name": "รันเวย์กองบิน 5",
+    "era": "by 2484",
+    "why": "airfield of Kong Bin Noi 5",
+    "source": "OSM way 83938725",
+    "pin": "osm",
+    "dist_m": 2629,
+    "bearing": 175,
+    "octant": "S",
+    "east_m": 249,
+    "north_m": -2617,
+    "drawn_units": [
+     2.5,
+     26.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8107974,
+     11.7866714
+    ]
+   },
+   "properties": {
+    "name": "อนุสาวรีย์วีรชน กองบิน 5",
+    "era": "2493",
+    "why": "memorial built 6 Nov 2493",
+    "source": "OSM node 4017379036",
+    "pin": "osm",
+    "dist_m": 3114,
+    "bearing": 150,
+    "octant": "SE",
+    "east_m": 1535,
+    "north_m": -2709,
+    "drawn_units": [
+     15.3,
+     27.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8049864,
+     11.7748959
+    ]
+   },
+   "properties": {
+    "name": "อ่าวมะนาว (หาด)",
+    "era": "2484",
+    "why": "Japanese landing 8 Dec 2484",
+    "source": "OSM node 2640923941",
+    "pin": "osm",
+    "dist_m": 4111,
+    "bearing": 167,
+    "octant": "S",
+    "east_m": 902,
+    "north_m": -4011,
+    "drawn_units": [
+     8.8,
+     37.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7967501,
+     11.7537618
+    ]
+   },
+   "properties": {
+    "name": "เขาคลองวาฬ",
+    "era": "-",
+    "why": "south headland of Ao Manao",
+    "source": "OSM node",
+    "pin": "osm",
+    "dist_m": 6348,
+    "bearing": 180,
+    "octant": "S",
+    "east_m": 4,
+    "north_m": -6348,
+    "drawn_units": [
+     0.0,
+     43.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8250036,
+     11.85563
+    ]
+   },
+   "properties": {
+    "name": "อ่าวน้อย",
+    "era": "-",
+    "why": "bay north of town",
+    "source": "OSM node 2645284638",
+    "pin": "osm",
+    "dist_m": 5803,
+    "bearing": 32,
+    "octant": "NE",
+    "east_m": 3083,
+    "north_m": 4916,
+    "drawn_units": [
+     30.8,
+     -49.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8296993,
+     11.8467444
+    ]
+   },
+   "properties": {
+    "name": "เขาตาม่องล่าย",
+    "era": "-",
+    "why": "headland north of Ao Prachuap, legend of Ta Mong Lai",
+    "source": "OSM node 2640978278",
+    "pin": "osm",
+    "dist_m": 5328,
+    "bearing": 42,
+    "octant": "NE",
+    "east_m": 3594,
+    "north_m": 3933,
+    "drawn_units": [
+     35.9,
+     -39.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.7588001,
+     11.7213942
+    ]
+   },
+   "properties": {
+    "name": "อุทยานวิทยาศาสตร์ หว้ากอ",
+    "era": "2411 / today",
+    "why": "the eclipse camp site; science park",
+    "source": "OSM node 5334978696",
+    "pin": "osm",
+    "dist_m": 10752,
+    "bearing": 203,
+    "octant": "SW",
+    "east_m": -4131,
+    "north_m": -9927,
+    "drawn_units": [
+     -22.9,
+     52.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.65,
+     11.6333
+    ]
+   },
+   "properties": {
+    "name": "ค่ายหลวงหว้ากอ (พิกัด ร.4)",
+    "era": "2411",
+    "why": "the King's computed centre line; the camp itself is at the park",
+    "source": "th.wikipedia 11°38'N 99°39'E",
+    "pin": "estimate",
+    "dist_m": 25345,
+    "bearing": 219,
+    "octant": "SW",
+    "east_m": -15986,
+    "north_m": -19668,
+    "drawn_units": [
+     -87.9,
+     78.7
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.6459,
+     11.7860587
+    ]
+   },
+   "properties": {
+    "name": "ด่านสิงขร (ชายแดนพม่า)",
+    "era": "-",
+    "why": "the border, ~16 km W; the narrowest point (~12 km) is near Khlong Wan",
+    "source": "OSM way 240135961",
+    "pin": "osm",
+    "dist_m": 16666,
+    "bearing": 260,
+    "octant": "W",
+    "east_m": -16433,
+    "north_m": -2777,
+    "drawn_units": [
+     -164.3,
+     27.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.8720733,
+     12.0695533
+    ]
+   },
+   "properties": {
+    "name": "กุยบุรี (เมืองกุย)",
+    "era": "2398",
+    "why": "Mueang Kui renamed Prachuap 2398; 30 km N, off the map",
+    "source": "OSM node 2592346328",
+    "pin": "osm",
+    "dist_m": 29727,
+    "bearing": 16,
+    "octant": "N",
+    "east_m": 8212,
+    "north_m": 28570,
+    "drawn_units": [
+     82.1,
+     -285.7
+    ]
+   }
+  }
+ ]
+}
