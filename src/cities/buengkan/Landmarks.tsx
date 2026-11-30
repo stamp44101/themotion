@@ -8,7 +8,7 @@ import {Person, PhuTok} from './PhuTok';
 import {
   BRIDGE_CARS, BRIDGE_LEN, BURSTS, CANOES, FERRIES, FLOTILLA, FLOTILLA_LEN, FOUND_HOUSES, OFFICIALS, PARADE, PLANTERS,
   PLOT_COLS, PLOT_ROWS, PORTERS, WALKERS, beatK, bridgeCarAt, burstAt, canoeAt, ferryAt, flotillaAt, foundHouseK, monkAt,
-  officeK, officialAt, paradeAt, pierMarketK, planterAt, porterAt, salaK, seedAt, seedK, smooth, spanK, tokFront, walkerAt,
+  LAO_HOUSES, PIER_STALLS, laoHouseK, officeK, officialAt, paradeAt, pierMarketK, planterAt, porterAt, salaK, seedAt, seedK, smooth, spanK, tokFront, walkerAt,
 } from './actors';
 import {BRIDGE, CLOCK, FIRST_RUBBER, GARDENS, LAKES, MEKONG, NAM_XAN, OFFICE, PHU_TOK, PIER, TOK_H, TOK_R} from './places';
 
@@ -118,8 +118,10 @@ const Office: React.FC<{k: number}> = ({k}) =>
 const Pier: React.FC<{k: number}> = ({k}) =>
   k < 0.02 ? null : (
     <group scale={[1, k, 1]}>
-      <Box p={[1.4, 0.4, 1.2]} s={[1.8, 0.8, 1.0]} c="#efe6d0" />
-      <HipRoof w={2.0} l={1.2} h={0.4} y={0.8} color="#7b3b22" />
+      <Box p={[0.6, 0.4, 0.9]} s={[1.4, 0.8, 0.9]} c="#efe6d0" r={0.6} />
+      <group position={[0.6, 0, 0.9]} rotation-y={0.6}>
+        <HipRoof w={1.6} l={1.1} h={0.4} y={0.8} color="#7b3b22" />
+      </group>
     </group>
   );
 const Dugout: React.FC<{L: number; c?: string}> = ({L, c = '#5e3e22'}) => (
@@ -148,8 +150,8 @@ const Settle: React.FC<{t: number; Y: number}> = ({t, Y}) => (
         const p = canoeAt(i, t);
         return p ? (
           <group key={i} position={[p.x, 0.12, p.z]} rotation-y={p.rot}>
-            <Dugout L={1.6} />
-            <group position={[0, 0.02, 0.1]} scale={0.38}>
+            <Dugout L={2.4} />
+            <group position={[0, 0.02, 0.1]} scale={0.46}>
               <Person i={i} step={0} still />
             </group>
             <Wake L={0.8} n={2} />
@@ -216,6 +218,22 @@ const Trade: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       <group position={[PIER[0], 0, PIER[1]]}>
         <Pier k={k} />
       </group>
+      {k > 0.02 &&
+        PIER_STALLS.map(([x, z], i) => (
+          <group key={i} position={[x, 0, z]} scale={[1, k, 1]}>
+            <Box p={[0, 0.2, 0]} s={[0.5, 0.06, 0.32]} c="#8a6a44" />
+            <Box p={[0, 0.3, 0]} s={[0.03, 0.6, 0.03]} c="#d9c9a0" />
+            <mesh position={[0, 0.6, 0]}>
+              <coneGeometry args={[0.36, 0.14, 10, 1, true]} />
+              <meshStandardMaterial color={['#c0302a', '#e8dcc0', '#2f5f8a', '#d9a521'][i % 4]} side={2} />
+            </mesh>
+          </group>
+        ))}
+      {LAO_HOUSES.map(([x, z], j) => (
+        <group key={j} position={[x, 0, z]} rotation-y={0.5 + j}>
+          <StiltHouse k={laoHouseK(Y)} i={j + 1} />
+        </group>
+      ))}
       {Array.from({length: FERRIES}, (_, i) => {
         const p = ferryAt(i, t, Y);
         if (!p) return null;
@@ -268,9 +286,12 @@ const FirstPlot: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const r = Math.floor(n / PLOT_COLS);
         const c = n % PLOT_COLS;
         const [x, z] = seedAt(r, c);
+        // the middle one is the first tree: it grows on to a full rubber tree
+        const first = r === 1 && c === 2;
+        const k = seedK(r, c, t, Y);
         return (
-          <group key={n} position={[x, 0, z]}>
-            <Seedling k={seedK(r, c, t, Y)} i={n} />
+          <group key={n} position={[x, 0, z]} scale={first ? 1 + smooth((Y - 1958) / 6) * 1.4 : 1}>
+            <Seedling k={k} i={n} />
           </group>
         );
       })}
@@ -389,9 +410,9 @@ const Province: React.FC<{t: number}> = ({t}) => {
             {Array.from({length: 14}, (_, j) => {
               const a = hash(i * 31 + j) * Math.PI * 2;
               const e = hash(i * 7 + j * 3) * 1.2 - 0.2;
-              const r = 0.4 + b.u * 1.4;
+              const r = 0.5 + b.u * 2.0;
               return (
-                <mesh key={j} position={[Math.cos(a) * r, e * r * 0.6 - b.u * b.u * 0.6, Math.sin(a) * r]} scale={0.09 * (1 - b.u * 0.5)}>
+                <mesh key={j} position={[Math.cos(a) * r, e * r * 0.6 - b.u * b.u * 0.6, Math.sin(a) * r]} scale={0.15 * (1 - b.u * 0.5)}>
                   <icosahedronGeometry args={[1, 0]} />
                   <meshBasicMaterial color={['#ffd34d', '#ff6a4d', '#f6f2e6', '#7fd0ff'][(i + j) % 4]} toneMapped={false} />
                 </mesh>

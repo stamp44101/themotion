@@ -1,7 +1,7 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {BuengKanLandmarks} from './Landmarks';
-import {ACTORS, FOUND_HOUSES, SETTLE_PATH, seedAt, PLOT_COLS, PLOT_ROWS} from './actors';
+import {ACTORS, FOUND_HOUSES, LAO_HOUSES, SETTLE_PATH, seedAt, PLOT_COLS, PLOT_ROWS} from './actors';
 import {
   BRIDGE, BRIDGE_ROAD, CLOCK, FIRST_RUBBER, GARDENS, LANDING, LAO_PIER, LAO_ROAD, MARKET, OFFICE, OLD_CORE, PHU_TOK, PIER,
   RIVER_ROAD, ROAD_212, ROAD_222, TILE, TOK_R, WAT_BUPPARAT, WATER_CLEARINGS, inWater,
@@ -46,7 +46,8 @@ export const BUENGKAN: CityConfig = {
   },
   layout: {
     tile: TILE,
-    peaks: [],
+    // Phu Tok's talus mound under the drawn tower (a real 360 m sandstone tower, the clip's peak)
+    peaks: [[PHU_TOK[0], PHU_TOK[1], 9, 4.4]],
     rivers: [],
     bridges: [],
     noMoat: true,
@@ -70,9 +71,7 @@ export const BUENGKAN: CityConfig = {
       modern: [1975, 32],
       keepOut: [
         [OFFICE[0], OFFICE[1], 1.2],
-        [CLOCK[0], CLOCK[1], 1.4],
         [MARKET[0], MARKET[1], 0.8],
-        [LANDING[0], LANDING[1], 1.2],
         [WAT_BUPPARAT[0], WAT_BUPPARAT[1], 0.8],
       ],
     },
@@ -95,7 +94,7 @@ export const BUENGKAN: CityConfig = {
       [LAO_PIER[0], LAO_PIER[1] - 1.0, 2.2, 1914],
       // the first rubber plot and the monk's path in from the west
       [FIRST_RUBBER[0], FIRST_RUBBER[1], 3.6, 1953],
-      ...line([[FIRST_RUBBER[0] - 7.5, FIRST_RUBBER[1] - 0.4], [FIRST_RUBBER[0] - 2.4, FIRST_RUBBER[1] - 1.6]], 1.4, 1953),
+      ...line([[FIRST_RUBBER[0] + 5.4, FIRST_RUBBER[1] - 0.6], [FIRST_RUBBER[0] + 2.4, FIRST_RUBBER[1] - 1.4]], 1.4, 1953),
       // the rubber gardens
       ...GARDENS.flatMap(gardenClear),
       // the parade route and the roundabout
@@ -114,16 +113,13 @@ export const BUENGKAN: CityConfig = {
       }),
       [PHU_TOK[0], PHU_TOK[1], TOK_R * 1.25],
       [OFFICE[0], OFFICE[1], 0.9],
-      [CLOCK[0], CLOCK[1], 1.0],
-      [PIER[0] + 1.4, PIER[1] + 1.2, 1.6],
+      [PIER[0] + 0.6, PIER[1] + 0.9, 1.0],
       [LAO_PIER[0], LAO_PIER[1] - 1.0, 1.2],
-      [LANDING[0], LANDING[1] + 0.6, 1.0],
+      ...LAO_HOUSES.map(([x, z]) => [x, z, 0.7] as [number, number, number]),
       [FIRST_RUBBER[0], FIRST_RUBBER[1], 3.0],
-      [BRIDGE[0][0], BRIDGE[0][1] + 0.6, 1.4],
-      [BRIDGE[1][0], BRIDGE[1][1] - 0.6, 1.4],
     ],
     footprints: [
-      ...FOUND_HOUSES.map(([x, z], j) => ({fp: {rect: [x, z, 1.2, 1.2] as [number, number, number, number]}, from: 1896, label: `stilt house ${j}`})),
+      ...FOUND_HOUSES.map(([x, z], j) => ({fp: {rect: [x, z, 1.2, 1.2] as [number, number, number, number]}, from: 1896, to: 1976, label: `stilt house ${j}`})),
       ...GARDENS.map(([x, z, w, d, year], g) => ({fp: {rect: [x, z, w, d] as [number, number, number, number]}, from: year - 4, label: `rubber garden ${g}`})),
       ...Array.from({length: PLOT_ROWS * PLOT_COLS}, (_, n) => seedAt(Math.floor(n / PLOT_COLS), n % PLOT_COLS)).map(([x, z], j) => ({
         fp: {rect: [x, z, 0.8, 0.8] as [number, number, number, number]},
@@ -158,7 +154,6 @@ export const BUENGKAN: CityConfig = {
         {x: 22, z: 12, r: 3, count: 4, from: 1900, to: 1990},
       ],
       people: [{x: CLOCK[0] + 1.2, z: CLOCK[1] - 0.4, r: 1.8, count: 26, from: 2011.0, to: 2011.5}],
-      stalls: [{x: PIER[0] + 1.6, z: PIER[1] + 1.4, r: 1.2, count: 5, from: 1920, to: 2027}],
     },
     cameraKeys: STORY.cameraKeys,
   },

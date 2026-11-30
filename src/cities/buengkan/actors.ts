@@ -95,7 +95,13 @@ export const walkerAt = (i: number, t: number) => {
 };
 /** the first stilt houses on the bank, going up as the walkers arrive */
 export const FOUND_HOUSES: P[] = [[-6.6, -4.6], [-4.2, -3.6], [2.6, -2.0], [4.6, -1.6], [-2.8, -1.2], [6.6, -0.6]];
-export const foundHouseK = (j: number, t: number, Y: number) => (Y > 1913 ? 1 : smooth((beatK('settle', t) - 0.4 - j * 0.07) / 0.18));
+export const foundHouseK = (j: number, t: number, Y: number) =>
+  Y > 1976 ? 0 : Y > 1972 ? 1 - smooth((Y - 1972) / 4) : Y > 1913 ? 1 : smooth((beatK('settle', t) - 0.4 - j * 0.07) / 0.18);
+/** the houses at the Lao landing across the river (Pakxan's riverside), up with the ferry */
+export const LAO_HOUSES: P[] = [[-5.6, -20.2], [-8.6, -21.0], [-4.2, -19.2], [-2.6, -18.0]];
+export const laoHouseK = (Y: number) => smooth((Y - 1906) / 6);
+/** the small stalls at the pier (people scale: a table and a parasol) */
+export const PIER_STALLS: P[] = [[PIER[0] + 1.6, PIER[1] + 1.8], [PIER[0] + 2.4, PIER[1] + 1.4], [PIER[0] + 2.0, PIER[1] + 2.6], [PIER[0] + 3.0, PIER[1] + 2.2]];
 
 // ------------------------------------------------------------------ move: the district comes up the Mekong to Ban Bueng Kan
 export const FLOTILLA = 3;
@@ -105,7 +111,7 @@ export const flotillaAt = (i: number, t: number) => {
   const k = beatK('move', t);
   if (k < -0.1 || k > 1.1) return null;
   const u = smooth(clamp01((k + 0.05) / 0.62));
-  const x = lerp(24.0 + i * 3.2, LANDING[0] + 1.2 + i * 2.6, u);
+  const x = lerp(15.0 + i * 2.4, LANDING[0] + 1.2 + i * 2.4, u);
   const [px, pz] = inRiver(x, 0.22 + (i % 2) * 0.16);
   const dx = 1;
   const dz = bankZ(THAI_BANK, x + 0.5) - bankZ(THAI_BANK, x - 0.5);
@@ -167,7 +173,7 @@ export const monkAt = (t: number) => {
   const k = beatK('rubber', t);
   if (k < -0.1 || k > 1.1) return null;
   const u = smooth(clamp01((k + 0.1) / 0.3));
-  return {x: lerp(FIRST_RUBBER[0] - 7.0, FIRST_RUBBER[0] - 2.6, u), z: lerp(FIRST_RUBBER[1] - 0.4, FIRST_RUBBER[1] - 1.6, u), rot: Math.PI / 2};
+  return {x: lerp(FIRST_RUBBER[0] + 5.0, FIRST_RUBBER[0] + 2.8, u), z: lerp(FIRST_RUBBER[1] - 0.6, FIRST_RUBBER[1] - 1.4, u), rot: -Math.PI / 2};
 };
 export const PLANTERS = 5;
 export const planterAt = (i: number, t: number): P | null => {
@@ -225,7 +231,7 @@ export const ACTORS: Actor[] = [
   ...Array.from({length: 2}, (_, i): Actor => ({
     id: `canoe${i}`,
     during: [4.4, 8.4],
-    size: 0.8,
+    size: 1.2,
     minInFrame: 0.6,
     at: (t) => {
       const p = canoeAt(i + 1, t);
@@ -264,7 +270,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'monk',
-    during: [20.4, 25.2],
+    during: [22.0, 24.8],
     size: 0.9,
     minInFrame: 0.7,
     at: (t) => {
@@ -275,7 +281,7 @@ export const ACTORS: Actor[] = [
   {
     id: 'walkway-back',
     role: 'callback',
-    during: [26.0, 31.6],
+    during: [27.8, 31.6],
     size: 1.6,
     at: (t, {Y}) => {
       const f = tokFront(t, Y);
@@ -283,7 +289,7 @@ export const ACTORS: Actor[] = [
     },
   },
   // the grow shot: rubber gardens spread over the land and the town fills (registered as what is being built)
-  {id: 'gardens', during: [32.6, 39.2], size: 16, at: () => [-30, 0.6, 18]},
+  {id: 'gardens', during: [34.0, 39.2], size: 8, at: () => [-30, 0.6, 24]},
   {
     id: 'parade',
     during: [40.0, 45.2],

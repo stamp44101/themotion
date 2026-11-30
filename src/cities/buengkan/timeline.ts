@@ -6,7 +6,7 @@
 // rename (2482), the first rubber (~2503, one source) and Phu Tok's walkway (2512) are named with no year.
 import {between, type CameraKey} from '../../engine/glide';
 import {buildStory} from '../../engine/story';
-import {BRIDGE, CLOCK, FIRST_RUBBER, LANDING, PAKXAN, PHU_TOK, PIER} from './places';
+import {BRIDGE, CLOCK, FIRST_RUBBER, LANDING, LAO_PIER, PHU_TOK, PIER} from './places';
 
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
@@ -14,30 +14,30 @@ type Key = CameraKey;
 const C0: Key = [0, 4, 3, 2, 330, 50, 36, 30];
 const C1: Key = [2.8, 6, 3, 4, 300, 54, 35, 30];
 // settle: down to the bank below the old town, from the south-south-west across the river to Laos
-const SE_IN: Key = [4.6, -2.6, 1, -4.2, 36, 30, 42, 30];
-const SE_END: Key = [8.2, -1.2, 1, -4.6, 31, 10, 42, 30];
+const SE_IN: Key = [4.6, -2.6, 1, -4.6, 30, 30, 41, 30];
+const SE_END: Key = [7.8, -1.4, 1, -4.8, 26, 10, 41, 30];
 // move: the boats come up the river from the south-east; the camera follows them from the Thai side
-const MO_IN: Key = [9.6, 13.0, 1, 0.4, 40, 345, 40, 30];
-const MO_END: Key = [14.2, 1.6, 1, -4.4, 32, 330, 41, 30];
+const MO_IN: Key = [10.2, 7.4, 1, -2.2, 38, 345, 40, 30];
+const MO_END: Key = [13.8, -0.2, 1, -3.6, 32, 332, 41, 30];
 // trade: the ferry between the pier and the Lao landing, from the south-west
 const TR_IN: Key = [15.8, -10.6, 1, -16.6, 34, 315, 40, 30];
-const TR_END: Key = [19.8, -10.0, 1, -16.8, 29, 296, 41, 30];
+const TR_END: Key = [19.2, -10.0, 1, -16.8, 29, 296, 41, 30];
 // rubber: the first plot at the south-west edge, from the south-east
-const RU_IN: Key = [21.4, FIRST_RUBBER[0] + 0.4, 1, FIRST_RUBBER[1] - 0.4, 30, 300, 42, 30];
-const RU_END: Key = [25.2, FIRST_RUBBER[0], 1, FIRST_RUBBER[1] - 0.2, 25, 280, 42, 30];
+const RU_IN: Key = [22.0, FIRST_RUBBER[0] - 0.6, 1, FIRST_RUBBER[1] - 0.6, 21, 320, 38, 30];
+const RU_END: Key = [24.8, FIRST_RUBBER[0], 1, FIRST_RUBBER[1] - 0.2, 17, 300, 38, 30];
 // phutok: the tower from the north-west, the walkway winding up its cliffs (callback)
-const PT_IN: Key = [27.0, PHU_TOK[0], 7, PHU_TOK[1], 52, 230, 26, 30];
-const PT_END: Key = [31.8, PHU_TOK[0], 9, PHU_TOK[1], 46, 200, 28, 30];
+const PT_IN: Key = [27.6, PHU_TOK[0], 12, PHU_TOK[1], 74, 230, 24, 30];
+const PT_END: Key = [31.8, PHU_TOK[0], 15, PHU_TOK[1], 68, 205, 26, 30];
 // the grow shot: the whole south of the tile from the south, rubber gardens spreading, the town filling
-const GR_IN: Key = [33.6, -16, 1, 4, 175, 180 + 160, 38, 30];
-const GR_END: Key = [39.2, -12, 1, 4, 200, 180 + 190, 37, 30];
+const GR_IN: Key = [33.6, -20, 1, 14, 175, 180 + 160, 38, 30];
+const GR_END: Key = [39.2, -16, 1, 12, 200, 180 + 190, 37, 30];
 // province: the parade along Chayangkun road into the clock-tower roundabout, from the south-west
 const PR_IN: Key = [40.8, CLOCK[0] - 4.6, 1, CLOCK[1] - 1.6, 38, 360 + 40, 42, 30];
 const PR_END: Key = [45.2, CLOCK[0] - 0.8, 1, CLOCK[1] + 0.4, 30, 360 + 60, 42, 30];
 // bridge: the spans across the river side-on, from the west-south-west, the town and Phu Tok far behind
 const BMID: [number, number] = [(BRIDGE[0][0] + BRIDGE[1][0]) / 2, (BRIDGE[0][1] + BRIDGE[1][1]) / 2];
-const BR_IN: Key = [46.8, BMID[0], 1, BMID[1], 44, 360 + 80, 32, 30];
-const BR_END: Key = [54.2, BMID[0] + 1, 1, BMID[1] + 1, 36, 360 + 104, 32, 30];
+const BR_IN: Key = [46.8, BMID[0], 1, BMID[1], 60, 360 + 80, 33, 30];
+const BR_END: Key = [54.2, BMID[0] + 1, 1, BMID[1] + 1, 50, 360 + 104, 33, 30];
 // the landing: the whole tile again at the cover's distance, now a town on the river, the bridge, rubber all over the land
 const END: Key = [56.4, 6, 3, 4, 300, 360 + 54, 35, 30];
 
@@ -50,8 +50,8 @@ export const STORY = buildStory({
     ...between(C1, SE_IN, 4),
     ...between(SE_END, MO_IN, 3),
     ...between(MO_END, TR_IN, 3),
-    ...between(TR_END, RU_IN, 3),
-    ...between(RU_END, PT_IN, 3),
+    ...between(TR_END, RU_IN, 5, 0.8),
+    ...between(RU_END, PT_IN, 5, 0.9),
     ...between(PT_END, GR_IN, 4, 0.1),
     ...between(GR_END, PR_IN, 4, 0.1),
     ...between(PR_END, BR_IN, 3),
@@ -75,7 +75,7 @@ export const STORY = buildStory({
       kind: 'arrive',
       t: [3.0, 8.5],
       year: [1897.6, 1912.5],
-      caption: {t0: 3.2, title: 'หมู่บ้านริมโขง ตรงข้ามปากซัน', sub: 'บ้านบึงกาญจน์ ขึ้นกับเมืองโพนพิสัย'},
+      caption: {t0: 3.2, title: 'บ้านริมโขงตรงข้ามปากซัน', sub: 'บ้านบึงกาญจน์ ขึ้นกับเมืองโพนพิสัย'},
       era: 'รัตนโกสินทร์',
       camera: [SE_IN, SE_END],
     },
@@ -87,7 +87,7 @@ export const STORY = buildStory({
       t: [8.5, 14.5],
       year: [1913, 1918],
       caption: {t0: 8.6, title: 'อำเภอไชยบุรีย้ายมาบึงกาฬ', sub: 'จากปากน้ำสงคราม แล้วโอนขึ้นหนองคาย'},
-      callouts: [{label: 'ที่ว่าการอำเภอ', dx: 130, dy: -160, p: [-1.6, 1.6, -3.2], t0: 12.0, t1: 14.2}],
+      callouts: [{label: 'ที่ว่าการอำเภอ', dx: 130, dy: -160, p: [-1.6, 1.6, -3.2], t0: 13.2, t1: 14.4}],
       camera: [MO_IN, MO_END],
     },
     {
@@ -96,8 +96,8 @@ export const STORY = buildStory({
       kind: 'trade',
       t: [14.5, 20.0],
       year: [1918.6, 1955],
-      caption: {t0: 14.6, title: 'เรือข้ามฟากค้าขายกับปากซัน', sub: 'ต่อมาอำเภอเปลี่ยนชื่อเป็นบึงกาฬ'},
-      callouts: [{label: 'ปากซัน (ลาว)', dx: -120, dy: -150, p: [PAKXAN[0] - 6, 1.0, PAKXAN[1] + 2], t0: 16.6, t1: 19.6}],
+      caption: {t0: 14.6, title: 'เรือข้ามฟากไปปากซัน', sub: 'ค้าขายสองฝั่งโขง อำเภอได้ชื่อบึงกาฬ'},
+      callouts: [{label: 'ฝั่งปากซัน (ลาว)', dx: -120, dy: -150, p: [LAO_PIER[0], 1.0, LAO_PIER[1] - 1.6], t0: 16.4, t1: 19.2}],
       camera: [TR_IN, TR_END],
     },
     {
@@ -106,8 +106,8 @@ export const STORY = buildStory({
       kind: 'arrive',
       t: [20.0, 25.5],
       year: [1957, 1963],
-      caption: {t0: 20.1, title: 'ยางพาราต้นแรกของบึงกาฬ', sub: 'เมล็ดจากพัทลุง ปลูกที่โซ่พิสัย'},
-      callouts: [{label: 'ยางต้นแรก', dx: 120, dy: -150, p: [FIRST_RUBBER[0], 1.4, FIRST_RUBBER[1]], t0: 22.8, t1: 25.2}],
+      caption: {t0: 20.1, title: 'ยางต้นแรกของบึงกาฬ', sub: 'เมล็ดจากพัทลุง ปลูกที่โซ่พิสัย'},
+      callouts: [{label: 'ยางต้นแรก', dx: 120, dy: -150, p: [FIRST_RUBBER[0], 1.4, FIRST_RUBBER[1]], t0: 22.6, t1: 24.8}],
       camera: [RU_IN, RU_END],
     },
     {
@@ -117,8 +117,8 @@ export const STORY = buildStory({
       kind: 'build',
       t: [25.5, 32.0],
       year: [1966, 1971.5],
-      caption: {t0: 25.6, title: 'ชาวบ้านสร้างสะพานไม้รอบภูทอก', sub: 'ศรัทธาพระอาจารย์จวน กุลเชฏโฐ'},
-      callouts: [{label: 'ภูทอก', dx: -130, dy: -160, p: [PHU_TOK[0], 15, PHU_TOK[1]], t0: 29.4, t1: 31.8}],
+      caption: {t0: 25.6, title: 'สร้างสะพานไม้รอบภูทอก', sub: 'ชาวบ้านกับพระอาจารย์จวน กุลเชฏโฐ'},
+      callouts: [{label: 'ภูทอก', dx: -130, dy: -160, p: [PHU_TOK[0], 22, PHU_TOK[1]], t0: 29.4, t1: 31.8}],
       camera: [PT_IN, PT_END],
     },
     {
@@ -127,7 +127,7 @@ export const STORY = buildStory({
       kind: 'grow',
       t: [32.0, 39.5],
       year: [1972, 2010.5],
-      caption: {t0: 32.1, title: 'ยางพาราเต็มแผ่นดินบึงกาฬ', sub: 'แหล่งปลูกยางใหญ่ของภาคอีสาน'},
+      caption: {t0: 32.1, title: 'ยางพาราเต็มแผ่นดิน', sub: 'แหล่งปลูกยางใหญ่ของภาคอีสาน'},
       era: 'ปัจจุบัน',
       callouts: [{label: 'สวนยางพารา', dx: 120, dy: -150, p: [-34, 1.2, 9], t0: 36.0, t1: 39.2}],
       camera: [GR_IN, GR_END],
@@ -138,7 +138,7 @@ export const STORY = buildStory({
       kind: 'celebrate',
       t: [39.5, 45.5],
       year: {hold: 2011},
-      caption: {t0: 39.6, title: 'จังหวัดน้องใหม่ล่าสุดของไทย', sub: 'ตั้งจังหวัดบึงกาฬ 23 มี.ค. 2554'},
+      caption: {t0: 39.6, title: 'จังหวัดน้องใหม่ล่าสุด', sub: 'ตั้งจังหวัดบึงกาฬ 23 มี.ค. 2554'},
       callouts: [{label: 'หอนาฬิกา', dx: 120, dy: -160, p: [CLOCK[0], 1.6, CLOCK[1]], t0: 42.6, t1: 45.2}],
       camera: [PR_IN, PR_END],
     },
@@ -148,7 +148,7 @@ export const STORY = buildStory({
       kind: 'build',
       t: [45.5, 54.6],
       year: {hold: 2025},
-      caption: {t0: 45.6, t1: 54.4, title: 'สะพานมิตรภาพไทย–ลาว แห่งที่ 5', sub: 'บึงกาฬ–บอลิคำไซ เปิดใช้ ธ.ค. 2568'},
+      caption: {t0: 45.6, t1: 54.4, title: 'สะพานมิตรภาพแห่งที่ 5', sub: 'ไทย–ลาว บึงกาฬ–บอลิคำไซ เปิด ธ.ค. 2568'},
       callouts: [{label: 'สะพานมิตรภาพ 5', dx: -120, dy: -160, p: [BMID[0], 1.4, BMID[1]], t0: 49.6, t1: 54.2}],
       camera: [BR_IN, BR_END],
     },

@@ -1,0 +1,239 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.65115,
+     18.36586
+    ]
+   },
+   "properties": {
+    "name_th": "หอนาฬิกา (origin)",
+    "name_en": "Clock-tower roundabout",
+    "role": "origin",
+    "dist_km": 0.0,
+    "bearing_deg": 0,
+    "pin_source": "OSM way 40542225"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.6547,
+     18.36757
+    ]
+   },
+   "properties": {
+    "name_th": "วัดบุพพราชสโมสร",
+    "name_en": "Wat Bupparat Samoson",
+    "role": "old town",
+    "dist_km": 0.42,
+    "bearing_deg": 63,
+    "pin_source": "OSM node 11415718110"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.65321,
+     18.36547
+    ]
+   },
+   "properties": {
+    "name_th": "ตลาดสดบึงกาฬ",
+    "name_en": "Bueng Kan fresh market",
+    "role": "old town",
+    "dist_km": 0.22,
+    "bearing_deg": 101,
+    "pin_source": "OSM way 1528963987"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.63376,
+     18.38503
+    ]
+   },
+   "properties": {
+    "name_th": "ท่าเรือ/ด่านบึงกาฬ",
+    "name_en": "Passenger pier and customs",
+    "role": "trade",
+    "dist_km": 2.81,
+    "bearing_deg": 319,
+    "pin_source": "OSM node 912500722"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.64168,
+     18.39013
+    ]
+   },
+   "properties": {
+    "name_th": "ท่าฝั่งลาว (ด่านปากซัน)",
+    "name_en": "Lao landing",
+    "role": "trade",
+    "dist_km": 2.86,
+    "bearing_deg": 340,
+    "pin_source": "OSM node 912500518"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.65929,
+     18.3924
+    ]
+   },
+   "properties": {
+    "name_th": "ปากซัน",
+    "name_en": "Pakxan",
+    "role": "across the river",
+    "dist_km": 3.06,
+    "bearing_deg": 16,
+    "pin_source": "OSM node 122511459"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.5649,
+     18.3986
+    ]
+   },
+   "properties": {
+    "name_th": "สะพานมิตรภาพ 5 ฝั่งไทย",
+    "name_en": "5th Friendship Bridge, Thai end",
+    "role": "bridge",
+    "dist_km": 9.8,
+    "bearing_deg": 292,
+    "pin_source": "OSM way 1560872253 (deck outline)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.5702,
+     18.4114
+    ]
+   },
+   "properties": {
+    "name_th": "สะพานมิตรภาพ 5 ฝั่งลาว",
+    "name_en": "5th Friendship Bridge, Lao end",
+    "role": "bridge",
+    "dist_km": 9.92,
+    "bearing_deg": 300,
+    "pin_source": "OSM way 1560872253 (deck outline)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.6684,
+     18.3315
+    ]
+   },
+   "properties": {
+    "name_th": "หนองกุดทิง (ปลายเหนือ)",
+    "name_en": "Nong Kut Thing",
+    "role": "lake",
+    "dist_km": 4.21,
+    "bearing_deg": 154,
+    "pin_source": "OSM way 28375589"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.88233,
+     18.1356
+    ]
+   },
+   "properties": {
+    "name_th": "ภูทอก (วัดเจติยาคีรีวิหาร)",
+    "name_en": "Phu Tok",
+    "role": "far place 1",
+    "dist_km": 35.29,
+    "bearing_deg": 136,
+    "pin_source": "OSM node 8665410966 / nominatim"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.4366,
+     18.1451
+    ]
+   },
+   "properties": {
+    "name_th": "ยางพาราต้นแรก โซ่พิสัย",
+    "name_en": "First rubber tree (So Phisai)",
+    "role": "far place 2",
+    "dist_km": 33.32,
+    "bearing_deg": 223,
+    "pin_source": "nominatim district centroid, relation 18919039 (tree not pinned)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.81386,
+     18.25074
+    ]
+   },
+   "properties": {
+    "name_th": "หินสามวาฬ",
+    "name_en": "Hin Sam Wan",
+    "role": "not in the clip (cover alternative)",
+    "dist_km": 21.39,
+    "bearing_deg": 127,
+    "pin_source": "OSM node 9377200019"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.0461,
+     17.9596
+    ]
+   },
+   "properties": {
+    "name_th": "บึงโขงหลง",
+    "name_en": "Bueng Khong Long",
+    "role": "not in the clip (sub line only)",
+    "dist_km": 61.34,
+    "bearing_deg": 137,
+    "pin_source": "OSM node 9651473551"
+   }
+  }
+ ]
+}

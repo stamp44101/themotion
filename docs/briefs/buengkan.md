@@ -1,0 +1,76 @@
+# Bueng Kan (บึงกาฬ, เมืองริมโขง ตรงข้ามปากซัน): brief
+
+Research and map by cloud alone (no [gemini] / [local] pass), 30 Nov 2569: `buengkan_research.md` (6 parts) and
+`buengkan_onep/` (13 pins, OSM riverbank and lakes, imagery map; README there).
+
+**The owner delegated every gate to cloud** ("ปกติเสนออะไรทึ่สุดผมก็เอาอันนัันแหละ ทำแทนผมทีนะ"; "ให้ตอนจนเหลือแค่ส่งงานหา
+local พร้อมให้เรนเดอร์ แล้วเรียกผมแล้วกัน"): the cover pick, storyline v1 and the v1 stills pass below are cloud's own
+recommendation, taken as decided.
+
+## Cover: A1, cloud's pick (delegated)
+`buengkan_styleframes.jpg` (0/1/2/3 s), code `src/styleframes/buengkan.tsx` (`BuengKanStyleA1`, `A2`). Both sit on the
+whole land tile at legend scale with the Mekong and Laos behind, half made by hand at frame 0 and changing shape
+(experiments §17-§20).
+- **A1 ภูทอก (pick).** Phu Tok's sandstone tower at legend scale on the tile's east side (its real bearing, 7 deg off); at
+  frame 0 the wooden walkway winds half way up the cliffs, villagers carrying planks behind its front and a monk ahead; the
+  planks run on round and up to the top by 2.4 s and a sala goes up on the summit. The walkway is the villagers' own work
+  (2512), so the cover comes back as the Phu Tok beat at 25.5 s (callback) and stands big in the landing.
+- **A2 ยางพารา.** A giant rubber tree tapped, the province's living; but Trang opened on the same tree.
+- Why A1: the province's best-known sight, a shape that grows by hand (a helix of planks climbing a cliff), and it is a story
+  of people (the villagers who built it), so it can come back.
+
+## Map in one paragraph
+140 m/unit, origin the clock tower; a square 16 km tile. The Mekong runs NW -> SE past the town, ~450-850 m wide; Pakxan is
+across at the mouth of the Nam Xan (north-east bank). The old town is a 3 km strip on the bank round the market and the clock
+tower; the pier and customs 2.8 km NW, with the ferry to the Lao landing; the 5th Friendship Bridge 9.8 km WNW at true scale;
+Nong Kut Thing's northern half in the south-east. Far places: Phu Tok (35 km SE) on the east side, the first rubber tree
+(~33 km SW, So Phisai) on the south-west edge.
+
+## Years for the screen
+| fact | status | use |
+|---|---|---|
+| Ban Bueng Kan (บึงกาญจน์), a village under Phon Phisai across from Pakxan | no year | settle, counter ราว 2441-2455 |
+| Chaiyaburi's district office moves to Ban Bueng Kan | ราว 2459 ("not known exactly") | no year |
+| Chaiyaburi passes from Nakhon Phanom to Nong Khai | **ขัดแย้ง** 25 มี.ค. 2459 (= 2460 today) / 12 ธ.ค. 2459 | no year |
+| Renamed อำเภอบึงกาฬ | 2482 (wiki th/en) | named in a sub, no year |
+| The first rubber tree, So Phisai, seed from Phatthalung | ราว 2503, one source | no year |
+| Villagers build Phu Tok's walkway for Phra Ajahn Juan | 2512 (several, likely one origin) | no year (counter runs 2509-2514) |
+| Rubber spreads over the land | 2530s-2550s | grow beat, no year |
+| **Province of Bueng Kan** | **ยืนยัน 23 มี.ค. 2554** | **held 2554** |
+| 5th Thai-Lao Friendship Bridge opens | **ยืนยัน ธ.ค. 2568** (day 19/25/27 by source) | **held 2568**, sub "ธ.ค. 2568" |
+
+Do not show: Phra Ajahn Juan's death in the 2523 plane crash; floods; border drug news; rubber-price protests. The province's
+number (76 or 77 by count) stays off screen.
+
+## Storyline v1 (cloud's, delegated)
+```
+Hero (0-3 s): Phu Tok at legend scale, its wooden walkway half built; planks wind round and up to the top, a sala on the summit
+  BIG IDENTITY MOVING SURPRISING
+Hero sound: the hammer on planks and the knock of wood on rock, then the khaen
+Open loop: "who built that walkway?" -> the villagers and the monk at 25.5 s (callback), Phu Tok big in the landing
+First event (3-9 s, people): canoes fishing off the bank, walkers with shoulder poles coming to it, stilt houses rising
+Spectacle (by 12 s): the district's boats come up the Mekong at 8.5 s and land; the officials walk up to the new office
+Middle beats: ferry to Pakxan (trade) / the first rubber planted (arrive) / the walkway built (build)
+Grow shot: 32-39.5 s, 2515 -> 2553, rubber gardens spread over the land, the town fills
+Payoff (45.5-54.6 s): the bridge's spans meet and the first cars cross to Laos; the landing shows Phu Tok big behind
+Tagline: "ภูทอก ยางพารา สะพานข้ามโขง"
+Facts with nothing to show: the 2499 sanitary district; Phu Tok's later levels (2513-2523); Nong Kut Thing; Bueng Khong Long;
+Hin Sam Wan
+```
+| id | kind | t (s) | counter | held | caption / sub | on screen |
+|---|---|---|---|---|---|---|
+| hero | legend | 0-3.0 | (hidden) | - | title บึงกาฬ / sub "ภูทอก สะพานไม้วนรอบผาหิน" | Phu Tok's walkway built round and up to the top, the Mekong and Laos behind |
+| settle | arrive | 3.0-8.5 | ราว 2441 → 2455 | - | "บ้านริมโขงตรงข้ามปากซัน" / sub "บ้านบึงกาญจน์ ขึ้นกับเมืองโพนพิสัย" | dugouts fish off the bank, walkers come along the bank, stilt houses rise |
+| move | procession | 8.5-14.5 | 2456 → 2461 | - | "อำเภอไชยบุรีย้ายมาบึงกาฬ" / sub "จากปากน้ำสงคราม แล้วโอนขึ้นหนองคาย" | three long boats with parasols come up the Mekong and land; officials walk up; the wooden office and the flag go up |
+| trade | trade | 14.5-20.0 | 2461 → 2498 | - | "เรือข้ามฟากไปปากซัน" / sub "ค้าขายสองฝั่งโขง อำเภอได้ชื่อบึงกาฬ" | ferries shuttle between the pier and the Lao landing, porters, the customs shed and stalls |
+| rubber | arrive | 20.0-25.5 | 2500 → 2506 | - | "ยางต้นแรกของบึงกาฬ" / sub "เมล็ดจากพัทลุง ปลูกที่โซ่พิสัย" | far place 2: a monk walks in with the seed bag; villagers plant a row; the seedlings grow |
+| phutok | build | 25.5-32.0 | 2509 → 2514 | - | "สร้างสะพานไม้รอบภูทอก" / sub "ชาวบ้านกับพระอาจารย์จวน กุลเชฏโฐ" | far place 1: villagers carry planks up, the walkway winds round the cliffs to the top (callback) |
+| grow | grow | 32.0-39.5 | 2515 → 2553 | - | "ยางพาราเต็มแผ่นดิน" / sub "แหล่งปลูกยางใหญ่ของภาคอีสาน" | wide ≥ 175: rubber gardens spread plot by plot, the town fills along the river and the roads |
+| province | celebrate | 39.5-45.5 | **2554** | ✓ | "จังหวัดน้องใหม่ล่าสุด" / sub "ตั้งจังหวัดบึงกาฬ 23 มี.ค. 2554" | a parade with flags along Chayangkun road into the clock-tower roundabout; a crowd; confetti bursts |
+| bridge | build | 45.5-54.6 | **2568** | ✓ | "สะพานมิตรภาพแห่งที่ 5" / sub "ไทย–ลาว บึงกาฬ–บอลิคำไซ เปิด ธ.ค. 2568" | the spans reach out from both banks and meet, the flags go up, the first cars cross |
+| today | today | 54.6-56.4 | 2569 ≥ 1 s | 2569 | finale + tagline | the whole tile at the cover's distance: the town on the river, rubber all over, the bridge, Phu Tok |
+
+Kinds: legend / arrive / procession / trade / arrive / build / grow / celebrate / build / today: no two alike in a row, two
+`build` (the limit), the spectacle by 12 s (the procession at 8.5 s). Far places: Phu Tok and the first rubber only.
+No year is named on screen that the counter does not hold for 1 s: 2459, 2460, 2482, 2503, 2512 stay out of the subs.
+Tagline: "ภูทอก ยางพารา สะพานข้ามโขง" (a line of local pride; the provincial slogan's wording was not verified).
