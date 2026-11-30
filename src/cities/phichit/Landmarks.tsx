@@ -80,8 +80,8 @@ const StiltHouse: React.FC<{k: number; i: number}> = ({k, i}) =>
   k < 0.02 ? null : (
     <group scale={[1.2, 1.2 * k, 1.2]}>
       {[-0.3, 0.3].map((x) => [-0.3, 0.3].map((z) => <Box key={`${x}${z}`} p={[x, 0.2, z]} s={[0.08, 0.4, 0.08]} c="#5b3b22" />))}
-      <Box p={[0, 0.6, 0]} s={[0.8, 0.4, 0.8]} c={i % 2 ? '#8a6040' : '#7a5236'} />
-      <HipRoof w={0.95} l={0.95} h={0.5} y={0.8} color={i % 3 ? '#5a4636' : '#7a4a30'} />
+      {k > 0.35 && <Box p={[0, 0.6, 0]} s={[0.8, 0.4, 0.8]} c={i % 2 ? '#8a6040' : '#7a5236'} />}
+      {k > 0.6 && <HipRoof w={0.95} l={0.95} h={0.5} y={0.8} color={i % 3 ? '#5a4636' : '#7a4a30'} />}
     </group>
   );
 /** a temple hall: white walls, a red-and-green tiered roof, a gilded finial */

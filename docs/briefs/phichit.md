@@ -75,3 +75,22 @@ Facts with nothing to show: Monthon Phitsanulok (2435), the district called อ�
 and King Suea's birthplace (16 km S, off the tile), the long-boat races (~2450 on).
 Note for the owner: the station opened on 24 ม.ค. 2450 in the old count (the year then began in April), which is Jan 1908
 (2451 in today's count); the counter shows 2450 as the documents do.
+
+## v1 build (cloud, 30 Nov; stills pass taken by cloud under the owner's delegation)
+`src/cities/phichit/`, 120 m/unit, origin Wat Tha Luang, everything at true place. Score `scripts/soundtrack_phichit.py`
+(ranat, khlui, pi reed, klong and ching; chisel strikes and a croak for the hero), -16.0 LUFS, score +1.6 LU over the
+effects, ambience -11.3 LU under the score. `npm run check`: 0 errors, Phichit 0 warnings. Stills: `phichit_v1_contact.jpg`.
+- Captions shortened to one line: "แห่หลวงพ่อเพชรเข้าเมือง"; the shift's sub reads "น่านสายเดิมตื้นเขิน สมัย ร.5" because
+  the shot of the old Nan drying is its east loop (3.7 km N of the old city), where the two rivers come closest.
+- The Nan before the shift is drawn as a narrow channel (land strips over its sides) that opens downstream during the shift;
+  the old Nan is drawn at the Nan's width until then and shrinks to today's stream with sand bars.
+- The old city: the moat on its north, east and south sides; the old Nan is its west moat (the first ring overlapped it).
+  ทล.1068 is drawn ~150 m east of the river and stops at the old city's north end (OSM's river centreline runs over it).
+- The railway is hand-drawn on its real line (the engine's rail is axis-aligned; the real line bends 40° at the station).
+- Wat Tha Luang is drawn 110 m inland and ถนนบุษบา stops at its gate; the statue is drawn ~5 km of tile-scale long (legend
+  scale, 38 m real) on the park at the lake's north-east corner, off ทล.111, facing the lake.
+- Fixed on the stills before passing them: the escort boats read as one strip (now pointed hulls, 260 m apart); the barge
+  shot was crowded by foreground trees (elevation 47); the shift's wide shot showed neither river clearly (now two medium
+  shots); the old Nan's own banks poked through the wider water as a tan "road"; the town's first street showed as asphalt
+  in 2443 (now 2453); half-built stilt houses showed as flat roofs on the ground.
+- Left as it is: the old city is a small part of the tile on the wide shots (its true size); the lake keeps today's outline.

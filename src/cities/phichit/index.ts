@@ -165,7 +165,7 @@ export const PHICHIT: CityConfig = {
     towers: [],
     roads: [
       // the town's old streets (after the move), then the highways and the bypass
-      ...segs(BUSSABA, 0.6, 1900, 0.5),
+      ...segs(BUSSABA, 0.6, 1910, 0.5),
       ...segs(SALUANG, 0.6, 1925, 0.5),
       ...segs(R113, 0.7, 1950, 0.3),
       ...segs(R115, 0.7, 1955, 0.3),
