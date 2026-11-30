@@ -1,0 +1,379 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.35194,
+     16.44086
+    ]
+   },
+   "properties": {
+    "name": "วัดท่าหลวง (origin)",
+    "dist_m": 0,
+    "bearing": 0,
+    "octant": "N",
+    "east_m": 0,
+    "north_m": 0,
+    "unit_x": 0.0,
+    "unit_z": -0.0,
+    "pin": "osm",
+    "source": "OSM relation 17657740"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.34654,
+     16.44775
+    ]
+   },
+   "properties": {
+    "name": "สถานีรถไฟพิจิตร",
+    "dist_m": 956,
+    "bearing": 323,
+    "octant": "NW",
+    "east_m": -576,
+    "north_m": 763,
+    "unit_x": -4.8,
+    "unit_z": -6.36,
+    "pin": "osm",
+    "source": "OSM way 886692073"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.34795,
+     16.44476
+    ]
+   },
+   "properties": {
+    "name": "สวนสาธารณะพิจิตร",
+    "dist_m": 607,
+    "bearing": 315,
+    "octant": "NW",
+    "east_m": -426,
+    "north_m": 432,
+    "unit_x": -3.55,
+    "unit_z": -3.6,
+    "pin": "osm",
+    "source": "OSM way 1493373890"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.36201,
+     16.42002
+    ]
+   },
+   "properties": {
+    "name": "ศาลากลางจังหวัดพิจิตร",
+    "dist_m": 2545,
+    "bearing": 155,
+    "octant": "SE",
+    "east_m": 1075,
+    "north_m": -2306,
+    "unit_x": 8.96,
+    "unit_z": 19.22,
+    "pin": "osm",
+    "source": "OSM node 13648937188"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.3431,
+     16.42721
+    ]
+   },
+   "properties": {
+    "name": "รูปปั้นพญาชาละวัน",
+    "dist_m": 1782,
+    "bearing": 212,
+    "octant": "SW",
+    "east_m": -944,
+    "north_m": -1511,
+    "unit_x": -7.87,
+    "unit_z": 12.59,
+    "pin": "osm",
+    "source": "OSM node 13686486804"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.34319,
+     16.42622
+    ]
+   },
+   "properties": {
+    "name": "สวนสมเด็จพระศรีนครินทร์ พิจิตร",
+    "dist_m": 1870,
+    "bearing": 210,
+    "octant": "SW",
+    "east_m": -935,
+    "north_m": -1620,
+    "unit_x": -7.79,
+    "unit_z": 13.5,
+    "pin": "osm",
+    "source": "OSM way 1493613942"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.34324,
+     16.42334
+    ]
+   },
+   "properties": {
+    "name": "บ่อจระเข้ บึงสีไฟ",
+    "dist_m": 2150,
+    "bearing": 206,
+    "octant": "SW",
+    "east_m": -929,
+    "north_m": -1939,
+    "unit_x": -7.74,
+    "unit_z": 16.16,
+    "pin": "osm",
+    "source": "OSM node 13686480685"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.3317,
+     16.41071
+    ]
+   },
+   "properties": {
+    "name": "บึงสีไฟ (กลางบึง)",
+    "dist_m": 3976,
+    "bearing": 213,
+    "octant": "SW",
+    "east_m": -2161,
+    "north_m": -3337,
+    "unit_x": -18.01,
+    "unit_z": 27.81,
+    "pin": "osm",
+    "source": "OSM relation 17457651"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.33363,
+     16.40375
+    ]
+   },
+   "properties": {
+    "name": "อุทยานบัว บึงสีไฟ",
+    "dist_m": 4549,
+    "bearing": 205,
+    "octant": "SW",
+    "east_m": -1955,
+    "north_m": -4108,
+    "unit_x": -16.29,
+    "unit_z": 34.23,
+    "pin": "osm",
+    "source": "OSM node 13686486816"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.29398,
+     16.41196
+    ]
+   },
+   "properties": {
+    "name": "อุทยานเมืองเก่าพิจิตร",
+    "dist_m": 6966,
+    "bearing": 243,
+    "octant": "SW",
+    "east_m": -6188,
+    "north_m": -3199,
+    "unit_x": -51.57,
+    "unit_z": 26.66,
+    "pin": "osm",
+    "source": "OSM node 13688336324"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.29237,
+     16.41208
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมืองพิจิตร (เมืองเก่า)",
+    "dist_m": 7113,
+    "bearing": 243,
+    "octant": "SW",
+    "east_m": -6360,
+    "north_m": -3186,
+    "unit_x": -53.0,
+    "unit_z": 26.55,
+    "pin": "osm",
+    "source": "OSM node 13688336318"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2949,
+     16.41232
+    ]
+   },
+   "properties": {
+    "name": "วัดมหาธาตุ (เมืองเก่า)",
+    "dist_m": 6861,
+    "bearing": 243,
+    "octant": "SW",
+    "east_m": -6090,
+    "north_m": -3160,
+    "unit_x": -50.75,
+    "unit_z": 26.33,
+    "pin": "osm",
+    "source": "OSM node 13688336316"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.29478,
+     16.41178
+    ]
+   },
+   "properties": {
+    "name": "ถ้ำชาละวัน (จุดใน OSM)",
+    "dist_m": 6900,
+    "bearing": 242,
+    "octant": "SW",
+    "east_m": -6103,
+    "north_m": -3218,
+    "unit_x": -50.86,
+    "unit_z": 26.82,
+    "pin": "osm",
+    "source": "OSM node 13688336317; th.wiki puts another in the old Nan near Wang Kradi Thong"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.288,
+     16.4118
+    ]
+   },
+   "properties": {
+    "name": "แม่น้ำพิจิตร (น่านเก่า) หน้าเมืองเก่า",
+    "dist_m": 7547,
+    "bearing": 245,
+    "octant": "SW",
+    "east_m": -6827,
+    "north_m": -3217,
+    "unit_x": -56.89,
+    "unit_z": 26.81,
+    "pin": "osm",
+    "source": "OSM way 406915802 / 1493613950"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.35294,
+     16.44111
+    ]
+   },
+   "properties": {
+    "name": "แม่น้ำน่าน หน้าวัดท่าหลวง",
+    "dist_m": 110,
+    "bearing": 76,
+    "octant": "E",
+    "east_m": 107,
+    "north_m": 28,
+    "unit_x": 0.89,
+    "unit_z": -0.23,
+    "pin": "osm",
+    "source": "OSM way 40137453"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.36228,
+     16.43016
+    ]
+   },
+   "properties": {
+    "name": "ทล.111 สะพานข้ามน่าน",
+    "dist_m": 1619,
+    "bearing": 137,
+    "octant": "SE",
+    "east_m": 1104,
+    "north_m": -1184,
+    "unit_x": 9.2,
+    "unit_z": 9.87,
+    "pin": "estimate",
+    "source": "OSM bypass crossing, bridge year not found"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.31558,
+     16.3028
+    ]
+   },
+   "properties": {
+    "name": "วัดโพธิ์ประทับช้าง (นอกแผ่น)",
+    "dist_m": 15767,
+    "bearing": 194,
+    "octant": "S",
+    "east_m": -3882,
+    "north_m": -15282,
+    "unit_x": -32.35,
+    "unit_z": 127.35,
+    "pin": "osm",
+    "source": "OSM node 13703303308, 16 km S, not drawn"
+   }
+  }
+ ]
+}
