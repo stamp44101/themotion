@@ -32,6 +32,7 @@ import {UTTARADIT} from './cities/uttaradit';
 import {YASOTHON} from './cities/yasothon';
 import {SAMUTSONGKHRAM} from './cities/samutsongkhram';
 import {KALASIN} from './cities/kalasin';
+import {BUENGKAN} from './cities/buengkan';
 import {LOEI_CITY} from './cities/loei';
 import {SAMUTPRAKAN} from './cities/samutprakan';
 import {TRANG} from './cities/trang';
@@ -66,6 +67,7 @@ import {SURAT_A1, SURAT_A2, SURAT_B} from './styleframes/suratthani';
 import {KANCH_A1, KANCH_A2, KANCH_B} from './styleframes/kanchanaburi';
 import {SAKON_A1, SAKON_A2, SAKON_B} from './styleframes/sakonnakhon';
 import {KALASIN_A1, KALASIN_A2, KALASIN_B} from './styleframes/kalasin';
+import {BUENGKAN_A1, BUENGKAN_A2} from './styleframes/buengkan';
 import {LOEI_A1, LOEI_A2} from './styleframes/loei';
 import {SAMUTPRAKAN_A, SAMUTPRAKAN_B} from './styleframes/samutprakan';
 import {TRANG_A1, TRANG_A2, TRANG_B} from './styleframes/trang';
@@ -110,6 +112,7 @@ const Uttaradit: React.FC = () => <DioramaComposition city={UTTARADIT} />;
 const Yasothon: React.FC = () => <DioramaComposition city={YASOTHON} />;
 const SamutSongkhram: React.FC = () => <DioramaComposition city={SAMUTSONGKHRAM} />;
 const Kalasin: React.FC = () => <DioramaComposition city={KALASIN} />;
+const BuengKan: React.FC = () => <DioramaComposition city={BUENGKAN} />;
 const Loei: React.FC = () => <DioramaComposition city={LOEI_CITY} />;
 const SamutPrakan: React.FC = () => <DioramaComposition city={SAMUTPRAKAN} />;
 const Trang: React.FC = () => <DioramaComposition city={TRANG} />;
@@ -173,6 +176,8 @@ const SakonStyleA1: React.FC = () => <DioramaComposition city={SAKON_A1} />;
 const KalasinStyleA1: React.FC = () => <DioramaComposition city={KALASIN_A1} />;
 const KalasinStyleA2: React.FC = () => <DioramaComposition city={KALASIN_A2} />;
 const KalasinStyleB: React.FC = () => <DioramaComposition city={KALASIN_B} />;
+const BuengKanStyleA1: React.FC = () => <DioramaComposition city={BUENGKAN_A1} />;
+const BuengKanStyleA2: React.FC = () => <DioramaComposition city={BUENGKAN_A2} />;
 const LoeiStyleA1: React.FC = () => <DioramaComposition city={LOEI_A1} />;
 const LoeiStyleA2: React.FC = () => <DioramaComposition city={LOEI_A2} />;
 const SamutPrakanStyleA: React.FC = () => <DioramaComposition city={SAMUTPRAKAN_A} />;
@@ -271,6 +276,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="KalasinStyleA1" component={KalasinStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="KalasinStyleA2" component={KalasinStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="KalasinStyleB" component={KalasinStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="BuengKanStyleA1" component={BuengKanStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="BuengKanStyleA2" component={BuengKanStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="LoeiStyleA1" component={LoeiStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="LoeiStyleA2" component={LoeiStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SamutPrakanStyleA" component={SamutPrakanStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
@@ -337,6 +344,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Yasothon" component={Yasothon} durationInFrames={(YASOTHON.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SamutSongkhram" component={SamutSongkhram} durationInFrames={(SAMUTSONGKHRAM.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Kalasin" component={Kalasin} durationInFrames={(KALASIN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="BuengKan" component={BuengKan} durationInFrames={(BUENGKAN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Loei" component={Loei} durationInFrames={(LOEI_CITY.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SamutPrakan" component={SamutPrakan} durationInFrames={(SAMUTPRAKAN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Trang" component={Trang} durationInFrames={(TRANG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
