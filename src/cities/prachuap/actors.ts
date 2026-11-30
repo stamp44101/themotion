@@ -63,7 +63,9 @@ export const coverMoonK = (t: number) => 0.45 + 0.55 * smooth(t / 2.4);
 
 // ------------------------------------------------------------------ the eclipse at หว้ากอ (2411)
 /** the camp (the royal pavilion, the French party's tents and instruments) stands for the eclipse only */
-export const campK = (Y: number) => (Y >= 1867.5 && Y < 1870 ? 1 : 0);
+/** the camp stands for the eclipse only, and is gone once the camera has left หว้ากอ (t 11.5): it never vanishes in frame
+ *  while the counter runs through 2412-2430 (a [local] render caught the camp and its umbra dropping out at 9.47 s) */
+export const campK = (Y: number, t: number) => (Y >= 1867.5 && (Y < 1870 || t < 11.5) && Y < 1900 ? 1 : 0);
 /** the King's boat: rowed from the steamer to the beach in the first half of the beat */
 const BOAT_PATH: P[] = [[STEAMER[0] + 0.8, STEAMER[1] - 0.6], [-24.5, 52.4], [WAKO_BEACH[0] + 0.3, WAKO_BEACH[1] + 0.9]];
 const BOAT_L = lengthOf(BOAT_PATH);
@@ -87,7 +89,7 @@ export const partyAt = (i: number, t: number) => {
 /** the moon's shadow (the umbra) sweeping over the camp at totality: the close shots look down at 40 degrees and see no
  *  sky, so the eclipse shows as the light going (the sun stays out of frame; the cover shows it). 0..1 dark, eased in
  *  over ~1.6 s and out after the beat so the light never snaps */
-export const umbraK = (t: number) => smooth((beatK('eclipse', t) - 0.6) / 0.25) * (1 - smooth((t - STORY.at('eclipse')[1] + 0.3) / 0.9));
+export const umbraK = (t: number) => smooth((beatK('eclipse', t) - 0.6) / 0.25) * (1 - smooth((t - STORY.at('eclipse')[1] + 0.5) / 1.0));
 /** the umbra's centre slides in from the west as it darkens */
 export const umbraAt = (t: number): P => [WAKO[0] - 6 * (1 - smooth((beatK('eclipse', t) - 0.55) / 0.35)), WAKO[1] + 0.6];
 

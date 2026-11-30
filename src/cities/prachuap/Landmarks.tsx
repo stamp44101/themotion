@@ -239,7 +239,7 @@ const Tent: React.FC = () => (
   </mesh>
 );
 const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
-  if (campK(Y) < 0.5) return null;
+  if (campK(Y, t) < 0.5) return null;
   const b = royalBoatAt(t);
   return (
     <group>
@@ -289,21 +289,27 @@ const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           </group>
         );
       })}
-      {/* the moon's shadow sweeping over the camp at totality (soft-edged: three nested discs) */}
+    </group>
+  );
+};
+
+/** the moon's shadow over the camp at totality, drawn apart from the camp so it fades out on its own time (never cut) */
+const Umbra: React.FC<{t: number}> = ({t}) => (
+  <group>
+    {/* the moon's shadow sweeping over the camp at totality (soft-edged: three nested discs) */}
       {umbraK(t) > 0.02 &&
         [30, 24, 19].map((r, j) => {
           const [ux, uz] = umbraAt(t);
           return (
             <mesh key={j} position={[ux, 2.6 + j * 0.01, uz]} rotation-x={-Math.PI / 2}>
               <circleGeometry args={[r, 40]} />
-              <meshBasicMaterial color="#0a0e26" transparent opacity={0.25 * umbraK(t)} depthWrite={false} toneMapped={false} />
+              <meshBasicMaterial color="#0a0e26" transparent opacity={0.2 * umbraK(t)} depthWrite={false} toneMapped={false} />
 
             </mesh>
           );
         })}
-    </group>
-  );
-};
+  </group>
+);
 
 // ------------------------------------------------------------------ the town on อ่าวเกาะหลัก (2441)
 const StiltHouse: React.FC<{k: number; i: number}> = ({k, i}) =>
@@ -712,6 +718,7 @@ export const PrachuapLandmarks: React.FC<LandmarkProps> = ({Y, t, terrainH}) => 
     <Cover t={t} />
     {Y < 1960 && <OffingSails t={t} />}
     <Camp t={t} Y={Y} />
+    <Umbra t={t} />
     <Kolak t={t} Y={Y} />
     <Railway t={t} Y={Y} />
     <Airfield t={t} Y={Y} />
