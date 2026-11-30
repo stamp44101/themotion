@@ -113,3 +113,11 @@ The cloud's software GL showed nothing (frames 110-180 rendered at 74-90 luma). 
 the river and every lake polygon are checked for self-intersection (0 found); Phu Tok's rock also gets real vertex normals.
 Lesson: check a hand-built water polygon for self-intersections before rendering; a black shader frame that a still does not
 show can be a GPU-only NaN, not only a zero scale.
+- **Second pass (the black frames were still there at cf44616).** A scan of the live scene at 4.0, 16.3, 40.0 and 56.0 s
+  (every mesh's world matrix, every instance matrix, every normal) found the Mekong mesh had 6 zero-length normals. They sat
+  at three exactly collinear Lao-bank points, (-8,-19.2), (-4,-15.8) and (0,-12.4), which are in frame in both black windows.
+  A zero normal normalizes to NaN on the GPU (SwiftShader hides it). The middle point now sits at (-4,-15.6), and the
+  rescan finds no zero or NaN normal anywhere.
+  The scan also found engine house instances (`HouseSet`) with a NaN y in every city. They are hidden at scale 0, and
+  `ramp(Y, Infinity, Infinity + 10)` is NaN for a house that is never abandoned. This is an engine matter, reported to the
+  lead and not touched here.
