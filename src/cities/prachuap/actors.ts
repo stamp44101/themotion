@@ -84,19 +84,19 @@ export const partyAt = (i: number, t: number) => {
   const p = along(PARTY_PATH, Math.max(0, d));
   return {x: p.x + (i % 2 ? 0.14 : -0.14), z: p.z, rot: p.rot};
 };
-/** the moon across the sun over the camp: totality as the beat ends */
-export const campMoonK = (t: number) => smooth((beatK('eclipse', t) - 0.1) / 0.8);
-/** the sun over the camp: hung between the beat's camera and the camp, so it shows in the upper frame above the camp
- *  (a camera looking down at 40 degrees sees no sky behind its target) */
-export const CAMP_SUN: [number, number, number] = [-21.0, 6.1, 52.3];
-export const CAMP_SUN_R = 0.45;
+/** the moon's shadow (the umbra) sweeping over the camp at totality: the close shots look down at 40 degrees and see no
+ *  sky, so the eclipse shows as the light going (the sun stays out of frame; the cover shows it). 0..1 dark, eased in
+ *  over ~1.6 s and out after the beat so the light never snaps */
+export const umbraK = (t: number) => smooth((beatK('eclipse', t) - 0.6) / 0.25) * (1 - smooth((t - STORY.at('eclipse')[1] + 0.3) / 0.9));
+/** the umbra's centre slides in from the west as it darkens */
+export const umbraAt = (t: number): P => [WAKO[0] - 6 * (1 - smooth((beatK('eclipse', t) - 0.55) / 0.35)), WAKO[1] + 0.6];
 
 // ------------------------------------------------------------------ the move to อ่าวเกาะหลัก (2441)
 /** boats sail in from the bay to the beach in front of the town and are drawn up */
 export const KOLAK_BOATS: P[][] = [
-  [[9.0, 2.4], [6.0, 2.0], [3.6, 1.6]],
-  [[8.6, -1.4], [6.0, -0.9], [3.5, -0.4]],
-  [[8.0, 3.6], [5.8, 3.3], [3.6, 3.0]],
+  [[10.0, 2.6], [7.4, 2.2], [5.0, 1.8]],
+  [[9.6, -1.6], [7.2, -1.0], [4.9, -0.5]],
+  [[8.0, 4.0], [6.4, 3.6], [5.0, 3.2]],
 ];
 export const kolakBoatAt = (i: number, t: number) => {
   const k = beatK('kolak', t);
@@ -111,7 +111,8 @@ export const porterAt = (i: number, t: number) => {
   if (k < 0.45 || k > 1.05) return null;
   const b = KOLAK_BOATS[i % 3][2];
   const u = ((k - 0.45) * 2.2 + i * 0.13) % 1;
-  return {x: lerp(b[0] - 0.5, SEAT[0] + 0.6, u), z: lerp(b[1], SEAT[1] + (i % 3) * 0.3 - 0.3, u), rot: -Math.PI / 2};
+  // from the waterline in front of each moored boat (they lie ~2 units out) up to the seat
+  return {x: lerp(3.0, SEAT[0] + 0.6, u), z: lerp(b[1], SEAT[1] + (i % 3) * 0.3 - 0.3, u), rot: -Math.PI / 2};
 };
 /** the seat (ที่ว่าการ) rises in the second half of the beat */
 export const seatK = (t: number, Y: number) => (Y > 1899 ? 1 : Y < 1880 ? 0 : smooth((beatK('kolak', t) - 0.3) / 0.35));

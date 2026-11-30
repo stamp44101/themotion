@@ -53,7 +53,7 @@ Open loop: "why a telescope?" -> the eclipse at หว้ากอ (3 s) and Sci
 | id | kind | t (s) | counter | held | caption / sub | on screen |
 |---|---|---|---|---|---|---|
 | hero | legend | 0-3.0 | 2409-2410 (under the title) | - | title ประจวบคีรีขันธ์ / sub "สุริยุปราคาหว้ากอ เมืองสามอ่าว" | the telescope on the plain, the black sun over the bay |
-| eclipse | procession | 3.0-9.4 | 2411 | **2411** | "สุริยุปราคาที่หว้ากอ" / "ร.4 ทรงคำนวณไว้ล่วงหน้า 2 ปี แม่นยำ" | the camp: royal pavilion, the French party's tents and instruments, courtiers; the King's boat rowed in from the steamer, the party walks up under parasols; the moon covers the sun over the camp |
+| eclipse | procession | 3.0-9.4 | 2411 | **2411** | "สุริยุปราคาที่หว้ากอ" / "ร.4 ทรงคำนวณไว้ล่วงหน้า 2 ปี แม่นยำ" | the camp: royal pavilion, the French party's tents and instruments, courtiers; the King's boat rowed in from the steamer, the party walks up under parasols; at totality the moon's shadow darkens the camp |
 | kolak | arrive | 9.7-15.6 | 2431 → 2441 | - | "ย้ายเมืองมาอ่าวเกาะหลัก" / "ที่ว่าการเมืองลงมาอยู่ริมอ่าวประจวบ" | sailing boats beach in front of the town; porters carry loads up; the seat and the first stilt houses rise |
 | rail | build | 15.9-22.0 | 2457 | **2457** | "รถไฟสายใต้มาถึงประจวบ" / "ปีต่อมา เมืองปราณบุรีเปลี่ยนชื่อเป็นประจวบคีรีขันธ์" | the track is laid down from the north edge; the station rises; the first train pulls in and parks (a terminus) |
 | manao | fight | 22.3-28.6 | 2484 | **2484** | "ญี่ปุ่นขึ้นบกที่อ่าวมะนาว" / "ทหารอากาศกองบินน้อยที่ 5 ยืนหยัดต้านไว้" | transports in อ่าวมะนาว, landing craft come to the beach; the soldiers line up on the sand; the airmen stand to between them and the runway; a Hawk III takes off. No gunfire, no fire |
@@ -82,5 +82,12 @@ Stills: `prachuap_v1_contact.jpg`.
   troops aboard, the line set 0.5 unit inland); the payoff's telescope stood end-on to the camera (turned broadside).
   Sprawl stood on the park's beach (open ground widened); the south warp ran the railway through the science park (its
   last points drawn ~2 units west: the real line passes ~0.9 km inland of it).
+- Lead's review (30 Nov), fixed: the close shots' eclipsed sun hung at ground level in the camp (a camera at 40 degrees sees
+  no sky), so the sun now stays in the cover only and the camp goes dark as the moon's shadow (umbra) passes over it at
+  totality, eased in ~1.6 s and out 0.9 s; the kolak boats sat on the grass (moored ~2 units out now, porters walk up
+  from the waterline); the landing craft read as tanks (now long open hulls with side walls, a bow ramp that drops on the
+  sand, troops in the well and a wake under way). Confirmed: 2437 at 13 s is the counter passing (kolak runs 2431-2441,
+  no hold); 6.0/8.8 s are one beat (eclipse) and 24.5/27.0 s one beat (manao); the end card "ประจวบคีรีขันธ์ / สวยสดหาด
+  เขา ถ้ำ งามล้ำน้ำใจ" is up from 56.4 s and nothing new appears in the last 4 s (fireworks only).
 - Left as it is: the grandeur warning (the old town is 0.8% of the tile): the town is a beach strip; today's sprawl fills
   the plain to ทล.4 for the landing (the checker's 20% floor).

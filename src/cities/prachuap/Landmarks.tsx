@@ -5,10 +5,9 @@ import {HipRoof, SmallChedi} from '../../engine/parts';
 import {Biplane} from '../nan/figures';
 import {EclipseSun, Telescope, sideDir, viewDir} from './Cover';
 import {
-  AIRMEN, BACK_AT, BACK_S, BARGES, CAMP_SUN, CAMP_SUN_R, FIRST_HOUSES, FISH_BOATS, KOLAK_BOATS, MONKS, PARKED, PARTY, PORTERS,
-  SCOPE_PITCH, SCOPE_YAW, SOLDIERS, STAIR, TRAIN_CARS, VISITORS, airfieldK, airmanAt, backK, bargeAt, campK,
-  campMoonK, carAt, chediK, climberAt, clamp01, coverMoonK, fairK, firstHouseK, firstTrainAt, fishBoatAt, growTrainAt,
-  kolakBoatAt, parkK, partyAt, planeAt, porterAt, railLaidTo, relicGlow, royalBoatAt, scopeK, seatK, smooth, soldierAt,
+  AIRMEN, BACK_AT, BACK_S, BARGES, FIRST_HOUSES, FISH_BOATS, KOLAK_BOATS, MONKS, PARKED, PARTY, PORTERS,
+  SCOPE_PITCH, SCOPE_YAW, SOLDIERS, STAIR, TRAIN_CARS, VISITORS, airfieldK, airmanAt, backK, bargeAt, campK, carAt, chediK, climberAt, clamp01, coverMoonK, fairK, firstHouseK, firstTrainAt, fishBoatAt, growTrainAt,
+  kolakBoatAt, parkK, partyAt, planeAt, porterAt, railLaidTo, relicGlow, royalBoatAt, scopeK, seatK, umbraAt, umbraK, smooth, soldierAt,
   stationK, visitorAt,
 } from './actors';
 import {
@@ -187,14 +186,23 @@ const Transport: React.FC = () => (
   </group>
 );
 /** a landing craft, ~1.8 units, bow ramp to +z */
-const Barge: React.FC = () => (
+const Barge: React.FC<{ramp: number}> = ({ramp}) => (
   <group>
-    <Box p={[0, 0.18, 0]} s={[0.7, 0.36, 1.5]} c="#4e5a4a" />
-    <Box p={[0, 0.34, 0.78]} s={[0.66, 0.5, 0.08]} c="#3e463a" />
-    <Box p={[0, 0.46, -0.62]} s={[0.4, 0.34, 0.3]} c="#6a7460" />
-    <mesh position={[0, 0.02, -0.9]} rotation-x={-Math.PI / 2}>
-      <circleGeometry args={[0.3, 10]} />
-      <meshBasicMaterial color="#e8f0f4" transparent opacity={0.7} />
+    {/* the hull: a long, low, open boat with a raked bow */}
+    <Box p={[0, 0.1, -0.1]} s={[0.72, 0.2, 1.7]} c="#80857c" />
+    {[-1, 1].map((sx) => (
+      <Box key={sx} p={[sx * 0.33, 0.28, -0.1]} s={[0.06, 0.24, 1.7]} c="#6e736a" />
+    ))}
+    <Box p={[0, 0.3, -0.92]} s={[0.72, 0.28, 0.08]} c="#6e736a" />
+    {/* the bow ramp: up while under way, down onto the sand when beached */}
+    <group position={[0, 0.14, 0.75]} rotation-x={-ramp * 1.2}>
+      <Box p={[0, 0.2, 0]} s={[0.66, 0.4, 0.05]} c="#5e635a" />
+    </group>
+    {/* the coxswain's helm at the stern and the wake */}
+    <Box p={[0.2, 0.46, -0.82]} s={[0.18, 0.2, 0.14]} c="#5e635a" />
+    <mesh position={[0, 0.02, -1.15]} rotation-x={-Math.PI / 2}>
+      <circleGeometry args={[0.32, 12]} />
+      <meshBasicMaterial color="#e8f0f4" transparent opacity={0.7 * (1 - ramp)} />
     </mesh>
   </group>
 );
@@ -230,8 +238,6 @@ const Tent: React.FC = () => (
     <meshStandardMaterial color={WHITE} roughness={0.9} />
   </mesh>
 );
-const CAMP_VIEW = viewDir(43, 40);
-const CAMP_SIDE = sideDir(43);
 const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   if (campK(Y) < 0.5) return null;
   const b = royalBoatAt(t);
@@ -283,12 +289,18 @@ const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           </group>
         );
       })}
-      {/* the sun over the camp: the moon comes across it as the King reaches the pavilion */}
-      {t < 12 && (
-        <group position={CAMP_SUN}>
-          <EclipseSun R={CAMP_SUN_R} cover={campMoonK(t)} view={CAMP_VIEW} side={CAMP_SIDE} />
-        </group>
-      )}
+      {/* the moon's shadow sweeping over the camp at totality (soft-edged: three nested discs) */}
+      {umbraK(t) > 0.02 &&
+        [30, 24, 19].map((r, j) => {
+          const [ux, uz] = umbraAt(t);
+          return (
+            <mesh key={j} position={[ux, 2.6 + j * 0.01, uz]} rotation-x={-Math.PI / 2}>
+              <circleGeometry args={[r, 40]} />
+              <meshBasicMaterial color="#0a0e26" transparent opacity={0.25 * umbraK(t)} depthWrite={false} toneMapped={false} />
+
+            </mesh>
+          );
+        })}
     </group>
   );
 };
@@ -502,10 +514,10 @@ const Landing: React.FC<{t: number}> = ({t}) => {
         if (!p) return null;
         return (
           <group key={i} position={[p.x, 0.06, p.z]} rotation-y={p.rot} scale={1.15}>
-            <Barge />
+            <Barge ramp={clamp01((t - 24.4 - i * 0.25) / 0.5)} />
             {t < 25.0 &&
-              [-0.45, 0, 0.45].map((z, j) => (
-                <group key={j} position={[0, 0.3, z]} scale={0.3}>
+              [-0.5, -0.1, 0.3].map((z, j) => (
+                <group key={j} position={[(j - 1) * 0.15, 0.2, z]} scale={0.3}>
                   <Figure c={KHAKI} hat={KHAKI} />
                 </group>
               ))}
