@@ -37,7 +37,7 @@ Nong Kut Thing's northern half in the south-east. Far places: Phu Tok (35 km SE)
 | Villagers build Phu Tok's walkway for Phra Ajahn Juan | 2512 (several, likely one origin) | no year (counter runs 2509-2514) |
 | Rubber spreads over the land | 2530s-2550s | grow beat, no year |
 | **Province of Bueng Kan** | **ยืนยัน 23 มี.ค. 2554** | **held 2554** |
-| 5th Thai-Lao Friendship Bridge opens | **ยืนยัน ธ.ค. 2568** (day 19/25/27 by source) | **held 2568**, sub "ธ.ค. 2568" |
+| 5th Thai-Lao Friendship Bridge opens | **ยืนยัน ธ.ค. 2568**: the Department of Highways opened it to traffic 27 ธ.ค. 2568 06:00 (กรุงเทพธุรกิจ 1213904); เดลินิวส์ 5218054 gives 25 ธ.ค.; the ceremony is reported by thaismartbizz (12/2025); the spans were joined Jun 2568 (ผู้จัดการ 9680000053128). Open ~11 months before this clip | **held 2568**, sub "ธ.ค. 2568" |
 
 Do not show: Phra Ajahn Juan's death in the 2523 plane crash; floods; border drug news; rubber-price protests. The province's
 number (76 or 77 by count) stays off screen.
@@ -96,3 +96,11 @@ ambience -11.6 LU under the score. `npm run check`: 0 errors. Stills: `buengkan_
   lurched on the two long crossings (rubber and Phu Tok, now lifted over the land with more time).
 - Left as it is: the grandeur warning (the old town is 1.0% of the tile) is the town's true size; the landing shows the town
   along the river with Phu Tok big in front.
+
+### Lead's review (30 Nov), fixed
+- The settle canoes read as people standing in the river: the dugouts now ride above the water (a hull with pointed ends and
+  pale gunwales) with the fisherman seated in them.
+- The district's boats read as a line across the river: three longer boats (3.4 units) spaced 4.2 apart, each with a wake.
+- No approximate year is held: measured on the counter, 2459 shows 0.83 s, 2460 0.87 s, 2503 0.67 s, 2512 0.80 s (the move,
+  rubber and phutok beats were widened to 7-8 years each); 2554 shows 6.0 s and 2568 9.1 s.
+- 50 s and 53 s are one beat (`bridge`, 45.5-54.6 s): the spans meet, then the cars cross.

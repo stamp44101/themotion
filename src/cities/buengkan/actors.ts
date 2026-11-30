@@ -55,16 +55,16 @@ export const coverFront = (t: number) => 0.5 + 0.5 * smooth(t / 2.4);
 export const tokFront = (t: number, Y: number): number | null => {
   if (t < 3.1) return coverFront(t);
   if (t < 3.9) return 1 - smooth((t - 3.1) / 0.8);
-  if (Y < 1966) return null;
+  if (Y < 1964.5) return null;
   const k = beatK('phutok', t);
-  if (k > 1.05 || Y > 1972) return 1;
+  if (k > 1.05 || Y > 1973.5) return 1;
   return 0.02 + 0.98 * smooth((k - 0.05) / 0.85);
 };
 export const salaK = (t: number, Y: number) => {
   if (t < 3.1) return smooth((t - 2.2) / 0.5);
   if (t < 3.9) return 1 - smooth((t - 3.1) / 0.5);
-  if (Y > 1972 || beatK('phutok', t) > 1.05) return 1;
-  return Y < 1966 ? 0 : smooth((beatK('phutok', t) - 0.88) / 0.1);
+  if (Y > 1973.5 || beatK('phutok', t) > 1.05) return 1;
+  return Y < 1964.5 ? 0 : smooth((beatK('phutok', t) - 0.88) / 0.1);
 };
 /** the walkway's front in world space (the crew works there) */
 export const frontAt = (front: number): [number, number, number] => {
@@ -105,13 +105,13 @@ export const PIER_STALLS: P[] = [[PIER[0] + 1.6, PIER[1] + 1.8], [PIER[0] + 2.4,
 
 // ------------------------------------------------------------------ move: the district comes up the Mekong to Ban Bueng Kan
 export const FLOTILLA = 3;
-export const FLOTILLA_LEN = 2.6;
+export const FLOTILLA_LEN = 3.4;
 /** boat i comes upstream (north-west) from the south-east edge along the Thai side and lands below the old town */
 export const flotillaAt = (i: number, t: number) => {
   const k = beatK('move', t);
   if (k < -0.1 || k > 1.1) return null;
   const u = smooth(clamp01((k + 0.05) / 0.62));
-  const x = lerp(15.0 + i * 2.4, LANDING[0] + 1.2 + i * 2.4, u);
+  const x = lerp(16.0 + i * 4.2, LANDING[0] + 1.2 + i * 4.2, u);
   const [px, pz] = inRiver(x, 0.22 + (i % 2) * 0.16);
   const dx = 1;
   const dz = bankZ(THAI_BANK, x + 0.5) - bankZ(THAI_BANK, x - 0.5);
@@ -254,7 +254,7 @@ export const ACTORS: Actor[] = [
     size: FLOTILLA_LEN,
     minInFrame: 0.7,
     at: (t) => {
-      const p = flotillaAt(1, t);
+      const p = flotillaAt(0, t);
       return p ? [p.x, 0.3, p.z] : null;
     },
   },

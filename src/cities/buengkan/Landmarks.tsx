@@ -124,12 +124,25 @@ const Pier: React.FC<{k: number}> = ({k}) =>
       </group>
     </group>
   );
+/** a dugout riding on the water: a dark hull with pale gunwales and pointed ends, its deck above the waterline */
 const Dugout: React.FC<{L: number; c?: string}> = ({L, c = '#5e3e22'}) => (
-  <group>
-    <mesh scale={[L * 0.12, L * 0.07, L * 0.5]} castShadow>
-      <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-      <meshStandardMaterial color={c} roughness={0.8} side={THREE.DoubleSide} />
+  <group position={[0, 0.06, 0]}>
+    <mesh position={[0, 0.02, 0]} castShadow>
+      <boxGeometry args={[L * 0.2, L * 0.08, L * 0.72]} />
+      <meshStandardMaterial color={c} roughness={0.8} />
     </mesh>
+    {[-1, 1].map((s) => (
+      <mesh key={s} position={[0, 0.02, s * L * 0.43]} rotation-x={s * Math.PI / 2} castShadow>
+        <coneGeometry args={[L * 0.1, L * 0.16, 4]} />
+        <meshStandardMaterial color={c} roughness={0.8} />
+      </mesh>
+    ))}
+    {[-1, 1].map((s) => (
+      <mesh key={`g${s}`} position={[s * L * 0.1, L * 0.045, 0]}>
+        <boxGeometry args={[L * 0.02, L * 0.02, L * 0.72]} />
+        <meshStandardMaterial color="#c9a46a" />
+      </mesh>
+    ))}
   </group>
 );
 const Wake: React.FC<{L: number; n?: number}> = ({L, n = 3}) => (
@@ -151,7 +164,7 @@ const Settle: React.FC<{t: number; Y: number}> = ({t, Y}) => (
         return p ? (
           <group key={i} position={[p.x, 0.12, p.z]} rotation-y={p.rot}>
             <Dugout L={2.4} />
-            <group position={[0, 0.02, 0.1]} scale={0.46}>
+            <group position={[0, 0.18, 0.2]} scale={0.4}>
               <Person i={i} step={0} still />
             </group>
             <Wake L={0.8} n={2} />

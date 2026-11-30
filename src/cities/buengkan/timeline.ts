@@ -17,7 +17,7 @@ const C1: Key = [2.8, 6, 3, 4, 300, 54, 35, 30];
 const SE_IN: Key = [4.6, -2.6, 1, -4.6, 30, 30, 41, 30];
 const SE_END: Key = [7.8, -1.4, 1, -4.8, 26, 10, 41, 30];
 // move: the boats come up the river from the south-east; the camera follows them from the Thai side
-const MO_IN: Key = [10.2, 7.4, 1, -2.2, 38, 345, 40, 30];
+const MO_IN: Key = [10.2, 9.6, 1, -1.2, 40, 345, 40, 30];
 const MO_END: Key = [13.8, -0.2, 1, -3.6, 32, 332, 41, 30];
 // trade: the ferry between the pier and the Lao landing, from the south-west
 const TR_IN: Key = [15.8, -10.6, 1, -16.6, 34, 315, 40, 30];
@@ -74,7 +74,7 @@ export const STORY = buildStory({
       id: 'settle',
       kind: 'arrive',
       t: [3.0, 8.5],
-      year: [1897.6, 1912.5],
+      year: [1897.6, 1912.2],
       caption: {t0: 3.2, title: 'บ้านริมโขงตรงข้ามปากซัน', sub: 'บ้านบึงกาญจน์ ขึ้นกับเมืองโพนพิสัย'},
       era: 'รัตนโกสินทร์',
       camera: [SE_IN, SE_END],
@@ -85,7 +85,7 @@ export const STORY = buildStory({
       id: 'move',
       kind: 'procession',
       t: [8.5, 14.5],
-      year: [1913, 1918],
+      year: [1912.5, 1919.5],
       caption: {t0: 8.6, title: 'อำเภอไชยบุรีย้ายมาบึงกาฬ', sub: 'จากปากน้ำสงคราม แล้วโอนขึ้นหนองคาย'},
       callouts: [{label: 'ที่ว่าการอำเภอ', dx: 130, dy: -160, p: [-1.6, 1.6, -3.2], t0: 13.2, t1: 14.4}],
       camera: [MO_IN, MO_END],
@@ -95,7 +95,7 @@ export const STORY = buildStory({
       id: 'trade',
       kind: 'trade',
       t: [14.5, 20.0],
-      year: [1918.6, 1955],
+      year: [1919.7, 1955],
       caption: {t0: 14.6, title: 'เรือข้ามฟากไปปากซัน', sub: 'ค้าขายสองฝั่งโขง อำเภอได้ชื่อบึงกาฬ'},
       callouts: [{label: 'ฝั่งปากซัน (ลาว)', dx: -120, dy: -150, p: [LAO_PIER[0], 1.0, LAO_PIER[1] - 1.6], t0: 16.4, t1: 19.2}],
       camera: [TR_IN, TR_END],
@@ -105,7 +105,7 @@ export const STORY = buildStory({
       id: 'rubber',
       kind: 'arrive',
       t: [20.0, 25.5],
-      year: [1957, 1963],
+      year: [1956, 1964],
       caption: {t0: 20.1, title: 'ยางต้นแรกของบึงกาฬ', sub: 'เมล็ดจากพัทลุง ปลูกที่โซ่พิสัย'},
       callouts: [{label: 'ยางต้นแรก', dx: 120, dy: -150, p: [FIRST_RUBBER[0], 1.4, FIRST_RUBBER[1]], t0: 22.6, t1: 24.8}],
       camera: [RU_IN, RU_END],
@@ -116,7 +116,7 @@ export const STORY = buildStory({
       id: 'phutok',
       kind: 'build',
       t: [25.5, 32.0],
-      year: [1966, 1971.5],
+      year: [1965, 1973],
       caption: {t0: 25.6, title: 'สร้างสะพานไม้รอบภูทอก', sub: 'ชาวบ้านกับพระอาจารย์จวน กุลเชฏโฐ'},
       callouts: [{label: 'ภูทอก', dx: -130, dy: -160, p: [PHU_TOK[0], 22, PHU_TOK[1]], t0: 29.4, t1: 31.8}],
       camera: [PT_IN, PT_END],
@@ -126,7 +126,7 @@ export const STORY = buildStory({
       id: 'grow',
       kind: 'grow',
       t: [32.0, 39.5],
-      year: [1972, 2010.5],
+      year: [1974, 2010.5],
       caption: {t0: 32.1, title: 'ยางพาราเต็มแผ่นดิน', sub: 'แหล่งปลูกยางใหญ่ของภาคอีสาน'},
       era: 'ปัจจุบัน',
       callouts: [{label: 'สวนยางพารา', dx: 120, dy: -150, p: [-34, 1.2, 9], t0: 36.0, t1: 39.2}],
