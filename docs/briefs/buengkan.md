@@ -104,3 +104,12 @@ ambience -11.6 LU under the score. `npm run check`: 0 errors. Stills: `buengkan_
 - No approximate year is held: measured on the counter, 2459 shows 0.83 s, 2460 0.87 s, 2503 0.67 s, 2512 0.80 s (the move,
   rubber and phutok beats were widened to 7-8 years each); 2554 shows 6.0 s and 2568 9.1 s.
 - 50 s and 53 s are one beat (`bridge`, 45.5-54.6 s): the spans meet, then the cars cross.
+
+### [local] shader render (30 Nov): black frames at 3.9-5.8 s and 16.0-17.9 s, fixed
+The river polygon crossed itself at the Nam Xan's mouth: the notch's two banks were offset to the wrong sides, so the
+extruded water had degenerate triangles there, which shaded NaN on the GPU; the shader passes (AO, depth of field) spread
+them over the whole frame whenever the mouth was in view (the settle and trade shots; the dips at 39.9 and 55.6 s too).
+The cloud's software GL showed nothing (frames 110-180 rendered at 74-90 luma). Now the banks are on the right sides and
+the river and every lake polygon are checked for self-intersection (0 found); Phu Tok's rock also gets real vertex normals.
+Lesson: check a hand-built water polygon for self-intersections before rendering; a black shader frame that a still does not
+show can be a GPU-only NaN, not only a zero scale.

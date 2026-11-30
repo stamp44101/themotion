@@ -58,7 +58,10 @@ const rockGeo = (H: number, R: number) => {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
-  return g.toNonIndexed();
+  const flat = g.toNonIndexed();
+  // real normals, so no pass reads a missing or zero normal (a NaN pixel blacks out the shader frame)
+  flat.computeVertexNormals();
+  return flat;
 };
 
 /** the walkway: a helix from the foot to the cap, TURNS times round */

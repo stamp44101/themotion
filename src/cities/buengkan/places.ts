@@ -40,8 +40,10 @@ const offset = (pts: P[], d: number): P[] =>
     return [p[0] + (-dz / L) * d, p[1] + (dx / L) * d] as P;
   });
 /** the Nam Xan's two banks: east (right-hand going north) up, west back down */
-const XAN_E = offset(NAM_XAN, -NAM_XAN_W).slice(1);
-const XAN_W = offset(NAM_XAN, NAM_XAN_W).slice(1).reverse();
+// (offset's +d is to the right of the direction of travel, so going north +d is the east bank; a swapped pair made the
+// polygon cross itself at the mouth, and its degenerate triangles blacked out the shader render at 4-6 s and 16-18 s)
+const XAN_E = offset(NAM_XAN, NAM_XAN_W).slice(1);
+const XAN_W = offset(NAM_XAN, -NAM_XAN_W).slice(1).reverse();
 
 /** the river as ONE polygon: the Thai bank west to east, then the Lao bank back with the Nam Xan notch, cut at the edges */
 export const MEKONG: P[] = [...THAI_BANK, ...LAO_EAST, ...XAN_E, ...XAN_W, ...LAO_WEST];
