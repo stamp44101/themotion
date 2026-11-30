@@ -32,6 +32,7 @@ import {UTTARADIT} from './cities/uttaradit';
 import {YASOTHON} from './cities/yasothon';
 import {SAMUTSONGKHRAM} from './cities/samutsongkhram';
 import {KALASIN} from './cities/kalasin';
+import {PHICHIT} from './cities/phichit';
 import {LOEI_CITY} from './cities/loei';
 import {SAMUTPRAKAN} from './cities/samutprakan';
 import {TRANG} from './cities/trang';
@@ -111,6 +112,7 @@ const Uttaradit: React.FC = () => <DioramaComposition city={UTTARADIT} />;
 const Yasothon: React.FC = () => <DioramaComposition city={YASOTHON} />;
 const SamutSongkhram: React.FC = () => <DioramaComposition city={SAMUTSONGKHRAM} />;
 const Kalasin: React.FC = () => <DioramaComposition city={KALASIN} />;
+const Phichit: React.FC = () => <DioramaComposition city={PHICHIT} />;
 const Loei: React.FC = () => <DioramaComposition city={LOEI_CITY} />;
 const SamutPrakan: React.FC = () => <DioramaComposition city={SAMUTPRAKAN} />;
 const Trang: React.FC = () => <DioramaComposition city={TRANG} />;
@@ -344,6 +346,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Yasothon" component={Yasothon} durationInFrames={(YASOTHON.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SamutSongkhram" component={SamutSongkhram} durationInFrames={(SAMUTSONGKHRAM.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Kalasin" component={Kalasin} durationInFrames={(KALASIN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="Phichit" component={Phichit} durationInFrames={(PHICHIT.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Loei" component={Loei} durationInFrames={(LOEI_CITY.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SamutPrakan" component={SamutPrakan} durationInFrames={(SAMUTPRAKAN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Trang" component={Trang} durationInFrames={(TRANG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />

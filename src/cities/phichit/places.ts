@@ -52,28 +52,51 @@ export const MAHATHAT: P = [-50.75, 26.33]; // วัดมหาธาตุ (r
 export const CAVE: P = [-50.86, 26.82]; // ถ้ำชาละวัน, OSM node 13688336317
 
 // ---- today's town on the Nan
-export const WAT_THA_LUANG: P = [-0.4, 1.4]; // วัดท่าหลวง (origin pin on the bank; drawn 170 m inland, off the water)
+export const WAT_THA_LUANG: P = [0.0, 0.9]; // วัดท่าหลวง (origin pin on the bank; drawn 110 m inland so the compound is off the water)
 export const STATION: P = [-4.8, -6.4]; // สถานีรถไฟพิจิตร, OSM way 886692073 (north-east bank)
 /** the northern line (OSM 103020221 and on): in at the north edge, past the station, out at the east edge */
 export const RAIL: P[] = [
-  [-12.2, -31.0], [-9.27, -22.67], [-9.43, -15.39], [-8.8, -12.11], [-5.79, -7.5], [-1.46, -3.93], [0.56, -3.09], [4.87, -2.64],
+  [-12.2, -31.0], [-9.27, -22.67], [-9.43, -15.39], [-8.8, -12.11], [-5.79, -7.5], [-1.6, -4.6], [0.5, -3.6], [4.87, -2.64],
   [7.64, -1.88], [9.72, 0.0], [20.0, 15.8],
 ];
 /** the town on the Nan's south-west bank (imagery), between the river and the bypass */
 export const TOWN: P[] = [[-14.6, -9.6], [-8.2, -6.2], [-6.6, -3.0], [1.2, 1.2], [7.2, 2.6], [8.0, 9.6], [-4.0, 10.2], [-12.4, 9.0], [-15.6, 2.0]];
 export const HALL: P = [8.96, 19.2]; // ศาลากลางจังหวัดพิจิตร, OSM node 13648937188
 /** the Chalawan statue (รูปปั้นพญาชาละวัน, OSM node 13686486804) on the park at Bueng Si Fai's north-east corner */
-export const STATUE: P = [-7.6, 13.6];
+export const STATUE: P = [-7.4, 14.2];
 
 // ---- roads (OSM)
 /** ทล.115 across the north, over both rivers and the line */
-export const R115: P[] = [[-67.0, -21.0], [-62.5, -19.6], [-48.6, -13.2], [-33.7, -6.5], [-28.6, -7.4], [-14.5, -10.4], [-11.8, -12.4], [-9.9, -14.3], [-6.1, -17.8], [-0.1, -17.9], [6.97, -19.0], [14.0, -20.5], [20.0, -20.2]];
+export const R115: P[] = [[-67.0, -21.0], [-62.5, -19.6], [-48.6, -13.2], [-38.0, -9.2], [-33.7, -6.5], [-28.6, -7.4], [-14.5, -10.4], [-11.8, -12.4], [-9.9, -14.3], [-6.1, -17.8], [-0.1, -17.9], [6.97, -19.0], [14.0, -20.5], [20.0, -20.2]];
 /** ทล.111, the bypass south of the town, over the Nan */
 export const R111: P[] = [[-46.4, -11.1], [-42.3, -6.75], [-35.5, 0.2], [-33.8, 2.0], [-27.5, 7.2], [-12.4, 9.7], [-7.0, 10.4], [4.2, 12.0], [8.5, 10.1], [13.4, 7.1], [20.0, 2.9]];
 /** ทล.113 south from the town past the hall */
 export const R113: P[] = [[4.6, 4.2], [5.6, 6.1], [7.6, 10.6], [15.1, 22.8], [17.4, 32.0], [15.6, 40.0], [13.8, 56.0]];
-/** ทล.1068, the road down the old Nan past the old city */
-export const R1068: P[] = [[-35.24, 0.21], [-39.45, 5.38], [-44.94, 7.89], [-47.97, 7.69], [-52.71, 5.49], [-55.24, 6.99], [-57.6, 14.89], [-54.39, 19.03], [-54.86, 22.14], [-56.56, 24.47], [-56.49, 25.76], [-55.04, 27.52], [-50.47, 29.94], [-46.22, 33.09], [-42.79, 37.59], [-42.86, 44.4], [-43.34, 46.77], [-46.4, 51.62], [-47.4, 56.0]];
+/** ทล.1068 down the old Nan to the old city's north end (drawn ~150 m east of the river, which OSM's centreline runs over;
+ *  its stretch past the old city is left out, where it runs between the moat and the river) */
+export const R1068: P[] = [[-35.24, 0.21], [-39.0, 6.2], [-44.9, 9.1], [-48.0, 9.0], [-51.6, 7.6], [-54.0, 9.6], [-55.6, 14.6], [-53.4, 17.4]];
 /** ถนนบุษบา / ถนนสระหลวง: the town's old streets */
-export const BUSSABA: P[] = [[4.59, 4.23], [2.58, 1.71], [0.68, 1.08], [-5.64, -3.69], [-8.96, -4.29], [-14.39, -10.37]];
+export const BUSSABA: P[] = [[-1.2, -0.4], [-5.64, -2.7], [-8.96, -3.2], [-14.39, -10.37]];
 export const SALUANG: P[] = [[-15.57, -10.24], [-7.13, 7.05], [-3.07, 7.14], [4.59, 4.23]];
+
+// ---- the cover: the carved crocodile on the plain between the two rivers (north of the lake; the town comes later)
+export const COVER_AT: P = [-21.5, 3];
+export const COVER_L = 38;
+
+// ---- the old city's parts
+/** วัดนครชุม (Luang Pho Phet's first home in the old city): its site is not pinned; drawn inside the old city's west side,
+ *  by the landing on the old Nan */
+export const NAKHON_CHUM: P = [-53.4, 22.9];
+/** the landing on the old Nan below วัดนครชุม */
+export const LANDING: P = [-56.2, 23.0];
+/** the barge's course down the old Nan to the landing */
+export const BARGE_PATH: P[] = [[-56.4, 6.6], [-57.2, 10.4], [-58.0, 14.8], [-56.2, 17.6], [-54.75, 19.6], [-55.3, 21.8], [-56.2, 23.0]];
+
+// ---- the move: the cart track from the old city east to Tha Luang (along today's ทล.115 corridor south of the lake's
+// north end), and the boats down the Nan to the landing below the temple
+export const CART_TRACK: P[] = [[-36.0, 2.6], [-30.0, 3.4], [-24.0, 4.6], [-18.0, 5.2], [-12.4, 4.4], [-7.0, 3.0], [-3.2, 2.6]];
+export const BOAT_LANE: P[] = [[-11.4, -19.0], [-12.0, -15.0], [-9.6, -11.0], [-8.2, -7.2], [-6.2, -4.5], [-3.4, -4.2], [-1.4, -2.6]];
+export const TOWN_LANDING: P = [-1.4, -2.6];
+
+// ---- the rail's station building, beside the track on the river side
+export const STATION_HOUSE: P = [-5.3, -5.8];
