@@ -79,9 +79,10 @@ export const R1068: P[] = [[-35.24, 0.21], [-39.0, 6.2], [-44.9, 9.1], [-48.0, 9
 export const BUSSABA: P[] = [[-1.2, -0.4], [-5.64, -2.7], [-8.96, -3.2], [-14.39, -10.37]];
 export const SALUANG: P[] = [[-15.57, -10.24], [-7.13, 7.05], [-3.07, 7.14], [4.59, 4.23]];
 
-// ---- the cover: the carved crocodile on the plain between the two rivers (north of the lake; the town comes later)
-export const COVER_AT: P = [-21.5, 3];
-export const COVER_L = 38;
+// ---- the cover: the carved crocodile at legend scale across most of the tile, between the old Nan's east loop and the Nan,
+// north of the lake (the local telling: it lay across the channel, head on one bank and tail on the other)
+export const COVER_AT: P = [-25, 0.5];
+export const COVER_L = 56;
 
 // ---- the old city's parts
 /** วัดนครชุม (Luang Pho Phet's first home in the old city): its site is not pinned; drawn inside the old city's west side,

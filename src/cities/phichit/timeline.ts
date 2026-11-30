@@ -12,8 +12,8 @@ import {COVER_AT, MAHATHAT, OLD_CITY_C, STATION, STATUE, WAT_THA_LUANG} from './
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the carved crocodile on the whole tile, from the south-south-east, the lake below it and both rivers in view
-const C0: Key = [0, COVER_AT[0] + 2, 3, COVER_AT[1] + 6, 285, 14, 36, 30];
-const C1: Key = [2.8, COVER_AT[0], 3, COVER_AT[1] + 7, 255, 10, 36, 30];
+const C0: Key = [0, COVER_AT[0] + 3, 3, COVER_AT[1] + 11, 330, 12, 36, 30];
+const C1: Key = [2.8, COVER_AT[0] + 3, 3, COVER_AT[1] + 11, 300, 8, 36, 30];
 // oldcity: down to the old city on the old Nan, the moat being dug round it, from the south-east
 const OC_IN: Key = [4.6, OLD_CITY_C[0] + 0.5, 1, OLD_CITY_C[1] + 1.0, 40, 32, 42, 30];
 const OC_END: Key = [8.4, OLD_CITY_C[0], 1, OLD_CITY_C[1] + 0.5, 34, 48, 42, 30];
@@ -41,7 +41,7 @@ const GR_END: Key = [45.6, -6, 1, 6, 195, 30, 40, 30];
 const ST_IN: Key = [47.0, STATUE[0] - 1.0, 1, STATUE[1], 36, 70, 36, 30];
 const ST_END: Key = [54.0, STATUE[0] - 1.0, 1, STATUE[1] + 0.3, 29, 92, 35, 30];
 // the landing: the whole tile again at the cover's distance, now a town on the Nan
-const END: Key = [56.4, COVER_AT[0], 3, COVER_AT[1] + 7, 285, 14, 36, 30];
+const END: Key = [56.4, COVER_AT[0] + 3, 3, COVER_AT[1] + 11, 330, 12, 36, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -59,7 +59,7 @@ export const STORY = buildStory({
     ...between(GR_END, ST_IN, 4, 0.1),
     ...between(ST_END, END, 4),
     END,
-    [60, COVER_AT[0], 3, COVER_AT[1] + 7, 300, 20, 36, 30],
+    [60, COVER_AT[0] + 3, 3, COVER_AT[1] + 11, 345, 18, 36, 30],
   ],
   beats: [
     {

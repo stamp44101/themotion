@@ -94,3 +94,13 @@ effects, ambience -11.3 LU under the score. `npm run check`: 0 errors, Phichit 0
   shots); the old Nan's own banks poked through the wider water as a tan "road"; the town's first street showed as asphalt
   in 2443 (now 2453); half-built stilt houses showed as flat roofs on the ground.
 - Left as it is: the old city is a small part of the tile on the wide shots (its true size); the lake keeps today's outline.
+
+## v1b (lead's review, 30 Nov)
+- The cover's crocodile is now legend scale across most of the tile: 56 units (~6.7 km) long, between the old Nan's east
+  loop and the Nan, its tail over the old Nan (the local telling: it lay across the channel, head on one bank and tail on the
+  other). The camera is pulled back to 330 so the whole tile is in frame with the top third clear for the title.
+- The legendary founding is never held: the counter runs ราว 1843→1963 through the old-city beat and ราว 1963→2243 through
+  the barge beat; 1907 and 2099 on the stills are just where it passes.
+- 21.5 s and 24.5 s are one beat (`shift`) with one caption, in two shots: the Nan opening, then the old Nan silting.
+- The barge is a long red hull with gold gunwales, bow and stern posts and a small pavilion; the move's boats are covered
+  boats (curved thatch) instead of houses on hulls; the carts stay on the track on land.

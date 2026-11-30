@@ -170,9 +170,9 @@ const OldCity: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 };
 
 // ------------------------------------------------------------------ the barge: Luang Pho Phet down the old Nan
-const Boat: React.FC<{len: number; c: string; rowers?: number; t: number}> = ({len, c, rowers = 0, t}) => (
+const Boat: React.FC<{len: number; c: string; rowers?: number; t: number; beam?: number}> = ({len, c, rowers = 0, t, beam = 0.3}) => (
   <group>
-    <mesh position={[0, 0.16, 0]} scale={[0.3, 0.16, len / 2]} castShadow>
+    <mesh position={[0, 0.16, 0]} scale={[beam, 0.16, len / 2]} castShadow>
       <sphereGeometry args={[1, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
       <meshStandardMaterial color={c} roughness={0.7} side={2} />
     </mesh>
@@ -221,13 +221,23 @@ const Barge: React.FC<{t: number}> = ({t}) => {
     <group>
       {b && (
         <group position={[b.x, 0, b.z]} rotation-y={b.rot}>
-          <Boat len={2.0} c="#a3262a" t={t} rowers={0} />
-          <Box p={[0, 0.2, 0]} s={[0.7, 0.08, 1.2]} c={GOLD} />
+          <Boat len={3.4} c="#a3262a" t={t} rowers={0} beam={0.42} />
+          {/* gold trim along the gunwales and the raised bow and stern posts */}
+          {[-1, 1].map((s) => (
+            <Box key={s} p={[s * 0.4, 0.3, 0]} s={[0.05, 0.05, 2.8]} c={GOLD} />
+          ))}
+          {[-1, 1].map((s) => (
+            <mesh key={`p${s}`} position={[0, 0.5, s * 1.65]} rotation-x={-s * 0.35}>
+              <coneGeometry args={[0.09, 0.7, 6]} />
+              <meshStandardMaterial color={GOLD} metalness={0.5} roughness={0.4} />
+            </mesh>
+          ))}
+          <Box p={[0, 0.2, 0]} s={[0.55, 0.08, 1.0]} c={GOLD} />
           <group position={[0, 0.24, 0]}>
             <Image s={0.75} />
           </group>
-          {[-1, 1].map((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * 0.3, 0.6, sz * 0.5]} s={[0.04, 0.75, 0.04]} c="#a3262a" />))}
-          <HipRoof w={0.8} l={1.3} h={0.35} y={0.98} color="#a33a26" />
+          {[-1, 1].map((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * 0.25, 0.6, sz * 0.4]} s={[0.04, 0.75, 0.04]} c="#a3262a" />))}
+          <HipRoof w={0.65} l={1.05} h={0.35} y={0.98} color="#a33a26" />
         </group>
       )}
       {Array.from({length: ESCORTS}, (_, i) => {
@@ -392,9 +402,11 @@ const Move: React.FC<{t: number; Y: number}> = ({t, Y}) => (
         return p ? (
           <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot}>
             <Boat len={1.5} c="#6b4325" t={t} rowers={2} />
-            <group position={[0, 0.15, 0.1]} scale={0.5}>
-              <StiltHouse k={1} i={i} />
-            </group>
+            {/* a covered boat: a curved thatch canopy over the household's goods */}
+            <mesh position={[0, 0.22, 0]} rotation-x={Math.PI / 2} scale={[0.22, 0.6, 0.2]} castShadow>
+              <cylinderGeometry args={[1, 1, 1, 10, 1, true, -Math.PI / 2, Math.PI]} />
+              <meshStandardMaterial color={i % 2 ? '#a88a52' : '#8f7444'} side={2} roughness={1} />
+            </mesh>
           </group>
         ) : null;
       })}
