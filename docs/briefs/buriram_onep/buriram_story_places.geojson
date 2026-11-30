@@ -1,0 +1,401 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.113571,
+     14.995863
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมืองบุรีรัมย์",
+    "era": "ปัจจุบัน",
+    "why": "จุดกำเนิดระยะทั้งหมด",
+    "source": "OSM node 14372462573",
+    "pin": "osm",
+    "dist_m": 0,
+    "bearing": 0,
+    "octant": "N",
+    "east_m": 0,
+    "north_m": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.1127,
+     14.99618
+    ]
+   },
+   "properties": {
+    "name": "วัดกลางพระอารามหลวง",
+    "era": "เมืองแปะ",
+    "why": "วัดกลางเมืองเก่า ในคูเมือง",
+    "source": "OSM way 678300129",
+    "pin": "osm",
+    "dist_m": 100,
+    "bearing": 291,
+    "octant": "W",
+    "east_m": -94,
+    "north_m": 35
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.11385,
+     14.996406
+    ]
+   },
+   "properties": {
+    "name": "คูเมืองเก่าบุรีรัมย์ (แนวคูน้ำ)",
+    "era": "ก่อนเมืองแปะ",
+    "why": "คูน้ำล้อมเมืองเก่า ~1.1 x 1.0 กม. (7 ชิ้นใน OSM)",
+    "source": "OSM water=moat 170415864, 172251121, 172251122, 175838851, 196460240, 196460241",
+    "pin": "osm-site",
+    "dist_m": 67,
+    "bearing": 27,
+    "octant": "NE",
+    "east_m": 30,
+    "north_m": 60
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.117477,
+     14.998486
+    ]
+   },
+   "properties": {
+    "name": "อนุสาวรีย์รัฐธรรมนูญ",
+    "era": "2476-",
+    "why": "ในคูเมือง มุมตะวันออกเฉียงเหนือ",
+    "source": "OSM node 12051022932",
+    "pin": "osm",
+    "dist_m": 510,
+    "bearing": 55,
+    "octant": "NE",
+    "east_m": 420,
+    "north_m": 290
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.10781,
+     15.00322
+    ]
+   },
+   "properties": {
+    "name": "สถานีรถไฟบุรีรัมย์",
+    "era": "2468-",
+    "why": "รถไฟถึง 1 เม.ย. 2468; สถานีอยู่เหนือคูเมือง",
+    "source": "OSM way 546214350",
+    "pin": "osm",
+    "dist_m": 1023,
+    "bearing": 323,
+    "octant": "NW",
+    "east_m": -619,
+    "north_m": 813
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.108735,
+     14.984106
+    ]
+   },
+   "properties": {
+    "name": "ห้วยจระเข้มาก (ใต้เมือง)",
+    "era": "-",
+    "why": "ลำห้วยไหลผ่านใต้เมืองจากตะวันตกไปตะวันออก",
+    "source": "OSM way 175381614",
+    "pin": "osm",
+    "dist_m": 1400,
+    "bearing": 202,
+    "octant": "S",
+    "east_m": -520,
+    "north_m": -1300
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.09983,
+     14.98959
+    ]
+   },
+   "properties": {
+    "name": "มหาวิทยาลัยราชภัฏบุรีรัมย์",
+    "era": "2511-",
+    "why": "เมืองโตไปทางตะวันตกเฉียงใต้",
+    "source": "nominatim way 1180840251",
+    "pin": "osm",
+    "dist_m": 1632,
+    "bearing": 245,
+    "octant": "SW",
+    "east_m": -1478,
+    "north_m": -694
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.09482,
+     14.96592
+    ]
+   },
+   "properties": {
+    "name": "ช้างอารีนา (สนามฟุตบอล)",
+    "era": "2554-",
+    "why": "เปิด 4 มิ.ย. 2554 (ไอ-โมบาย สเตเดียม)",
+    "source": "OSM relation 8059542",
+    "pin": "osm",
+    "dist_m": 3877,
+    "bearing": 211,
+    "octant": "SW",
+    "east_m": -2016,
+    "north_m": -3311
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.08472,
+     14.962
+    ]
+   },
+   "properties": {
+    "name": "สนามแข่งรถบุรีรัมย์ (ช้าง อินเตอร์เนชั่นแนล เซอร์กิต)",
+    "era": "2557-",
+    "why": "เปิด 4 ต.ค. 2557",
+    "source": "OSM way 564769597",
+    "pin": "osm",
+    "dist_m": 4863,
+    "bearing": 220,
+    "octant": "SW",
+    "east_m": -3102,
+    "north_m": -3744
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.09387,
+     14.93866
+    ]
+   },
+   "properties": {
+    "name": "ปากปล่องภูเขาไฟเขากระโดง",
+    "era": "-",
+    "why": "ภูเขาไฟดับแล้ว ใกล้เมืองที่สุด",
+    "source": "OSM node 2067868492",
+    "pin": "osm",
+    "dist_m": 6670,
+    "bearing": 199,
+    "octant": "S",
+    "east_m": -2118,
+    "north_m": -6325
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.098133,
+     14.933733
+    ]
+   },
+   "properties": {
+    "name": "ยอดเขากระโดง 289 ม.",
+    "era": "-",
+    "why": "พระสุภัทรบพิตรบนยอด",
+    "source": "OSM node 5825564682",
+    "pin": "osm",
+    "dist_m": 7068,
+    "bearing": 194,
+    "octant": "S",
+    "east_m": -1660,
+    "north_m": -6870
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.94185,
+     14.531981
+    ]
+   },
+   "properties": {
+    "name": "ปราสาทหินพนมรุ้ง",
+    "era": "พุทธศตวรรษที่ 15-18",
+    "why": "บนยอดภูเขาไฟพนมรุ้ง; ทับหลังนารายณ์บรรทมสินธุ์",
+    "source": "OSM way 28187610",
+    "pin": "osm",
+    "dist_m": 54516,
+    "bearing": 200,
+    "octant": "S",
+    "east_m": -18465,
+    "north_m": -51293
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.939438,
+     14.531529
+    ]
+   },
+   "properties": {
+    "name": "ยอดเขาพนมรุ้ง 366 ม.",
+    "era": "-",
+    "why": "ภูเขาไฟดับแล้ว",
+    "source": "OSM node 9309772442",
+    "pin": "osm",
+    "dist_m": 54651,
+    "bearing": 200,
+    "octant": "S",
+    "east_m": -18724,
+    "north_m": -51343
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.965236,
+     14.534604
+    ]
+   },
+   "properties": {
+    "name": "บารายหนองบัวราย (เชิงพนมรุ้ง)",
+    "era": "ขอม",
+    "why": "บารายเชิงเขา",
+    "source": "OSM way 125738651",
+    "pin": "osm",
+    "dist_m": 53439,
+    "bearing": 197,
+    "octant": "S",
+    "east_m": -15950,
+    "north_m": -51003
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.98246,
+     14.49628
+    ]
+   },
+   "properties": {
+    "name": "ปราสาทเมืองต่ำ",
+    "era": "ปลายพุทธศตวรรษที่ 15-16",
+    "why": "ปราสาทบนที่ราบ สระล้อมระเบียง",
+    "source": "OSM node 257342079",
+    "pin": "osm",
+    "dist_m": 57012,
+    "bearing": 194,
+    "octant": "S",
+    "east_m": -14098,
+    "north_m": -55241
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.985745,
+     14.500961
+    ]
+   },
+   "properties": {
+    "name": "บารายเมืองต่ำ",
+    "era": "ขอม",
+    "why": "บารายใหญ่เหนือเมืองต่ำ 1.1 x 0.6 กม.",
+    "source": "OSM way 125738653",
+    "pin": "osm",
+    "dist_m": 56423,
+    "bearing": 194,
+    "octant": "S",
+    "east_m": -13745,
+    "north_m": -54723
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.979249,
+     14.53379
+    ]
+   },
+   "properties": {
+    "name": "ปราสาทบ้านบุ (ธรรมศาลา)",
+    "era": "สมัยชัยวรมันที่ 7",
+    "why": "ธรรมศาลาบนถนนเมืองพระนคร-พิมาย",
+    "source": "OSM node 2457531307",
+    "pin": "osm",
+    "dist_m": 53096,
+    "bearing": 196,
+    "octant": "S",
+    "east_m": -14444,
+    "north_m": -51093
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.0051,
+     15.54158
+    ]
+   },
+   "properties": {
+    "name": "พุทไธสง",
+    "era": "-",
+    "why": "บ้านเดิมของเจ้าเมืองแปะคนแรก (นอกแผนที่)",
+    "source": "nominatim node 418567810",
+    "pin": "osm",
+    "dist_m": 61459,
+    "bearing": 349,
+    "octant": "N",
+    "east_m": -11664,
+    "north_m": 60342
+   }
+  }
+ ]
+}
