@@ -261,7 +261,7 @@ const LeanTo: React.FC<{k: number}> = ({k}) =>
   );
 const TaksinCamp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const f = fadeAfter('taksin', t);
-  if (Y < 1766 || Y > 1790 || f < 0.02) return null;
+  if (Y < 1760 || Y > 1790 || f < 0.02) return null;
   return (
     <group>
       {CAMP.map(([x, z], j) => (
@@ -679,7 +679,7 @@ const SaiKaew: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {/* beach umbrellas along the sand */}
       {Y > 1995 &&
         Array.from({length: 7}, (_, i) => (
-          <group key={i} position={[SAI_KAEW[0] - 0.2 + (i % 2) * 0.4, 0, SAI_KAEW[1] - 0.8 + i * 0.32]} scale={0.6}>
+          <group key={i} position={[SAI_KAEW[0] - 0.2 + (i % 2) * 0.4, 0, SAI_KAEW[1] - 0.8 + i * 0.32]} scale={0.3}>
             <Parasol c={['#e8402a', '#2f6fb0', '#f2c230'][i % 3]} h={1.1} />
           </group>
         ))}

@@ -32,7 +32,7 @@ tile edges, with เกาะเสม็ด as a hole.
 | fact | status | use |
 |---|---|---|
 | วัดลุ่ม founded | 2234, local history | not shown |
-| **Phraya Tak camps at วัดลุ่ม** (out of Ayutthaya 3 Jan 1767 CE) | early 1767 CE; **the Thai year is 2309 (old reckoning) or 2310 (modern)**; month not found; whether the governor welcomed or fought him is told both ways | the counter runs 2309 → 2310, **no hold, no year named** |
+| **Phraya Tak camps at วัดลุ่ม** (out of Ayutthaya 3 Jan 1767 CE) | early 1767 CE; **the Thai year is 2309 (old reckoning) or 2310 (modern)**; month not found; whether the governor welcomed or fought him is told both ways | the counter runs 2304 → 2313 at ~0.64 s a year, prefixed ราว, **no hold, no year named** |
 | Sunthorn Phu walks through Rayong to แกลง (นิราศเมืองแกลง) | **ราว 2349**; the father's home at บ้านกร่ำ is disputed | the counter runs 2345-2353, no year named |
 | ยมจินดา, the river as the town's road | Rama VI's reign, as a period | the counter runs 2448-2473, no year named |
 | **The Erawan gas comes ashore at มาบตาพุด** | **confirmed 2524** (valve opened 12 ก.ย. 2524, several sources) | **held 2524** |
@@ -62,14 +62,14 @@ Facts with nothing to show: the name from the ประดู่ tree (Chong); t
 ```
 | id | kind | t (s) | counter | held | caption / sub | on screen |
 |---|---|---|---|---|---|---|
-| hero | legend | 0-3.0 | 2307-2308 (under the title) | - | title ระยอง / sub "นางเงือกพระอภัยมณี เมืองพระเจ้าตาก" | the mermaid carved and slapping the sea |
-| taksin | procession | 3.0-9.4 | 2309 → 2310 | - | "พระยาตากตั้งทัพที่วัดลุ่ม" / "ฝ่าวงล้อมอยุธยามาพักพลที่ระยอง ก่อนตีจันทบุรี" | the elephant with the parasol and ~32 men march in from the NW; lean-tos go up round the wat; the men fall into ranks and drill; Rayong men join |
-| sunthorn | arrive | 9.7-15.6 | 2345 → 2353 | - | "สุนทรภู่เดินผ่านระยอง" / "ไปหาบิดาที่เมืองแกลง เกิดเป็นนิราศเมืองแกลง" | the poet, two pupils and a guide walk the north bank past วัดลุ่ม, are poled over the river, walk on east |
-| oldtown | trade | 15.9-22.0 | 2448 → 2473 | - | "ย่านการค้าริมแม่น้ำระยอง" / "ถนนยมจินดา เรือสินค้า และน้ำปลาระยอง" | riverside shophouses go up on ยมจินดา; cargo boats pole up to the landing; porters carry jars of fish sauce |
+| hero | legend | 0-3.0 | ราว 2299-2302 (under the title) | - | title ระยอง / sub "นางเงือกพระอภัยมณี เมืองพระเจ้าตาก" | the mermaid carved and slapping the sea |
+| taksin | procession | 3.0-9.4 | ราว 2304 → 2313 (0.64 s a year) | - | "พระยาตากตั้งทัพที่วัดลุ่ม" / "ฝ่าวงล้อมอยุธยามาพักพลที่ระยอง ก่อนตีจันทบุรี" | the elephant with the parasol and ~32 men march in from the NW; lean-tos go up round the wat; the men fall into ranks and drill; Rayong men join |
+| sunthorn | arrive | 9.7-15.6 | 2345 → 2353 (0.73 s a year) | - | "สุนทรภู่เดินผ่านระยอง" / "ไปหาบิดาที่เมืองแกลง เกิดเป็นนิราศเมืองแกลง" | the poet, two pupils and a guide walk the north bank past วัดลุ่ม, are poled over the river, walk on east |
+| oldtown | trade | 15.9-22.0 | 2448 → 2473 (passing, ~0.25 s a year) | - | "ย่านการค้าริมแม่น้ำระยอง" / "ถนนยมจินดา เรือสินค้า และน้ำปลาระยอง" | riverside shophouses go up on ยมจินดา; cargo boats pole up to the landing; porters carry jars of fish sauce |
 | gas | discover | 22.3-28.6 | 2524 | **2524** | "ท่อก๊าซขึ้นฝั่งที่มาบตาพุด" / "ก๊าซจากแหล่งเอราวัณ ท่อใต้ทะเลราว 425 กม." | the pipe barge comes in with a line of floats; the pipe is hauled up the beach; the plant rises; guests at the valve; the flare lights |
 | estate | build | 28.9-35.2 | 2526 → 2539 | - | "นิคมมาบตาพุดผุดขึ้น" / "หัวใจอีสเทิร์นซีบอร์ด ศูนย์ปิโตรเคมีใหญ่สุดของไทย" | tanks, columns and stacks rise across the block; the jetty runs out on piers; a tanker comes in |
-| grow | grow | 35.5-43.6 | 2540 → 2559 | - | "ระยองโตเป็นเมืองโรงงาน" / "จากเมืองน้ำปลา สู่เมืองท่าและโรงงาน" | wide: the town fills the plain between ทล.36 and the beach; fishing boats off the mouth |
-| samet | celebrate | 44.0-53.9 | 2560 → 2568 | - | "นางเงือกแห่งเกาะเสม็ด" / "รูปปั้นพระอภัยมณีกับนางเงือกที่หาดทรายแก้ว" | ferries in from the east to the pier; the crowd under umbrellas; the mermaid and Phra Aphai Mani statues (callback) |
+| grow | grow | 35.5-43.6 | 2540 → 2556 | - | "ระยองโตเป็นเมืองโรงงาน" / "จากเมืองน้ำปลา สู่เมืองท่าและโรงงาน" | wide: the town fills the plain between ทล.36 and the beach; fishing boats off the mouth |
+| samet | celebrate | 44.0-53.9 | 2557 → 2568 (0.87 s a year) | - | "นางเงือกแห่งเกาะเสม็ด" / "รูปปั้นพระอภัยมณีกับนางเงือกที่หาดทรายแก้ว" | ferries in from the east to the pier; the crowd under umbrellas; the mermaid and Phra Aphai Mani statues (callback) |
 | today | today | 54.1-56.4 | 2569 ≥ 1 s | 2569 | finale + tagline | the whole tile at the cover's distance, a city on the river, fireworks |
 
 Kinds: legend / procession / arrive / trade / discover / build / grow / celebrate / today. No two alike in a row, one
@@ -93,3 +93,8 @@ does not hold.
 - Render notes for [local]: every growing mesh is gated on k > 0.02; the flare and the splash are meshBasic,
   toneMapped off; the sea polygon has no repeated or collinear points; the cover mermaid folds away over 3.4-4.2 s (no
   one-frame vanish); the camp's lean-tos fade out with the counter's jump (scale, not a cut).
+- Lead's review (9 Dec), fixed: the counter sat on 2310 from 5 to 8 s (a disputed year held ~3 s; "ราว" at 5 s but not
+  at 8 s): the Taksin beat now runs ราว 2304 → 2313, each year 0.64 s, "ราว" on the whole beat (approxBefore 1775); the
+  payoff's years now pass at 0.87 s each; the beach umbrellas at หาดทรายแก้ว were as big as the statue (now people scale).
+  Confirmed: 2349 at 12.5 s is the counter passing (0.73 s a year, no year ≥ 1 s from 2345 to 2352); 2459 at 18.5 s is
+  passing (the oldtown beat runs 2448-2473, nothing dated 2459); 25 s and 28 s are one beat (gas, held 2524).

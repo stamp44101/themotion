@@ -32,8 +32,8 @@ export const RAYONG: CityConfig = {
     beat: STORY.beat,
     beats: STORY.beats,
     intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'ระยอง', sub: 'นางเงือกพระอภัยมณี เมืองพระเจ้าตาก'},
-    finale: {kicker: 'พ.ศ. 2310 – 2569', title: 'ระยอง', sub: 'เกาะเสม็ดสวยงาม ล้ำเลิศน้ำปลา'},
-    approxBefore: 1767,
+    finale: {kicker: 'ราว พ.ศ. 2310 – 2569', title: 'ระยอง', sub: 'เกาะเสม็ดสวยงาม ล้ำเลิศน้ำปลา'},
+    approxBefore: 1775,
     duration: STORY.duration,
   },
   layout: {
