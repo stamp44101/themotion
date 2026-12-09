@@ -106,3 +106,6 @@ does not hold.
   engine's GROUND keys from 400), so it snapped when the counter crossed 1764. Fixed: sky, ground and ambient keys are
   sorted and change only inside beats whose counter moves slowly (oldtown 1905-1930, grow 1997-2013); frames 146/147 now
   read 75.0/75.1.
+- [local]'s third render: at 9.58 s the camp, the elephant and a tree clump vanished in one frame as the counter jumped
+  2332 → 2337. Fixed: the camp fades on time after its beat (no year gate), and every clearing year (the old town, the
+  poet's way, ปากน้ำ, มาบตาพุด) now sits at 1700, before the clip starts, so no tree is cut on a year the counter jumps over.

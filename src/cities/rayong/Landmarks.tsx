@@ -261,7 +261,7 @@ const LeanTo: React.FC<{k: number}> = ({k}) =>
   );
 const TaksinCamp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const f = fadeAfter('taksin', t);
-  if (Y < 1760 || Y > 1790 || f < 0.02) return null;
+  if (Y < 1760 || f < 0.02) return null;
   return (
     <group>
       {CAMP.map(([x, z], j) => (

@@ -56,11 +56,12 @@ export const RAYONG: CityConfig = {
       hx: 6,
       hz: 3,
       outline: OLD_TOWN,
-      // no wall is drawn (noWall); these years only clear the old town's ground before the poet walks through
-      moat: [1790.3, 1790.4],
-      wall: [1790.3, 1790.4],
-      gates: [1790.3, 1790.4],
-      groundFrom: 1790.2,
+      // no wall is drawn (noWall); these years only clear the old town's ground. Every clearing year sits before the clip
+      // starts (1700): a tree cleared on a year the counter jumps over pops out in one frame ([local], 9.58 s)
+      moat: [1700.3, 1700.4],
+      wall: [1700.3, 1700.4],
+      gates: [1700.3, 1700.4],
+      groundFrom: 1700.2,
     },
     gates: [],
     rail: undefined,
@@ -86,7 +87,7 @@ export const RAYONG: CityConfig = {
       centers: [[-14, -10], [10, -20], [-30, -6], [28, -2], [-24, 14], [30, 26], [-40, 0], [14, 12]],
       built: [1700, 1800],
     },
-    forestCity: 1790,
+    forestCity: 1700,
     clearings: [
       ...SEA_CLEARINGS,
       // the cover's mermaid lies on open ground behind the beach (she folds away after the cover)
@@ -100,14 +101,14 @@ export const RAYONG: CityConfig = {
       // the army's track in from the north-west
       ...strip([[-9.0, -7.0], [-5.0, -3.8], [-1.6, -1.0]], 1.6, 1700),
       // the poet's way along the north bank and on to the east
-      ...strip([[0.0, 2.6], [2.0, 3.4], [4.0, 3.2], [6.0, 2.6], [8.0, 2.0], [9.55, 2.0]], 0.8, 1790),
-      ...strip([[10.1, 3.4], [12.0, 5.0], [14.6, 6.6], [18.0, 8.0]], 0.8, 1790),
+      ...strip([[0.0, 2.6], [2.0, 3.4], [4.0, 3.2], [6.0, 2.6], [8.0, 2.0], [9.55, 2.0]], 0.8, 1700),
+      ...strip([[10.1, 3.4], [12.0, 5.0], [14.6, 6.6], [18.0, 8.0]], 0.8, 1700),
       // ปากน้ำ and the beach strip behind the lagoon
-      [PAKNAM[0], PAKNAM[1], 2.0, 1880],
+      [PAKNAM[0], PAKNAM[1], 2.0, 1700],
       // มาบตาพุด: the plant and the landing (cleared before the counter's jump to 2524), then the estate's block
-      [GAS_PLANT[0], GAS_PLANT[1], 2.6, 1975],
-      [GAS_LANDING[0], GAS_LANDING[1] - 1.2, 2.0, 1975],
-      ...Array.from({length: 4}, (_, i) => Array.from({length: 4}, (_, j) => [MTP.x0 + 1.5 + i * 3.4, MTP.z0 + 1.5 + j * 3.6, 2.2, 1978] as [number, number, number, number])).flat(),
+      [GAS_PLANT[0], GAS_PLANT[1], 2.6, 1700],
+      [GAS_LANDING[0], GAS_LANDING[1] - 1.2, 2.0, 1700],
+      ...Array.from({length: 4}, (_, i) => Array.from({length: 4}, (_, j) => [MTP.x0 + 1.5 + i * 3.4, MTP.z0 + 1.5 + j * 3.6, 2.2, 1700] as [number, number, number, number])).flat(),
       // หาดทรายแก้ว
       [SAI_KAEW[0], SAI_KAEW[1], 1.4, -1e9],
       [STATUE[0], STATUE[1], 1.2, -1e9],

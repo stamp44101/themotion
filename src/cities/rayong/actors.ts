@@ -72,7 +72,7 @@ export const joinerAt = (i: number, t: number): P | null => {
 };
 /** the camp's lean-tos go up round the wat as the army arrives; gone once the counter has left 1767 */
 export const CAMP: P[] = [[3.6, -0.8], [4.6, 0.2], [3.2, -2.2], [0.4, -3.2], [-1.8, -3.6], [5.0, -1.6]];
-export const campK = (j: number, t: number, Y: number) => (Y > 1790 ? 0 : smooth((beatK('taksin', t) - 0.45 - j * 0.04) / 0.15));
+export const campK = (j: number, t: number, Y: number) => (Y < 1760 ? 0 : smooth((beatK('taksin', t) - 0.45 - j * 0.04) / 0.15));
 /** everything of a close beat shrinks away over ~0.9 s after its beat ends (never gone in one frame) */
 export const fadeAfter = (id: string, t: number) => 1 - smooth((t - STORY.at(id)[1] + 0.1) / 0.9);
 
