@@ -1,4 +1,3 @@
-import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {RayongLandmarks} from './Landmarks';
 import {ACTORS, CAMP, LANDING, SHOPS, STATUE_S} from './actors';
@@ -173,19 +172,31 @@ export const RAYONG: CityConfig = {
   callouts: STORY.callouts,
   actors: ACTORS,
   soundtrack: 'soundtrack_rayong.wav',
+  // every light and colour change runs inside a beat whose counter moves slowly (oldtown 1905-1930, grow 1997-2013), never
+  // across a counter jump or a key out of order: [local]'s render caught the ground snapping at 4.9 s when it crossed an
+  // unsorted key (1764 before GROUND's 400)
   sky: {
     top: [
-      [1764, '#5f9fcf'],
-      [2026, '#4a8ed6'],
+      [1700, '#5f9fcf'],
+      [1997, '#5f9fcf'],
+      [2013, '#4a8ed6'],
     ],
     bottom: [
-      [1764, '#e6e2c4'],
-      [1900, '#e2eed9'],
-      [2026, '#d3e8f7'],
+      [1700, '#e6e2c4'],
+      [1905, '#e6e2c4'],
+      [1930, '#e2eed9'],
+      [1997, '#e2eed9'],
+      [2013, '#d3e8f7'],
     ],
-    ground: [[1764, '#a6a866'], ...GROUND],
+    ground: [
+      [1700, '#a6a866'],
+      [1905, '#a6a866'],
+      [1930, '#9aa462'],
+      [1997, '#9aa462'],
+      [2013, '#8f9a7f'],
+    ],
   },
-  // a forest-only opening reads dark: extra sky fill until the town is up (CLAUDE.md)
-  ambient: (Y) => 0.3 * (1 - Math.min(1, Math.max(0, (Y - 1800) / 120))),
+  // a forest-only opening reads dark: extra sky fill until the town is up (CLAUDE.md), eased out in the oldtown beat
+  ambient: (Y) => 0.3 * (1 - Math.min(1, Math.max(0, (Y - 1905) / 25))),
   gloom: () => 0,
 };

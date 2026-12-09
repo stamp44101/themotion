@@ -102,3 +102,7 @@ does not hold.
   an exactly collinear point at (-54, 16.9) in the sea polygon (the Bueng Kan lesson: a zero-length normal becomes NaN on
   the GPU; the cloud's software renderer did not show it). Fixed: that point and three near-collinear ones removed or
   nudged (sea, island, คลองคา); every corner now turns by more than ~1 degree.
+- [local]'s second render: the light jumped 12.8 at 4.9 s. The ground's colour keys were out of order (1764 before the
+  engine's GROUND keys from 400), so it snapped when the counter crossed 1764. Fixed: sky, ground and ambient keys are
+  sorted and change only inside beats whose counter moves slowly (oldtown 1905-1930, grow 1997-2013); frames 146/147 now
+  read 75.0/75.1.
