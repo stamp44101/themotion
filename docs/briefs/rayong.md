@@ -98,3 +98,7 @@ does not hold.
   payoff's years now pass at 0.87 s each; the beach umbrellas at หาดทรายแก้ว were as big as the statue (now people scale).
   Confirmed: 2349 at 12.5 s is the counter passing (0.73 s a year, no year ≥ 1 s from 2345 to 2352); 2459 at 18.5 s is
   passing (the oldtown beat runs 2448-2473, nothing dated 2459); 25 s and 28 s are one beat (gas, held 2524).
+- [local]'s render (9 Dec): frames 688-698 (22.9-23.3 s) went black on the GPU as the west coast came into frame. Cause:
+  an exactly collinear point at (-54, 16.9) in the sea polygon (the Bueng Kan lesson: a zero-length normal becomes NaN on
+  the GPU; the cloud's software renderer did not show it). Fixed: that point and three near-collinear ones removed or
+  nudged (sea, island, คลองคา); every corner now turns by more than ~1 degree.

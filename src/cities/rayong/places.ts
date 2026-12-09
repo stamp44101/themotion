@@ -10,12 +10,13 @@ export const M_PER_UNIT = 100;
 export const TILE = {x0: -62, x1: 56, z0: -38, z1: 66};
 
 /** the gulf: OSM natural=coastline simplified to 0.35 units by hand (the groynes off แสงจันทร์, the jetties east of the mouth
- *  and the river-mouth breakwaters removed); no collinear or repeated points (a zero-length normal blacks out the GPU) */
+ *  and the river-mouth breakwaters removed); no collinear or repeated points: a collinear point at (-54, 16.9) blacked
+ *  out frames 688-698 on [local]'s GPU (the Bueng Kan lesson), so every corner turns by more than ~1 degree */
 export const SEA: P[] = [
-  [-62.0, 15.9], [-58.0, 16.3], [-54.0, 16.9], [-50.0, 17.5], [-45.0, 18.4], [-41.0, 19.4], [-37.0, 20.3], [-33.0, 21.1],
+  [-62.0, 15.9], [-58.0, 16.3], [-50.0, 17.5], [-45.0, 18.4], [-41.0, 19.4], [-37.0, 20.3], [-33.0, 21.1],
   [-29.0, 22.1], [-25.0, 22.9], [-21.0, 23.8], [-17.0, 24.6], [-13.5, 25.6], [-10.0, 26.5], [-6.5, 27.7], [-4.7, 28.6],
-  [-2.4, 28.8], [0.0, 28.6], [4.0, 29.2], [10.0, 31.2], [16.2, 33.6], [22.0, 36.2], [29.5, 39.0], [36.0, 41.5],
-  [43.4, 44.3], [50.0, 47.4], [56.0, 50.2], [56.0, 66.0], [-62.0, 66.0],
+  [-2.4, 28.8], [0.0, 28.6], [4.0, 29.2], [10.0, 31.2], [16.2, 33.6], [22.0, 36.2], [29.5, 38.6],
+  [43.4, 44.3], [56.0, 50.2], [56.0, 66.0], [-62.0, 66.0],
 ];
 /** เกาะเสม็ด, drawn closer (real 6.8 km long, 6.5 km offshore): the broad north end faces the mainland; หาดทรายแก้ว is its
  *  north-east shore */
@@ -25,7 +26,7 @@ export const ISLANDS: {c: P; r: number; h: number; poly: P[]}[] = [
     r: 3.2,
     h: 1.4,
     poly: [
-      [40.5, 53.8], [42.5, 53.0], [45.0, 53.4], [46.6, 54.6], [46.4, 56.6], [45.3, 58.2], [45.6, 60.4], [44.6, 62.6],
+      [40.5, 53.8], [42.5, 53.0], [45.0, 53.4], [46.6, 54.6], [46.4, 56.6], [45.3, 58.2], [45.6, 60.4], [45.0, 62.6],
       [43.4, 65.2], [42.2, 65.4], [41.8, 63.0], [40.6, 60.6], [39.6, 58.2], [39.4, 55.8],
     ],
   },
@@ -63,7 +64,7 @@ export const RIVER: P[] = [
 ];
 export const RIVER_W = 0.8;
 /** คลองคา: the lagoon's east arm behind หาดแหลมเจริญ, into the mouth */
-export const KHLONG_KHA: P[] = [[21.0, 33.4], [16.5, 31.8], [12.7, 30.5], [7.7, 28.8], [2.8, 27.1], [-1.5, 26.0], [-3.9, 26.7]];
+export const KHLONG_KHA: P[] = [[21.0, 33.4], [2.8, 27.1], [-1.5, 26.0], [-3.9, 26.7]];
 /** the straight channel from the town down to the lagoon (imagery; OSM natural=water) */
 export const CANAL: P[] = [[5.6, 4.2], [3.6, 10.0], [0.8, 17.0], [-1.6, 23.5], [-2.6, 25.6]];
 export const MOUTH: P = [-3.6, 28.6];
