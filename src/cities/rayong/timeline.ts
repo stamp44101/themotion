@@ -18,26 +18,27 @@ const CT: [number, number] = [MERMAID_AT[0] + 14, MERMAID_AT[1] + 2];
 const C0: Key = [0, CT[0], 6, CT[1], 300, COVER_AZ, COVER_EL, 30];
 const C1: Key = [2.8, CT[0] - 1, 5, CT[1] - 2, 268, COVER_AZ + 5, COVER_EL - 1, 30];
 // Phraya Tak's army comes in from the north-west to วัดลุ่ม and makes camp, seen from the south-west
-const TK_IN: Key = [4.6, WAT_LUM[0] - 1.6, 1, WAT_LUM[1] - 2.2, 34, -34, 41, 30];
-const TK_END: Key = [9.0, WAT_LUM[0] - 0.4, 1, WAT_LUM[1] - 1.4, 28, -18, 41, 30];
+const TK_IN: Key = [4.6, WAT_LUM[0] - 4.6, 1, WAT_LUM[1] - 4.2, 28, -30, 42, 30];
+const TK_END: Key = [9.0, WAT_LUM[0] - 0.8, 1, WAT_LUM[1] - 1.2, 26, -14, 42, 30];
 // Sunthorn Phu walks east through the town and is ferried over the river, seen from the south
-const SU_IN: Key = [10.6, 3.0, 1, 1.4, 34, 6, 41, 30];
-const SU_END: Key = [15.2, 7.6, 1, 2.6, 30, 22, 41, 30];
+const SU_IN: Key = [10.6, 4.0, 1, 3.2, 17, 2, 43, 30];
+const SU_MID: Key = [12.2, 9.2, 1, 2.6, 16, 8, 43, 30];
+const SU_END: Key = [15.2, 14.0, 1, 5.8, 18, 16, 43, 30];
 // the old trading street on the river's north bank, from over the river (south)
-const OT_IN: Key = [16.8, -2.6, 1, 2.6, 30, -14, 41, 30];
-const OT_END: Key = [21.6, -0.8, 1, 2.4, 26, 8, 41, 30];
+const OT_IN: Key = [16.8, -5.4, 1, 2.6, 30, -14, 41, 30];
+const OT_END: Key = [21.6, -3.6, 1, 1.4, 26, 4, 41, 30];
 // the gas comes ashore at มาบตาพุด: the beach and the plant from over the sea (south-east)
 const GA_IN: Key = [23.4, GAS_LANDING[0] - 1.0, 1, GAS_LANDING[1] + 1.4, 40, 30, 41, 30];
 const GA_END: Key = [28.0, GAS_LANDING[0] - 1.6, 1.4, GAS_LANDING[1] - 0.6, 34, 40, 40, 30];
 // the estate rises: มาบตาพุด from the south-east, wider
-const ES_IN: Key = [29.8, MTP_C[0] + 1, 1.5, MTP_C[1] + 3, 62, 46, 39, 30];
-const ES_END: Key = [34.4, MTP_C[0] + 2, 1.5, MTP_C[1] + 2, 72, 62, 38, 30];
+const ES_IN: Key = [29.8, MTP_C[0] + 4, 1.5, MTP_C[1] + 14, 58, 16, 39, 30];
+const ES_END: Key = [34.4, MTP_C[0] + 4, 1.5, MTP_C[1] + 13, 68, 30, 38, 30];
 // the grow shot: the whole town from the south, swinging east
 const GR_IN: Key = [36.4, -6, 1, 4, 178, -14, 37, 30];
-const GR_END: Key = [43.0, -2, 1, 6, 202, 22, 37, 30];
+const GR_END: Key = [42.6, -2, 1, 6, 202, 22, 37, 30];
 // the payoff: หาดทรายแก้ว on เกาะเสม็ด from over the strait (north-north-east), the mermaid on her rock
-const SA_IN: Key = [44.6, STATUE[0] + 0.6, 1, STATUE[1] + 0.4, 34, 150, 39, 30];
-const SA_END: Key = [53.6, STATUE[0] + 0.2, 1.2, STATUE[1] + 0.2, 27, 128, 38, 30];
+const SA_IN: Key = [45.2, STATUE[0] + 2.6, 1, STATUE[1] + 0.8, 34, 166, 40, 30];
+const SA_END: Key = [53.6, STATUE[0] + 1.0, 1.2, STATUE[1] + 0.4, 27, 140, 40, 30];
 // the landing: the whole tile again at the cover's distance, now a city on the river with the estate at the west edge
 const END: Key = [56.4, CT[0] - 1, 5, CT[1] - 2, 300, COVER_AZ, COVER_EL, 30];
 
@@ -77,7 +78,7 @@ export const STORY = buildStory({
       year: [1766.25, 1767.75],
       caption: {t0: 3.2, title: 'พระยาตากตั้งทัพที่วัดลุ่ม', sub: 'ฝ่าวงล้อมอยุธยามาพักพลที่ระยอง ก่อนตีจันทบุรี'},
       era: 'ปลายอยุธยา',
-      callouts: [{label: 'วัดลุ่มมหาชัยชุมพล', dx: 120, dy: -150, p: [WAT_LUM[0], 1.0, WAT_LUM[1]], t0: 6.6, t1: 9.2}],
+      callouts: [{label: 'วัดลุ่มมหาชัยชุมพล', dx: 120, dy: -150, p: [WAT_LUM[0], 1.0, WAT_LUM[1]], t0: 7.4, t1: 9.2}],
       camera: [TK_IN, TK_END],
     },
     {
@@ -86,9 +87,9 @@ export const STORY = buildStory({
       kind: 'arrive',
       t: [9.7, 15.6],
       year: [1802, 1810],
-      caption: {t0: 9.8, title: 'สุนทรภู่เดินผ่านระยองไปแกลง', sub: 'ไปหาบิดาที่บวชอยู่ เกิดเป็นนิราศเมืองแกลง'},
+      caption: {t0: 9.8, title: 'สุนทรภู่เดินผ่านระยอง', sub: 'ไปหาบิดาที่เมืองแกลง เกิดเป็นนิราศเมืองแกลง'},
       era: 'รัตนโกสินทร์',
-      camera: [SU_IN, SU_END],
+      camera: [SU_IN, SU_MID, SU_END],
     },
     {
       // the river town: boats bring goods and the fish sauce of ปากน้ำ up to the shophouses of ยมจินดา (no year on screen)
@@ -106,7 +107,7 @@ export const STORY = buildStory({
       kind: 'discover',
       t: [22.3, 28.6],
       year: {hold: 1981},
-      caption: {t0: 22.4, title: 'ก๊าซอ่าวไทยขึ้นฝั่งที่มาบตาพุด', sub: 'ท่อใต้ทะเลยาวราว 425 กม. จากแหล่งเอราวัณ'},
+      caption: {t0: 22.4, title: 'ท่อก๊าซขึ้นฝั่งที่มาบตาพุด', sub: 'ก๊าซจากแหล่งเอราวัณ ท่อใต้ทะเลราว 425 กม.'},
       era: 'ปัจจุบัน',
       callouts: [{label: 'มาบตาพุด', dx: -120, dy: -150, p: [GAS_LANDING[0] - 1, 1.0, GAS_LANDING[1] - 4], t0: 25.6, t1: 28.4}],
       camera: [GA_IN, GA_END],
@@ -117,7 +118,7 @@ export const STORY = buildStory({
       kind: 'build',
       t: [28.9, 35.2],
       year: [1983, 1996],
-      caption: {t0: 29.0, title: 'นิคมมาบตาพุดผุดขึ้นริมทะเล', sub: 'หัวใจอีสเทิร์นซีบอร์ด ศูนย์ปิโตรเคมีใหญ่สุดของไทย'},
+      caption: {t0: 29.0, title: 'นิคมมาบตาพุดผุดขึ้น', sub: 'หัวใจอีสเทิร์นซีบอร์ด ศูนย์ปิโตรเคมีใหญ่สุดของไทย'},
       camera: [ES_IN, ES_END],
     },
     {
@@ -126,7 +127,7 @@ export const STORY = buildStory({
       kind: 'grow',
       t: [35.5, 43.6],
       year: [1997, 2016],
-      caption: {t0: 35.6, title: 'ระยองโตเป็นเมืองอุตสาหกรรม', sub: 'จากเมืองน้ำปลา สู่เมืองท่าและโรงงาน'},
+      caption: {t0: 35.6, title: 'ระยองโตเป็นเมืองโรงงาน', sub: 'จากเมืองน้ำปลา สู่เมืองท่าและโรงงาน'},
       callouts: [{label: 'ปากน้ำระยอง', dx: 120, dy: -150, p: [PAKNAM[0], 0.6, PAKNAM[1]], t0: 40.4, t1: 43.2}],
       camera: [GR_IN, GR_END],
     },

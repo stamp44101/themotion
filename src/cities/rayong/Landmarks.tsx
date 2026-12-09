@@ -5,7 +5,7 @@ import {Elephant, HipRoof, SmallChedi} from '../../engine/parts';
 import {Mermaid, Splash} from './Cover';
 import {
   BARGE_LINE, CAMP, COLUMNS, FISH_BOATS, GUESTS, JOINERS, LANDING, PIPE_ON, PORTERS, SHOPS, SOLDIERS, STACKS, STATUE_S, TANKS,
-  TRADE_BOATS, VISITORS, WALKERS, WORKERS, along, campK, clamp01, estateK, ferryAt, fishBoatAt, flareK, floatsTo, guestK, jettyK, mermaidK,
+  TRADE_BOATS, VISITORS, WALKERS, WORKERS, along, campK, fadeAfter, workerK, clamp01, estateK, ferryAt, fishBoatAt, flareK, floatsTo, guestK, jettyK, mermaidK,
   FIN_AT, pipeBargeAt, pipeK, plantK, porterAt, sametFerryAt, shopK, smooth, soldierAt, splashK, statueK, tankerAt, tradeBoatAt, visitorAt,
   walkerAt, workerAt, joinerAt,
 } from './actors';
@@ -249,7 +249,7 @@ const WatLum: React.FC<{Y: number}> = ({Y}) => (
 );
 const LeanTo: React.FC<{k: number}> = ({k}) =>
   k < 0.02 ? null : (
-    <group scale={[1, k, 1]}>
+    <group scale={k}>
       {[[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]].map(([x, z], j) => (
         <Box key={j} p={[x, 0.22, z]} s={[0.05, 0.44, 0.05]} c="#5a3a22" />
       ))}
@@ -260,12 +260,13 @@ const LeanTo: React.FC<{k: number}> = ({k}) =>
     </group>
   );
 const TaksinCamp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
-  if (Y < 1766 || Y > 1768.5) return null;
+  const f = fadeAfter('taksin', t);
+  if (Y < 1766 || Y > 1790 || f < 0.02) return null;
   return (
     <group>
       {CAMP.map(([x, z], j) => (
         <group key={j} position={[x, 0, z]} rotation-y={j * 0.4}>
-          <LeanTo k={campK(j, t, Y)} />
+          <LeanTo k={campK(j, t, Y) * f} />
         </group>
       ))}
       {Array.from({length: SOLDIERS}, (_, i) => {
@@ -273,7 +274,7 @@ const TaksinCamp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         if (!p) return null;
         if (i === 0)
           return (
-            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.38}>
+            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.38 * f}>
               <Elephant step={t * 1.2} howdah color="#76726d" />
               <group position={[0, 2.1, -0.1]} scale={1.1}>
                 <Figure c="#e8d8a8" hat="#c8a040" />
@@ -285,7 +286,7 @@ const TaksinCamp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           );
         const lift = p.drill > 0.5 ? Math.abs(Math.sin(t * 3 + (i % 2) * 1.2)) : 0;
         return (
-          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.42}>
+          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.42 * f}>
             <Figure c={i % 3 === 0 ? '#7a2a22' : i % 3 === 1 ? INDIGO : UNDYED} step={p.drill > 0.5 ? 0 : t * 1.6 + i * 0.3} arm={lift} spear />
           </group>
         );
@@ -294,34 +295,38 @@ const TaksinCamp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const p = joinerAt(i, t);
         if (!p) return null;
         return (
-          <group key={i} position={[p[0], 0, p[1]]} rotation-y={Math.PI} scale={0.42}>
+          <group key={i} position={[p[0], 0, p[1]]} rotation-y={Math.PI} scale={0.42 * f}>
             <Figure c={CLOTHES[i % 3]} step={t * 1.6 + i} />
           </group>
         );
       })}
       {/* the camp's banner by the wat */}
-      <Box p={[1.0, 0.9, -1.0]} s={[0.03, 1.8, 0.03]} c="#4a3020" />
-      <Box p={[1.2, 1.6, -1.0]} s={[0.4, 0.3, 0.02]} c="#c8102e" />
+      <group position={[1.0, 0, -1.0]} scale={f}>
+        <Box p={[0, 0.9, 0]} s={[0.03, 1.8, 0.03]} c="#4a3020" />
+        <Box p={[0.2, 1.6, 0]} s={[0.4, 0.3, 0.02]} c="#c8102e" />
+      </group>
     </group>
   );
 };
 
 // ------------------------------------------------------------------ Sunthorn Phu walks through (ราว 2349)
 const PoetWalk: React.FC<{t: number}> = ({t}) => {
-  if (t < 9.4 || t > 16.2) return null;
+  const fd = fadeAfter('sunthorn', t);
+  if (t < 9.4 || fd < 0.02) return null;
   const f = ferryAt(t);
   return (
     <group>
-      <group position={[f.x, 0.02, f.z]} rotation-y={f.rot}>
+      <group position={[f.x, 0.02, f.z]} rotation-y={f.rot} scale={fd}>
         <PlankBoat L={1.0} c="#6b4325" crew={1} pole step={t} />
       </group>
       {Array.from({length: WALKERS}, (_, i) => {
         const p = walkerAt(i, t);
         if (!p) return null;
         return (
-          <group key={i} position={[p.x, p.boat ? 0.12 : 0, p.z]} rotation-y={p.rot} scale={p.boat ? 0.3 : 0.42}>
-            <Figure c={i === 0 ? WHITE : i === 3 ? INDIGO : UNDYED} step={p.boat ? 0 : t * 1.6 + i * 0.3} hat={i === 3 ? '#b89a64' : undefined} />
-            {i === 0 && <Box p={[0.12, 0.7, -0.1]} s={[0.14, 0.2, 0.1]} c="#a07040" />}
+          <group key={i} position={[p.x, p.boat ? 0.12 : 0, p.z]} rotation-y={p.rot} scale={(p.boat ? 0.34 : 0.48) * fd}>
+            <Figure c={i === 3 ? INDIGO : WHITE} step={p.boat ? 0 : t * 1.6 + i * 0.3} hat={i === 3 ? '#b89a64' : undefined} />
+            {/* the poet's bundle on a shoulder pole, the pupils' baskets */}
+            {i < 3 && <Box p={[0.14, 0.95, -0.1]} s={[0.2, 0.22, 0.2]} c={i === 0 ? '#c8402a' : '#b89a64'} />}
           </group>
         );
       })}
@@ -333,14 +338,15 @@ const PoetWalk: React.FC<{t: number}> = ({t}) => {
 const Shophouse: React.FC<{k: number; i: number}> = ({k, i}) =>
   k < 0.02 ? null : (
     <group scale={[1, k, 1]}>
-      <Box p={[0, 0.3, 0]} s={[0.8, 0.6, 0.7]} c={i % 2 ? '#8a6040' : '#9a7048'} />
-      <Box p={[0, 0.7, 0]} s={[0.8, 0.2, 0.7]} c={i % 3 ? '#e6dcc6' : '#d8c4a0'} />
-      <HipRoof w={0.95} l={0.85} h={0.3} y={0.8} color="#8a4a32" />
-      <Box p={[0, 0.22, 0.36]} s={[0.5, 0.4, 0.02]} c="#3a2a1a" />
+      <Box p={[0, 0.3, 0]} s={[0.7, 0.6, 0.5]} c={i % 2 ? '#8a6040' : '#9a7048'} />
+      <Box p={[0, 0.7, 0]} s={[0.7, 0.2, 0.5]} c={i % 3 ? '#e6dcc6' : '#d8c4a0'} />
+      <HipRoof w={0.76} l={0.56} h={0.3} y={0.8} color="#8a4a32" />
+      <Box p={[0, 0.22, 0.26]} s={[0.44, 0.4, 0.02]} c="#3a2a1a" />
     </group>
   );
 const OldTown: React.FC<{t: number; Y: number}> = ({t, Y}) => {
-  const show = t > 15.4 && t < 22.8;
+  const fd = fadeAfter('oldtown', t);
+  const show = t > 15.4 && fd > 0.02;
   return (
     <group>
       {Y > 1903 &&
@@ -352,9 +358,9 @@ const OldTown: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {/* the landing below the street: a deck on piers into the river, the jars of fish sauce stacked by it */}
       {Y > 1903 && Y < 1990 && (
         <group>
-          <Deck a={[LANDING[0], LANDING[1] + 0.2]} b={[LANDING[0] + 0.05, LANDING[1] + 0.75]} w={0.5} />
+          <Deck a={[LANDING[0], LANDING[1] - 0.1]} b={[LANDING[0] + 0.05, LANDING[1] + 0.5]} w={0.4} />
           {Array.from({length: 8}, (_, i) => (
-            <mesh key={i} position={[LANDING[0] - 0.6 + (i % 4) * 0.16, 0.08, LANDING[1] - 0.1 - Math.floor(i / 4) * 0.16]}>
+            <mesh key={i} position={[LANDING[0] - 0.75 + (i % 4) * 0.16, 0.08, LANDING[1] - 0.15 - Math.floor(i / 4) * 0.16]}>
               <cylinderGeometry args={[0.07, 0.06, 0.16, 8]} />
               <meshStandardMaterial color="#7a4a2a" roughness={0.6} />
             </mesh>
@@ -366,7 +372,7 @@ const OldTown: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           const p = tradeBoatAt(i, t);
           if (!p) return null;
           return (
-            <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot}>
+            <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={fd}>
               <CargoBoat step={t + i} />
             </group>
           );
@@ -376,7 +382,7 @@ const OldTown: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           const p = porterAt(i, t);
           if (!p) return null;
           return (
-            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.42}>
+            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.42 * fd}>
               <Figure c={CLOTHES[i % 3]} step={t * 1.8 + i} />
               <mesh position={[0, 1.12, 0]}>
                 <cylinderGeometry args={[0.16, 0.13, 0.3, 8]} />
@@ -388,7 +394,7 @@ const OldTown: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {show &&
         Y < 1935 &&
         Array.from({length: 10}, (_, i) => (
-          <group key={i} position={[-5.4 + i * 0.55, 0, -0.4 + i * 0.22 + (i % 2) * 0.25]} rotation-y={i * 1.3} scale={0.4}>
+          <group key={i} position={[-4.8 + i * 0.5, 0, 0.75 + i * 0.16 + (i % 2) * 0.12]} rotation-y={i * 1.3} scale={0.4 * fd}>
             <Figure c={CLOTHES[i % 3]} step={Math.sin(t + i) * 0.1} hat={i % 4 === 0 ? '#b89a64' : undefined} />
           </group>
         ))}
@@ -473,21 +479,23 @@ const MapTaPhut: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const [[ax, az], [bx, bz]] = PIPE_ON;
   const plen = Math.hypot(bx - ax, bz - az) * pk;
   const flick = 0.85 + 0.15 * Math.sin(t * 17) * Math.sin(t * 7.3);
+  const gf = fadeAfter('gas', t);
   return (
     <group>
       {/* the pipe-laying barge and the line of floats behind it */}
-      {b && (
-        <group position={[b.x, 0.02, b.z]} rotation-y={b.rot}>
+      {b && gf > 0.02 && (
+        <group position={[b.x, 0.02, b.z]} rotation-y={b.rot} scale={gf}>
           <PipeBarge />
         </group>
       )}
-      {Y < 1983 &&
+      {Y < 1984 &&
+        gf > 0.02 &&
         Array.from({length: 14}, (_, i) => {
           const d = floatsTo(t) - 2.4 - i * 1.1;
           if (d < 0) return null;
           const p = along(BARGE_LINE, d);
           return (
-            <mesh key={i} position={[p.x, 0.12, p.z]}>
+            <mesh key={i} position={[p.x, 0.12, p.z]} scale={gf}>
               <sphereGeometry args={[0.16, 8, 6]} />
               <meshStandardMaterial color="#e8702a" roughness={0.5} />
             </mesh>
@@ -503,9 +511,9 @@ const MapTaPhut: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {/* the workers hauling it */}
       {Array.from({length: WORKERS}, (_, i) => {
         const p = workerAt(i, t);
-        if (!p) return null;
+        if (!p || workerK(t) < 0.02) return null;
         return (
-          <group key={i} position={[p[0], 0, p[1]]} rotation-y={Math.PI} scale={0.42}>
+          <group key={i} position={[p[0], 0, p[1]]} rotation-y={Math.PI} scale={0.42 * workerK(t)}>
             <Figure c="#e8702a" hat="#f2f2f2" step={t * 1.6 + i} />
           </group>
         );
@@ -605,6 +613,31 @@ const OffingSails: React.FC<{t: number}> = ({t}) => (
 );
 
 // ------------------------------------------------------------------ the payoff: หาดทรายแก้ว on เกาะเสม็ด
+/** เกาะเสม็ด's forested hills (the engine's random trees fall mostly in the sea's clearings on so narrow an island) */
+const SAMET_TREES: P[] = [
+  [41.2, 55.0], [42.6, 55.6], [41.4, 57.0], [42.8, 57.6], [44.0, 57.0], [40.8, 58.8], [42.2, 59.4], [43.8, 59.6], [41.8, 61.2],
+  [43.2, 61.6], [42.6, 63.4], [44.4, 61.0], [43.6, 56.2], [40.6, 56.4],
+];
+const IslandTrees: React.FC<{terrainH: LandmarkProps['terrainH']}> = ({terrainH}) => (
+  <group>
+    {SAMET_TREES.map(([x, z], i) => {
+      const y = terrainH(x, z);
+      const s = 0.8 + hash(i + 40) * 0.5;
+      return (
+        <group key={i} position={[x, y, z]} scale={s}>
+          <mesh position={[0, 0.3, 0]}>
+            <cylinderGeometry args={[0.07, 0.09, 0.6, 5]} />
+            <meshStandardMaterial color="#5a3a22" />
+          </mesh>
+          <mesh position={[0, 0.95, 0]} castShadow>
+            <icosahedronGeometry args={[0.55, 0]} />
+            <meshStandardMaterial color={i % 3 ? '#3f8a3a' : '#2f7a36'} flatShading roughness={0.9} />
+          </mesh>
+        </group>
+      );
+    })}
+  </group>
+);
 const SaiKaew: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const sk = statueK(Y);
   return (
@@ -612,7 +645,7 @@ const SaiKaew: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {Y > 1985 && <Deck a={SAMET_PIER[0]} b={SAMET_PIER[1]} w={0.5} />}
       {/* the mermaid on her rock (the cover's giant at a statue's size: the callback) and Phra Aphai Mani with his pipe */}
       {sk > 0.02 && (
-        <group position={[STATUE[0], 0, STATUE[1]]} rotation-y={2.3} scale={sk}>
+        <group position={[STATUE[0], 0, STATUE[1]]} rotation-y={2.62} scale={sk}>
           <Mermaid t={t} S={STATUE_S} done tools={false} />
         </group>
       )}
@@ -654,9 +687,10 @@ const SaiKaew: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   );
 };
 
-export const RayongLandmarks: React.FC<LandmarkProps> = ({Y, t}) => (
+export const RayongLandmarks: React.FC<LandmarkProps> = ({Y, t, terrainH}) => (
   <group>
     <FlatWater shape={SEA_SHAPE} />
+    <IslandTrees terrainH={terrainH} />
     <CoverMermaid t={t} />
     {Y < 1960 && <OffingSails t={t} />}
     <WatLum Y={Y} />
@@ -670,7 +704,6 @@ export const RayongLandmarks: React.FC<LandmarkProps> = ({Y, t}) => (
 );
 
 // keep tree-shaking quiet about helpers used only in some eras
-void hash;
 void SAFFRON;
 void smooth;
 void clamp01;

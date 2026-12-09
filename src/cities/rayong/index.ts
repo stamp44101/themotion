@@ -3,7 +3,7 @@ import type {CityConfig} from '../../engine/types';
 import {RayongLandmarks} from './Landmarks';
 import {ACTORS, CAMP, LANDING, SHOPS, STATUE_S} from './actors';
 import {
-  CANAL, GAS_LANDING, GAS_PLANT, HWY36, ISLANDS, JETTY, KHLONG_KHA, MERMAID_AT, MTP, OLD_TOWN, PAKNAM, PAKNAM_RD, PILLAR, RD3574,
+  CANAL, GAS_LANDING, GAS_PLANT, HWY36, ISLANDS, JETTY, KHLONG_KHA, MERMAID_AT, MTP, OLD_TOWN, PAKNAM, PAKNAM_RD, RD3574,
   RIVER, RIVER_W, SAI_KAEW, SAMET_PIER, SEA_CLEARINGS, STATUE, SUKHUMVIT, TAKSIN_SHRINE, TILE, WAT_LUM, YOMJINDA, inSea,
 } from './places';
 import {STORY} from './timeline';
@@ -38,6 +38,7 @@ export const RAYONG: CityConfig = {
   },
   layout: {
     tile: TILE,
+    forest: '#4f8a3a',
     peaks: [
       // [x, z, height, radius]: เกาะเสม็ด's hills; low hills on the plain north of the town (the edge of the ระยอง uplands)
       ...ISLANDS.map((i) => [i.c[0], i.c[1], i.h, i.r * 0.9] as [number, number, number, number]),
@@ -72,12 +73,13 @@ export const RAYONG: CityConfig = {
       abandon: {prob: 1, from: 1e8, spread: 1, rebuild: 1e9, rebuildSpread: 1},
       modern: [1965, 45],
       keepOut: [
-        [PILLAR[0], PILLAR[1], 0.6],
         [WAT_LUM[0] - 0.4, WAT_LUM[1], 1.4],
         [TAKSIN_SHRINE[0], TAKSIN_SHRINE[1], 0.6],
         [LANDING[0], LANDING[1], 0.8],
         ...SHOPS.map(([x, z]) => [x, z, 0.6] as [number, number, number]),
         ...CAMP.map(([x, z]) => [x, z, 0.6] as [number, number, number]),
+        // the poet's way through the old town (kept open so the walkers are not lost behind houses)
+        ...[[-4.6, 1.3], [-2.4, 2.1], [0.0, 2.6], [2.0, 3.4], [4.0, 3.2], [6.0, 2.6], [8.0, 2.0], [9.0, 2.0]].map(([x, z]) => [x, z, 0.6] as [number, number, number]),
       ],
     },
     villages: {
@@ -93,13 +95,13 @@ export const RAYONG: CityConfig = {
       [MERMAID_AT[0] + 14, MERMAID_AT[1] + 8, 4, -1e9],
       // วัดลุ่ม and the open ground north of it where Phraya Tak's men camp and drill (cleared well before 1767)
       [WAT_LUM[0], WAT_LUM[1], 1.8, 1700],
-      [0.6, -1.8, 2.6, 1700],
-      [-2.4, -3.4, 2.0, 1700],
-      [4.0, -0.8, 1.6, 1700],
+      [0.4, -1.8, 3.2, 1700],
+      [-2.4, -3.4, 2.6, 1700],
+      [4.0, -0.8, 1.8, 1700],
       // the army's track in from the north-west
-      ...strip([[-9.0, -7.0], [-5.0, -3.8], [-1.6, -1.0]], 0.9, 1700),
+      ...strip([[-9.0, -7.0], [-5.0, -3.8], [-1.6, -1.0]], 1.6, 1700),
       // the poet's way along the north bank and on to the east
-      ...strip([[-8.0, -1.4], [-4.0, -0.4], [0.2, -0.2], [4.2, -0.4], [7.6, 0.6], [9.55, 2.0]], 0.8, 1790),
+      ...strip([[0.0, 2.6], [2.0, 3.4], [4.0, 3.2], [6.0, 2.6], [8.0, 2.0], [9.55, 2.0]], 0.8, 1790),
       ...strip([[10.1, 3.4], [12.0, 5.0], [14.6, 6.6], [18.0, 8.0]], 0.8, 1790),
       // ปากน้ำ and the beach strip behind the lagoon
       [PAKNAM[0], PAKNAM[1], 2.0, 1880],
@@ -118,7 +120,6 @@ export const RAYONG: CityConfig = {
         const ring = (r: number) => [[r, 0], [-r, 0], [0, r], [0, -r], [r * 0.7, r * 0.7], [-r * 0.7, r * 0.7], [r * 0.7, -r * 0.7], [-r * 0.7, -r * 0.7]].every(([dx, dz]) => inSea(x + dx, z + dz));
         return ring(1.5) ? [[x, z, 1.45] as [number, number, number]] : ring(0.9) ? [[x, z, 0.8] as [number, number, number]] : [];
       }),
-      [PILLAR[0], PILLAR[1], 0.5],
       [WAT_LUM[0] - 0.4, WAT_LUM[1], 1.3],
       [TAKSIN_SHRINE[0], TAKSIN_SHRINE[1], 0.5],
       [GAS_PLANT[0], GAS_PLANT[1], 2.2],
@@ -127,7 +128,7 @@ export const RAYONG: CityConfig = {
       [SAI_KAEW[0], SAI_KAEW[1] + 0.4, 1.2],
     ],
     footprints: [
-      ...SHOPS.map(([x, z], j) => ({fp: {rect: [x, z, 0.9, 0.8] as [number, number, number, number]}, from: 1904, label: `shophouse ${j}`})),
+      ...SHOPS.map(([x, z], j) => ({fp: {rect: [x, z, 0.7, 0.5] as [number, number, number, number]}, from: 1904, label: `shophouse ${j}`})),
       {fp: {rect: [(MTP.x0 + MTP.x1) / 2, (MTP.z0 + MTP.z1) / 2, MTP.x1 - MTP.x0, MTP.z1 - MTP.z0] as [number, number, number, number]}, from: 1980, label: 'Map Ta Phut estate'},
       {fp: {band: [JETTY[0], JETTY[1], 0.6] as [[number, number], [number, number], number]}, from: 1983, label: 'industrial port jetty'},
       {fp: {band: [SAMET_PIER[0], SAMET_PIER[1], 0.6] as [[number, number], [number, number], number]}, from: 1985, label: 'Sai Kaew pier'},
@@ -148,7 +149,7 @@ export const RAYONG: CityConfig = {
     highRise: 2000,
     towers: [],
     roads: [
-      ...segs(YOMJINDA, 0.4, 1880),
+      ...segs(YOMJINDA, 0.3, 1880),
       ...segs(SUKHUMVIT, 0.8, 1938, 0.4),
       ...segs(RD3574, 0.6, 1955, 0.3),
       ...segs(PAKNAM_RD, 0.5, 1950),

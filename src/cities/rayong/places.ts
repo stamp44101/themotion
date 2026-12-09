@@ -73,7 +73,7 @@ export const PILLAR: P = [0, 0]; // ศาลหลักเมืองระ�
 export const WAT_LUM: P = [2.0, 1.8]; // วัดลุ่มมหาชัยชุมพล (OSM way 168899998)
 export const TAKSIN_SHRINE: P = [2.9, 1.0]; // ศาลสมเด็จพระเจ้าตากสิน (OSM way 1571239114; drawn 0.7 E of the wat's hall)
 /** ถนนยมจินดา along the river's north bank (OSM way 168854999) */
-export const YOMJINDA: P[] = [[-6.4, 0.2], [-4.2, 0.9], [-2.2, 1.9], [0.4, 2.3]];
+export const YOMJINDA: P[] = [[-6.4, 0.2], [-4.2, 0.9], [-2.2, 1.9], [-1.0, 2.09]];
 /** ปากน้ำ: the fishing quarter on the lagoon's north bank west of the mouth (fish sauce works) */
 export const PAKNAM: P = [-14.0, 20.6];
 /** the old town north of the river (imagery; not a legal boundary): the houses fill it */
@@ -90,7 +90,7 @@ export const HWY36: P[] = [
 /** ทล.3574 north out of the town */
 export const RD3574: P[] = [[-5.1, -0.8], [-6.7, -7.6], [-8.5, -22.4], [-3.8, -37.6]];
 /** ถนนตากสินมหาราช, down to ปากน้ำ along the canal */
-export const PAKNAM_RD: P[] = [[-1.0, -0.3], [-2.4, 8.0], [-5.0, 15.0], [-10.0, 20.4], [-20.0, 19.6]];
+export const PAKNAM_RD: P[] = [[-8.6, -1.2], [-8.4, 6.5], [-6.0, 12.0], [-5.0, 15.0], [-10.0, 20.4], [-20.0, 19.6]];
 
 // ---- มาบตาพุด (far place, drawn at the west edge on its real bearing; real 15 km W)
 /** the estate's block on land (drawn: x -62..-49, z 1..15) */
@@ -108,7 +108,7 @@ export const SAMET: P = [43.0, 58.6];
 /** หาดทรายแก้ว, the north-east beach facing the mainland */
 export const SAI_KAEW: P = [45.4, 54.6];
 /** the statue of the mermaid (and Phra Aphai Mani) on the rocks at the north end of the beach (on land) */
-export const STATUE: P = [44.2, 54.2];
+export const STATUE: P = [45.4, 56.0];
 /** the ferry pier at หาดทรายแก้ว (a deck on piers) */
 export const SAMET_PIER: [P, P] = [[46.4, 55.4], [48.6, 55.4]];
 

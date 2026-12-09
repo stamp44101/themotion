@@ -42,13 +42,13 @@ export const splashK = (t: number) => clamp01((t - COVER.flick[0] - 0.35) / 1.2)
 /** the march in from the north-west to the camp by the wat */
 const ARMY_PATH: P[] = [[-9.0, -7.0], [-5.0, -3.8], [-1.6, -1.0], [0.6, -0.4]];
 const ARMY_L = lengthOf(ARMY_PATH);
-export const SOLDIERS = 24;
+export const SOLDIERS = 33;
 /** index 0 is Phraya Tak's elephant, then the men in a column of twos */
 export const soldierAt = (i: number, t: number) => {
   const k = beatK('taksin', t);
-  if (k < -0.1 || k > 1.05) return null;
+  if (k < -0.1 || k > 1.25) return null;
   const march = smooth((k + 0.06) / 0.55);
-  const d = march * ARMY_L - (i === 0 ? 0 : 0.9 + Math.floor((i - 1) / 2) * 0.42);
+  const d = march * ARMY_L - (i === 0 ? 0 : 0.8 + Math.floor((i - 1) / 2) * 0.3);
   if (d < -0.2) return null;
   const p = along(ARMY_PATH, Math.max(0, d));
   const side = i === 0 ? 0 : (i % 2 ? 0.18 : -0.18);
@@ -57,25 +57,27 @@ export const soldierAt = (i: number, t: number) => {
   // the men then fall into ranks on the open ground north of the wat and drill
   const u = smooth((k - 0.58 - (i % 6) * 0.015) / 0.18);
   const j = i - 1;
-  const rank: P = [-1.4 + (j % 8) * 0.42, -2.0 - Math.floor(j / 8) * 0.48];
+  const rank: P = [-1.6 + (j % 8) * 0.4, -1.6 - Math.floor(j / 8) * 0.42];
   return {x: lerp(walk[0], rank[0], u), z: lerp(walk[1], rank[1], u), rot: lerp(p.rot, Math.PI, u), drill: u};
 };
 /** Rayong men come up from the river to join the ranks */
 export const JOINERS = 6;
 export const joinerAt = (i: number, t: number): P | null => {
   const k = beatK('taksin', t);
-  if (k < 0.5 || k > 1.05) return null;
+  if (k < 0.5 || k > 1.25) return null;
   const u = smooth((k - 0.52 - i * 0.03) / 0.3);
   const from: P = [-4.6 + i * 0.3, 0.6];
-  const to: P = [-1.4 + i * 0.42, -3.4];
+  const to: P = [-1.6 + i * 0.4, -3.4];
   return [lerp(from[0], to[0], u), lerp(from[1], to[1], u)];
 };
 /** the camp's lean-tos go up round the wat as the army arrives; gone once the counter has left 1767 */
 export const CAMP: P[] = [[3.6, -0.8], [4.6, 0.2], [3.2, -2.2], [0.4, -3.2], [-1.8, -3.6], [5.0, -1.6]];
-export const campK = (j: number, t: number, Y: number) => (Y > 1768.5 ? 0 : smooth((beatK('taksin', t) - 0.45 - j * 0.04) / 0.15));
+export const campK = (j: number, t: number, Y: number) => (Y > 1790 ? 0 : smooth((beatK('taksin', t) - 0.45 - j * 0.04) / 0.15));
+/** everything of a close beat shrinks away over ~0.9 s after its beat ends (never gone in one frame) */
+export const fadeAfter = (id: string, t: number) => 1 - smooth((t - STORY.at(id)[1] + 0.1) / 0.9);
 
 // ------------------------------------------------------------------ Sunthorn Phu walks through Rayong (ราว 2349)
-const WALK_IN: P[] = [[-8.0, -1.4], [-4.0, -0.4], [0.2, -0.2], [4.2, -0.4], [7.6, 0.6], [9.55, 2.0]];
+const WALK_IN: P[] = [[0.0, 2.6], [2.0, 3.4], [4.0, 3.2], [6.0, 2.6], [8.0, 2.0], [9.55, 2.0]];
 const WALK_OUT: P[] = [[10.1, 3.4], [12.0, 5.0], [14.6, 6.6], [18.0, 8.0]];
 const IN_L = lengthOf(WALK_IN);
 const OUT_L = lengthOf(WALK_OUT);
@@ -87,51 +89,52 @@ export const WALKERS = 4;
 /** the poet (0), his two pupils and the guide; walk to the north bank, are ferried over, walk on east toward แกลง */
 export const walkerAt = (i: number, t: number) => {
   const k = beatK('sunthorn', t);
-  if (k < -0.1 || k > 1.05) return null;
+  if (k < -0.1 || k > 1.25) return null;
   const lag = i * 0.32;
-  if (k < 0.4) {
-    const d = smooth((k + 0.08) / 0.48) * IN_L - lag;
+  if (k < 0.44) {
+    const d = clamp01((k + 0.04) / 0.46) * IN_L - lag;
     const p = along(WALK_IN, Math.max(0, d));
     return {x: p.x, z: p.z, rot: p.rot, boat: false};
   }
-  if (k < 0.64) {
+  if (k < 0.66) {
     const f = ferryAt(t);
     return {x: f.x + Math.sin(f.rot) * (i - 1.5) * 0.2, z: f.z + Math.cos(f.rot) * (i - 1.5) * 0.2, rot: f.rot, boat: true};
   }
-  const d = smooth((k - 0.64) / 0.36) * OUT_L - lag;
+  const d = clamp01((k - 0.66) / 0.34) * OUT_L - lag;
   const p = along(WALK_OUT, Math.max(0, d));
   return {x: p.x, z: p.z, rot: p.rot, boat: false};
 };
 /** the ferry: waits at the north bank, crosses with them, stays at the south bank */
 export const ferryAt = (t: number) => {
-  const u = smooth((beatK('sunthorn', t) - 0.42) / 0.2);
+  const u = smooth((beatK('sunthorn', t) - 0.45) / 0.19);
   return {x: lerp(FERRY_N[0], FERRY_S[0], u), z: lerp(FERRY_N[1], FERRY_S[1], u), rot: FERRY_ROT};
 };
 
 // ------------------------------------------------------------------ the river town: ยมจินดา (2440s-2470s)
 /** the shophouses go up along the street at the start of the beat, and stay */
-export const SHOPS: P[] = [[-5.8, -0.2], [-4.9, 0.15], [-4.0, 0.45], [-3.1, 0.85], [-2.2, 1.25], [-1.3, 1.5], [-0.4, 1.65]];
+/** riverside shophouses on the south side of ยมจินดา, their fronts on the street and their backs on the river */
+export const SHOPS: P[] = [[-3.5, 1.92], [-2.6, 2.4], [-1.6, 2.68], [-0.7, 2.8]];
 export const shopK = (j: number, t: number, Y: number) => (Y > 1931 ? 1 : Y < 1904 ? 0 : smooth((beatK('oldtown', t) - j * 0.04) / 0.25));
 /** cargo boats up the river from the lagoon to the landing below the street */
-const BOAT_RIVER: P[] = [[-17.0, 7.2], [-13.4, 4.8], [-11.0, 2.4], [-9.4, 5.0], [-7.4, 4.2], [-5.9, 1.6], [-4.4, 2.3]];
+const BOAT_RIVER: P[] = [[-11.6, 3.0], [-9.4, 5.0], [-7.4, 4.2], [-5.9, 1.6], [-5.0, 2.02]];
 const BOAT_L = lengthOf(BOAT_RIVER);
 export const TRADE_BOATS = 3;
 export const tradeBoatAt = (i: number, t: number) => {
   const k = beatK('oldtown', t);
-  if (k < -0.1 || k > 1.1) return null;
+  if (k < -0.1 || k > 1.3) return null;
   const d = smooth((k + 0.1 - i * 0.12) / 0.55) * BOAT_L - i * 1.3;
   return along(BOAT_RIVER, Math.max(0, d));
 };
 /** the landing on the north bank where the boats unload */
-export const LANDING: P = [-4.6, 1.5];
+export const LANDING: P = [-5.0, 1.35];
 /** porters carry the jars of fish sauce from the landing up to the shophouses */
 export const PORTERS = 8;
 export const porterAt = (i: number, t: number) => {
   const k = beatK('oldtown', t);
-  if (k < 0.4 || k > 1.05) return null;
+  if (k < 0.4 || k > 1.25) return null;
   const u = ((k - 0.4) * 2.4 + i * 0.13) % 1;
   const shop = SHOPS[i % SHOPS.length];
-  return {x: lerp(LANDING[0], shop[0], u), z: lerp(LANDING[1], shop[1] + 0.35, u), rot: Math.atan2(shop[0] - LANDING[0], shop[1] - LANDING[1])};
+  return {x: lerp(LANDING[0], shop[0], u), z: lerp(LANDING[1], shop[1] - 0.45, u), rot: Math.atan2(shop[0] - LANDING[0], shop[1] - LANDING[1])};
 };
 
 // ------------------------------------------------------------------ the gas comes ashore at มาบตาพุด (2524)
@@ -139,7 +142,7 @@ export const porterAt = (i: number, t: number) => {
 const BARGE_PATH: P[] = [[-46.0, 33.5], [-48.6, 25.0], [-50.6, 19.8]];
 const BARGE_L = lengthOf(BARGE_PATH);
 export const pipeBargeAt = (t: number, Y: number) => {
-  if (Y < 1980 || Y > 1982) return null;
+  if (Y < 1980 || Y > 1984) return null;
   const k = beatK('gas', t);
   return along(BARGE_PATH, smooth((k + 0.05) / 0.45) * BARGE_L);
 };
@@ -155,15 +158,20 @@ export const plantK = (t: number, Y: number) => (Y > 1982 ? 1 : Y < 1980 ? 0 : s
 export const flareK = (t: number, Y: number) => (Y > 1982 ? 1 : Y < 1980 ? 0 : smooth((beatK('gas', t) - 0.72) / 0.1));
 /** the crowd at the valve ceremony on the beach */
 export const GUESTS = 14;
-export const guestK = (t: number, Y: number) => (Y < 1980 || Y > 1983 ? 0 : smooth((beatK('gas', t) - 0.5) / 0.12) * (1 - smooth((beatK('gas', t) - 1.1) / 0.2)));
+export const guestK = (t: number, Y: number) => (Y < 1980 || Y > 1986 ? 0 : smooth((beatK('gas', t) - 0.5) / 0.12) * (1 - smooth((beatK('gas', t) - 1.1) / 0.2)));
 export const WORKERS = 6;
 export const workerAt = (i: number, t: number): P | null => {
   const k = beatK('gas', t);
-  if (k < 0.3 || k > 0.75) return null;
+  if (k < 0.3 || k > 0.86) return null;
   const u = pipeK(t, 1981);
   const [[ax, az], [bx, bz]] = PIPE_ON;
   const v = clamp01(u - i * 0.1);
   return [lerp(ax, bx, v) + (i % 2 ? 0.35 : -0.35), lerp(az, bz, v)];
+};
+/** the hauling crew walks off up the beach and shrinks away after the pipe is in (no one-frame cut) */
+export const workerK = (t: number) => {
+  const k = beatK('gas', t);
+  return smooth((k - 0.3) / 0.06) * (1 - smooth((k - 0.72) / 0.12));
 };
 
 // ------------------------------------------------------------------ the estate (2525-2538)
@@ -178,7 +186,7 @@ export const STACKS: P[] = [[-60.6, 9.2], [-55.2, 9.0], [-53.6, 14.0]];
 export const estateK = (j: number, n: number, t: number, Y: number) => (Y > 1996.5 ? 1 : Y < 1982.5 ? 0 : smooth((beatK('estate', t) - (j / n) * 0.55) / 0.25));
 export const jettyK = (t: number, Y: number) => (Y > 1996.5 ? 1 : Y < 1982.5 ? 0 : smooth((beatK('estate', t) - 0.15) / 0.3));
 /** a tanker comes in from the gulf and moors at the jetty head */
-const TANKER_PATH: P[] = [[-40.0, 40.0], [-50.0, 30.0], [JETTY[1][0] + 1.4, JETTY[1][1] - 0.4]];
+const TANKER_PATH: P[] = [[-46.0, 33.0], [-51.0, 28.4], [JETTY[1][0] + 1.4, JETTY[1][1] - 0.4]];
 const TANKER_L = lengthOf(TANKER_PATH);
 export const tankerAt = (t: number, Y: number) => {
   if (Y < 1982.5) return null;
