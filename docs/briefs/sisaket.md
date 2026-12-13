@@ -103,3 +103,11 @@ phin, pong lang bars, klong and ching; bottles clinking on the cover), -16.0 LUF
   (the renaming, 14 พ.ย. 2481, confirmed) now stands 33.3-36.4 s while the counter passes 2481, not on 2501; the market
   parasols behind the station cut to people scale. Found while re-rendering: a black frame at 34.6 s (the market stalls
   shrank to scale 0 as the town replaced them; now gated on their own scale > 0.02).
+- [local]'s first render (13 Dec, 6f7338a): check_render failed on a 17.5 luma step at 8.94 s. The tree clearings, the
+  paddies and the village huts were dated 1700-1780, inside the counter's jump from the prasat to the founding, so trees
+  vanished and a paddy appeared in one frame in view of the prasat. Fixed: the clearings and the town's ground now date to
+  1036 (inside the prasat beat, ~0.3 s a year: a tree fades over ~0.6 s), the paddies and villages to 980-990 (there
+  before the clip starts); the prasat's weathering and its builders now ease out on the clock across the cut (not on the
+  year). Stills at 8.73 / 8.93 / 9.13 s: mean luma 127.1 / 124.9 / 120.7, no tree lost. Also: the town's houses (built
+  before the line opened) stood on the track west of the station at 30.6 s; the corridor is now a keep-out strip either
+  side of the track from the start, and one 2328 hut moved off the road.

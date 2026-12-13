@@ -135,7 +135,8 @@ const Prasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const k = prasatK(t, Y);
   const g = galleryK(t, Y);
   if (k < 0.02) return null;
-  const ruin = ruinK(Y);
+  const ruin = ruinK(t, Y);
+  const crew = fadeAfter('prasat', t);
   const brick = new THREE.Color(BRICK).lerp(new THREE.Color('#6f5a4a'), ruin * 0.6).getStyle();
   const lat = new THREE.Color(LATERITE).lerp(new THREE.Color('#5f5148'), ruin * 0.5).getStyle();
   return (
@@ -175,9 +176,9 @@ const Prasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         </group>
       )}
       {/* the builders: the block pile, the masons and the elephants' sledges (only while it is being raised) */}
-      {Y < 1100 && (
-        <group position={[-SA[0], 0, -SA[1]]} scale={1}>
-          <group position={[PILE[0], 0, PILE[1]]}>
+      {crew > 0.02 && (
+        <group position={[-SA[0], 0, -SA[1]]}>
+          <group position={[PILE[0], 0, PILE[1]]} scale={crew}>
             {Array.from({length: 10}, (_, i) => (
               <Box key={i} p={[(i % 4) * 0.2 - 0.3, 0.06 + Math.floor(i / 4) * 0.12, ((i * 3) % 4) * 0.14 - 0.2]} s={[0.18, 0.11, 0.12]} c={i % 3 ? BRICK : '#cfc3a6'} />
             ))}
@@ -186,7 +187,7 @@ const Prasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
             const m = masonAt(i, t);
             if (!m) return null;
             return (
-              <group key={i} position={[m.x, 0, m.z]} rotation-y={m.rot}>
+              <group key={i} position={[m.x, 0, m.z]} rotation-y={m.rot} scale={crew}>
                 <Figure c={i % 3 ? UNDYED : WHITE} step={t * 1.4 + i * 0.3} />
                 {m.load && <Box p={[0, 0.36, 0]} s={[0.16, 0.08, 0.1]} c={BRICK} />}
               </group>
@@ -196,7 +197,7 @@ const Prasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
             const p = sledgeAt(i, t);
             if (!p) return null;
             return (
-              <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot}>
+              <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={crew}>
                 <group scale={0.3}>
                   <Elephant step={Math.sin(t * 5 + i)} />
                 </group>

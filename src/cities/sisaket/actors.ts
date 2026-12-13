@@ -43,8 +43,9 @@ export const SA = SA_KAMPHAENG;
 /** the prang rise course by course through the beat, the gallery after them; then they stand */
 export const prasatK = (t: number, Y: number) => (Y < 1031 ? 0 : Y > 1053 ? 1 : smooth((beatK('prasat', t) + 0.12) / 0.8));
 export const galleryK = (t: number, Y: number) => (Y < 1031 ? 0 : Y > 1053 ? 1 : smooth((beatK('prasat', t) - 0.35) / 0.55));
-/** the prasat ages: from the town's founding it reads as an old ruin (weathered brick, broken tops) */
-export const ruinK = (Y: number) => smooth((Y - 1300) / 300);
+/** the prasat ages: by the town's founding it reads as an old ruin (weathered brick, broken tops); eased on the clock across
+ *  the cut from the prasat beat to the founding (on the year it would change in the counter's jump, in one frame) */
+export const ruinK = (t: number, Y: number) => (Y < 1100 ? 0 : smooth((t - STORY.at('found')[0] + 0.2) / 1.2));
 /** the block pile north-east of the base, and the sledge track the elephants drag the stone along */
 export const PILE: P = [SA[0] + 2.4, SA[1] + 1.6];
 const SLEDGE_PATH: P[] = [[SA[0] + 4.4, SA[1] - 2.6], [SA[0] + 3.8, SA[1] - 0.4], [PILE[0] + 0.6, PILE[1] - 0.2]];
@@ -114,7 +115,7 @@ export const moverAt = (i: number, t: number) => {
   return {x: p.x + Math.cos(p.rot) * side, z: p.z - Math.sin(p.rot) * side, rot: p.rot, moving: d > 0 && d < MOVE_L - 0.05};
 };
 /** the wooden hall (ศาลากลาง) on the stream's bank and the first houses go up as the caravan arrives, and stay */
-export const MOVE_HUTS: P[] = [[-3.2, -0.6], [-4.0, -3.0], [-1.6, 2.3], [1.6, 0.8], [3.6, -0.6], [-1.6, -5.0], [3.8, -4.6], [0.2, -6.2]];
+export const MOVE_HUTS: P[] = [[-3.2, -0.6], [-4.0, -3.0], [-2.8, -6.2], [1.6, 0.8], [3.6, -0.6], [-1.6, -5.0], [3.8, -4.6], [0.2, -6.2]];
 export const moveHutK = (j: number, t: number, Y: number) => (Y > 1794.0 ? 1 : Y < 1787.3 ? 0 : smooth((beatK('move', t) - 0.55 - j * 0.04) / 0.18));
 export const salaK = (t: number, Y: number) => (Y > 1794.0 ? 1 : Y < 1787.3 ? 0 : smooth((beatK('move', t) - 0.5) / 0.25));
 

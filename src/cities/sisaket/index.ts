@@ -60,12 +60,13 @@ export const SISAKET: CityConfig = {
       hx: 6,
       hz: 7,
       outline: OLD_TOWN,
-      // no wall is drawn (noWall); these years only clear the town's ground. Every clearing year sits in the counter's jump
-      // before the founding (1700): a tree cleared on a year the counter jumps over in view pops out in one frame
-      moat: [1700.3, 1700.4],
-      wall: [1700.3, 1700.4],
-      gates: [1700.3, 1700.4],
-      groundFrom: 1700.2,
+      // no wall is drawn (noWall); these years only clear the town's ground. Every clearing sits at 1036, inside the prasat
+      // beat where the counter moves ~0.3 s a year, so a tree fades over ~0.6 s; at 1700 they fell in the counter's jump at
+      // 8.9 s and popped out in one frame in view of the prasat ([local]'s render: a 17.5 luma step)
+      moat: [1036.3, 1036.4],
+      wall: [1036.3, 1036.4],
+      gates: [1036.3, 1036.4],
+      groundFrom: 1036.2,
     },
     gates: [],
     // the Northeastern line reached Si Sa Ket on 1 Aug 1928 and ended here until 1930: a terminus at the station; the line
@@ -83,16 +84,19 @@ export const SISAKET: CityConfig = {
         [MARKET[0], MARKET[1], 2.0],
         [WAT_PHRA_TO[0], WAT_PHRA_TO[1], 0.6],
         ...MOVE_HUTS.map(([x, z]) => [x, z, 0.5] as [number, number, number]),
+        // the railway's corridor west of the station: the town's houses were built before the line opened and stood on the
+        // track ([local]'s render at 30.6 s), so they keep a clear strip either side of it from the start
+        ...Array.from({length: 34}, (_, i) => [TILE.x0 + 1 + i * 2, RAIL_Z, 1.3] as [number, number, number]).filter(([x]) => x < STATION[0] + 3),
         // the platform's crowd
         [STATION[0] - 0.8, STATION[1] + 0.7, 1.4],
       ],
     },
     villages: {
-      // paddy villages on the plain (finished before the founding: built in the counter's jump at 8.8 s, off camera)
+      // paddy villages on the plain, there before the clip starts (1028): nothing of them changes on screen
       centers: [[-30, -26], [24, -30], [-36, 38], [36, 30], [46, -8], [-38, 52], [44, 46], [-6, -34]],
-      built: [1700, 1780],
+      built: [980, 10],
     },
-    forestCity: 1700,
+    forestCity: 1036,
     clearings: [
       // the cover's temple stands on open ground south of the town (it folds away after the cover)
       ...[-24, -14, -4, 6, 16].flatMap((dx) => [12, 22].map((z) => [HERO_AT[0] + dx, z, 6, -1e9] as [number, number, number, number])),
@@ -101,27 +105,27 @@ export const SISAKET: CityConfig = {
       [PILE[0], PILE[1], 1.4, -1e9],
       ...strip([[SA[0] + 4.4, SA[1] - 2.6], [SA[0] + 3.8, SA[1] - 0.4], [PILE[0] + 0.6, PILE[1] - 0.2]], 1.2, -1e9),
       // the procession's way from the north and บ้านโนนสามขาสระกำแพง (cleared in the jump before 1782)
-      ...strip([[SA[0] + 4.2, SA[1] - 13.5], [SA[0] + 4.0, SA[1] - 7.0], [SA[0] + 3.6, SA[1] - 2.5], [SA[0] + 4.2, SA[1] + 1.4]], 1.3, 1700),
-      [VILLAGE[0], VILLAGE[1], 2.8, 1700],
-      ...FOUND_HUTS.map(([x, z]) => [x, z, 0.9, 1700] as [number, number, number, number]),
+      ...strip([[SA[0] + 4.2, SA[1] - 13.5], [SA[0] + 4.0, SA[1] - 7.0], [SA[0] + 3.6, SA[1] - 2.5], [SA[0] + 4.2, SA[1] + 1.4]], 1.3, 1036),
+      [VILLAGE[0], VILLAGE[1], 2.8, 1036],
+      ...FOUND_HUTS.map(([x, z]) => [x, z, 0.9, 1036] as [number, number, number, number]),
       // the caravan's way from the south-west to ห้วยสำราญ, and the new town's ground
-      ...strip([[-30.0, 15.0], [-24.0, 14.6], [-16.0, 13.6], [-8.0, 9.2], [-2.6, 5.4], [-0.6, 2.0]], 1.4, 1700),
-      [0, -1.5, 4.6, 1700],
-      [MARKET[0], MARKET[1], 2.6, 1700],
-      ...MOVE_HUTS.map(([x, z]) => [x, z, 0.9, 1700] as [number, number, number, number]),
+      ...strip([[-30.0, 15.0], [-24.0, 14.6], [-16.0, 13.6], [-8.0, 9.2], [-2.6, 5.4], [-0.6, 2.0]], 1.4, 1036),
+      [0, -1.5, 4.6, 1036],
+      [MARKET[0], MARKET[1], 2.6, 1036],
+      ...MOVE_HUTS.map(([x, z]) => [x, z, 0.9, 1036] as [number, number, number, number]),
       // the station and the line west of it (the train must be seen coming in)
-      ...strip([[TILE.x0, RAIL_Z], [STATION[0] + 3, RAIL_Z]], 1.2, 1700, 2),
-      [STATION[0] - 0.8, STATION[1] + 0.7, 2.0, 1700],
+      ...strip([[TILE.x0, RAIL_Z], [STATION[0] + 3, RAIL_Z]], 1.2, 1036, 2),
+      [STATION[0] - 0.8, STATION[1] + 0.7, 2.0, 1036],
       // the reservoir (marsh before it is filled) and สวนสมเด็จฯ (the grove is planted in the grow beat)
-      ...RES_CELLS.map(([x, z]) => [x, z, 1.2, 1700] as [number, number, number, number]),
-      ...[-22, -19, -16].flatMap((x) => [16, 19, 21].map((z) => [x, z, 2.2, 1700] as [number, number, number, number])),
+      ...RES_CELLS.map(([x, z]) => [x, z, 1.2, 1036] as [number, number, number, number]),
+      ...[-22, -19, -16].flatMap((x) => [16, 19, 21].map((z) => [x, z, 2.2, 1036] as [number, number, number, number])),
       // วัดล้านขวด: a wat pa, its hall in a clearing in the forest (cleared before the clip's town years)
-      [LAN_KHUAT[0], LAN_KHUAT[1], TEMPLE_S * 0.75, 1700],
-      [LAN_KHUAT[0] + TEMPLE_S * 0.6, LAN_KHUAT[1], TEMPLE_S * 0.4, 1700],
-      [HEAP[0], HEAP[1], 0.9, 1700],
-      [LAN_KHUAT[0], LAN_KHUAT[1] + TEMPLE_S * 0.5, TEMPLE_S * 0.5, 1700],
+      [LAN_KHUAT[0], LAN_KHUAT[1], TEMPLE_S * 0.75, 1036],
+      [LAN_KHUAT[0] + TEMPLE_S * 0.6, LAN_KHUAT[1], TEMPLE_S * 0.4, 1036],
+      [HEAP[0], HEAP[1], 0.9, 1036],
+      [LAN_KHUAT[0], LAN_KHUAT[1] + TEMPLE_S * 0.5, TEMPLE_S * 0.5, 1036],
     ],
-    paddies: [1700, 1780],
+    paddies: [980, 990],
     // the forest round วัดล้านขวด stays (a wat pa): no paddy or village is cut there
     sites: [
       [SA[0], SA[1], 2.2],
