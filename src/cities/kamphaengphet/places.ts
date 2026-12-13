@@ -56,7 +56,7 @@ export const ARANYIK: P[] = [[-12.6, -9.6], [-4.0, -8.6], [2.0, -11.0], [3.4, -2
 export const NAKHON_CHUM: P = [-8.0, 10.63]; // วัดพระบรมธาตุ นครชุม, OSM way 530434055
 export const THUNG_SETTHI: P = [-16.0, 16.4]; // ป้อมทุ่งเศรษฐี, OSM way 558615260
 /** the landing below Nakhon Chum on the Ping's south-west bank */
-export const CHUM_LANDING: P = [-6.5, 7.9];
+export const CHUM_LANDING: P = [-6.9, 6.3];
 
 // ---- today's town on the east bank, south of the walls (imagery)
 export const TOWN: P[] = [
@@ -85,7 +85,7 @@ export const COVER_AT: P = [5.5, -14.5];
 export const COVER_L = 34;
 
 // ---- the relic: the boats bring the relics down the Ping to Nakhon Chum's landing (1900 BE)
-export const RELIC_LANE: P[] = [[-23.6, -22.0], [-23.8, -14.0], [-21.0, -9.2], [-17.2, -6.6], [-14.2, -3.6], [-11.2, 1.6], [-8.4, 4.8], [-6.9, 6.9]];
+export const RELIC_LANE: P[] = [[-17.4, -6.4], [-14.2, -3.4], [-11.6, 0.8], [-9.6, 3.0], [-7.2, 4.9]];
 
 // ---- the wall: the laterite pits on the rise north of the walls, the carrying path down to the north wall
 export const PITS: P[] = [[-6.6, -10.6], [-3.6, -9.8], [-8.6, -9.0]];
@@ -95,5 +95,5 @@ export const CARRY: P[] = [[-6.6, -10.6], [-6.0, -8.8], [-5.2, -7.4], [-4.8, -6.
 export const RAFT_LANE: P[] = [[-23.0, -32.0], [-23.0, -28.0], [-24.0, -14.4], [-20.4, -8.5], [-14.0, -3.3], [-10.6, 2.0], [-4.7, 5.8], [-0.9, 8.9], [5.6, 17.3], [7.5, 26.0], [7.2, 29.8], [3.8, 39.6], [4.1, 44.0]];
 
 // ---- the royal boats (2449): up the Ping from the south to the town's landing
-export const ROYAL_LANE: P[] = [[4.1, 44.0], [3.8, 39.6], [7.2, 29.8], [7.5, 26.0], [6.3, 19.0], [5.0, 16.2]];
+export const ROYAL_LANE: P[] = [[7.3, 29.4], [7.6, 26.0], [6.4, 19.0], [5.0, 16.4]];
 export const ROYAL_LANDING: P = [6.6, 15.5];

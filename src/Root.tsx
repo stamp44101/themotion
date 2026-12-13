@@ -40,6 +40,7 @@ import {TRANG} from './cities/trang';
 import {PATTANI} from './cities/pattani';
 import {PRACHUAP} from './cities/prachuap';
 import {RAYONG} from './cities/rayong';
+import {KAMPHAENGPHET} from './cities/kamphaengphet';
 import {NONGKHAI} from './cities/nongkhai';
 import {PHRAE} from './cities/phrae';
 import {ROIET} from './cities/roiet';
@@ -127,6 +128,7 @@ const Trang: React.FC = () => <DioramaComposition city={TRANG} />;
 const Pattani: React.FC = () => <DioramaComposition city={PATTANI} />;
 const Prachuap: React.FC = () => <DioramaComposition city={PRACHUAP} />;
 const Rayong: React.FC = () => <DioramaComposition city={RAYONG} />;
+const KamphaengPhet: React.FC = () => <DioramaComposition city={KAMPHAENGPHET} />;
 const NongKhai: React.FC = () => <DioramaComposition city={NONGKHAI} />;
 const Phrae: React.FC = () => <DioramaComposition city={PHRAE} />;
 const Roiet: React.FC = () => <DioramaComposition city={ROIET} />;
@@ -380,6 +382,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Pattani" component={Pattani} durationInFrames={(PATTANI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Prachuap" component={Prachuap} durationInFrames={(PRACHUAP.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Rayong" component={Rayong} durationInFrames={(RAYONG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="KamphaengPhet" component={KamphaengPhet} durationInFrames={(KAMPHAENGPHET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhai" component={NongKhai} durationInFrames={(NONGKHAI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Phrae" component={Phrae} durationInFrames={(PHRAE.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Roiet" component={Roiet} durationInFrames={(ROIET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
