@@ -40,6 +40,7 @@ import {TRANG} from './cities/trang';
 import {PATTANI} from './cities/pattani';
 import {PRACHUAP} from './cities/prachuap';
 import {RAYONG} from './cities/rayong';
+import {SISAKET} from './cities/sisaket';
 import {NONGKHAI} from './cities/nongkhai';
 import {PHRAE} from './cities/phrae';
 import {ROIET} from './cities/roiet';
@@ -78,6 +79,7 @@ import {TRANG_A1, TRANG_A2, TRANG_B} from './styleframes/trang';
 import {PATTANI_A, PATTANI_B} from './styleframes/pattani';
 import {PRACHUAP_A, PRACHUAP_B} from './styleframes/prachuap';
 import {RAYONG_A, RAYONG_B} from './styleframes/rayong';
+import {SISAKET_A, SISAKET_B} from './styleframes/sisaket';
 import {NONGKHAI_A1, NONGKHAI_A2} from './styleframes/nongkhai';
 import {PHRAE_A1, PHRAE_A2} from './styleframes/phrae';
 import {ROIET_A1, ROIET_A2, ROIET_B} from './styleframes/roiet';
@@ -126,6 +128,7 @@ const Trang: React.FC = () => <DioramaComposition city={TRANG} />;
 const Pattani: React.FC = () => <DioramaComposition city={PATTANI} />;
 const Prachuap: React.FC = () => <DioramaComposition city={PRACHUAP} />;
 const Rayong: React.FC = () => <DioramaComposition city={RAYONG} />;
+const Sisaket: React.FC = () => <DioramaComposition city={SISAKET} />;
 const NongKhai: React.FC = () => <DioramaComposition city={NONGKHAI} />;
 const Phrae: React.FC = () => <DioramaComposition city={PHRAE} />;
 const Roiet: React.FC = () => <DioramaComposition city={ROIET} />;
@@ -203,6 +206,8 @@ const PrachuapStyleA: React.FC = () => <DioramaComposition city={PRACHUAP_A} />;
 const PrachuapStyleB: React.FC = () => <DioramaComposition city={PRACHUAP_B} />;
 const RayongStyleA: React.FC = () => <DioramaComposition city={RAYONG_A} />;
 const RayongStyleB: React.FC = () => <DioramaComposition city={RAYONG_B} />;
+const SisaketStyleA: React.FC = () => <DioramaComposition city={SISAKET_A} />;
+const SisaketStyleB: React.FC = () => <DioramaComposition city={SISAKET_B} />;
 const NongKhaiStyleA1: React.FC = () => <DioramaComposition city={NONGKHAI_A1} />;
 const NongKhaiStyleA2: React.FC = () => <DioramaComposition city={NONGKHAI_A2} />;
 const PhraeStyleA1: React.FC = () => <DioramaComposition city={PHRAE_A1} />;
@@ -310,6 +315,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PrachuapStyleB" component={PrachuapStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="RayongStyleA" component={RayongStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="RayongStyleB" component={RayongStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="SisaketStyleA" component={SisaketStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="SisaketStyleB" component={SisaketStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhaiStyleA1" component={NongKhaiStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhaiStyleA2" component={NongKhaiStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="PhraeStyleA1" component={PhraeStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
@@ -375,6 +382,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Pattani" component={Pattani} durationInFrames={(PATTANI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Prachuap" component={Prachuap} durationInFrames={(PRACHUAP.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Rayong" component={Rayong} durationInFrames={(RAYONG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="Sisaket" component={Sisaket} durationInFrames={(SISAKET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhai" component={NongKhai} durationInFrames={(NONGKHAI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Phrae" component={Phrae} durationInFrames={(PHRAE.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Roiet" component={Roiet} durationInFrames={(ROIET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
