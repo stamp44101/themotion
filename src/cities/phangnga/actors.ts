@@ -60,7 +60,7 @@ export const REF_BOATS = 4;
 export const refBoatAt = (i: number, t: number) => {
   const k = beatK('refuge', t);
   if (k < -0.15 || k > 1.25) return null;
-  const d = smooth((k + 0.12 - i * 0.07) / 0.5) * UP_L - i * 0.9;
+  const d = smooth((k + 0.12 - i * 0.07) / 0.5) * UP_L - i * 1.6;
   return along(UP_RIVER, Math.max(0, d));
 };
 /** the people walk up the bank from the boats to the huts they raise */

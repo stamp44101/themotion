@@ -1,8 +1,7 @@
 // Pure data (no React/three) so scripts/export_timeline.mjs can import it for the soundtrack.
 // Beats own their seconds (src/engine/story.ts); the beats, verbs, held years and what is approximate are the brief's
 // storyline v1 table (docs/briefs/phangnga.md; the owner delegated the pick, 13 Dec 2569): hero / refuge / found / tin /
-// dredge / park / crash / grow / tapu / today. Held years: 2383 (Phang Nga put directly under Bangkok, its first governor;
-// two sources), 2524 (Ao Phang Nga national park, 29 เม.ย. 2524) and 2528 (the tin crash, 24 ต.ค. 2528). The refugees from
+// dredge / park / crash / grow / tapu / today. Held years: 2524 (Ao Phang Nga national park, 29 เม.ย. 2524) and 2528 (the tin crash, 24 ต.ค. 2528). The refugees from
 // Thalang and the Chinese settlers (Rama II's reign, James Low's note of 2365), the sluice mines, the dredges' heyday
 // (1920s-30s) and Ko Panyi's floating pitch (reported 2529) name no year and the counter keeps moving through them.
 import {between, type CameraKey} from '../../engine/glide';
@@ -88,7 +87,8 @@ export const STORY = buildStory({
       id: 'found',
       kind: 'procession',
       t: [9.5, 15.6],
-      year: {hold: 1840},
+      // 2383 rests on two search snippets only (lead's review): the counter passes ราว 2379-2387 at ~0.76 s a year, no hold
+      year: [1836, 1844],
       caption: {t0: 9.6, title: 'พังงาขึ้นตรงกรุงเทพฯ', sub: 'สมัย ร.3 พระยาบริรักษ์ภูธร (แสง) เจ้าเมืองคนแรก'},
       callouts: [{label: 'เขาช้าง', dx: -120, dy: -150, p: [KHAO_CHANG[0] + 0.4, 4.6, KHAO_CHANG[1]], t0: 13.2, t1: 15.3}],
       camera: [FD_IN, FD_END],

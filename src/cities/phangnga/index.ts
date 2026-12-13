@@ -32,7 +32,7 @@ export const PHANGNGA: CityConfig = {
     beats: STORY.beats,
     intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'พังงา', sub: 'เขาตะปูกลางอ่าว เมืองแร่หมื่นล้าน'},
     finale: {kicker: 'ราว พ.ศ. 2350 – 2569', title: 'พังงา', sub: 'แร่หมื่นล้าน บ้านกลางน้ำ'},
-    approxBefore: 1838,
+    approxBefore: 1845,
     duration: STORY.duration,
   },
   layout: {
@@ -57,15 +57,16 @@ export const PHANGNGA: CityConfig = {
       [-24, 16, 2.4, 3.0],
     ],
     rivers: [
-      {path: RIVER, width: RIVER_W},
+      // the first river carries the engine's generic boats: the wide tidal channel, not the narrow คลองพังงา in the valley
       {path: CHANNEL, width: CHANNEL_W},
+      {path: RIVER, width: RIVER_W},
       {path: EAST, width: EAST_W},
       {path: THANONMAI, width: 0.4},
     ],
     // every road that crosses water is bridged (computed against the paths: docs/briefs/phangnga.md)
     bridges: [
-      {at: 20.7, year: 1915, modernYear: 1970, river: 0},
-      {at: 54.0, year: 1975, modernYear: 1995, river: 0},
+      {at: 20.7, year: 1915, modernYear: 1970, river: 1},
+      {at: 54.0, year: 1975, modernYear: 1995, river: 1},
       {at: 16.0, year: 1975, modernYear: 1995, river: 2},
       {at: 12.4, year: 1975, modernYear: 1995, river: 3},
     ],

@@ -30,7 +30,7 @@ ground over a square of the tile's width). เกาะปันหยี is at 
 | fact | status | use |
 |---|---|---|
 | Thalang's people flee the Burmese to กระพูงา; Chinese settle (James Low 2365: < 100 houses) | Rama II's reign; 2365 for Low's note | the counter runs ราว 2348 → 2366 (0.34 s a year), **no year named** |
-| **Phang Nga directly under Bangkok, พระยาบริรักษ์ภูธร (แสง) first governor** | **2383, two snippets** (emagtravel; the fisheries office's provincial history) + th.wiki "the town grew from 2383" | **held 2383** |
+| **Phang Nga directly under Bangkok, พระยาบริรักษ์ภูธร (แสง) first governor** | **2383, two snippets** (emagtravel; the fisheries office's provincial history) + th.wiki "the town grew from 2383" | **not held** (lead's review, 13 Dec: no firmer source found): the counter passes ราว 2379 → 2387, ~0.76 s a year |
 | Sluice and pit mining (เหมืองหาบ, รางเหมือง) | 19th century, as a period | the counter runs 2393 → 2423, no year named |
 | The dredges' heyday | 1920s–30s (Takua Pa, Kapong), as a period | the counter runs 2458 → 2478, no year named |
 | **Ao Phang Nga national park** | **confirmed 29 เม.ย. 2524** (th/en wiki) | **held 2524** |
@@ -50,7 +50,7 @@ Hero (0-3 s): เกาะตาปู carved by hand out of a rough block in th
 Hero sound: mallet on chisel, chips into the water, a low gong; a longtail's engine at 1.6 s
 Open loop: "why is there a giant nail in the sea?" -> the payoff (47.5 s): the real เกาะตาปู with the tour boats
 First event (3-9 s, people): Thalang's refugees pole up คลองพังงา to the valley and raise their huts; Chinese settlers' row
-Spectacle (by 12 s): the governor's procession (2383, from 9.5 s)
+Spectacle (by 12 s): the governor's procession (ราว 2383, from 9.5 s)
 Middle beats: trade (the sluices) / build (the dredge) / discover (the national park) / disaster (the tin crash)
 Grow shot: 40.3-47.2 s, 2529-2555, wide 170-196
 Payoff (47.5-54 s): เกาะตาปู at golden hour, longtails round it, the crowd on เขาพิงกัน's beach (callback)
@@ -61,7 +61,7 @@ Facts with nothing to show: the name from กระพูงา; the province's 
 |---|---|---|---|---|---|---|
 | hero | legend | 0-3.0 | ราว 2344-2347 (under the title) | - | title พังงา / sub "เขาตะปูกลางอ่าว เมืองแร่หมื่นล้าน" | the giant nail carved in the bay |
 | refuge | arrive | 3.0-9.2 | ราว 2348 → 2366 | - | "ชาวถลางหนีศึกมากระพูงา" / "ชาวจีนตามมาตั้งรกราก บ้านไม่ถึงร้อยหลัง" | four plank boats pole up the river to the landing below the pillar; 16 people walk up and raise stilt huts; the Chinese row |
-| found | procession | 9.5-15.6 | 2383 | **2383** | "พังงาขึ้นตรงกรุงเทพฯ" / "สมัย ร.3 พระยาบริรักษ์ภูธร (แสง) เจ้าเมืองคนแรก" | the governor's boat comes down the town canal; the procession (parasol, drums) walks to the new hall under เขาช้าง; townspeople line the way |
+| found | procession | 9.5-15.6 | ราว 2379 → 2387 | - | "พังงาขึ้นตรงกรุงเทพฯ" / "สมัย ร.3 พระยาบริรักษ์ภูธร (แสง) เจ้าเมืองคนแรก" | the governor's boat comes down the town canal; the procession (parasol, drums) walks to the new hall under เขาช้าง; townspeople line the way |
 | tin | trade | 15.9-21.6 | 2393 → 2423 | - | "ขุดดีบุก ร่อนในรางเหมือง" / "คนจีนและคนไทยหาบดินแร่มาล้างในราง" | the pit, the sluice on trestles with water running, diggers, carriers with baskets on shoulder poles, washers |
 | dredge | build | 21.9-27.8 | 2458 → 2478 | - | "เรือขุดแร่ลอยในบ่อเหมือง" / "ยุคแร่หมื่นล้าน เรือขุดตักทรายแร่ทั้งวันทั้งคืน" | the pond is dug, the dredge's hull floats, the sheds and ladder go on, the bucket chain turns, the stack smokes, tailings pile up |
 | park | discover | 28.1-33.8 | 2524 | **2524** | "อุทยานแห่งชาติอ่าวพังงา" / "ป่าชายเลนใหญ่สุดของไทย เกาะหินปูนราว 40 เกาะ" | longtails leave the pier at ท่าด่าน down the tidal channel through the mangroves |
@@ -90,3 +90,9 @@ that the counter does not hold.
   refugees' boats were wider than คลองพังงา (boats cut to 0.75, the river drawn 0.7 = 140 m); two subs wrapped (shortened).
   Left as it is: the grandeur warning (the old town is 0.7% of the tile): the town is a strip in a valley; the massif
   beside it is the finale's big thing, with เกาะตาปู.
+- Lead's review (13 Dec), fixed: the dark slabs on คลองพังงา at 5 s were the engine's generic boats on the narrow river (the
+  tidal channel is now the first river and carries them); the refugees' boats have pointed bow and stern, a pale gunwale, a mat
+  roof and polers, spaced 1.6 apart; the cover's เกาะตาปู is 62 units (it spans ~45-85% of the frame height, the top 30% clear
+  for the title, the whole tile in frame); the end card is fully up at 58 s; 5 s and 8 s are one beat (refuge, the counter
+  passing ราว 2348 → 2366); 2383 is no longer held (no firmer source than two snippets: the counter passes ราว 2379 → 2387).
+  Stills re-run: `phangnga_v1_contact.jpg` (v1b).

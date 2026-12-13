@@ -145,7 +145,7 @@ export const SLUICE: P = [-13.0, 4.0];
 
 // ---- the cover: เกาะตาปู at legend scale, carved by hand where the real one stands (it folds away after the cover)
 export const HERO_AT: P = [-19.0, 78.6];
-export const HERO_H = 34; // the nail's height in units at legend scale (6 km)
+export const HERO_H = 62; // the nail's height in units at legend scale (12 km: a giant spike spanning much of the frame)
 
 /** limestone towers standing out of the forest on the massif east of the valley and the ridge west of the town (the valley's
  *  karst silhouette; placed on the hills of index.ts peaks) [x, z, height, radius] */

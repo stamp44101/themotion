@@ -147,24 +147,42 @@ const Parasol: React.FC<{c?: string; h?: number}> = ({c = '#e8c040', h = 1.4}) =
   </group>
 );
 /** a plank boat, bow to +z, length L, at the river's scale */
-const PlankBoat: React.FC<{L?: number; c?: string; canopy?: string; crew?: number; step?: number}> = ({L = 1.1, c = '#6b4325', canopy, crew = 1, step = 0}) => (
-  <group>
-    <Box p={[0, 0.07, 0]} s={[L * 0.3, 0.14, L]} c={c} />
-    <Box p={[0, 0.1, L * 0.52]} s={[L * 0.16, 0.18, L * 0.1]} c={c} />
-    {canopy && <Box p={[0, 0.34, -L * 0.08]} s={[L * 0.32, 0.18, L * 0.42]} c={canopy} />}
-    {Array.from({length: crew}, (_, i) => (
-      <group key={i} position={[0, 0.12, -L * 0.38 + i * 0.22]} scale={0.32}>
-        <Figure c={CLOTHES[i % 3]} />
-        {i === 0 && (
-          <mesh position={[0.4, 0.6, 0]} rotation-z={-0.4 + Math.sin(step * 4) * 0.15}>
-            <cylinderGeometry args={[0.03, 0.03, 2.6, 4]} />
-            <meshStandardMaterial color="#5a3a22" />
-          </mesh>
-        )}
-      </group>
-    ))}
-  </group>
-);
+const PlankBoat: React.FC<{L?: number; c?: string; canopy?: string; crew?: number; step?: number}> = ({L = 1.1, c = '#6b4325', canopy, crew = 1, step = 0}) => {
+  const W = L * 0.3;
+  return (
+    <group>
+      {/* the hull: a flat-bottomed midship with pointed, raised bow and stern, a pale gunwale so it reads as a boat */}
+      <Box p={[0, 0.06, 0]} s={[W, 0.12, L * 0.62]} c={c} />
+      {[1, -1].map((sd) => (
+        <mesh key={sd} position={[0, 0.1, sd * L * 0.39]} rotation-x={(sd * Math.PI) / 2} rotation-y={Math.PI / 4} scale={[1, 1, 0.55]}>
+          <coneGeometry args={[W * 0.72, L * 0.18, 4]} />
+          <meshStandardMaterial color={c} roughness={0.85} />
+        </mesh>
+      ))}
+      {[-1, 1].map((sx) => (
+        <Box key={sx} p={[sx * W * 0.48, 0.13, 0]} s={[0.03, 0.03, L * 0.64]} c="#c8a878" />
+      ))}
+      {canopy && (
+        // a curved mat roof over the cargo
+        <mesh position={[0, 0.16, -L * 0.04]} rotation-x={Math.PI / 2}>
+          <cylinderGeometry args={[W * 0.48, W * 0.48, L * 0.36, 10, 1, true, -Math.PI / 2, Math.PI]} />
+          <meshStandardMaterial color={canopy} side={THREE.DoubleSide} roughness={0.9} />
+        </mesh>
+      )}
+      {Array.from({length: crew}, (_, i) => (
+        <group key={i} position={[0, 0.1, (canopy ? -L * 0.34 : -L * 0.3) + i * (canopy ? L * 0.6 : 0.22)]} scale={0.3}>
+          <Figure c={CLOTHES[i % 3]} />
+          {i === 0 && (
+            <mesh position={[0.4, 0.6, 0]} rotation-z={-0.4 + Math.sin(step * 4) * 0.15}>
+              <cylinderGeometry args={[0.03, 0.03, 2.6, 4]} />
+              <meshStandardMaterial color="#5a3a22" />
+            </mesh>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+};
 /** a deck on piers over the water, from a to b */
 const Deck: React.FC<{a: P; b: P; w: number; k?: number; c?: string}> = ({a, b, w, k = 1, c = '#a8916c'}) => {
   if (k < 0.02) return null;
@@ -267,7 +285,7 @@ const Refuge: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           if (!p) return null;
           return (
             <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={f}>
-              <PlankBoat L={0.75} c="#6b4325" crew={2} canopy={i % 2 ? '#b89a64' : undefined} step={t + i} />
+              <PlankBoat L={0.8} c="#7a4a2a" crew={2} canopy={i % 2 ? '#b89a64' : undefined} step={t + i} />
             </group>
           );
         })}
