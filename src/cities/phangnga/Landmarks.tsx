@@ -154,10 +154,11 @@ const PlankBoat: React.FC<{L?: number; c?: string; canopy?: string; crew?: numbe
       {/* the hull: a flat-bottomed midship with pointed, raised bow and stern, a pale gunwale so it reads as a boat */}
       <Box p={[0, 0.06, 0]} s={[W, 0.12, L * 0.62]} c={c} />
       {[1, -1].map((sd) => (
-        <mesh key={sd} position={[0, 0.1, sd * L * 0.39]} rotation-x={(sd * Math.PI) / 2} rotation-y={Math.PI / 4} scale={[1, 1, 0.55]}>
-          <coneGeometry args={[W * 0.72, L * 0.18, 4]} />
-          <meshStandardMaterial color={c} roughness={0.85} />
-        </mesh>
+        // the bow and the stern taper in two steps and rise
+        <group key={sd}>
+          <Box p={[0, 0.08, sd * L * 0.36]} s={[W * 0.62, 0.13, L * 0.1]} c={c} />
+          <Box p={[0, 0.11, sd * L * 0.44]} s={[W * 0.3, 0.16, L * 0.08]} c={c} />
+        </group>
       ))}
       {[-1, 1].map((sx) => (
         <Box key={sx} p={[sx * W * 0.48, 0.13, 0]} s={[0.03, 0.03, L * 0.64]} c="#c8a878" />
