@@ -1,8 +1,8 @@
 // Pure data (no React/three) so scripts/export_timeline.mjs can import it for the soundtrack.
-// Beats own their seconds (src/engine/story.ts); the beats, verbs, held years and what is approximate are the brief's
+// Beats own their seconds (src/engine/story.ts); the beats, verbs, the held year and what is approximate are the brief's
 // storyline v1 table (docs/briefs/sisaket.md; the owner delegated the pick, 13 Dec 2569): hero / prasat / found / move /
-// market / rail / grow / bottles / lamduan / today. Two held years: 2325 (Rama I raises บ้านโนนสามขาสระกำแพง as เมือง
-// ศรีสะเกษ; every source gives 2325) and 2471 (the railway reaches Si Sa Ket, 1 Aug 1928). The prasat (dated by style and
+// market / rail / grow / bottles / lamduan / today. One held year: 2471 (the railway reaches Si Sa Ket, 1 Aug 1928). The
+// founding is 2325 in Thai sources and 1786 (2329) on en.wiki: disputed, so the counter passes it under ราว. The prasat (dated by style and
 // inscription K.374, 1585) runs under ราว and is never held; the move to ห้วยสำราญ (2328, one line of sources), Khukhan's
 // hall moving here (2449-2450) and the bottle temple (begun ราว 2527) pass on the counter with no year named.
 import {between, type CameraKey} from '../../engine/glide';
@@ -21,7 +21,7 @@ const C1: Key = [2.8, CT[0] - 1, 6, CT[1] - 1, 292, COVER_AZ + 4, COVER_EL - 1, 
 const SA = SA_KAMPHAENG;
 const PR_IN: Key = [4.6, SA[0] + 1.6, 1.0, SA[1] + 0.2, 24, 34, 41, 30];
 const PR_END: Key = [8.6, SA[0] + 1.4, 1.2, SA[1] + 0.2, 21, 54, 41, 30];
-// 2325: the procession comes in to บ้านโนนสามขาสระกำแพง beside the old prasat and raises the pillar
+// ราว 2325 / 2329: the procession comes in to บ้านโนนสามขาสระกำแพง beside the old prasat and raises the pillar
 const FO_IN: Key = [9.8, SA[0] + 2.2, 1.0, SA[1] + 1.2, 28, 8, 41, 30];
 const FO_END: Key = [14.4, SA[0] + 2.8, 1.0, SA[1] + 0.8, 26, 22, 41, 30];
 // the caravan with its elephants comes in from the south-west to ห้วยสำราญ and builds the new town
@@ -87,21 +87,22 @@ export const STORY = buildStory({
       camera: [PR_IN, PR_END],
     },
     {
-      // 2325: Rama I raises บ้านโนนสามขาสระกำแพง, by the old prasat, as เมืองศีร์ษะเกษ; ท้าวอุ่น the first governor
+      // ราว 2325 (th sources) or 2329 (en.wiki: 1786): Rama I raises บ้านโนนสามขาสระกำแพง, by the old prasat, as เมืองศีร์ษะเกษ;
+      // ท้าวอุ่น the first governor. Disputed: the counter runs ราว 2324 -> 2330 (each year under 1 s), never held
       id: 'found',
       kind: 'procession',
       t: [9.0, 14.6],
-      year: {hold: 1782},
+      year: [1781.4, 1787.2],
       caption: {t0: 9.1, title: 'ร.1 ตั้งเมืองศรีสะเกษ', sub: 'ที่บ้านโนนสามขา สระกำแพง ข้างปราสาทเก่า'},
       era: 'รัตนโกสินทร์',
       camera: [FO_IN, FO_END],
     },
     {
-      // 2328 (one line of sources: no year named): short of water, the town moves to ห้วยสำราญ with its elephants
+      // 2328 by one line of sources (ราว, no year named): short of water, the town moves to ห้วยสำราญ with its elephants
       id: 'move',
       kind: 'arrive',
       t: [14.8, 20.4],
-      year: [1783, 1789],
+      year: [1787.4, 1793.6],
       caption: {t0: 14.9, title: 'ย้ายเมืองมาริมห้วยสำราญ', sub: 'ที่เดิมขาดน้ำ ครัวเรือนกับช้างมาตั้งเมืองใหม่'},
       callouts: [{label: 'ห้วยสำราญ', dx: -120, dy: -150, p: [-5.4, 0.4, 3.0], t0: 18.0, t1: 19.8}],
       camera: [MV_IN, MV_MID, MV_END],
@@ -132,7 +133,7 @@ export const STORY = buildStory({
       kind: 'grow',
       t: [33.2, 41.2],
       year: [1929, 1983],
-      caption: {t0: 33.3, title: 'จากเมืองขุขันธ์ สู่ศรีสะเกษ', sub: 'จังหวัดเปลี่ยนชื่อตามเมือง เมืองโตรอบสถานี'},
+      caption: {t0: 33.3, t1: 36.4, title: 'จากเมืองขุขันธ์ สู่ศรีสะเกษ', sub: 'จังหวัดขุขันธ์เปลี่ยนชื่อตามเมือง'},
       era: 'ปัจจุบัน',
       camera: [GR_IN, GR_END],
     },

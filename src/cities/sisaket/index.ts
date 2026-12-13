@@ -40,7 +40,7 @@ export const SISAKET: CityConfig = {
     beats: STORY.beats,
     intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'ศรีสะเกษ', sub: 'วัดล้านขวด แดนปราสาทขอม'},
     finale: {kicker: 'พ.ศ. 2325 – 2569', title: 'ศรีสะเกษ', sub: 'แดนปราสาทขอม เขตดงลำดวน'},
-    approxBefore: 1100,
+    approxBefore: 1794,
     duration: STORY.duration,
   },
   layout: {

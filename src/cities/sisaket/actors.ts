@@ -91,10 +91,10 @@ export const founderAt = (i: number, t: number) => {
   return {x: lerp(walk[0], ring[0], u), z: lerp(walk[1], ring[1], u), rot: u > 0.5 ? Math.atan2(VILLAGE[0] - ring[0], VILLAGE[1] - ring[1]) : p.rot, moving: d > 0 && d < FOUND_L - 0.2 && u < 0.5};
 };
 /** the city pillar raised in the ring (ไม้ hauled upright) */
-export const pillarK = (t: number, Y: number) => (Y > 1782.6 ? 1 : Y < 1781.5 ? 0 : smooth((beatK('found', t) - 0.62) / 0.22));
+export const pillarK = (t: number, Y: number) => (Y > 1787.4 ? 1 : Y < 1781.2 ? 0 : smooth((beatK('found', t) - 0.62) / 0.22));
 /** the first houses of เมืองศรีสะเกษ beside the prasat; the village stays after the move (บ้านสระกำแพง) */
 export const FOUND_HUTS: P[] = [[SA[0] + 7.0, SA[1] + 2.2], [SA[0] + 6.8, SA[1] + 4.2], [SA[0] + 3.4, SA[1] + 4.8], [SA[0] + 5.2, SA[1] + 5.2], [SA[0] + 7.4, SA[1] + 0.4], [SA[0] + 3.0, SA[1] + 3.2]];
-export const foundHutK = (j: number, t: number, Y: number) => (Y > 1782.6 ? 1 : Y < 1781.5 ? 0 : smooth((beatK('found', t) - 0.5 - j * 0.05) / 0.2));
+export const foundHutK = (j: number, t: number, Y: number) => (Y > 1787.4 ? 1 : Y < 1781.2 ? 0 : smooth((beatK('found', t) - 0.5 - j * 0.05) / 0.2));
 
 // ------------------------------------------------------------------ 2328: the town moves to ห้วยสำราญ
 /** the caravan comes in from the south-west, south of the stream's loops, to the hall's site on the east bank */
@@ -115,8 +115,8 @@ export const moverAt = (i: number, t: number) => {
 };
 /** the wooden hall (ศาลากลาง) on the stream's bank and the first houses go up as the caravan arrives, and stay */
 export const MOVE_HUTS: P[] = [[-3.2, -0.6], [-4.0, -3.0], [-1.6, 2.3], [1.6, 0.8], [3.6, -0.6], [-1.6, -5.0], [3.8, -4.6], [0.2, -6.2]];
-export const moveHutK = (j: number, t: number, Y: number) => (Y > 1789.5 ? 1 : Y < 1783 ? 0 : smooth((beatK('move', t) - 0.55 - j * 0.04) / 0.18));
-export const salaK = (t: number, Y: number) => (Y > 1789.5 ? 1 : Y < 1783 ? 0 : smooth((beatK('move', t) - 0.5) / 0.25));
+export const moveHutK = (j: number, t: number, Y: number) => (Y > 1794.0 ? 1 : Y < 1787.3 ? 0 : smooth((beatK('move', t) - 0.55 - j * 0.04) / 0.18));
+export const salaK = (t: number, Y: number) => (Y > 1794.0 ? 1 : Y < 1787.3 ? 0 : smooth((beatK('move', t) - 0.5) / 0.25));
 
 // ------------------------------------------------------------------ the market of the four peoples; Khukhan's hall
 /** ลาว (indigo), เขมร (maroon), กูย (white, with an elephant), เยอ (undyed): each group walks in from its side */

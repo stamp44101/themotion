@@ -33,16 +33,16 @@ at the west edge, วัดล้านขวด (56 km S) at the south edge. 10
 | fact | status | use |
 |---|---|---|
 | ปราสาทสระกำแพงใหญ่ built (Baphuon style; inscription K.374 dated 1585) | พุทธศตวรรษที่ 16, a period | the counter runs ราว 1575 → 1595, no hold, no year named |
-| Rama I raises บ้านโนนสามขาสระกำแพง as เมืองศรีสะเกษ (ท้าวอุ่น = พระยารัตนวงษา) | **2325** in every source found (chronicle via th.wiki, m-culture, the technical college) | **held 2325** |
-| The town moves to ห้วยสำราญ (บ้านพันทาเจียงอี) | 2328, one line of sources | the counter passes 2326-2332, no year named |
+| Rama I raises บ้านโนนสามขาสระกำแพง as เมืองศรีสะเกษ (ท้าวอุ่น = พระยารัตนวงษา) | **ขัดแย้ง**: 2325 in the Thai sources (chronicle via th.wiki, m-culture, the technical college); en.wiki "Sisaket province" gives 1786 (= 2329) | the counter runs ราว 2324 → 2330 (~0.9 s a year), no hold, no year named |
+| The town moves to ห้วยสำราญ (บ้านพันทาเจียงอี) | 2328, one line of sources (en.wiki's 1786 may be this) | the counter runs ราว 2330 → 2336, no year named |
 | เมืองขุขันธ์'s hall moves to the town | **approximate** 2449-2450 | the counter passes 2423-2470, no year named |
-| The railway reaches Si Sa Ket | **confirmed 1 ส.ค. 2471** | **held 2471** (the track is laid under 2470 first) |
+| The railway reaches Si Sa Ket | **confirmed 1 ส.ค. 2471** | **held 2471** (the track is laid under 2470 first): the one held year |
 | The line goes on to Ubon | 1 เม.ย. 2473 | the east track laid in the grow beat, not named |
-| จังหวัดขุขันธ์ renamed ศรีสะเกษ | 14 พ.ย. 2481 | named without a year in the grow beat's sub |
+| จังหวัดขุขันธ์ renamed ศรีสะเกษ | **confirmed 14 พ.ย. 2481** (th.wiki; en.wiki "five years after 1933") | the grow caption is up 33.3-36.4 s while the counter passes 2472 → 2492 (2481 at ~34.6 s); no year named |
 | วัดล้านขวด begun | **ราว 2527** (collecting began 1984; the hall took two years) | the counter passes 2527-2534, no year named |
 | สวนสมเด็จพระศรีนครินทร์, the Lamduan festival | park ~2523 (not confirmed); festival first year not found | no year named |
 
-Approximate or disputed, for the owner: the prasat's date (by style and inscription); 2328 (one line of sources); 2449-2450;
+Approximate or disputed, for the owner: the founding (2325 / 2329); the prasat's date (by style and inscription); 2328 (one line of sources); 2449-2450;
 ราว 2527; the lamduan count (the organisers say 45,000-50,000; the caption says "นับหมื่นต้น"). Phra Wihan and the border are
 out (§3.6a).
 
@@ -64,11 +64,11 @@ Facts with nothing to show: the white elephant of 2302 (Surin told it); the name
 |---|---|---|---|---|---|---|
 | hero | legend | 0-3.0 | ราว 1571-1574 (under the title) | - | title ศรีสะเกษ / sub "วัดล้านขวด แดนปราสาทขอม" | the bottle temple clad by hand and glittering |
 | prasat | build | 3.0-8.8 | ราว 1575 → 1595 | - | "ขอมสร้างปราสาทกลางทุ่ง" / "ปราสาทสระกำแพงใหญ่ ราวพันปีก่อน" | masons carry blocks, elephants drag sledges, three brick prang rise on the laterite base, the gallery after |
-| found | procession | 9.0-14.6 | 2325 | **2325** | "ร.1 ตั้งเมืองศรีสะเกษ" / "ที่บ้านโนนสามขา สระกำแพง ข้างปราสาทเก่า" | the governor's elephant with a red parasol, two loaded elephants, ox carts and ~20 people come down from the north past the old prasat (now weathered); they ring the pillar as it is raised; huts go up |
-| move | arrive | 14.8-20.4 | 2326 → 2332 | - | "ย้ายเมืองมาริมห้วยสำราญ" / "ที่เดิมขาดน้ำ ครัวเรือนกับช้างมาตั้งเมืองใหม่" | the caravan comes in from the south-west, south of the stream's loops, to the east bank; the wooden hall and houses rise |
+| found | procession | 9.0-14.6 | ราว 2324 → 2330 | - | "ร.1 ตั้งเมืองศรีสะเกษ" / "ที่บ้านโนนสามขา สระกำแพง ข้างปราสาทเก่า" | the governor's elephant with a red parasol, two loaded elephants, ox carts and ~20 people come down from the north past the old prasat (now weathered); they ring the pillar as it is raised; huts go up |
+| move | arrive | 14.8-20.4 | ราว 2330 → 2336 | - | "ย้ายเมืองมาริมห้วยสำราญ" / "ที่เดิมขาดน้ำ ครัวเรือนกับช้างมาตั้งเมืองใหม่" | the caravan comes in from the south-west, south of the stream's loops, to the east bank; the wooden hall and houses rise |
 | market | trade | 20.6-26.6 | 2423 → 2470 | - | "สี่เผ่าไทในเมืองเดียว" / "ลาว เขมร กูย เยอ ศาลากลางขุขันธ์ย้ายมาที่นี่" | Lao (indigo), Khmer (maroon), Kui (white, with an elephant) and Yer (undyed) walk in from four sides to the market; Khukhan's hall replaces the wooden one |
 | rail | arrive | 26.8-33.0 | 2470 → 2471 | **2471** | "รถไฟมาถึงศรีสะเกษ" / "สายอีสานจากบุรีรัมย์ ก่อนต่อไปถึงอุบลฯ" | the track is laid, the first steam train pulls in from the west and stops; the crowd on the platform waves |
-| grow | grow | 33.2-41.2 | 2472 → 2526 | - | "จากเมืองขุขันธ์ สู่ศรีสะเกษ" / "จังหวัดเปลี่ยนชื่อตามเมือง เมืองโตรอบสถานี" | wide: the town fills the stream's loop, the line goes on east, the reservoir fills, the bypass, the lamduan grove planted |
+| grow | grow | 33.2-41.2 | 2472 → 2526 | - | "จากเมืองขุขันธ์ สู่ศรีสะเกษ" / "จังหวัดขุขันธ์เปลี่ยนชื่อตามเมือง" (caption 33.3-36.4 s, the counter passing 2481) | wide: the town fills the stream's loop, the line goes on east, the reservoir fills, the bypass, the lamduan grove planted |
 | bottles | build | 41.4-47.2 | 2527 → 2534 | - | "วัดล้านขวดแห่งขุนหาญ" / "พระกับชาวบ้านเก็บขวดเปล่ากว่าล้านใบมาสร้างวัด" | at the south edge: monks and villagers carry crates from the heap; the hall is clad, the roof and chedi rise, the glass glitters (callback) |
 | lamduan | celebrate | 47.4-54.2 | 2538 → 2568 | - | "เทศกาลดอกลำดวนบาน" / "สี่เผ่าไทร่ายรำ ในดงลำดวนนับหมื่นต้น" | dusk in สวนสมเด็จฯ: the grove blooms cream, four rings of dancers in the four peoples' colours, the crowd, the stage, lanterns |
 | today | today | 54.4-56.4 | 2569 ≥ 1 s | 2569 | finale + tagline | the whole tile at the cover's distance, a city in the stream's loop, fireworks |
@@ -98,3 +98,8 @@ phin, pong lang bars, klong and ching; bottles clinking on the cover), -16.0 LUF
   their beat; every tree clearing sits at -1e9 or 1700, inside the counter's jump at 8.8 s while the camera is at the west
   edge; the houses are built only in the market and grow beats (1880-1975); the glints and lanterns are meshBasic,
   toneMapped off. The first train parks at the station until ~53 s (off frame after the rail beat).
+- Lead's review (13 Dec), fixed: the founding was held on 2325, but en.wiki gives 1786 (2329): now disputed, the counter
+  runs ราว 2324 → 2330 under it and ราว 2330 → 2336 under the move (approxBefore 1794), no year held; the grow caption
+  (the renaming, 14 พ.ย. 2481, confirmed) now stands 33.3-36.4 s while the counter passes 2481, not on 2501; the market
+  parasols behind the station cut to people scale. Found while re-rendering: a black frame at 34.6 s (the market stalls
+  shrank to scale 0 as the town replaced them; now gated on their own scale > 0.02).

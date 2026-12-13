@@ -22,7 +22,7 @@ town. Searched 13 Dec 2569 (2026) by cloud alone, with no [gemini] / [local] pas
 | 2232 on | six "เขมรป่าดง" (Kui) headmen settle the south: ตากะจะ and เชียงขัน at บ้านปราสาทสี่เหลี่ยมโคกลำดวน, เชียงปุม at เมืองที (Surin) and others | chronicle | th.wiki (พงศาวดารหัวเมืองมณฑลอีสาน) |
 | 2302 | the royal white elephant breaks out of Ayutthaya; the Kui headmen catch it in the Dangrek forest | chronicle (Surin's clip already tells it) | th.wiki |
 | 2302 / 2306 | บ้านปราสาทสี่เหลี่ยมโคกลำดวน raised as **เมืองขุขันธ์**; ตากะจะ made พระยาไกรภักดีศรีนครลำดวน (2306) | chronicle | th.wiki |
-| **2325** | **Rama I raises บ้านโนนสามขาสระกำแพง (by ปราสาทสระกำแพงใหญ่) as เมืองศีร์ษะเกษ**; ท้าวอุ่น, ปลัดเมืองขุขันธ์, made พระยารัตนวงษา, the first governor | **2325 in every source found** (the chronicle via th.wiki, ศูนย์ข้อมูลกลางทางวัฒนธรรม, วิทยาลัยเทคนิคศรีสะเกษ, blogs); no other year seen | th.wiki; m-culture, sisat.ac.th (ข้อความย่อ) |
+| **2325 / 2329** | **Rama I raises บ้านโนนสามขาสระกำแพง (by ปราสาทสระกำแพงใหญ่) as เมืองศีร์ษะเกษ**; ท้าวอุ่น, ปลัดเมืองขุขันธ์, made พระยารัตนวงษา, the first governor | **2325 in every source found** (the chronicle via th.wiki, ศูนย์ข้อมูลกลางทางวัฒนธรรม, วิทยาลัยเทคนิคศรีสะเกษ, blogs); **en.wiki "Sisaket province" gives 1786 (= 2329)**: disputed | th.wiki; m-culture, sisat.ac.th (ข้อความย่อ) |
 | 2328 | short of water, the town moves to บ้านพันทาเจียงอี on a clear stream he names **ห้วยสำราญ**; the hall on its bank (today's provincial hall), the elephant stables at วัดป่ามิ่งเมือง, sick elephants kept at หนองช้างโซ, hence **บ้านเจียงอี** ("sick elephant" in Kui) | one line of sources (th.wiki, the technical college); a range "2325-2328" for the first governor elsewhere | th.wiki; sisat.ac.th (ข้อความย่อ) |
 | 2449-2450 | **เมืองขุขันธ์'s hall moves to the town of Si Sa Ket** (คุ้มเมืองเก่า), keeping the name ขุขันธ์ | **approximate**: th.wiki "ปลายปี 2450"; a TCI paper "2449-2450" | th.wiki; TCI husocjournal 242493 (ข้อความย่อ) |
 | 19 พ.ค. 2459 | เมือง becomes จังหวัด: จังหวัดขุขันธ์ | confirmed (th.wiki cites the decree) | th.wiki |
@@ -84,7 +84,7 @@ town. Searched 13 Dec 2569 (2026) by cloud alone, with no [gemini] / [local] pas
 
 ## ส่วนที่ 5: ข้อควรระวัง
 - **Phra Wihan and the border are out** (disputed; the 2551-2554 conflict is within living memory, §3.6a).
-- **2325** (the town raised) is the one year every source gives: it may be held. **2328** (the move) comes from one line of
+- **2325** (the town raised) is what the Thai sources give, but en.wiki "Sisaket province" says 1786 (= 2329): **disputed**, not held. **2328** (the move) comes from one line of
   sources: the counter passes it, no year named. **2449-2450** (Khukhan's hall) is approximate: not held.
   **ราว 2527** (the bottle temple) is when collecting began: not held. The Lamduan festival's first year was not found.
 - **2471** (the railway) is confirmed: held.

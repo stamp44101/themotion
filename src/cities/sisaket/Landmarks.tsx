@@ -339,14 +339,15 @@ const Move: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 
 // ------------------------------------------------------------------ the market of the four peoples
 const Market: React.FC<{t: number; Y: number}> = ({t, Y}) => {
-  const k = stallK(t, Y);
+  // the stalls give way to the town after 1929: one scale, gated so no mesh is ever drawn at scale 0 (a zero-scale mesh
+  // blacked out the bloom: a black frame at 34.6 s)
+  const k = stallK(t, Y) * (Y > 1929 ? 1 - smooth((Y - 1929) / 6) : 1);
   const fade = fadeAfter('market', t);
   return (
     <group>
       {k > 0.02 &&
-        Y < 1940 &&
         STALLS.map(([x, z], j) => (
-          <group key={j} position={[x, 0, z]} scale={[1, k * (Y > 1929 ? 1 - smooth((Y - 1929) / 6) : 1), 1]}>
+          <group key={j} position={[x, 0, z]} scale={[1, k, 1]}>
             <Box p={[0, 0.03, 0]} s={[0.42, 0.06, 0.3]} c="#c9b07a" />
             {[0, 1, 2].map((i) => (
               <mesh key={i} position={[-0.12 + i * 0.12, 0.1, 0]}>
@@ -354,7 +355,11 @@ const Market: React.FC<{t: number; Y: number}> = ({t, Y}) => {
                 <meshStandardMaterial color={['#c8463a', '#e0c070', '#6a9a3a'][(i + j) % 3]} roughness={0.8} />
               </mesh>
             ))}
-            {j % 2 === 0 && <Parasol c={['#e8c040', '#d06a3a', '#e8e0c8'][j % 3]} h={0.55} />}
+            {j % 2 === 0 && (
+              <group scale={0.62}>
+                <Parasol c={['#e8c040', '#d06a3a', '#e8e0c8'][j % 3]} h={0.6} />
+              </group>
+            )}
           </group>
         ))}
       {fade > 0.02 && (
