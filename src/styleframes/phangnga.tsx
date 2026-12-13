@@ -87,6 +87,3 @@ export const PHANGNGA_B = base(
   [-6, 40],
 );
 
-// TEMP debug: top-down view of the whole tile
-const dbg = buildStory({duration: 60, before: 1800, after: 2026, camera: [], beats: [{id: 'open', t: [0, 60], year: [1801, 2026], camera: [[0, -2, 0, 43, 330, 0, 89, 30], [60, -2, 0, 43, 330, 0, 89, 30]]}]});
-export const PHANGNGA_DBG: CityConfig = {...PHANGNGA, id: 'phangnga-dbg', story: {...PHANGNGA.story, captions: [], eras: [], yearAt: dbg.yearAt, beat: dbg.beat, beats: dbg.beats}, layout: {...PHANGNGA.layout, cameraKeys: dbg.cameraKeys}, callouts: [], actors: []};

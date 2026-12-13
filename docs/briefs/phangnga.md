@@ -64,7 +64,7 @@ Facts with nothing to show: the name from กระพูงา; the province's 
 | found | procession | 9.5-15.6 | 2383 | **2383** | "พังงาขึ้นตรงกรุงเทพฯ" / "สมัย ร.3 พระยาบริรักษ์ภูธร (แสง) เจ้าเมืองคนแรก" | the governor's boat comes down the town canal; the procession (parasol, drums) walks to the new hall under เขาช้าง; townspeople line the way |
 | tin | trade | 15.9-21.6 | 2393 → 2423 | - | "ขุดดีบุก ร่อนในรางเหมือง" / "คนจีนและคนไทยหาบดินแร่มาล้างในราง" | the pit, the sluice on trestles with water running, diggers, carriers with baskets on shoulder poles, washers |
 | dredge | build | 21.9-27.8 | 2458 → 2478 | - | "เรือขุดแร่ลอยในบ่อเหมือง" / "ยุคแร่หมื่นล้าน เรือขุดตักทรายแร่ทั้งวันทั้งคืน" | the pond is dug, the dredge's hull floats, the sheds and ladder go on, the bucket chain turns, the stack smokes, tailings pile up |
-| park | discover | 28.1-33.8 | 2524 | **2524** | "อุทยานแห่งชาติอ่าวพังงา" / "ป่าชายเลนผืนใหญ่ที่สุดของไทย เกาะหินปูนราว 40 เกาะ" | longtails leave the pier at ท่าด่าน down the tidal channel through the mangroves |
+| park | discover | 28.1-33.8 | 2524 | **2524** | "อุทยานแห่งชาติอ่าวพังงา" / "ป่าชายเลนใหญ่สุดของไทย เกาะหินปูนราว 40 เกาะ" | longtails leave the pier at ท่าด่าน down the tidal channel through the mangroves |
 | crash | disaster | 34.1-40.0 | 2528 | **2528** | "ราคาดีบุกโลกดิ่ง เหมืองปิด" / "24 ต.ค. 2528 สภาดีบุกโลกล้ม เรือขุดหยุดนิ่ง" | the bucket chain coasts to a stop, the smoke dies, the crew walks away |
 | grow | grow | 40.3-47.2 | 2529 → 2555 | - | "เมืองโตเต็มหุบเขา" / "บ้านกลางน้ำเกาะปันหยีขยาย มีสนามฟุตบอลลอยน้ำ" | wide: the town fills the valley; Ko Panyi's houses on piers spread, the floating pitch |
 | tapu | celebrate | 47.5-54.0 | 2556 → 2568 | - | "เกาะตาปู ตะปูกลางอ่าว" / "ดังไปทั่วโลกจากหนังเจมส์ บอนด์ เรือมาชมทุกวัน" | golden hour; longtails circle เกาะตาปู; the crowd on เขาพิงกัน's beach (callback) |
@@ -86,3 +86,7 @@ that the counter does not hold.
 - Render notes for [local]: the Chinese settlers' houses scaled to zero height at the refuge beat's start and blacked out the
   frame in the cloud's software render too (NaN normals): every growing mesh is now gated on k > 0.02. The cover giant folds
   away over 3.4–4.2 s (no one-frame vanish). The sea polygon has no repeated or collinear points.
+- v1 stills (`phangnga_v1_contact.jpg`, 12 stills), passed by cloud (delegated). Fixed on the stills before passing: the
+  refugees' boats were wider than คลองพังงา (boats cut to 0.75, the river drawn 0.7 = 140 m); two subs wrapped (shortened).
+  Left as it is: the grandeur warning (the old town is 0.7% of the tile): the town is a strip in a valley; the massif
+  beside it is the finale's big thing, with เกาะตาปู.

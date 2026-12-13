@@ -118,7 +118,7 @@ export const STORY = buildStory({
       kind: 'discover',
       t: [28.1, 33.8],
       year: {hold: 1981},
-      caption: {t0: 28.2, title: 'อุทยานแห่งชาติอ่าวพังงา', sub: 'ป่าชายเลนผืนใหญ่ที่สุดของไทย เกาะหินปูนราว 40 เกาะ'},
+      caption: {t0: 28.2, title: 'อุทยานแห่งชาติอ่าวพังงา', sub: 'ป่าชายเลนใหญ่สุดของไทย เกาะหินปูนราว 40 เกาะ'},
       era: 'ปัจจุบัน',
       callouts: [{label: 'ท่าด่าน', dx: -120, dy: -150, p: [THA_DAN[0], 0.8, THA_DAN[1]], t0: 30.4, t1: 33.5}],
       camera: [PK_IN, PK_END],
