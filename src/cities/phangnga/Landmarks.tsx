@@ -267,7 +267,7 @@ const Refuge: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           if (!p) return null;
           return (
             <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={f}>
-              <PlankBoat L={1.0} c="#6b4325" crew={3} canopy={i % 2 ? '#b89a64' : undefined} step={t + i} />
+              <PlankBoat L={0.75} c="#6b4325" crew={2} canopy={i % 2 ? '#b89a64' : undefined} step={t + i} />
             </group>
           );
         })}
@@ -312,7 +312,7 @@ const Found: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       )}
       {g && f > 0.02 && (
         <group position={[g.x, 0.02, g.z]} rotation-y={g.rot} scale={f}>
-          <PlankBoat L={1.3} c="#5a2a1a" canopy="#c8a040" crew={4} step={t} />
+          <PlankBoat L={0.95} c="#5a2a1a" canopy="#c8a040" crew={3} step={t} />
         </group>
       )}
       {f > 0.02 &&
@@ -473,7 +473,7 @@ const Park: React.FC<{t: number; Y: number}> = ({t, Y}) => (
   <group>
     {Y > 1975 && <Deck a={THA_DAN_PIER[0]} b={THA_DAN_PIER[1]} w={0.4} />}
     {Y > 1975 && (
-      <group position={[THA_DAN[0] - 0.6, 0, THA_DAN[1] - 0.5]} rotation-y={0.3}>
+      <group position={[THA_DAN[0] - 0.8, 0, THA_DAN[1] + 0.5]} rotation-y={0.3}>
         <Box p={[0, 0.25, 0]} s={[0.9, 0.5, 0.6]} c="#d8d0c0" />
         <HipRoof w={1.0} l={0.7} h={0.3} y={0.5} color="#3a6a4a" />
       </group>

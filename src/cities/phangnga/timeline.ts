@@ -7,7 +7,7 @@
 // (1920s-30s) and Ko Panyi's floating pitch (reported 2529) name no year and the counter keeps moving through them.
 import {between, type CameraKey} from '../../engine/glide';
 import {buildStory} from '../../engine/story';
-import {CHANNEL, HALL, HERO_AT, HERO_H, LANDING, PANYI, POND, SLUICE, TAPU, THA_DAN} from './places';
+import {CHANNEL, HALL, HERO_AT, HERO_H, KHAO_CHANG, LANDING, PANYI, POND, SLUICE, TAPU, THA_DAN} from './places';
 
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
@@ -22,7 +22,7 @@ const RF_IN: Key = [4.4, LANDING[0] - 1.6, 1, LANDING[1] + 1.8, 26, 24, 42, 30];
 const RF_END: Key = [8.8, LANDING[0] - 2.4, 1, LANDING[1] + 0.6, 22, 36, 42, 30];
 // 2383: the governor's procession from the canal landing to the new hall under เขาช้าง, seen from the south-east
 const FD_IN: Key = [10.6, HALL[0] + 2.6, 1, HALL[1] + 1.2, 22, 26, 42, 30];
-const FD_END: Key = [15.2, HALL[0] + 1.2, 1.2, HALL[1] + 0.6, 19, 38, 42, 30];
+const FD_END: Key = [15.2, HALL[0] - 0.2, 1.2, HALL[1] + 0.2, 20, 34, 42, 30];
 // the sluice mines west of the ridge, seen from the south
 const TN_IN: Key = [16.8, SLUICE[0] + 0.4, 1, SLUICE[1] + 0.6, 18, -6, 41, 30];
 const TN_END: Key = [21.2, SLUICE[0] + 0.8, 1, SLUICE[1] + 0.4, 16, 10, 41, 30];
@@ -31,7 +31,7 @@ const DR_IN: Key = [22.8, POND.c[0] + 0.4, 1, POND.c[1] + 0.6, 26, 20, 40, 30];
 const DR_END: Key = [27.4, POND.c[0], 1, POND.c[1] + 0.4, 34, 34, 40, 30];
 // 2524: the national park: longtail boats down the tidal channel from ท่าด่าน toward the bay, seen from the south-east
 const PK_IN: Key = [29.0, THA_DAN[0] + 2.0, 1, THA_DAN[1] + 6.0, 40, 22, 40, 30];
-const PK_END: Key = [33.4, CHANNEL[7][0] + 1.0, 1, CHANNEL[7][1] + 2.0, 46, 10, 40, 30];
+const PK_END: Key = [33.4, CHANNEL[7][0] + 0.6, 1, CHANNEL[7][1] - 1.0, 40, 12, 40, 30];
 // 2528: the dredge stops (back at the pond, from the south-west)
 const CR_IN: Key = [35.0, POND.c[0] - 0.4, 1, POND.c[1] + 0.6, 30, -20, 41, 30];
 const CR_END: Key = [39.6, POND.c[0] - 0.4, 1, POND.c[1] + 0.2, 24, -30, 41, 30];
@@ -79,7 +79,7 @@ export const STORY = buildStory({
       kind: 'arrive',
       t: [3.0, 9.2],
       year: [1805, 1823],
-      caption: {t0: 3.2, title: 'ชาวถลางหนีศึกมาที่กระพูงา', sub: 'ชาวจีนตามมาตั้งรกราก เมืองเล็กไม่ถึงร้อยหลังคาเรือน'},
+      caption: {t0: 3.2, title: 'ชาวถลางหนีศึกมากระพูงา', sub: 'ชาวจีนตามมาตั้งรกราก บ้านไม่ถึงร้อยหลัง'},
       era: 'รัตนโกสินทร์',
       camera: [RF_IN, RF_END],
     },
@@ -89,8 +89,8 @@ export const STORY = buildStory({
       kind: 'procession',
       t: [9.5, 15.6],
       year: {hold: 1840},
-      caption: {t0: 9.6, title: 'ร.3 ยกพังงาขึ้นตรงกรุงเทพฯ', sub: 'พระยาบริรักษ์ภูธร (แสง) เจ้าเมืองคนแรก'},
-      callouts: [{label: 'เขาช้าง', dx: -120, dy: -150, p: [HALL[0] - 2.8, 2.2, HALL[1] - 0.6], t0: 12.6, t1: 15.3}],
+      caption: {t0: 9.6, title: 'พังงาขึ้นตรงกรุงเทพฯ', sub: 'สมัย ร.3 พระยาบริรักษ์ภูธร (แสง) เจ้าเมืองคนแรก'},
+      callouts: [{label: 'เขาช้าง', dx: -120, dy: -150, p: [KHAO_CHANG[0] + 0.4, 4.6, KHAO_CHANG[1]], t0: 13.2, t1: 15.3}],
       camera: [FD_IN, FD_END],
     },
     {
@@ -99,7 +99,7 @@ export const STORY = buildStory({
       kind: 'trade',
       t: [15.9, 21.6],
       year: [1850, 1880],
-      caption: {t0: 16.0, title: 'ขุดแร่ดีบุก ร่อนในรางเหมือง', sub: 'คนจีนและคนไทยหาบแร่ ล่องเรือออกอ่าว'},
+      caption: {t0: 16.0, title: 'ขุดดีบุก ร่อนในรางเหมือง', sub: 'คนจีนและคนไทยหาบดินแร่มาล้างในราง'},
       camera: [TN_IN, TN_END],
     },
     {
@@ -108,7 +108,7 @@ export const STORY = buildStory({
       kind: 'build',
       t: [21.9, 27.8],
       year: [1915, 1935],
-      caption: {t0: 22.0, title: 'เรือขุดแร่ลอยลำในบ่อเหมือง', sub: 'ยุคแร่หมื่นล้าน เรือขุดตักทรายแร่ทั้งวันทั้งคืน'},
+      caption: {t0: 22.0, title: 'เรือขุดแร่ลอยในบ่อเหมือง', sub: 'ยุคแร่หมื่นล้าน เรือขุดตักทรายแร่ทั้งวันทั้งคืน'},
       callouts: [{label: 'เรือขุดแร่', dx: 120, dy: -150, p: [POND.c[0], 2.4, POND.c[1]], t0: 24.6, t1: 27.5}],
       camera: [DR_IN, DR_END],
     },
@@ -118,7 +118,7 @@ export const STORY = buildStory({
       kind: 'discover',
       t: [28.1, 33.8],
       year: {hold: 1981},
-      caption: {t0: 28.2, title: 'ประกาศอุทยานแห่งชาติอ่าวพังงา', sub: 'ป่าชายเลนผืนใหญ่ที่สุดของไทย เกาะหินปูนราว 40 เกาะ'},
+      caption: {t0: 28.2, title: 'อุทยานแห่งชาติอ่าวพังงา', sub: 'ป่าชายเลนผืนใหญ่ที่สุดของไทย เกาะหินปูนราว 40 เกาะ'},
       era: 'ปัจจุบัน',
       callouts: [{label: 'ท่าด่าน', dx: -120, dy: -150, p: [THA_DAN[0], 0.8, THA_DAN[1]], t0: 30.4, t1: 33.5}],
       camera: [PK_IN, PK_END],
@@ -139,7 +139,7 @@ export const STORY = buildStory({
       kind: 'grow',
       t: [40.3, 47.2],
       year: [1986, 2012],
-      caption: {t0: 40.4, title: 'เมืองโตในหุบเขา บ้านกลางน้ำขยาย', sub: 'เกาะปันหยีสร้างบ้านบนเสา มีสนามฟุตบอลลอยน้ำ'},
+      caption: {t0: 40.4, title: 'เมืองโตเต็มหุบเขา', sub: 'บ้านกลางน้ำเกาะปันหยีขยาย มีสนามฟุตบอลลอยน้ำ'},
       callouts: [{label: 'เกาะปันหยี', dx: 120, dy: -150, p: [PANYI[0] - 0.4, 1.0, PANYI[1] + 1.4], t0: 43.6, t1: 46.9}],
       camera: [GR_IN, GR_END],
     },
@@ -149,7 +149,7 @@ export const STORY = buildStory({
       kind: 'celebrate',
       t: [47.5, 54.0],
       year: [2013, 2025.5],
-      caption: {t0: 47.6, t1: 53.6, title: 'เกาะตาปู ตะปูกลางอ่าวพังงา', sub: 'ดังไปทั่วโลกจากหนังเจมส์ บอนด์ เรือมาชมทุกวัน'},
+      caption: {t0: 47.6, t1: 53.6, title: 'เกาะตาปู ตะปูกลางอ่าว', sub: 'ดังไปทั่วโลกจากหนังเจมส์ บอนด์ เรือมาชมทุกวัน'},
       callouts: [{label: 'เกาะตาปู', dx: 130, dy: -160, p: [TAPU[0], 2.2, TAPU[1]], t0: 50.0, t1: 53.5}],
       camera: [TP_IN, TP_END],
     },

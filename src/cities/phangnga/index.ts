@@ -42,7 +42,7 @@ export const PHANGNGA: CityConfig = {
       // [x, z, height, radius]: the limestone massif east of the valley, the ridge west of the town with เขาช้าง at its south
       // end, and the hills north-west (kept ≥ 1.7 radii off the river and the town: a peak fades to 0 there)
       [14, -14, 6.0, 3.4],
-      [14.5, -5, 7.0, 3.4],
+      [14.5, -5, 8.5, 3.4],
       [14, 3, 6.5, 3.4],
       [14, 10.5, 5.5, 3.0],
       [19, -11, 5.0, 3.8],
@@ -66,8 +66,8 @@ export const PHANGNGA: CityConfig = {
     bridges: [
       {at: 20.7, year: 1915, modernYear: 1970, river: 0},
       {at: 54.0, year: 1975, modernYear: 1995, river: 0},
-      {at: 16.2, year: 1975, modernYear: 1995, river: 2},
-      {at: 12.6, year: 1975, modernYear: 1995, river: 3},
+      {at: 16.0, year: 1975, modernYear: 1995, river: 2},
+      {at: 12.4, year: 1975, modernYear: 1995, river: 3},
     ],
     noMoat: true,
     noWall: true,
@@ -140,11 +140,10 @@ export const PHANGNGA: CityConfig = {
       [SLUICE[0], SLUICE[1], 2.4],
       [POND.c[0], POND.c[1], 3.6],
       [POND.c[0] - 2.6, POND.c[1] - 1.8, 1.2],
-      [THA_DAN[0], THA_DAN[1], 1.0],
+      [THA_DAN[0] - 0.8, THA_DAN[1] + 0.5, 0.6],
       [TAPU[0], TAPU[1], 0.8],
     ],
     footprints: [
-      {fp: {band: [THA_DAN_PIER[0], THA_DAN_PIER[1], 0.5] as [[number, number], [number, number], number]}, from: 1975, label: 'Tha Dan pier'},
       ...PANYI_HOUSES.map(([x, z], j) => ({fp: {rect: [x, z, 0.56, 0.44] as [number, number, number, number]}, from: 1800, label: `Ko Panyi house ${j}`})),
       {fp: {rect: [PITCH[0], PITCH[1], 1.6, 1.0] as [number, number, number, number]}, from: 1986, label: 'floating pitch'},
     ],

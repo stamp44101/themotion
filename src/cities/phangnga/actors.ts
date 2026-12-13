@@ -169,7 +169,8 @@ export const LONGTAILS = 5;
 export const parkBoatAt = (i: number, t: number) => {
   const k = beatK('park', t);
   if (k < -0.1 || k > 1.3) return null;
-  const d = smooth((k + 0.05 - i * 0.08) / 0.85) * CH_L * 0.85 - i * 0.4;
+  // they run ~14 units down the channel in the beat, so the camera keeps them
+  const d = smooth((k + 0.05 - i * 0.08) / 0.9) * Math.min(CH_L, 14) - i * 0.5;
   if (d < 0) return {...along(CH_DOWN, 0), wait: true};
   return {...along(CH_DOWN, d), wait: false};
 };
@@ -269,7 +270,7 @@ export const ACTORS: Actor[] = [
   {id: 'dredge', during: [23.2, 27.6], size: 2.4, at: (t, c) => (dredgeK(t, c.Y) > 0.05 ? [DREDGE_AT[0], 0.8, DREDGE_AT[1]] : null)},
   {
     id: 'longtails',
-    during: [28.6, 33.6],
+    during: [28.6, 33.8],
     size: 1.2,
     minInFrame: 0.5,
     at: (t) => {
@@ -277,6 +278,8 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 0.3, p.z] : null;
     },
   },
+  // the crash: the bucket chain coasts to a stop, the smoke dies
+  {id: 'dredge-stops', during: [34.2, 36.2], size: 2.4, at: (t, c) => (dredgeK(t, c.Y) > 0.05 ? [DREDGE_AT[0], 0.8, DREDGE_AT[1]] : null)},
   {
     id: 'crew-leaves',
     during: [35.6, 39.0],
