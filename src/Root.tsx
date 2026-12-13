@@ -78,6 +78,7 @@ import {TRANG_A1, TRANG_A2, TRANG_B} from './styleframes/trang';
 import {PATTANI_A, PATTANI_B} from './styleframes/pattani';
 import {PRACHUAP_A, PRACHUAP_B} from './styleframes/prachuap';
 import {RAYONG_A, RAYONG_B} from './styleframes/rayong';
+import {KAMPHAENGPHET_A, KAMPHAENGPHET_B} from './styleframes/kamphaengphet';
 import {NONGKHAI_A1, NONGKHAI_A2} from './styleframes/nongkhai';
 import {PHRAE_A1, PHRAE_A2} from './styleframes/phrae';
 import {ROIET_A1, ROIET_A2, ROIET_B} from './styleframes/roiet';
@@ -203,6 +204,8 @@ const PrachuapStyleA: React.FC = () => <DioramaComposition city={PRACHUAP_A} />;
 const PrachuapStyleB: React.FC = () => <DioramaComposition city={PRACHUAP_B} />;
 const RayongStyleA: React.FC = () => <DioramaComposition city={RAYONG_A} />;
 const RayongStyleB: React.FC = () => <DioramaComposition city={RAYONG_B} />;
+const KamphaengPhetStyleA: React.FC = () => <DioramaComposition city={KAMPHAENGPHET_A} />;
+const KamphaengPhetStyleB: React.FC = () => <DioramaComposition city={KAMPHAENGPHET_B} />;
 const NongKhaiStyleA1: React.FC = () => <DioramaComposition city={NONGKHAI_A1} />;
 const NongKhaiStyleA2: React.FC = () => <DioramaComposition city={NONGKHAI_A2} />;
 const PhraeStyleA1: React.FC = () => <DioramaComposition city={PHRAE_A1} />;
@@ -310,6 +313,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PrachuapStyleB" component={PrachuapStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="RayongStyleA" component={RayongStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="RayongStyleB" component={RayongStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="KamphaengPhetStyleA" component={KamphaengPhetStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="KamphaengPhetStyleB" component={KamphaengPhetStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhaiStyleA1" component={NongKhaiStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhaiStyleA2" component={NongKhaiStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="PhraeStyleA1" component={PhraeStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
