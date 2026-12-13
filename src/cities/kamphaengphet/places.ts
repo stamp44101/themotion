@@ -89,7 +89,9 @@ export const RELIC_LANE: P[] = [[-17.4, -6.4], [-14.2, -3.4], [-11.6, 0.8], [-9.
 
 // ---- the wall: the laterite pits on the rise north of the walls, the carrying path down to the north wall
 export const PITS: P[] = [[-6.6, -10.6], [-3.6, -9.8], [-8.6, -9.0]];
-export const CARRY: P[] = [[-6.6, -10.6], [-6.0, -8.8], [-5.2, -7.4], [-4.8, -6.3]];
+export const CARRY: P[] = [[-6.6, -10.6], [-6.0, -8.8], [-5.4, -7.8]];
+/** the plank bridge over the moat from the carriers' drop to the wall */
+export const PLANKS: [P, P] = [[-5.4, -7.9], [-4.75, -5.0]];
 
 // ---- the timber: teak rafts down the Ping past the walls and Nakhon Chum
 export const RAFT_LANE: P[] = [[-23.0, -32.0], [-23.0, -28.0], [-24.0, -14.4], [-20.4, -8.5], [-14.0, -3.3], [-10.6, 2.0], [-4.7, 5.8], [-0.9, 8.9], [5.6, 17.3], [7.5, 26.0], [7.2, 29.8], [3.8, 39.6], [4.1, 44.0]];

@@ -56,7 +56,7 @@ Open loop: "why an elephant of laterite?" -> the payoff: laid again by the walls
 | royal | arrive | 26.4-32.4 | **2449** | **2449 ≥ 1 s** | "ร.5 เสด็จประพาสต้น" / "ขบวนเรือทวนแม่น้ำปิงถึงกำแพงเพชร" | the royal boat and escorts up the Ping to the town landing; a crowd on the bank |
 | grow | grow | 32.4-40.6 | 2450 → 2533 | - | "เมืองใหม่โตเลียบแม่น้ำปิง" / "ถนน สะพาน ตลาด ทางใต้ของกำแพงเมือง" | wide ≥ 170: the town spreads round the walls, the bridge and roads |
 | unesco | celebrate | 40.6-46.6 | **2534** | **2534 ≥ 1 s** | "มรดกโลกคู่กับสุโขทัย" / "ร่วมกับศรีสัชนาลัย 12 ธ.ค. 2534" | the restored walls and temples, flags, visitors on the lanes |
-| fest | procession | 46.6-54.4 | 2535 → 2568 | - | "งานกล้วยไข่เมืองกำแพง" / "สารทไทย ขบวนรถกล้วยไข่เข้าวัดพระแก้ว" | banana floats into Wat Phra Kaeo, stalls, crowd; the laterite elephant laid again north of the wall (callback, callout ช้างศิลาแลง) |
+| fest | procession | 46.6-54.4 | 2535 → 2568 | - | "งานกล้วยไข่เมืองกำแพง" / "สารทไทย ขบวนรถกล้วยไข่เข้าวัดพระแก้ว" | banana floats into Wat Phra Kaeo, stalls, crowd; the laterite elephant laid again north of the wall (callback: laid from laterite blocks, closing into the stucco elephant; callout ช้างปูนปั้น) |
 | today | today | 54.6-56.4 | 2569 ≥ 1 s | 2569 | finale + tagline | the whole tile at the cover's distance |
 
 Kinds: legend / procession / build / disaster / trade / arrive / grow / celebrate / procession / today: no two alike in a row,
@@ -79,3 +79,7 @@ clear); the aranyik keeps a stand of trees to this day (drawn). Stills: `kamphae
   over after 2100); the exodus boats were too small and left the frame (bigger covered boats, a shorter lane); the callback
   elephant reached into the caption band (smaller, the camera aimed north of Wat Phra Kaeo); three riverside houses stood on
   ถนนราชดำเนิน 1 (moved off it); the royal landing's deck was over the water (moved onto the bank).
+- Lead's review (13 Dec): the carriers ended on the moat line (they now drop the blocks on the north bank and a plank bridge
+  crosses the moat); the callback's callout reads ช้างปูนปั้น (what it is by then: stucco over the laterite blocks); the rafts
+  are logs lashed side by side with three rattan ties, a hut and a raftsman. 49 s and 53 s are one beat (`fest`, 2535→2568),
+  its years only pass.

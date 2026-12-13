@@ -11,7 +11,7 @@ import {
 } from './actors';
 import {ELE, LATERITE, LATERITE_DK, LateriteElephant, Puff, STUCCO, hash} from './hero';
 import {
-  ARANYIK, CARRY, CHUM_LANDING, COVER_AT, COVER_L, NAKHON_CHUM, PHOM_PHET, PITS, ROYAL_LANDING, WAT_AWAT_YAI, WAT_CHANG_ROP,
+  ARANYIK, CARRY, CHUM_LANDING, PLANKS, COVER_AT, COVER_L, NAKHON_CHUM, PHOM_PHET, PITS, ROYAL_LANDING, WAT_AWAT_YAI, WAT_CHANG_ROP,
   WAT_PHRA_KAEO, WAT_PHRA_NON, WAT_PHRA_THAT, WAT_SI_IRIYABOT,
 } from './places';
 
@@ -272,6 +272,18 @@ const WallWork: React.FC<{t: number; Y: number}> = ({t, Y}) => {
             </group>
           ) : null;
         })}
+      {/* a plank bridge over the moat: the blocks go across it on carts and shoulders to the wall */}
+      {pk > 0.02 && Y < 1600 && (() => {
+        const [[ax, az], [bx, bz]] = PLANKS;
+        return (
+          <group position={[(ax + bx) / 2, 0.18, (az + bz) / 2]} rotation-y={Math.atan2(bx - ax, bz - az)}>
+            <Box p={[0, 0, 0]} s={[0.6, 0.08, Math.hypot(bx - ax, bz - az)]} c="#8a6a44" />
+            {[-0.27, 0.27].map((x) => (
+              <Box key={x} p={[x, 0.12, 0]} s={[0.05, 0.16, Math.hypot(bx - ax, bz - az)]} c="#6a4a2a" />
+            ))}
+          </group>
+        );
+      })()}
       {working && (
         <group position={[CARRY[CARRY.length - 1][0], 0.2, CARRY[CARRY.length - 1][1]]}>
           <Puff u={(t * 1.6) % 1} seed={Math.floor(t * 1.6)} S={1.6} color="#d9a27a" n={8} />
@@ -418,9 +430,13 @@ const Rafts: React.FC<{t: number}> = ({t}) =>
           <group key={i} position={[p.x, 0.08, p.z]} rotation-y={p.rot}>
             {Array.from({length: 6}, (_, j) => (
               <mesh key={j} position={[-0.5 + j * 0.2, 0.05, 0]} rotation-x={Math.PI / 2} castShadow>
-                <cylinderGeometry args={[0.09, 0.09, 2.2, 8]} />
+                <cylinderGeometry args={[0.105, 0.105, 2.2, 8]} />
                 <meshStandardMaterial color={j % 2 ? '#8a5a32' : '#7a4a28'} roughness={0.9} />
               </mesh>
+            ))}
+            {/* rattan lashings tying the logs side by side */}
+            {[-0.8, 0, 0.8].map((z) => (
+              <Box key={z} p={[0, 0.12, z]} s={[1.32, 0.05, 0.08]} c="#3a2a18" />
             ))}
             {/* the raftsman's hut at the stern, and the man with the pole at the bow */}
             <group position={[0, 0.12, -0.6]}>
