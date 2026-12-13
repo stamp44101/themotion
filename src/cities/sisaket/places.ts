@@ -43,9 +43,9 @@ export const inReservoir = (x: number, z: number) => inPoly(RESERVOIR, x, z) && 
 export const PILLAR: P = [0, 0];
 /** the hall on ห้วยสำราญ of 2328, where เมืองขุขันธ์'s hall moved in 2449-2450 (today's provincial hall) */
 export const HALL: P = [-1.8, -1.5];
-/** the station (OSM node 9218290523), drawn 1 unit south of the line */
-export const RAIL_Z = 2.6;
-export const STATION: P = [4.4, 3.8];
+/** the station (OSM node 9218290523), drawn 1.4 units north of the line, on the town side (the line drawn straight at z 3.3) */
+export const RAIL_Z = 3.3;
+export const STATION: P = [4.4, 1.9];
 /** วัดมหาพุทธาราม (วัดพระโต) */
 export const WAT_PHRA_TO: P = [5.7, 1.1];
 /** บ้านเจียงอี, where the sick elephants were kept by a pond */
@@ -61,9 +61,9 @@ export const PARK_C: P = [-19.4, 18.2];
 
 // ---- roads (OSM)
 /** ถนนอุบล (ทล.226) east out of the town */
-export const UBON_RD: P[] = [[3.0, 4.4], [7.1, 5.2], [19.3, 5.5], [28.9, 8.1], [52.3, 12.6], [60.0, 14.0]];
+export const UBON_RD: P[] = [[7.1, 5.2], [19.3, 5.5], [28.9, 8.1], [52.3, 12.6], [60.0, 14.0]];
 /** ทล.226 west (to อุทุมพรพิสัย, the way to สระกำแพง) */
-export const WEST_RD: P[] = [[-60.0, -19.1], [-56.5, -16.2], [-44.3, -8.8], [-15.9, -3.1], [-5.5, 1.1], [-1.0, 1.4], [3.0, 4.4]];
+export const WEST_RD: P[] = [[-60.0, -19.1], [-56.5, -16.2], [-44.3, -8.8], [-15.9, -3.1], [-5.5, 1.1], [-1.0, 1.4], [0.6, 1.5], [1.1, 5.0], [7.1, 5.2]];
 /** ถนนขุขันธ์ (ทล.221) south */
 export const KHUKHAN_RD: P[] = [[7.1, 5.2], [6.9, 16.2], [12.4, 24.6], [21.0, 36.1], [23.0, 46.6], [25.3, 66.0]];
 /** the bypass (ทล.294), round the south and west */

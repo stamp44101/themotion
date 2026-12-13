@@ -133,5 +133,5 @@ const base = (id: string, Hero: React.FC<{t: number}>, target: P2): CityConfig =
   };
 };
 
-export const SISAKET_A = base('sisaket-a', TempleHero, [HERO_AT[0] + 2, HERO_AT[1] - 8]);
+export const SISAKET_A = base('sisaket-a', TempleHero, [HERO_AT[0] + 2, HERO_AT[1] - 22]);
 export const SISAKET_B = base('sisaket-b', Garland, [G_AT[0] + 2, G_AT[1] - 6]);

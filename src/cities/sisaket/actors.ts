@@ -47,7 +47,7 @@ export const galleryK = (t: number, Y: number) => (Y < 1031 ? 0 : Y > 1053 ? 1 :
 export const ruinK = (Y: number) => smooth((Y - 1300) / 300);
 /** the block pile north-east of the base, and the sledge track the elephants drag the stone along */
 export const PILE: P = [SA[0] + 2.4, SA[1] + 1.6];
-const SLEDGE_PATH: P[] = [[SA[0] + 7.5, SA[1] - 4.5], [SA[0] + 5.0, SA[1] - 1.2], [PILE[0] + 0.6, PILE[1] - 0.2]];
+const SLEDGE_PATH: P[] = [[SA[0] + 4.4, SA[1] - 2.6], [SA[0] + 3.8, SA[1] - 0.4], [PILE[0] + 0.6, PILE[1] - 0.2]];
 const SLEDGE_L = lengthOf(SLEDGE_PATH);
 export const SLEDGES = 2;
 export const sledgeAt = (i: number, t: number) => {
@@ -105,7 +105,7 @@ export const MOVE_N = 22;
 export const moverAt = (i: number, t: number) => {
   const k = beatK('move', t);
   if (k < -0.1 || k > 1.3) return null;
-  const march = smooth((k + 0.02) / 0.78) * (MOVE_L + 6.5);
+  const march = smooth((k + 0.02) / 0.9) * (MOVE_L + 6.0);
   const gap = i < 3 ? i * 1.2 : i < 6 ? 3.6 + (i - 3) * 1.0 : 6.6 + Math.floor((i - 6) / 2) * 0.4;
   const d = Math.min(MOVE_L, march - gap);
   if (d < -0.1) return null;
@@ -114,17 +114,17 @@ export const moverAt = (i: number, t: number) => {
   return {x: p.x + Math.cos(p.rot) * side, z: p.z - Math.sin(p.rot) * side, rot: p.rot, moving: d > 0 && d < MOVE_L - 0.05};
 };
 /** the wooden hall (ศาลากลาง) on the stream's bank and the first houses go up as the caravan arrives, and stay */
-export const MOVE_HUTS: P[] = [[-3.6, 0.8], [-4.0, -3.0], [-1.0, 1.6], [1.6, 0.8], [3.6, -0.6], [-1.6, -5.0], [3.8, -4.6], [0.2, -6.2]];
+export const MOVE_HUTS: P[] = [[-3.2, -0.6], [-4.0, -3.0], [-1.6, 2.3], [1.6, 0.8], [3.6, -0.6], [-1.6, -5.0], [3.8, -4.6], [0.2, -6.2]];
 export const moveHutK = (j: number, t: number, Y: number) => (Y > 1789.5 ? 1 : Y < 1783 ? 0 : smooth((beatK('move', t) - 0.55 - j * 0.04) / 0.18));
 export const salaK = (t: number, Y: number) => (Y > 1789.5 ? 1 : Y < 1783 ? 0 : smooth((beatK('move', t) - 0.5) / 0.25));
 
 // ------------------------------------------------------------------ the market of the four peoples; Khukhan's hall
 /** ลาว (indigo), เขมร (maroon), กูย (white, with an elephant), เยอ (undyed): each group walks in from its side */
 export const GROUPS: {c: string; from: P; label: string}[] = [
-  {c: '#2e3a6b', from: [MARKET[0] + 6.0, MARKET[1] + 1.0], label: 'ลาว'},
-  {c: '#7a2a3a', from: [MARKET[0] + 1.0, MARKET[1] + 6.0], label: 'เขมร'},
-  {c: '#f1ede2', from: [MARKET[0] + 0.5, MARKET[1] - 6.0], label: 'กูย'},
-  {c: '#c9b48a', from: [MARKET[0] - 5.0, MARKET[1] - 1.5], label: 'เยอ'},
+  {c: '#2e3a6b', from: [MARKET[0] + 3.6, MARKET[1] + 0.8], label: 'ลาว'},
+  {c: '#7a2a3a', from: [MARKET[0] + 0.8, MARKET[1] + 3.4], label: 'เขมร'},
+  {c: '#f1ede2', from: [MARKET[0] + 0.4, MARKET[1] - 3.8], label: 'กูย'},
+  {c: '#c9b48a', from: [MARKET[0] - 3.4, MARKET[1] - 1.0], label: 'เยอ'},
 ];
 export const PER_GROUP = 6;
 export const STALLS: P[] = Array.from({length: 8}, (_, j) => {
@@ -158,7 +158,7 @@ export const khukhanHallK = (Y: number) => smooth((Y - 1905.5) / 2.5);
 // ------------------------------------------------------------------ 2471: the first train
 /** the crowd on the platform waiting for the first train */
 export const PLATFORM_N = 14;
-export const platformAt = (i: number): P => [STATION[0] - 2.4 + (i % 7) * 0.55, STATION[1] + 0.35 + Math.floor(i / 7) * 0.4];
+export const platformAt = (i: number): P => [STATION[0] - 2.4 + (i % 7) * 0.55, STATION[1] + 0.55 + Math.floor(i / 7) * 0.32];
 export const platformK = (t: number) => smooth((beatK('rail', t) - 0.05) / 0.2) * fadeAfter('rail', t);
 /** the line on east to Ubon (1 Apr 2473): laid in the grow beat */
 export const eastRailK = (Y: number) => smooth((Y - 1929.4) / 1.2);
@@ -215,7 +215,7 @@ export const ACTORS: Actor[] = [
   {id: 'bottle-temple', role: 'hero', during: [0, 3.0], size: HERO_S * 0.35, tall: HERO_S * 0.7, at: () => [HERO_AT[0], HERO_S * 0.15, HERO_AT[1]]},
   {
     id: 'sledge',
-    during: [3.8, 8.6],
+    during: [4.8, 8.6],
     size: 0.9,
     minInFrame: 0.6,
     at: (t) => {
@@ -237,7 +237,7 @@ export const ACTORS: Actor[] = [
   {id: 'pillar', during: [12.6, 14.4], size: 1.4, at: () => [VILLAGE[0], 0.5, VILLAGE[1]]},
   {
     id: 'caravan',
-    during: [15.6, 19.6],
+    during: [16.4, 19.8],
     size: 1.0,
     minInFrame: 0.6,
     at: (t) => {
@@ -247,7 +247,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'traders',
-    during: [21.0, 24.4],
+    during: [22.0, 24.4],
     size: 1.0,
     minInFrame: 0.6,
     at: (t) => {
@@ -256,7 +256,7 @@ export const ACTORS: Actor[] = [
     },
   },
   {id: 'khukhan-hall', during: [24.4, 26.4], size: 1.0, at: (t, c) => (khukhanHallK(c.Y) > 0.05 ? [HALL[0], 0.5, HALL[1]] : null)},
-  {id: 'platform', during: [27.4, 30.0], size: 1.4, at: (t) => (platformK(t) > 0.05 ? [STATION[0] - 0.8, 0.4, STATION[1] + 0.5] : null)},
+  {id: 'platform', during: [29.0, 32.6], size: 1.4, at: (t) => (platformK(t) > 0.05 ? [STATION[0] - 0.8, 0.4, STATION[1] + 0.5] : null)},
   // the grow shot: the town fills the stream's loop (the sprawl, registered as what is being built)
   {id: 'sprawl', during: [34.0, 41.0], size: 12, at: () => [0, 0.5, 4]},
   {

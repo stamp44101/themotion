@@ -14,26 +14,26 @@ type Key = CameraKey;
 // the cover: the bottle temple on the whole tile from the south, the town's ground and ห้วยสำราญ behind it
 export const COVER_AZ = 6;
 export const COVER_EL = 36;
-export const CT: [number, number] = [HERO_AT[0] + 2, HERO_AT[1] - 8];
+export const CT: [number, number] = [HERO_AT[0] + 2, HERO_AT[1] - 22];
 const C0: Key = [0, CT[0], 7, CT[1], 320, COVER_AZ, COVER_EL, 30];
 const C1: Key = [2.8, CT[0] - 1, 6, CT[1] - 1, 292, COVER_AZ + 4, COVER_EL - 1, 30];
-// Khmer builders raise ปราสาทสระกำแพงใหญ่ (the west edge), seen from the south-south-west
+// Khmer builders raise ปราสาทสระกำแพงใหญ่ (the west edge), seen from the south-east (the prang face east)
 const SA = SA_KAMPHAENG;
-const PR_IN: Key = [4.6, SA[0] + 0.4, 1.0, SA[1] + 0.6, 24, -22, 41, 30];
-const PR_END: Key = [8.6, SA[0] + 0.2, 1.2, SA[1] + 0.2, 21, -6, 41, 30];
+const PR_IN: Key = [4.6, SA[0] + 1.6, 1.0, SA[1] + 0.2, 24, 34, 41, 30];
+const PR_END: Key = [8.6, SA[0] + 1.4, 1.2, SA[1] + 0.2, 21, 54, 41, 30];
 // 2325: the procession comes in to บ้านโนนสามขาสระกำแพง beside the old prasat and raises the pillar
 const FO_IN: Key = [9.8, SA[0] + 2.2, 1.0, SA[1] + 1.2, 28, 8, 41, 30];
 const FO_END: Key = [14.4, SA[0] + 2.8, 1.0, SA[1] + 0.8, 26, 22, 41, 30];
 // the caravan with its elephants comes in from the south-west to ห้วยสำราญ and builds the new town
-const MV_IN: Key = [16.0, -13.0, 1.0, 10.6, 30, -12, 41, 30];
-const MV_MID: Key = [18.0, -6.5, 1.0, 6.2, 28, -2, 41, 30];
-const MV_END: Key = [20.2, -1.6, 1.0, 1.0, 26, 8, 41, 30];
+const MV_IN: Key = [16.0, -17.0, 1.0, 13.4, 30, -12, 41, 30];
+const MV_MID: Key = [18.0, -5.0, 1.0, 7.0, 28, -2, 41, 30];
+const MV_END: Key = [20.2, -1.2, 1.0, 1.6, 26, 8, 41, 30];
 // the market of the four peoples by the hall, and Khukhan's hall raised beside it
 const MK_IN: Key = [21.6, MARKET[0] - 0.6, 1.0, MARKET[1] + 0.6, 22, 18, 42, 30];
 const MK_END: Key = [26.4, MARKET[0] - 1.2, 1.0, MARKET[1] + 0.4, 20, 34, 42, 30];
 // 2471: the first train pulls in to the station from the west
-const RL_IN: Key = [28.0, STATION[0] - 5.0, 1.0, STATION[1] - 0.6, 30, -10, 41, 30];
-const RL_END: Key = [32.8, STATION[0] - 0.6, 1.0, STATION[1] - 0.4, 24, 6, 41, 30];
+const RL_IN: Key = [28.0, STATION[0] - 3.0, 1.0, STATION[1] + 1.0, 30, -10, 41, 30];
+const RL_END: Key = [32.8, STATION[0] - 0.8, 1.0, STATION[1] + 0.8, 24, 6, 41, 30];
 // the grow shot: the whole town from the south, swinging east
 const GR_IN: Key = [34.6, 0, 1, 8, 168, -12, 37, 30];
 const GR_END: Key = [40.8, 2, 1, 10, 192, 18, 37, 30];
@@ -81,7 +81,7 @@ export const STORY = buildStory({
       kind: 'build',
       t: [3.0, 8.8],
       year: [1032, 1052],
-      caption: {t0: 3.2, title: 'ขอมสร้างปราสาทกลางทุ่ง', sub: 'ปราสาทสระกำแพงใหญ่ ปรางค์อิฐสามองค์ ราวพันปีก่อน'},
+      caption: {t0: 3.2, title: 'ขอมสร้างปราสาทกลางทุ่ง', sub: 'ปราสาทสระกำแพงใหญ่ ราวพันปีก่อน'},
       era: 'ขอมโบราณ',
       callouts: [{label: 'ปราสาทสระกำแพงใหญ่', dx: 120, dy: -150, p: [SA[0], 1.6, SA[1]], t0: 6.4, t1: 8.6}],
       camera: [PR_IN, PR_END],
@@ -103,7 +103,7 @@ export const STORY = buildStory({
       t: [14.8, 20.4],
       year: [1783, 1789],
       caption: {t0: 14.9, title: 'ย้ายเมืองมาริมห้วยสำราญ', sub: 'ที่เดิมขาดน้ำ ครัวเรือนกับช้างมาตั้งเมืองใหม่'},
-      callouts: [{label: 'ห้วยสำราญ', dx: -120, dy: -150, p: [-5.4, 0.4, 3.0], t0: 18.0, t1: 20.2}],
+      callouts: [{label: 'ห้วยสำราญ', dx: -120, dy: -150, p: [-5.4, 0.4, 3.0], t0: 18.0, t1: 19.8}],
       camera: [MV_IN, MV_MID, MV_END],
     },
     {
@@ -112,7 +112,7 @@ export const STORY = buildStory({
       kind: 'trade',
       t: [20.6, 26.6],
       year: [1880, 1909],
-      caption: {t0: 20.7, title: 'สี่เผ่าไทในเมืองเดียว', sub: 'ลาว เขมร กูย เยอ ศาลากลางเมืองขุขันธ์ย้ายมาตั้งที่นี่'},
+      caption: {t0: 20.7, title: 'สี่เผ่าไทในเมืองเดียว', sub: 'ลาว เขมร กูย เยอ ศาลากลางขุขันธ์ย้ายมาที่นี่'},
       camera: [MK_IN, MK_END],
     },
     {

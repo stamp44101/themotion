@@ -84,12 +84,12 @@ export const SISAKET: CityConfig = {
         [WAT_PHRA_TO[0], WAT_PHRA_TO[1], 0.6],
         ...MOVE_HUTS.map(([x, z]) => [x, z, 0.5] as [number, number, number]),
         // the platform's crowd
-        [STATION[0] - 0.8, STATION[1] + 0.6, 1.6],
+        [STATION[0] - 0.8, STATION[1] + 0.7, 1.4],
       ],
     },
     villages: {
       // paddy villages on the plain (finished before the founding: built in the counter's jump at 8.8 s, off camera)
-      centers: [[-30, -26], [24, -30], [-36, 38], [36, 30], [46, -8], [-22, 48], [32, 48], [-6, -34]],
+      centers: [[-30, -26], [24, -30], [-36, 38], [36, 30], [46, -8], [-38, 52], [44, 46], [-6, -34]],
       built: [1700, 1780],
     },
     forestCity: 1700,
@@ -99,7 +99,7 @@ export const SISAKET: CityConfig = {
       // ปราสาทสระกำแพงใหญ่, the block pile and the elephants' sledge track (cleared before the Khmer builders)
       [SA[0], SA[1], 3.0, -1e9],
       [PILE[0], PILE[1], 1.4, -1e9],
-      ...strip([[SA[0] + 7.5, SA[1] - 4.5], [SA[0] + 5.0, SA[1] - 1.2], [PILE[0] + 0.6, PILE[1] - 0.2]], 1.2, -1e9),
+      ...strip([[SA[0] + 4.4, SA[1] - 2.6], [SA[0] + 3.8, SA[1] - 0.4], [PILE[0] + 0.6, PILE[1] - 0.2]], 1.2, -1e9),
       // the procession's way from the north and บ้านโนนสามขาสระกำแพง (cleared in the jump before 1782)
       ...strip([[SA[0] + 4.2, SA[1] - 13.5], [SA[0] + 4.0, SA[1] - 7.0], [SA[0] + 3.6, SA[1] - 2.5], [SA[0] + 4.2, SA[1] + 1.4]], 1.3, 1700),
       [VILLAGE[0], VILLAGE[1], 2.8, 1700],
@@ -111,7 +111,7 @@ export const SISAKET: CityConfig = {
       ...MOVE_HUTS.map(([x, z]) => [x, z, 0.9, 1700] as [number, number, number, number]),
       // the station and the line west of it (the train must be seen coming in)
       ...strip([[TILE.x0, RAIL_Z], [STATION[0] + 3, RAIL_Z]], 1.2, 1700, 2),
-      [STATION[0] - 0.8, STATION[1] + 0.6, 2.0, 1700],
+      [STATION[0] - 0.8, STATION[1] + 0.7, 2.0, 1700],
       // the reservoir (marsh before it is filled) and สวนสมเด็จฯ (the grove is planted in the grow beat)
       ...RES_CELLS.map(([x, z]) => [x, z, 1.2, 1700] as [number, number, number, number]),
       ...[-22, -19, -16].flatMap((x) => [16, 19, 21].map((z) => [x, z, 2.2, 1700] as [number, number, number, number])),
@@ -122,6 +122,7 @@ export const SISAKET: CityConfig = {
       [LAN_KHUAT[0], LAN_KHUAT[1] + TEMPLE_S * 0.5, TEMPLE_S * 0.5, 1700],
     ],
     paddies: [1700, 1780],
+    // the forest round วัดล้านขวด stays (a wat pa): no paddy or village is cut there
     sites: [
       [SA[0], SA[1], 2.2],
       [VILLAGE[0], VILLAGE[1], 1.5],
@@ -140,15 +141,15 @@ export const SISAKET: CityConfig = {
     ],
     openGround: [
       // สวนสมเด็จฯ (the grove and the festival lawn)
-      {x0: -23.4, x1: -13.2, z0: 14.6, z1: 22.0},
+      {x0: -24.4, x1: -12.4, z0: 13.6, z1: 25.0},
       // the hall's ground and the market
       {x0: HALL[0] - 1.2, x1: MARKET[0] + 1.6, z0: MARKET[1] - 1.6, z1: HALL[1] + 0.8},
       // the reservoir
       {x0: 1.0, x1: 10.6, z0: 19.8, z1: 33.2},
     ],
-    urban: {from: 1950, rate: 0.6},
+    urban: {from: 1950, rate: 0.4},
     // the built-up land today: the town within the bypass, ribbons along the roads
-    urbanBox: {x0: -42, x1: 30, z0: -20, z1: 36},
+    urbanBox: {x0: -50, x1: 44, z0: -30, z1: 44},
     // a provincial town: few towers
     sprawl: {height: 0.55, tall: 0.03},
     highRise: 2000,
