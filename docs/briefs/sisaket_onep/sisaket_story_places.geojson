@@ -1,0 +1,335 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.32323,
+     15.11904
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมืองศรีสะเกษ (origin)",
+    "era": "2328-",
+    "why": "จุดกำเนิดระยะ",
+    "source": "OSM node 5428300948",
+    "pin": "osm",
+    "dist_m": 0,
+    "bearing": 0,
+    "octant": "N",
+    "east_m": 0,
+    "north_m": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.32153,
+     15.12038
+    ]
+   },
+   "properties": {
+    "name": "ศาลากลางจังหวัดศรีสะเกษ (ศาลากลางเดิมริมห้วยสำราญ)",
+    "era": "2328-",
+    "why": "ตั้งศาลากลางริมห้วยสำราญ 2328; ศาลากลางเมืองขุขันธ์ย้ายมา 2449-2450",
+    "source": "OSM way 393340041",
+    "pin": "osm",
+    "dist_m": 235,
+    "bearing": 309,
+    "octant": "NW",
+    "east_m": -183,
+    "north_m": 148
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.32736,
+     15.11632
+    ]
+   },
+   "properties": {
+    "name": "สถานีรถไฟศรีสะเกษ",
+    "era": "2471-",
+    "why": "รถไฟสายอีสานถึง 1 ส.ค. 2471",
+    "source": "OSM node 9218290523",
+    "pin": "osm",
+    "dist_m": 536,
+    "bearing": 124,
+    "octant": "SE",
+    "east_m": 444,
+    "north_m": -301
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.32858,
+     15.11805
+    ]
+   },
+   "properties": {
+    "name": "วัดมหาพุทธาราม (วัดพระโต)",
+    "era": "-",
+    "why": "วัดเก่ากลางเมือง",
+    "source": "OSM way 561028582",
+    "pin": "osm",
+    "dist_m": 585,
+    "bearing": 101,
+    "octant": "E",
+    "east_m": 575,
+    "north_m": -109
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.33267,
+     15.10781
+    ]
+   },
+   "properties": {
+    "name": "วัดเจียงอี (หนองช้างป่วย)",
+    "era": "-",
+    "why": "เจียงอี = ช้างป่วย (ภาษาส่วย)",
+    "source": "OSM way 561335861",
+    "pin": "osm",
+    "dist_m": 1603,
+    "bearing": 141,
+    "octant": "SE",
+    "east_m": 1014,
+    "north_m": -1242
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.33546,
+     15.12984
+    ]
+   },
+   "properties": {
+    "name": "วัดศรีมิ่งเมือง (โรงช้างเดิม?)",
+    "era": "-",
+    "why": "โรงช้างตรงวัดป่ามิ่งเมือง: ไม่แน่ใจว่าเป็นวัดเดียวกัน",
+    "source": "OSM way 561335869",
+    "pin": "estimate",
+    "dist_m": 1776,
+    "bearing": 48,
+    "octant": "NE",
+    "east_m": 1314,
+    "north_m": 1194
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.30796,
+     15.10243
+    ]
+   },
+   "properties": {
+    "name": "สวนสมเด็จพระศรีนครินทร์ (ดงลำดวน)",
+    "era": "-",
+    "why": "ต้นลำดวนนับหมื่นต้น งานเทศกาลดอกลำดวนบาน",
+    "source": "OSM way 558784330",
+    "pin": "osm",
+    "dist_m": 2463,
+    "bearing": 222,
+    "octant": "SW",
+    "east_m": -1641,
+    "north_m": -1837
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.3021,
+     15.1165
+    ]
+   },
+   "properties": {
+    "name": "ห้วยสำราญ ฝั่งตะวันตกของเมือง",
+    "era": "-",
+    "why": "ลำน้ำที่ตั้งเมือง 2328",
+    "source": "OSM way 1296441320",
+    "pin": "osm",
+    "dist_m": 2288,
+    "bearing": 263,
+    "octant": "W",
+    "east_m": -2271,
+    "north_m": -281
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.33263,
+     15.13194
+    ]
+   },
+   "properties": {
+    "name": "ตลาดหอมกระเทียมศรีสะเกษ",
+    "era": "-",
+    "why": "หอมแดง กระเทียม",
+    "source": "OSM way 1043362808",
+    "pin": "osm",
+    "dist_m": 1748,
+    "bearing": 35,
+    "octant": "NE",
+    "east_m": 1010,
+    "north_m": 1426
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.35944,
+     15.12082
+    ]
+   },
+   "properties": {
+    "name": "มหาวิทยาลัยราชภัฏศรีสะเกษ",
+    "era": "-",
+    "why": "เมืองขยายไปตะวันออก",
+    "source": "OSM way 392959703",
+    "pin": "osm",
+    "dist_m": 3896,
+    "bearing": 87,
+    "octant": "E",
+    "east_m": 3891,
+    "north_m": 197
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.2464,
+     15.1463
+    ]
+   },
+   "properties": {
+    "name": "ปราสาทสระกำแพงน้อย",
+    "era": "-",
+    "why": "ปราสาทขอมใกล้เมือง (ไม่ใช้)",
+    "source": "OSM node 12999120193",
+    "pin": "osm",
+    "dist_m": 8790,
+    "bearing": 290,
+    "octant": "W",
+    "east_m": -8257,
+    "north_m": 3014
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.12782,
+     15.10165
+    ]
+   },
+   "properties": {
+    "name": "ปราสาทสระกำแพงใหญ่ / บ้านโนนสามขาสระกำแพง",
+    "era": "ราว 1585; 2325",
+    "why": "จารึก K.374 ปี 1585; ตั้งเมืองศรีสะเกษ 2325",
+    "source": "OSM node 4933564327",
+    "pin": "osm",
+    "dist_m": 21088,
+    "bearing": 265,
+    "octant": "W",
+    "east_m": -21000,
+    "north_m": -1923
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.41894,
+     14.61849
+    ]
+   },
+   "properties": {
+    "name": "วัดป่ามหาเจดีย์แก้ว (วัดล้านขวด)",
+    "era": "ราว 2527-",
+    "why": "วัดขวดเปล่ากว่าล้านใบ",
+    "source": "OSM node 1133853773",
+    "pin": "osm",
+    "dist_m": 56295,
+    "bearing": 169,
+    "octant": "S",
+    "east_m": 10286,
+    "north_m": -55348
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.405,
+     15.185
+    ]
+   },
+   "properties": {
+    "name": "แม่น้ำมูล (จุดใกล้เมืองที่สุด)",
+    "era": "-",
+    "why": "มูลอยู่เหนือเมือง ~8-10 กม.",
+    "source": "OSM way 36938452",
+    "pin": "osm",
+    "dist_m": 11420,
+    "bearing": 50,
+    "octant": "NE",
+    "east_m": 8788,
+    "north_m": 7293
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.2,
+     14.7137
+    ]
+   },
+   "properties": {
+    "name": "เมืองขุขันธ์เดิม (บ้านดวนใหญ่/ห้วยเหนือ)",
+    "era": "2302-2450",
+    "why": "เมืองแม่; ไม่ใช้บนจอ",
+    "source": "OSM node 968368941",
+    "pin": "osm",
+    "dist_m": 46736,
+    "bearing": 196,
+    "octant": "S",
+    "east_m": -13243,
+    "north_m": -44820
+   }
+  }
+ ]
+}
