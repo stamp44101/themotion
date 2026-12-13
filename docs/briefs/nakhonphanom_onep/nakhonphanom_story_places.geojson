@@ -1,0 +1,313 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.7878,
+     17.4039
+    ]
+   },
+   "properties": {
+    "name_th": "หอนาฬิกาเวียดนามอนุสรณ์ (origin)",
+    "name_en": "Vietnamese Memorial Clock Tower",
+    "role": "origin",
+    "dist_km": 0.0,
+    "bearing_deg": 0,
+    "xz_units": [
+     0.0,
+     -0.0
+    ],
+    "pin_source": "OSM way 867191443"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.78257,
+     17.40785
+    ]
+   },
+   "properties": {
+    "name_th": "ศาลากลางจังหวัดนครพนม",
+    "name_en": "Provincial hall",
+    "role": "town",
+    "dist_km": 0.71,
+    "bearing_deg": 308,
+    "xz_units": [
+     -4.0,
+     -3.1
+    ],
+    "pin_source": "OSM way 1465507959"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.78844,
+     17.40207
+    ]
+   },
+   "properties": {
+    "name_th": "วัดโอกาส",
+    "name_en": "Wat Okat (Phra Tio, Phra Thiam)",
+    "role": "town",
+    "dist_km": 0.21,
+    "bearing_deg": 161,
+    "xz_units": [
+     0.5,
+     1.4
+    ],
+    "pin_source": "OSM node 6176287581"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.79049,
+     17.39933
+    ]
+   },
+   "properties": {
+    "name_th": "พญาศรีสัตตนาคราช",
+    "name_en": "Phaya Si Sattanakharat (naga statue)",
+    "role": "riverfront",
+    "dist_km": 0.58,
+    "bearing_deg": 151,
+    "xz_units": [
+     2.0,
+     3.6
+    ],
+    "pin_source": "OSM node 5813049354"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.79136,
+     17.39787
+    ]
+   },
+   "properties": {
+    "name_th": "ท่าเรือ (ฝั่งไทย)",
+    "name_en": "Ferry ramp, Thai side",
+    "role": "trade",
+    "dist_km": 0.77,
+    "bearing_deg": 150,
+    "xz_units": [
+     2.7,
+     4.8
+    ],
+    "pin_source": "OSM way 78388199"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.80171,
+     17.39788
+    ]
+   },
+   "properties": {
+    "name_th": "ท่าเรือ (ท่าแขก)",
+    "name_en": "Ferry ramp, Thakhek",
+    "role": "trade",
+    "dist_km": 1.62,
+    "bearing_deg": 114,
+    "xz_units": [
+     10.6,
+     4.8
+    ],
+    "pin_source": "OSM way 78388224"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.80645,
+     17.39462
+    ]
+   },
+   "properties": {
+    "name_th": "ท่าแขก (ลาว)",
+    "name_en": "Thakhek, Khammouane (Laos)",
+    "role": "far bank",
+    "dist_km": 2.23,
+    "bearing_deg": 117,
+    "xz_units": [
+     14.2,
+     7.3
+    ],
+    "pin_source": "OSM node 133081246"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.72296,
+     17.4824
+    ]
+   },
+   "properties": {
+    "name_th": "สะพานมิตรภาพไทย–ลาว 3 ปลายฝั่งไทย",
+    "name_en": "3rd Friendship Bridge, Thai end",
+    "role": "bridge",
+    "dist_km": 11.08,
+    "bearing_deg": 322,
+    "xz_units": [
+     -49.2,
+     -62.0
+    ],
+    "pin_source": "OSM way 1560875334 (deck outline)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.73548,
+     17.48696
+    ]
+   },
+   "properties": {
+    "name_th": "สะพานมิตรภาพไทย–ลาว 3 ปลายฝั่งลาว",
+    "name_en": "3rd Friendship Bridge, Lao end",
+    "role": "bridge",
+    "dist_km": 10.73,
+    "bearing_deg": 329,
+    "xz_units": [
+     -39.7,
+     -65.6
+    ],
+    "pin_source": "OSM way 1560875334 (deck outline)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.7369,
+     17.3808
+    ]
+   },
+   "properties": {
+    "name_th": "หนองญาติ",
+    "name_en": "Nong Yat lake",
+    "role": "lake",
+    "dist_km": 5.98,
+    "bearing_deg": 245,
+    "xz_units": [
+     -38.6,
+     18.2
+    ],
+    "pin_source": "OSM node 9651468103; shape way 253623452"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.76148,
+     17.3749
+    ]
+   },
+   "properties": {
+    "name_th": "บ้านลุงโฮ บ้านนาจอก",
+    "name_en": "Ho Chi Minh house, Ban Na Chok",
+    "role": "sub line",
+    "dist_km": 4.25,
+    "bearing_deg": 221,
+    "xz_units": [
+     -20.0,
+     22.9
+    ],
+    "pin_source": "OSM node 13264229922"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.80706,
+     17.35021
+    ]
+   },
+   "properties": {
+    "name_th": "บ้านศรีโคตรบอง (ลาว)",
+    "name_en": "Ban Sikhottabong (Laos)",
+    "role": "legend",
+    "dist_km": 6.28,
+    "bearing_deg": 161,
+    "xz_units": [
+     14.6,
+     42.4
+    ],
+    "pin_source": "OSM node 2791090723"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.845,
+     17.485
+    ]
+   },
+   "properties": {
+    "name_th": "ภูผาหินปูน คำม่วน",
+    "name_en": "Khammouane limestone karst (edge)",
+    "role": "far bank",
+    "dist_km": 10.83,
+    "bearing_deg": 34,
+    "xz_units": [
+     43.4,
+     -64.1
+    ],
+    "pin_source": "Esri imagery (dark karst, top right)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.7229,
+     16.94265
+    ]
+   },
+   "properties": {
+    "name_th": "วัดพระธาตุพนม (far place)",
+    "name_en": "Wat Phra That Phanom",
+    "role": "far place",
+    "dist_km": 51.47,
+    "bearing_deg": 188,
+    "xz_units": [
+     -49.2,
+     364.3
+    ],
+    "pin_source": "OSM way 331524131 (nominatim)"
+   }
+  }
+ ]
+}
