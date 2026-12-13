@@ -1,0 +1,472 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.28076,
+     12.68092
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมืองระยอง",
+    "era": "-",
+    "why": "origin; town centre on the river",
+    "source": "OSM node 11693615069",
+    "pin": "osm",
+    "dist_m": 0,
+    "bearing": 0.0,
+    "octant": "N",
+    "east_m": 0,
+    "north_m": 0,
+    "drawn_units": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.28265,
+     12.67927
+    ]
+   },
+   "properties": {
+    "name": "วัดลุ่มมหาชัยชุมพล",
+    "era": "2310",
+    "why": "Phraya Tak camps here (early 1767 CE)",
+    "source": "OSM way 168899998",
+    "pin": "osm",
+    "dist_m": 275,
+    "bearing": 131.6,
+    "octant": "SE",
+    "east_m": 205,
+    "north_m": -182,
+    "drawn_units": [
+     2.0,
+     1.8
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.28277,
+     12.67956
+    ]
+   },
+   "properties": {
+    "name": "ศาลสมเด็จพระเจ้าตากสิน (วัดลุ่ม)",
+    "era": "today",
+    "why": "the shrine in the wat",
+    "source": "OSM way 1571239114",
+    "pin": "osm",
+    "dist_m": 265,
+    "bearing": 124.6,
+    "octant": "SE",
+    "east_m": 218,
+    "north_m": -150,
+    "drawn_units": [
+     2.9,
+     1.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.27937,
+     12.68286
+    ]
+   },
+   "properties": {
+    "name": "วัดป่าประดู่",
+    "era": "old town",
+    "why": "old wat by Wat Lum (not drawn)",
+    "source": "OSM way 168899785",
+    "pin": "osm",
+    "dist_m": 262,
+    "bearing": 324.9,
+    "octant": "NW",
+    "east_m": -151,
+    "north_m": 215,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.27815,
+     12.67907
+    ]
+   },
+   "properties": {
+    "name": "ถนนยมจินดา",
+    "era": "2440s-2470s",
+    "why": "the old trading street on the river",
+    "source": "OSM way 168854999",
+    "pin": "osm",
+    "dist_m": 350,
+    "bearing": 234.2,
+    "octant": "SW",
+    "east_m": -283,
+    "north_m": -205,
+    "drawn_units": [
+     -2.8,
+     1.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.28062,
+     12.67911
+    ]
+   },
+   "properties": {
+    "name": "ตลาดวัดลุ่ม",
+    "era": "today",
+    "why": "market by the wat",
+    "source": "OSM way 1564860010",
+    "pin": "osm",
+    "dist_m": 201,
+    "bearing": 184.3,
+    "octant": "S",
+    "east_m": -15,
+    "north_m": -200,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.2602,
+     12.66131
+    ]
+   },
+   "properties": {
+    "name": "ปากน้ำระยอง (ชุมชนปากน้ำ)",
+    "era": "fishing/fish sauce",
+    "why": "fishing quarter on the lagoon",
+    "source": "OSM node 2741587620",
+    "pin": "osm",
+    "dist_m": 3113,
+    "bearing": 225.8,
+    "octant": "SW",
+    "east_m": -2233,
+    "north_m": -2168,
+    "drawn_units": [
+     -14.0,
+     20.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.27745,
+     12.65505
+    ]
+   },
+   "properties": {
+    "name": "ปากแม่น้ำระยอง (แหลมเจริญ)",
+    "era": "-",
+    "why": "the river mouth",
+    "source": "OSM coastline gap",
+    "pin": "osm",
+    "dist_m": 2883,
+    "bearing": 187.2,
+    "octant": "S",
+    "east_m": -359,
+    "north_m": -2861,
+    "drawn_units": [
+     -3.6,
+     28.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.27625,
+     12.65624
+    ]
+   },
+   "properties": {
+    "name": "ประภาคารระยอง",
+    "era": "-",
+    "why": "lighthouse at Laem Charoen (not drawn)",
+    "source": "OSM node 1800653235",
+    "pin": "osm",
+    "dist_m": 2773,
+    "bearing": 190.2,
+    "octant": "S",
+    "east_m": -490,
+    "north_m": -2729,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.25957,
+     12.66408
+    ]
+   },
+   "properties": {
+    "name": "วัดปากน้ำ (สมุทรคงคาราม)",
+    "era": "-",
+    "why": "wat at Pak Nam (not drawn)",
+    "source": "OSM node 2288516037",
+    "pin": "osm",
+    "dist_m": 2960,
+    "bearing": 231.0,
+    "octant": "SW",
+    "east_m": -2301,
+    "north_m": -1862,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.24041,
+     12.66437
+    ]
+   },
+   "properties": {
+    "name": "หาดแสงจันทร์",
+    "era": "today",
+    "why": "beach west of the mouth",
+    "source": "OSM node 2008354719",
+    "pin": "osm",
+    "dist_m": 4749,
+    "bearing": 247.3,
+    "octant": "SW",
+    "east_m": -4382,
+    "north_m": -1830,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.14045,
+     12.68281
+    ]
+   },
+   "properties": {
+    "name": "นิคมอุตสาหกรรมมาบตาพุด",
+    "era": "2532/2533",
+    "why": "the estate (far, drawn at W edge)",
+    "source": "OSM way 169074566",
+    "pin": "osm",
+    "dist_m": 15240,
+    "bearing": 270.8,
+    "octant": "W",
+    "east_m": -15238,
+    "north_m": 209,
+    "drawn_units": [
+     -55.5,
+     8.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.15473,
+     12.66842
+    ]
+   },
+   "properties": {
+    "name": "ท่าเรืออุตสาหกรรมมาบตาพุด",
+    "era": "2525+",
+    "why": "the industrial port (far)",
+    "source": "OSM way 650140533",
+    "pin": "osm",
+    "dist_m": 13757,
+    "bearing": 264.2,
+    "octant": "W",
+    "east_m": -13688,
+    "north_m": -1382,
+    "drawn_units": [
+     -56.0,
+     21.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.145,
+     12.6695
+    ]
+   },
+   "properties": {
+    "name": "จุดก๊าซขึ้นฝั่ง หนองแฟบ มาบตาพุด",
+    "era": "2524",
+    "why": "the Erawan pipe comes ashore",
+    "source": "estimate (EPIGRAM snippet)",
+    "pin": "estimate",
+    "dist_m": 14798,
+    "bearing": 265.1,
+    "octant": "W",
+    "east_m": -14744,
+    "north_m": -1263,
+    "drawn_units": [
+     -51.0,
+     17.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.37751,
+     12.61062
+    ]
+   },
+   "properties": {
+    "name": "หาดแม่รำพึง",
+    "era": "today",
+    "why": "the long beach east (not drawn as a place)",
+    "source": "OSM way 405625701",
+    "pin": "osm",
+    "dist_m": 13071,
+    "bearing": 126.5,
+    "octant": "SE",
+    "east_m": 10509,
+    "north_m": -7773,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.44281,
+     12.62831
+    ]
+   },
+   "properties": {
+    "name": "ท่าเรือบ้านเพ (ตั๋วเรือไปเกาะเสม็ด)",
+    "era": "today",
+    "why": "ferries to Ko Samet (off the E edge)",
+    "source": "OSM node 4623651219",
+    "pin": "osm",
+    "dist_m": 18538,
+    "bearing": 108.3,
+    "octant": "E",
+    "east_m": 17601,
+    "north_m": -5817,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.46514,
+     12.5669
+    ]
+   },
+   "properties": {
+    "name": "หาดทรายแก้ว เกาะเสม็ด",
+    "era": "today",
+    "why": "the mermaid statue; payoff (far, drawn at SE corner)",
+    "source": "OSM way 96477683",
+    "pin": "osm",
+    "dist_m": 23667,
+    "bearing": 122.2,
+    "octant": "SE",
+    "east_m": 20029,
+    "north_m": -12608,
+    "drawn_units": [
+     45.4,
+     54.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.41745,
+     12.59379
+    ]
+   },
+   "properties": {
+    "name": "ที่ทำการอุทยานแห่งชาติเขาแหลมหญ้า-หมู่เกาะเสม็ด",
+    "era": "2524",
+    "why": "park HQ (not drawn)",
+    "source": "OSM node 1802675337",
+    "pin": "osm",
+    "dist_m": 17700,
+    "bearing": 123.0,
+    "octant": "SE",
+    "east_m": 14848,
+    "north_m": -9634,
+    "drawn_units": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.63452,
+     12.67514
+    ]
+   },
+   "properties": {
+    "name": "อนุสาวรีย์สุนทรภู่ (แหลมแม่พิมพ์ อ.แกลง)",
+    "era": "2513",
+    "why": "Sunthorn Phu memorial (off the map, E)",
+    "source": "OSM node 1106296228 (nominatim)",
+    "pin": "osm",
+    "dist_m": 38426,
+    "bearing": 91.0,
+    "octant": "E",
+    "east_m": 38420,
+    "north_m": -639,
+    "drawn_units": null
+   }
+  }
+ ]
+}
