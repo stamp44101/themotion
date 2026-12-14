@@ -41,6 +41,8 @@ import {PATTANI} from './cities/pattani';
 import {PRACHUAP} from './cities/prachuap';
 import {RAYONG} from './cities/rayong';
 import {SISAKET} from './cities/sisaket';
+import {PHANGNGA} from './cities/phangnga';
+import {KAMPHAENGPHET} from './cities/kamphaengphet';
 import {NONGKHAI} from './cities/nongkhai';
 import {PHRAE} from './cities/phrae';
 import {ROIET} from './cities/roiet';
@@ -80,6 +82,8 @@ import {PATTANI_A, PATTANI_B} from './styleframes/pattani';
 import {PRACHUAP_A, PRACHUAP_B} from './styleframes/prachuap';
 import {RAYONG_A, RAYONG_B} from './styleframes/rayong';
 import {SISAKET_A, SISAKET_B} from './styleframes/sisaket';
+import {PHANGNGA_A, PHANGNGA_B} from './styleframes/phangnga';
+import {KAMPHAENGPHET_A, KAMPHAENGPHET_B} from './styleframes/kamphaengphet';
 import {NONGKHAI_A1, NONGKHAI_A2} from './styleframes/nongkhai';
 import {PHRAE_A1, PHRAE_A2} from './styleframes/phrae';
 import {ROIET_A1, ROIET_A2, ROIET_B} from './styleframes/roiet';
@@ -129,6 +133,8 @@ const Pattani: React.FC = () => <DioramaComposition city={PATTANI} />;
 const Prachuap: React.FC = () => <DioramaComposition city={PRACHUAP} />;
 const Rayong: React.FC = () => <DioramaComposition city={RAYONG} />;
 const Sisaket: React.FC = () => <DioramaComposition city={SISAKET} />;
+const Phangnga: React.FC = () => <DioramaComposition city={PHANGNGA} />;
+const KamphaengPhet: React.FC = () => <DioramaComposition city={KAMPHAENGPHET} />;
 const NongKhai: React.FC = () => <DioramaComposition city={NONGKHAI} />;
 const Phrae: React.FC = () => <DioramaComposition city={PHRAE} />;
 const Roiet: React.FC = () => <DioramaComposition city={ROIET} />;
@@ -208,6 +214,10 @@ const RayongStyleA: React.FC = () => <DioramaComposition city={RAYONG_A} />;
 const RayongStyleB: React.FC = () => <DioramaComposition city={RAYONG_B} />;
 const SisaketStyleA: React.FC = () => <DioramaComposition city={SISAKET_A} />;
 const SisaketStyleB: React.FC = () => <DioramaComposition city={SISAKET_B} />;
+const PhangngaStyleA: React.FC = () => <DioramaComposition city={PHANGNGA_A} />;
+const PhangngaStyleB: React.FC = () => <DioramaComposition city={PHANGNGA_B} />;
+const KamphaengPhetStyleA: React.FC = () => <DioramaComposition city={KAMPHAENGPHET_A} />;
+const KamphaengPhetStyleB: React.FC = () => <DioramaComposition city={KAMPHAENGPHET_B} />;
 const NongKhaiStyleA1: React.FC = () => <DioramaComposition city={NONGKHAI_A1} />;
 const NongKhaiStyleA2: React.FC = () => <DioramaComposition city={NONGKHAI_A2} />;
 const PhraeStyleA1: React.FC = () => <DioramaComposition city={PHRAE_A1} />;
@@ -317,6 +327,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="RayongStyleB" component={RayongStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SisaketStyleA" component={SisaketStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="SisaketStyleB" component={SisaketStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="PhangngaStyleA" component={PhangngaStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="PhangngaStyleB" component={PhangngaStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="KamphaengPhetStyleA" component={KamphaengPhetStyleA} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="KamphaengPhetStyleB" component={KamphaengPhetStyleB} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhaiStyleA1" component={NongKhaiStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhaiStyleA2" component={NongKhaiStyleA2} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="PhraeStyleA1" component={PhraeStyleA1} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
@@ -383,6 +397,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Prachuap" component={Prachuap} durationInFrames={(PRACHUAP.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Rayong" component={Rayong} durationInFrames={(RAYONG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Sisaket" component={Sisaket} durationInFrames={(SISAKET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="Phangnga" component={Phangnga} durationInFrames={(PHANGNGA.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="KamphaengPhet" component={KamphaengPhet} durationInFrames={(KAMPHAENGPHET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhai" component={NongKhai} durationInFrames={(NONGKHAI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Phrae" component={Phrae} durationInFrames={(PHRAE.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Roiet" component={Roiet} durationInFrames={(ROIET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />

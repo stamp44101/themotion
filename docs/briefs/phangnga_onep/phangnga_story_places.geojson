@@ -1,0 +1,320 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.5292039,
+     8.4706961
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมืองพังงา (origin)",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM node 3974839923",
+    "east_m": 0,
+    "north_m": 0,
+    "dist_km": 0.0,
+    "bearing": 0,
+    "octant": "N"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.533,
+     8.469
+    ]
+   },
+   "properties": {
+    "name": "คลองพังงา ข้างเมือง",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM way 766776111 (centreline)",
+    "east_m": 418,
+    "north_m": -188,
+    "dist_km": 0.46,
+    "bearing": 114,
+    "octant": "SE"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.52543,
+     8.44863
+    ]
+   },
+   "properties": {
+    "name": "โรงพยาบาลพังงา",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM way 1553997731",
+    "east_m": -416,
+    "north_m": -2440,
+    "dist_km": 2.48,
+    "bearing": 190,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.5226981,
+     8.444894
+    ]
+   },
+   "properties": {
+    "name": "ตลาดนัด ถ.เพชรเกษม (ใจกลางเมืองใต้)",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM node 4643738190",
+    "east_m": -716,
+    "north_m": -2853,
+    "dist_km": 2.94,
+    "bearing": 194,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.51328,
+     8.44354
+    ]
+   },
+   "properties": {
+    "name": "เขาช้าง (ภูเขาในตราจังหวัด)",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM node 14376890110",
+    "east_m": -1753,
+    "north_m": -3003,
+    "dist_km": 3.48,
+    "bearing": 210,
+    "octant": "SW"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.51757,
+     8.44231
+    ]
+   },
+   "properties": {
+    "name": "ถ้ำพุงช้าง / วัดประพาสประจิมเขต",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM node 1578549486",
+    "east_m": -1281,
+    "north_m": -3139,
+    "dist_km": 3.39,
+    "bearing": 202,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.53879,
+     8.51287
+    ]
+   },
+   "properties": {
+    "name": "สระนางมโนราห์",
+    "group": "town",
+    "pin": "osm",
+    "source": "OSM way 888451938",
+    "east_m": 1055,
+    "north_m": 4663,
+    "dist_km": 4.78,
+    "bearing": 13,
+    "octant": "N"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.505,
+     8.455
+    ]
+   },
+   "properties": {
+    "name": "บ่อเหมืองแร่เก่า ตะวันตกของสันเขา",
+    "group": "mine",
+    "pin": "imagery",
+    "source": "tailings/terraces on Esri imagery; not named",
+    "east_m": -2665,
+    "north_m": -1736,
+    "dist_km": 3.18,
+    "bearing": 237,
+    "octant": "SW"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.51324,
+     8.40098
+    ]
+   },
+   "properties": {
+    "name": "ท่าด่าน (ท่าเรือเข้าอ่าว)",
+    "group": "bay",
+    "pin": "osm",
+    "source": "OSM node 5503285952",
+    "east_m": -1758,
+    "north_m": -7709,
+    "dist_km": 7.91,
+    "bearing": 193,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.5032,
+     8.3425
+    ]
+   },
+   "properties": {
+    "name": "ปากคลองพังงา ออกอ่าว",
+    "group": "bay",
+    "pin": "osm",
+    "source": "OSM way 766776111 last node",
+    "east_m": -2863,
+    "north_m": -14175,
+    "dist_km": 14.46,
+    "bearing": 191,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.5028962,
+     8.3358556
+    ]
+   },
+   "properties": {
+    "name": "เกาะปันหยี (หมู่บ้านกลางน้ำ)",
+    "group": "bay",
+    "pin": "osm",
+    "source": "OSM relation 5886070",
+    "east_m": -2897,
+    "north_m": -14910,
+    "dist_km": 15.19,
+    "bearing": 191,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.5009229,
+     8.2746284
+    ]
+   },
+   "properties": {
+    "name": "เขาพิงกัน",
+    "group": "far",
+    "pin": "osm",
+    "source": "OSM way 23492416",
+    "east_m": -3114,
+    "north_m": -21680,
+    "dist_km": 21.9,
+    "bearing": 188,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.5005775,
+     8.275422
+    ]
+   },
+   "properties": {
+    "name": "เกาะตาปู (เขาตะปู)",
+    "group": "far",
+    "pin": "osm",
+    "source": "OSM relation 20967815",
+    "east_m": -3152,
+    "north_m": -21592,
+    "dist_km": 21.82,
+    "bearing": 188,
+    "octant": "S"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.47134,
+     8.42854
+    ]
+   },
+   "properties": {
+    "name": "วัดสุวรรณคูหา (ถ้ำ, นอกแผ่น)",
+    "group": "far",
+    "pin": "osm",
+    "source": "OSM node 14376680662",
+    "east_m": -6371,
+    "north_m": -4661,
+    "dist_km": 7.89,
+    "bearing": 234,
+    "octant": "SW"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     98.53549,
+     8.24011
+    ]
+   },
+   "properties": {
+    "name": "อุทยานแห่งชาติอ่าวพังงา (relation)",
+    "group": "far",
+    "pin": "osm",
+    "source": "OSM relation 12092904 (centre)",
+    "east_m": 692,
+    "north_m": -25497,
+    "dist_km": 25.51,
+    "bearing": 178,
+    "octant": "S"
+   }
+  }
+ ]
+}
