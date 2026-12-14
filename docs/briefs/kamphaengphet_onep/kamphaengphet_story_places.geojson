@@ -1,0 +1,320 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.517746,
+     16.488388
+    ]
+   },
+   "properties": {
+    "name": "วัดพระแก้ว (origin)",
+    "dist_km": 0.0,
+    "bearing": 236,
+    "octant": "SW",
+    "east_m": 0,
+    "north_m": 0,
+    "unit_x": -0.0,
+    "unit_z": 0.0,
+    "pin": "osm node 12784783296"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.520326,
+     16.487513
+    ]
+   },
+   "properties": {
+    "name": "วัดพระธาตุ (in the walls)",
+    "dist_km": 0.29,
+    "bearing": 109,
+    "octant": "E",
+    "east_m": 275,
+    "north_m": -97,
+    "unit_x": 2.75,
+    "unit_z": 0.97,
+    "pin": "osm node 4133355890"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.517535,
+     16.490524
+    ]
+   },
+   "properties": {
+    "name": "สระมน (palace site)",
+    "dist_km": 0.24,
+    "bearing": 354,
+    "octant": "N",
+    "east_m": -23,
+    "north_m": 236,
+    "unit_x": -0.23,
+    "unit_z": -2.36,
+    "pin": "osm node 14045689884"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.513634,
+     16.49266
+    ]
+   },
+   "properties": {
+    "name": "ป้อมเพชร (north wall)",
+    "dist_km": 0.64,
+    "bearing": 317,
+    "octant": "NW",
+    "east_m": -439,
+    "north_m": 472,
+    "unit_x": -4.39,
+    "unit_z": -4.72,
+    "pin": "osm node 12787055640"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.516231,
+     16.489801
+    ]
+   },
+   "properties": {
+    "name": "ศาลหลักเมือง",
+    "dist_km": 0.23,
+    "bearing": 314,
+    "octant": "NW",
+    "east_m": -162,
+    "north_m": 156,
+    "unit_x": -1.62,
+    "unit_z": -1.56,
+    "pin": "osm node 6452321280"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.524439,
+     16.486844
+    ]
+   },
+   "properties": {
+    "name": "ศาลพระอิศวร",
+    "dist_km": 0.73,
+    "bearing": 103,
+    "octant": "E",
+    "east_m": 714,
+    "north_m": -171,
+    "unit_x": 7.14,
+    "unit_z": 1.71,
+    "pin": "osm node 6452287262"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.509764,
+     16.502907
+    ]
+   },
+   "properties": {
+    "name": "วัดช้างรอบ (aranyik)",
+    "dist_km": 1.82,
+    "bearing": 332,
+    "octant": "NW",
+    "east_m": -852,
+    "north_m": 1605,
+    "unit_x": -8.52,
+    "unit_z": -16.05,
+    "pin": "osm node 739820312"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.514568,
+     16.501241
+    ]
+   },
+   "properties": {
+    "name": "วัดพระสี่อิริยาบถ (aranyik)",
+    "dist_km": 1.46,
+    "bearing": 347,
+    "octant": "N",
+    "east_m": -340,
+    "north_m": 1421,
+    "unit_x": -3.4,
+    "unit_z": -14.21,
+    "pin": "osm node 739818593"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.514818,
+     16.499025
+    ]
+   },
+   "properties": {
+    "name": "วัดพระนอน (aranyik)",
+    "dist_km": 1.22,
+    "bearing": 345,
+    "octant": "N",
+    "east_m": -313,
+    "north_m": 1176,
+    "unit_x": -3.13,
+    "unit_z": -11.76,
+    "pin": "osm node 4133352491"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.51843,
+     16.508148
+    ]
+   },
+   "properties": {
+    "name": "วัดอาวาสใหญ่ (aranyik)",
+    "dist_km": 2.19,
+    "bearing": 2,
+    "octant": "N",
+    "east_m": 73,
+    "north_m": 2185,
+    "unit_x": 0.73,
+    "unit_z": -21.85,
+    "pin": "osm node 4133342790"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.510249,
+     16.478779
+    ]
+   },
+   "properties": {
+    "name": "วัดพระบรมธาตุ นครชุม",
+    "dist_km": 1.33,
+    "bearing": 217,
+    "octant": "SW",
+    "east_m": -801,
+    "north_m": -1063,
+    "unit_x": -8.01,
+    "unit_z": 10.63,
+    "pin": "osm way 530434055"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.502761,
+     16.473558
+    ]
+   },
+   "properties": {
+    "name": "ป้อมทุ่งเศรษฐี (Nakhon Chum)",
+    "dist_km": 2.29,
+    "bearing": 224,
+    "octant": "SW",
+    "east_m": -1600,
+    "north_m": -1640,
+    "unit_x": -16.0,
+    "unit_z": 16.4,
+    "pin": "osm way 558615260"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.517937,
+     16.477809
+    ]
+   },
+   "properties": {
+    "name": "สะพานกำแพงเพชร (101 over the Ping)",
+    "dist_km": 1.17,
+    "bearing": 179,
+    "octant": "S",
+    "east_m": 20,
+    "north_m": -1170,
+    "unit_x": 0.2,
+    "unit_z": 11.7,
+    "pin": "osm way 78461065"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.52502,
+     16.48517
+    ]
+   },
+   "properties": {
+    "name": "ที่ว่าการอำเภอเมือง",
+    "dist_km": 0.85,
+    "bearing": 115,
+    "octant": "SE",
+    "east_m": 776,
+    "north_m": -356,
+    "unit_x": 7.76,
+    "unit_z": 3.56,
+    "pin": "osm node 11426732126"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.526744,
+     16.47392
+    ]
+   },
+   "properties": {
+    "name": "town river front (estimate)",
+    "dist_km": 1.87,
+    "bearing": 149,
+    "octant": "SE",
+    "east_m": 960,
+    "north_m": -1600,
+    "unit_x": 9.6,
+    "unit_z": 16.0,
+    "pin": "estimate from imagery"
+   }
+  }
+ ]
+}

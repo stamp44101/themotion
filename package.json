@@ -57,6 +57,8 @@
     "audio:phichit": "node scripts/export_timeline.mjs src/cities/phichit/timeline.ts out/timeline_phichit.json && python3 scripts/soundtrack_phichit.py",
     "audio:samutprakan": "node scripts/export_timeline.mjs src/cities/samutprakan/timeline.ts out/timeline_samutprakan.json && python3 scripts/soundtrack_samutprakan.py",
     "audio:nongkhai": "node scripts/export_timeline.mjs src/cities/nongkhai/timeline.ts out/timeline_nongkhai.json && python3 scripts/soundtrack_nongkhai.py",
+    "audio:kamphaengphet": "node scripts/export_timeline.mjs src/cities/kamphaengphet/timeline.ts out/timeline_kamphaengphet.json && python3 scripts/soundtrack_kamphaengphet.py",
+    "render:kamphaengphet": "node scripts/check_story.mjs kamphaengphet && remotion render KamphaengPhet out/kamphaengphet_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:roiet": "node scripts/export_timeline.mjs src/cities/roiet/timeline.ts out/timeline_roiet.json && python3 scripts/soundtrack_roiet.py",
     "render:roiet": "node scripts/check_story.mjs roiet && remotion render Roiet out/roiet_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "render:loei": "node scripts/check_story.mjs loei && remotion render Loei out/loei_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
