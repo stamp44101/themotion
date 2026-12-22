@@ -88,6 +88,7 @@ layout + audit every hand-placed coordinate, camera keys last.
 - **A forest-only opening reads dark and green** (`ambient(Y)`, open ground).
 - **Light must never snap** (≤ 8 luma per frame, > 35 before the finale).
 - **Nothing grows on a year the counter jumps over** (station, track, clearings): grow it inside the beat's years or on `beat(id)`.
+- **A year that never comes is `1e9`, never `Infinity`** (`ramp` of Infinity is NaN: white paddies, vanished meshes).
 
 ## Physical plausibility checklist (before calling a city done)
 Nothing on open water but bridges/boats/houseboats · the wall opens with a water gate where a river
