@@ -452,6 +452,11 @@ Thai text uses Kanit. Everything is code-generated; the soundtrack is synthesize
   lays the track inside the 2440 hold, `open: [1897.0, 1897.16]`), or draw the thing in `Landmarks.tsx`
   and grow it on `beat(id)` (Saraburi's station, with `stationYear: 1e9` so the engine's never shows);
   clear town ground from the start (`-1e9`) rather than at a year between beats.
+- **A year that never comes is `1e9`, never `Infinity`.** Tak v1: paddies outside `layout.urbanBox` got
+  `urban: Infinity`, so `ramp(Y, Infinity, Infinity + 8)` was NaN and their colour was NaN; they showed as
+  pale/white squares in every city with a partial `urbanBox` (31 cities, e.g. Rayong's finale). Fixed in
+  `world.ts` (`FOREVER`); A/B Rayong frame 1700: the squares are green paddies again, nothing else moves.
+  Any new "never" year in the engine or a city uses `1e9` (`FOREVER`) / `-1e9` (`ALWAYS`).
 - Use a fast/slow year curve so key events get screen time. For cities built with `buildStory` the
   curve is derived from the beats (above): drive motion with `beat(id)` and visibility with the
   year. Only the older key-list cities drive everything from the year.
