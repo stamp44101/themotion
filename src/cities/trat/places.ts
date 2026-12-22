@@ -142,9 +142,10 @@ export const coastX = (z: number) => {
   const [z1, x1] = BEACH_LINE[i + 1];
   return x0 + ((x1 - x0) * (c - z0)) / (z1 - z0);
 };
-/** the battle of 17 ม.ค. 2484 off เกาะช้าง's south-east headland, in open water west of the islets (the real fight ran south of
- *  เกาะช้าง round เกาะง่าม; placed where the tile has open sea) */
-export const BATTLE: P = [-13.0, 84.0];
+/** the battle of 17 ม.ค. 2484 south of เกาะช้าง, west of เกาะงาม (OSM relation: 11.9487 N, 102.4411 E = x -20.9, z 93.1, on the
+ *  tile's south edge), where the Thai ships lay at anchor; the fleets meet in the open water between เกาะช้าง's south coast and
+ *  the tile's south edge */
+export const BATTLE: P = [-30.0, 90.8];
 
 // ---- roads (OSM)
 /** ทล.3148 ถนนตราด-แหลมงอบ (its first metres moved off the canal landing) */

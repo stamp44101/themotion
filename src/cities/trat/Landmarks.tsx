@@ -4,7 +4,7 @@ import type {LandmarkProps} from '../../engine/types';
 import {HipRoof} from '../../engine/parts';
 import {
   BEACH_BOATS, BEACH_LAMPS, BEACH_PEOPLE, CANAL_BOATS, FERRIES, JUNKS, LINERS, MARCHERS, MARKET_PEOPLE, PARK_PIER, RESORT_LOTS, SAILS, SHIPS, SHOPS, SOLDIERS,
-  VISITORS, WAR_BOATS, beachElephantAt, canalBoatAt, duskK, fadeAfter, fadeIn, ferryAt, ferryK, flagK, giantAt, heroK, junkAt,
+  VISITORS, WAR_BOATS, WEST_LIGHTS, beachElephantAt, coastLitK, canalBoatAt, duskK, fadeAfter, fadeIn, ferryAt, ferryK, flagK, giantAt, heroK, junkAt,
   launchAt, marcherAt, parkBoatAt, puffK, resortK, sailK, shipAt, shopK, smooth, soldierAt, sprayK, trunkK, visitorAt, warBoatAt,
 } from './actors';
 import {
@@ -349,6 +349,34 @@ const Beach: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t
   );
 };
 
+// ------------------------------------------------------------------ the finale: เกาะช้าง's west coast lit end to end
+const COAST_GLOW = ['#ffd890', '#ffc070', '#fff0c0', '#ffb060'];
+const IslandLights: React.FC<{Y: number; t: number; night: number; terrainH: TH}> = ({Y, t, night, terrainH}) => {
+  const k = coastLitK(Y) * Math.max(night, duskK(t));
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {WEST_LIGHTS.map(([x, z], j) => {
+        const h = hash(j * 7 + 3);
+        const s = (0.3 + 0.18 * h) * k;
+        if (s < 0.02) return null;
+        return (
+          <group key={j} position={[x, terrainH(x, z), z]}>
+            <mesh position={[0, 0.12, 0]} scale={[s * 1.4, s * 0.8, s]}>
+              <boxGeometry />
+              <meshBasicMaterial color={COAST_GLOW[j % 4]} toneMapped={false} />
+            </mesh>
+            <mesh position={[0.25, 0.1, 0.3 * (h - 0.5)]} scale={[s * 0.8, s * 0.6, s * 0.8]}>
+              <boxGeometry />
+              <meshBasicMaterial color={COAST_GLOW[(j + 1) % 4]} toneMapped={false} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
 export const TratLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => {
   const sea = useMemo(() => SEA_SHAPE, []);
   return (
@@ -363,6 +391,7 @@ export const TratLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) 
       <Park t={t} Y={Y} terrainH={terrainH} />
       <Ferries t={t} Y={Y} />
       <Beach t={t} Y={Y} night={night} terrainH={terrainH} />
+      <IslandLights Y={Y} t={t} night={night} terrainH={terrainH} />
     </group>
   );
 };

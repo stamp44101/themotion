@@ -1,6 +1,6 @@
 import type {CityConfig} from '../../engine/types';
 import {TratLandmarks} from './Landmarks';
-import {ACTORS, BEACH_PEOPLE, LINERS, MARKET_PEOPLE, PARK_PIER, RESORT_LOTS, SHOPS} from './actors';
+import {ACTORS, BEACH_PEOPLE, LINERS, MARKET_PEOPLE, PARK_PIER, RESORT_LOTS, SHOPS, WEST_LIGHTS} from './actors';
 import {
   BANGPHRA, BANGPHRA_W, CENTREPOINT, CHOM_PRASAT, DAN_KHAO, FALLS, FALLS_HILL, FLAG, HALL, ISLETS, LAEM_NGOP, LANDING, MARKET,
   MEMORIAL, NGOP_PIER, PIER_ROOT, RD3148, RD3155, RD3156, SALAK_PHET, SEA_CLEARINGS, TILE, TOWN, TRAT_RIVER, TRAT_RIVER_W, coastX, inSea,
@@ -20,7 +20,7 @@ const strip = (pts: P[], r: number, year: number, step = 1.2): [number, number, 
     const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
     return Array.from({length: n}, (_, j) => [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n, r, year] as [number, number, number, number]);
   });
-const BEACH_STRIP: P[] = [58.5, 60, 61.5, 63, 64].map((z) => [coastX(z) + 0.9, z] as P);
+const BEACH_STRIP: P[] = [58.5, 60, 61.5, 63, 64].map((z) => [coastX(z) + 1.1, z] as P);
 const disc = (p: P, r: number) => [p[0], p[1], r] as [number, number, number];
 const segDist = (x: number, z: number, a: P, b: P) => {
   const dx = b[0] - a[0];
@@ -131,6 +131,8 @@ export const TRAT: CityConfig = {
       // หาดทรายขาว: the sand is always open; the resorts' lots are cleared before the grow beat
       ...strip(BEACH_STRIP, 0.9, -1e9, 0.8),
       ...RESORT_LOTS.map(([x, z]) => [x, z, 0.55, 1700] as [number, number, number, number]),
+      // the resort and village lots along เกาะช้าง's west coast, cleared as the resorts go up (lit in the finale)
+      ...WEST_LIGHTS.map(([x, z]) => [x, z, 0.5, 1990] as [number, number, number, number]),
       // the ferry piers and the memorial at แหลมงอบ
       [CENTREPOINT[0], CENTREPOINT[1], 1.0, 1700],
       [DAN_KHAO[0], DAN_KHAO[1], 1.0, 1700],
@@ -164,7 +166,7 @@ export const TRAT: CityConfig = {
       // the hall's ground
       {x0: HALL[0] - 1.2, x1: HALL[0] + 1.6, z0: HALL[1] - 0.8, z1: HALL[1] + 0.8},
       // the beach and its resorts
-      {x0: coastX(61) - 0.2, x1: coastX(61) + 3.4, z0: 58.4, z1: 64.2},
+      {x0: coastX(61) - 0.2, x1: coastX(61) + 3.7, z0: 58.4, z1: 64.2},
     ],
     // a high rate keeps the engine's late forest clearing to the mainland round the town: เกาะช้าง stays forest (a national
     // park since 2525)

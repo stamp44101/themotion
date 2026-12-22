@@ -3,7 +3,7 @@ for everything that appears or moves: the giant elephant's footfalls splashing i
 trunk; Taksin's paddles and war drums, the junks' sails rattling down; the canal port's paddles, market voices and the
 shophouses' posts knocked in; the French steam launch, boots and the flag rope; the procession's drums, the crowd and the
 elephant flag going up; the fleets' engines and distant soft gunfire (no hits); the park's longtail, the falls and the birds;
-the town's pops, traffic and the car ferry's horn; the beach at dusk, voices, the elephant's call (the cover's callback), the
+the town's pops and traffic; the car ferry's engine and horn; the beach at dusk, voices, the elephant's call (the cover's callback), the
 evening insects; fireworks at the end. Ambience is a sequence of places: the bay's swell, the estuary, the canal, the town
 square, the open sea, the island forest, the strait, the beach. All code (no generated audio); kept under ~2.4 kHz (the owner
 dislikes sharp highs).
@@ -24,8 +24,9 @@ tl = Timeline("out/timeline_trat.json")
 Y = tl.YEAR
 music, amb, sfx = stereo(), stereo(), stereo()
 B = tl.beat
-hero, taksin, port, french, handover, battle, park, grow, beach, today = (
-    B("hero"), B("taksin"), B("port"), B("french"), B("handover"), B("battle"), B("park"), B("grow"), B("beach"), B("today"))
+hero, taksin, port, french, handover, battle, park, grow, ferry, beach, today = (
+    B("hero"), B("taksin"), B("port"), B("french"), B("handover"), B("battle"), B("park"), B("grow"), B("ferry"), B("beach"),
+    B("today"))
 at = lambda b, p: b[0] + p * (b[1] - b[0])
 MUSIC_GAIN = 3.8  # the score 0 to +3 LU over the effects across the clip, never ducked (owner); measured below
 
@@ -41,7 +42,8 @@ sections = (
     (handover[0], battle[0], A, 1.0),
     (battle[0], park[0], Fm, 0.95),
     (park[0], grow[0], D, 0.95),
-    (grow[0], beach[0], E, 1.0),
+    (grow[0], ferry[0], E, 1.0),
+    (ferry[0], beach[0], Bm, 0.95),
     (beach[0], DUR, [45, 52, 57, 61, 64], 1.05),
 )
 for t0, t1, notes, lvl in sections:
@@ -105,8 +107,9 @@ pi_line(battle[0], battle[1], 0.06)
 klong(battle[0] + 0.4, battle[1], 0.06)
 khlui_line(park[0], park[1], 0.07)
 ranat_line(park[0], park[1], 0.07, prob=0.5)
-ranat_line(grow[0], grow[1], 0.11, prob=0.75)
-klong(grow[0] + 1.0, grow[1], 0.08)
+ranat_line(grow[0], ferry[1], 0.11, prob=0.75)
+klong(grow[0] + 1.0, ferry[1], 0.08)
+khlui_line(ferry[0], ferry[1], 0.05)
 ranat_line(beach[0], DUR - 3.0, 0.13, prob=0.85)
 khlui_line(beach[0], DUR - 3.0, 0.05)
 klong(beach[0] + 0.2, DUR - 3.0, 0.1)
@@ -134,7 +137,7 @@ add(amb, filt(pink(N), "band", (150, 700)) * lap(0.7) * on(port[0], french[0] + 
 add(amb, filt(pink(N), "band", (80, 400)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.15 * TT)) * on(french[0], battle[0] + 0.3) * 0.11, 0)
 add(amb, surf_bed(0.12, 0.07) * on(battle[0], park[0] + 0.3), 0, pan=0.3)
 add(amb, filt(pink(N), "band", (300, 1500)) * on(park[0], grow[0] + 0.3) * 0.06, 0, pan=-0.3)
-add(amb, surf_bed(0.09, 0.1) * on(grow[0], beach[0] + 0.3), 0, pan=0.2)
+add(amb, surf_bed(0.09, 0.1) * on(ferry[0], beach[0] + 0.3), 0, pan=0.2)
 add(amb, surf_bed(0.13, 0.12) * on(beach[0], DUR - 1.0), 0, pan=0.4)
 add(amb, filt(pink(N), "low", 450) * np.clip((Y - 1960) / 60, 0, 1) * on(grow[0], beach[0] + 0.3) * 0.1, 0)
 t = 0.3
@@ -324,15 +327,16 @@ while t < park[1] - 0.3:
 add(sfx, falls(park[1] - park[0] + 0.4, 1.0), park[0], pan=-0.3)
 for k in range(4):
     add(sfx, filt(chirp_bird(), "low", 2200), at(park, 0.15 + 0.2 * k), pan=rng.uniform(-0.6, 0.6), gain=0.6)
-# the grow shot: a pop per block, traffic, the car ferry's horn over the strait
+# the grow shot: a pop per block, traffic; then the car ferry's engine and horn over the strait
 t = at(grow, 0.05)
-while t < at(grow, 0.55):
+while t < grow[1]:
     add(sfx, blip(gain=0.5), t, pan=rng.uniform(-0.7, 0.7))
     t += rng.exponential(0.16)
 n = int((grow[1] - grow[0]) * SR)
 add(sfx, filt(pink(n), "low", 160) * (0.7 + 0.3 * np.sin(2 * np.pi * 8 * np.arange(n) / SR)) * env_ar(n, 1.0, 1.0) * 0.18, grow[0], pan=-0.3)
-add(sfx, engine(grow[1] - at(grow, 0.5), 46, 0.7, 4.0), at(grow, 0.5), pan=0.2)
-add(sfx, horn(1.4, 131, 0.9), at(grow, 0.72), pan=0.2)
+add(sfx, engine(ferry[1] - ferry[0] + 0.3, 46, 0.7, 4.0), ferry[0], pan=0.2)
+add(sfx, horn(1.4, 131, 0.9), at(ferry, 0.55), pan=0.2)
+add(sfx, babble(1.6, 0.9), at(ferry, 0.65), pan=-0.2, gain=0.18)
 # resorts going up on เกาะช้าง (late in the grow beat and into the beach): a soft post-knock each
 for j in range(18):
     ty = tl.t_of(1986 + (j / 18) * 24 + 1.5)
@@ -361,7 +365,7 @@ def bridge_gap(t0, t1):
         step = max(0.09, step * 0.85)
 
 
-order = [taksin, port, french, handover, battle, park, grow, beach]
+order = [taksin, port, french, handover, battle, park, grow, ferry, beach]
 for a_, b_ in zip(order, order[1:]):
     bridge_gap(a_[1] - 0.9, b_[0] + 0.05)
     add(sfx, gong(74, 2.6, 0.2), b_[0], pan=0.05)

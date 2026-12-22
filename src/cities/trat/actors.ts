@@ -153,7 +153,7 @@ export const soldierAt = (i: number, t: number) => {
 /** the flags on the pole: the Siamese elephant flag comes down when the French come and goes back up at the handover;
  *  the tricolour the reverse. 0 = at the foot (hidden), 1 = at the top */
 export const flagK = (t: number, Y: number) => {
-  const fr = smooth((beatK('french', t) - 0.72) / 0.18);
+  const fr = smooth((beatK('french', t) - 0.45) / 0.17);
   const hd = smooth((beatK('handover', t) - 0.3) / 0.2);
   const siam = Y < 1899 ? 1 : Y > 1908 ? 1 : 1 - fr + hd;
   const france = Y < 1899 || Y > 1908 ? 0 : fr * (1 - smooth((beatK('handover', t) - 0.08) / 0.18));
@@ -191,11 +191,11 @@ export const shipAt = (i: number, t: number) => {
   const s = SHIPS[i];
   const j = i % 3;
   const u = clamp01(k + 0.15);
-  // the Thai line steams south-south-west down the headland's east side; the French line crosses from the south-west heading
-  // east-north-east; the lines pass ~4 units apart (every point checked in the open sea)
-  const x = s.side === 'th' ? BATTLE[0] + 3.0 - u * 3.0 - j * 0.7 : BATTLE[0] - 5.0 + u * 5.0 + j * 1.1;
-  const z = s.side === 'th' ? BATTLE[1] - 5.0 + u * 4.5 - j * 1.3 : BATTLE[1] + 3.4 - u * 1.0 + j * 0.7;
-  const rot = s.side === 'th' ? Math.atan2(-3.0, 4.5) : Math.atan2(5.0, -1.0);
+  // the Thai line weighs anchor off เกาะช้าง's south coast and steams west; the French line comes in from the west along the
+  // tile's south edge heading east; the lines pass ~1.8 units apart (every point checked in the open sea)
+  const x = s.side === 'th' ? BATTLE[0] + 2.5 - u * 3.0 - j * 0.7 : BATTLE[0] - 5.0 + u * 3.5 + j * 1.0;
+  const z = s.side === 'th' ? BATTLE[1] - 0.4 + u * 0.3 - j * 0.35 : BATTLE[1] + 1.4 + j * 0.25;
+  const rot = s.side === 'th' ? Math.atan2(-3.0, 0.3) : Math.atan2(3.5, 0);
   return inSea(x, z) ? {x, z, rot} : null;
 };
 /** the guns' smoke: soft puffs drifting off each line, no hits, no fire */
@@ -245,7 +245,7 @@ export const ferryK = (Y: number) => smooth((Y - 1984) / 3);
 /** resort bungalows behind the beach, in the order they go up (the grow beat), lit at dusk */
 export const RESORT_LOTS: P[] = Array.from({length: 18}, (_, i) => {
   const z = 58.7 + Math.floor(i / 3) * 1.0 + (i % 3) * 0.25;
-  return [coastX(z) + 1.7 + (i % 3) * 0.55, z] as P;
+  return [coastX(z) + 2.0 + (i % 3) * 0.55, z] as P;
 });
 export const resortK = (j: number, n: number, Y: number) => smooth((Y - (1986 + (j / n) * 24)) / 3);
 /** dusk over the payoff: 0 before the beach beat, 1 at its end */
@@ -255,19 +255,34 @@ export const beachElephantAt = (t: number) => {
   const k = beatK('beach', t);
   const u = clamp01((k + 0.1) / 1.2);
   const z = 58.8 + u * 3.8;
-  return {x: coastX(z) + 0.4, z, rot: Math.atan2(coastX(z + 0.5) - coastX(z), 0.5), step: Math.sin(t * 3.4)};
+  return {x: coastX(z) + 0.85, z, rot: Math.atan2(coastX(z + 0.5) - coastX(z), 0.5), step: Math.sin(t * 3.4)};
 };
 export const BEACH_PEOPLE: P[] = Array.from({length: 18}, (_, i) => {
   const z = 58.7 + i * 0.29;
-  return [coastX(z) + 0.75 + ((i * 0.37) % 0.5), z] as P;
+  return [coastX(z) + 1.15 + ((i * 0.37) % 0.3), z] as P;
 });
 /** longtails pulled up at the water's edge, bows on the sand */
-export const BEACH_BOATS: P[] = [59.2, 61.2, 63.1].map((z) => [coastX(z) - 0.15, z] as P);
+export const BEACH_BOATS: P[] = [59.2, 61.2, 63.1].map((z) => [coastX(z) - 0.45, z] as P);
 /** the lamps along the top of the beach */
 export const BEACH_LAMPS: P[] = Array.from({length: 7}, (_, i) => {
   const z = 58.8 + i * 0.85;
-  return [coastX(z) + 1.25, z] as P;
+  return [coastX(z) + 1.55, z] as P;
 });
+/** the finale: the lights of the resorts and villages strung along เกาะช้าง's west coast (หาดทรายขาว, คลองพร้าว, ไก่แบ้, บางเบ้า
+ *  are all on it), each a little inland of the waterline; found by scanning the sea polygon east from the tile's west edge */
+export const WEST_LIGHTS: P[] = (() => {
+  const out: P[] = [];
+  for (let z = 37; z <= 85; z += 1.1) {
+    let x = -75.8;
+    while (x < -55 && inSea(x, z)) x += 0.1;
+    if (x < -75.5 || x >= -55) continue;
+    if (z > 57.6 && z < 65.2) continue; // หาดทรายขาว has its own resorts and lamps (the payoff)
+    for (const d of [0.7, 1.6]) if (!inSea(x + d, z)) out.push([x + d, z + (d > 1 ? 0.45 : 0)]);
+  }
+  return out;
+})();
+/** the coast lights come on with the resorts (from the 1990s) and at night */
+export const coastLitK = (Y: number) => smooth((Y - 1995) / 12);
 
 /** junks and sails in the bay before the motor age, so the sea is not empty in the cover and the early beats */
 export const SAILS: P[] = ([[-14, 34], [-30, 58], [-6, 66], [-40, 76], [4, 80], [-26, 28]] as P[]).filter(([x, z]) => inSea(x, z));
@@ -343,7 +358,7 @@ export const ACTORS: Actor[] = [
   {id: 'sprawl', during: [41.6, 43.0], size: 12, at: () => [-1, 0.5, 2]},
   {
     id: 'ferry',
-    during: [45.8, 47.0],
+    during: [46.9, 48.4],
     size: 2.0,
     minInFrame: 0.7,
     at: (t) => {
@@ -351,7 +366,7 @@ export const ACTORS: Actor[] = [
       return [p.x, 0.3, p.z];
     },
   },
-  {id: 'beach-elephant', role: 'callback', during: [48.6, 54.0], size: 0.8, at: (t) => {
+  {id: 'beach-elephant', role: 'callback', during: [49.4, 54.4], size: 0.8, at: (t) => {
     const e = beachElephantAt(t);
     return [e.x, 1.2, e.z];
   }},
