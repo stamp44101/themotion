@@ -2,7 +2,7 @@
 growth) under a small sound for everything that appears or moves: the gilt horseman's gallop and his rear (hooves, a whoosh,
 a gong); the war elephants' feet, trumpets, the armies and the clash; the march's drum and feet; oars and hammers at
 Raheng; the rafts' creak and logs, the working elephants; the town's pops and traffic; the dam's concrete, crane and the
-reservoir filling; the spillway's roar and the opening's gong and cheer; the krathong night (the crowd, water, a soft pluck
+reservoir filling; the spillway's roar and the opening's gong and cheer; the footbridge's steel and feet; the krathong night (the crowd, water, a soft pluck
 for each lamp set down); fireworks at the end. All code (no generated audio); kept under ~2.4 kHz (the owner dislikes sharp
 highs).
 
@@ -24,8 +24,8 @@ tl = Timeline("out/timeline_tak.json")
 Y = tl.YEAR
 music, amb, sfx = stereo(), stereo(), stereo()
 B = tl.beat
-hero, duel, march, raheng, teak, grow, dam, damopen, krathong, today = (
-    B("hero"), B("duel"), B("march"), B("raheng"), B("teak"), B("grow"), B("dam"), B("damopen"), B("krathong"), B("today"))
+hero, duel, march, raheng, teak, grow, dam, damopen, bridge, krathong, today = (
+    B("hero"), B("duel"), B("march"), B("raheng"), B("teak"), B("grow"), B("dam"), B("damopen"), B("bridge"), B("krathong"), B("today"))
 at = lambda b, p: b[0] + p * (b[1] - b[0])
 MUSIC_GAIN = 3.0  # the score 0 to +3 LU over the effects across the clip, never ducked (owner); measured below
 
@@ -41,7 +41,8 @@ sections = (
     (teak[0], grow[0], G, 0.95),
     (grow[0], dam[0], C, 1.0),
     (dam[0], damopen[0], Dm, 1.0),
-    (damopen[0], krathong[0], F, 1.05),
+    (damopen[0], bridge[0], F, 1.05),
+    (bridge[0], krathong[0], C, 1.0),
     (krathong[0], DUR, [45, 52, 57, 60, 64], 1.0),
 )
 for t0, t1, notes, lvl in sections:
@@ -108,6 +109,8 @@ ranat_line(dam[0], dam[1], 0.08, prob=0.55)
 klong(dam[0], dam[1], 0.08, pat=(1.0, 0, 0, 0.6, 1.0, 0, 0.6, 0))
 ranat_line(damopen[0], damopen[1], 0.11, prob=0.8)
 klong(damopen[0], damopen[1], 0.1)
+ranat_line(bridge[0], bridge[1], 0.09, prob=0.65)
+klong(bridge[0] + 0.5, bridge[1], 0.07)
 sueng_line(krathong[0], DUR - 3.0, 0.1, prob=0.7)
 khlui_line(krathong[0] + 0.5, DUR - 3.0, 0.055)
 klong(krathong[0] + 2.0, DUR - 3.0, 0.07)
@@ -295,6 +298,19 @@ t = at(damopen, 0.2)
 while t < at(damopen, 0.85):  # each tower set up along the line
     add(sfx, knock(0.4), t, pan=rng.uniform(-0.4, 0.4))
     t += 0.4
+# the footbridge: steel set in place (ticks and clanks), cables tightened (a rising whoosh), feet on the deck
+t = bridge[0] + 0.3
+while t < at(bridge, 0.8):
+    add(sfx, tick(0.7), t, pan=rng.uniform(-0.5, 0.5))
+    if rng.random() < 0.4:
+        add(sfx, knock(0.45), t + 0.1, pan=rng.uniform(-0.4, 0.4))
+    t += rng.uniform(0.2, 0.32)
+add(sfx, filt(whoosh(1.0, 0.7), "low", 1400), at(bridge, 0.7), pan=0.2, gain=0.35)
+t = at(bridge, 0.8)
+while t < bridge[1]:
+    add(sfx, footstep(0.18), t, pan=rng.uniform(-0.5, 0.5))
+    t += BEAT / 2
+
 # the krathong night: a soft pluck as each lamp goes onto the water, the water, the crowd, the footbridge's feet
 t = krathong[0] + 0.3
 while t < today[1]:
@@ -323,7 +339,7 @@ def bridge_gap(t0, t1):
         step = max(0.09, step * 0.85)
 
 
-order = [duel, march, raheng, teak, grow, dam, damopen, krathong]
+order = [duel, march, raheng, teak, grow, dam, damopen, bridge, krathong]
 for a_, b_ in zip(order, order[1:]):
     bridge_gap(a_[1] - 0.9, b_[0] + 0.05)
     add(sfx, gong(74, 2.6, 0.2), b_[0], pan=0.05)

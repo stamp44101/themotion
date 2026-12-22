@@ -4,7 +4,7 @@ import {Army} from '../../engine/army';
 import {Elephant, HipRoof} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Walker} from '../nan/figures';
-import {Dust, Flash, SIDES, WarElephant} from '../suphanburi/warElephant';
+import {Dust, SIDES, WarElephant} from '../suphanburi/warElephant';
 import {
   BAN_CHIN_HOUSES, COVER_S, DUEL_AT, DUEL_S, FEST_CROWD, LAMPS, LOG_ELEPHANTS, MARCHERS, MOVE_BOATS, RAFTS, SETTLERS, banChinK,
   beatK, callbackK, clamp01, craneK, crestK, duelAt, festCrowdAt, fillK, footbridgeK, heroPose, lampAt, lampsK, leaderAt,
@@ -122,7 +122,6 @@ const Duel: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = ({t, te
         );
       })}
       <group position={[(d.siam + d.chot) / 2, 3.4 * S, z]}>
-        <Flash u={(t - d.impact + 0.05) / 0.85} r={0.9 * S} />
       </group>
     </group>
   );

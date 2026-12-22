@@ -70,7 +70,7 @@ export const THA_RUEA: P[] = [[2.42, 17.83], [12.34, 15.08]];
 // ---- the cover: the gilt horseman at legend scale on the plain north-east of the old town, galloping west toward the Ping
 export const COVER_FROM: P = [22.0, -12.0];
 export const COVER_AT: P = [12.5, -11.0];
-export const COVER_S = 16;
+export const COVER_S = 24;
 
 // ---- the duel (inscription 1, ราว 1805): on the plain north of the town, upriver toward บ้านตาก. The inscription names
 // เมืองตาก; where the old town stood is argued (บ้านตาก, 17 km NNW), so no place is named on screen.

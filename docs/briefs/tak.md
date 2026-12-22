@@ -88,3 +88,19 @@ Notes for the owner:
 - Taksin's march (~2308) and the Rama II move (no year) only pass on the counter.
 - The dam's start is 2500 or 2501 depending on the source, so it only passes. 2507 (the opening) is the one held year.
 - The dam is drawn closer (41 km → the tile corner) and larger.
+
+## v2 (cloud, 22 Dec; lead's review of v1)
+Stills: `tak_v2_contact.jpg`. Soundtrack re-synthesised: −16.0 LUFS, score +0.8 LU over the effects, ambience −11.6 LU under.
+- The march's counter now passes through ราว 2303→2313, so it shows ~2307–2308 under the caption.
+- Raheng's counter runs inside Rama II's reign (2352→2367), shown with ราว and never held. Its kind is now `arrive` (the
+  boats bring the town). The town's ground, houses and boats start at 1810 CE, inside the beat, so nothing grows on a year
+  the counter jumps over.
+- `approxBefore` is now 1964 CE. Every span before the dam's opening (the teak era, the town's growth and the dam's
+  construction) reads ราว. 2507 stays exact and held.
+- The krathong beat is split in two. `bridge` (44.8–48.8 s, 2508→2526): "สะพานแขวนข้ามแม่น้ำปิง" / "สร้างฉลองกรุงรัตนโกสินทร์ครบ
+  200 ปี"; the footbridge goes up over the beat, and the counter passes 2525 without naming it. `krathong` (48.8–54.4 s,
+  2526→2568): the lamps and the shrine callback. The first year of ลอยกระทงสาย is still not named.
+- The white impact flash between the war elephants is removed; the dust stays.
+- The end goes back to Bhumibol at night (the lit crest and the reservoir) at the scale of the opening shot. The dam's
+  valley is open ground, so no town sprawls next to it.
+- The cover hero is 24 units tall (legend scale, most of the tile), and the camera sits it under the title.

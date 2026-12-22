@@ -176,7 +176,7 @@ export const festCrowdAt = (i: number, t: number): P => {
   return [FEST_BANK[0] - 1.0 + j * 0.25 + Math.sin(t * 0.5 + i) * 0.03, FEST_BANK[1] - 3.0 + j * 0.42 + row * 0.5 - j * 0.0];
 };
 /** the 200-year footbridge (สะพานสมโภชกรุงรัตนโกสินทร์ 200 ปี, 2525) */
-export const footbridgeK = (Y: number) => smooth((Y - 1981.6) / 1.2);
+export const footbridgeK = (Y: number) => smooth((Y - 1970) / 11);
 /** the shrine (built 2490): the seated gilt statue on its plinth, the callback */
 export const shrineK = (Y: number) => smooth((Y - 1946.4) / 1.4);
 export const callbackK = (t: number, Y: number) => shrineK(Y) * (1 - smooth((t - 57.6) / 1.2));
@@ -237,12 +237,13 @@ export const ACTORS: Actor[] = [
   {id: 'spillway', during: [40.6, 44.4], size: 3, at: () => [-30.6, 1.0, -25.8]},
   {
     id: 'lamps',
-    during: [45.6, 54.0],
+    during: [49.6, 53.2],
     size: 1.2,
     at: (t) => {
       const p = lampAt(LAMPS / 2, t);
       return p ? [p.x, 0.15, p.z] : null;
     },
   },
-  {id: 'shrine', role: 'callback', during: [46.8, 53.6], size: 1.4, tall: 2.8, at: () => [SHRINE[0], 1.2, SHRINE[1]]},
+  {id: 'bridge', during: [45.6, 48.4], size: 3.6, at: () => [-2.4, 0.7, 9.4]},
+  {id: 'shrine', role: 'callback', during: [50.0, 53.0], size: 1.4, tall: 2.8, at: () => [SHRINE[0], 1.2, SHRINE[1]]},
 ];

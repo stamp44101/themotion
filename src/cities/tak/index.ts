@@ -39,7 +39,8 @@ export const TAK: CityConfig = {
     beats: STORY.beats,
     intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'ตาก', sub: 'เมืองพระเจ้าตาก ริมแม่น้ำปิง'},
     finale: {kicker: 'ราว พ.ศ. 1800 – 2569', title: 'ตาก', sub: 'ภูมิพลเขื่อนใหญ่ พระเจ้าตากเกรียงไกร'},
-    approxBefore: 1800,
+    // every span before the dam's opening is shown with ราว: none of those years is held or sourced to the year
+    approxBefore: 1964,
     duration: STORY.duration,
   },
   layout: {
@@ -63,15 +64,15 @@ export const TAK: CityConfig = {
       hx: 5.6,
       hz: 14,
       outline: OLD_TOWN,
-      // no wall: these years only clear the town's ground, inside the raheng beat (the counter runs 1800-1855 there)
-      moat: [1805.3, 1805.4],
-      wall: [1805.3, 1805.4],
-      gates: [1805.3, 1805.4],
-      groundFrom: 1805.2,
+      // no wall: these years only clear the town's ground, inside the raheng beat (the counter runs 1809-1824 there)
+      moat: [1810.3, 1810.4],
+      wall: [1810.3, 1810.4],
+      gates: [1810.3, 1810.4],
+      groundFrom: 1810.2,
     },
     gates: [],
     houses: {
-      built: [1805, 150],
+      built: [1810, 150],
       // engine work-around (Pattani): a house never abandoned gets gone = Infinity and its fade turns NaN
       abandon: {prob: 1, from: 1e8, spread: 1, rebuild: 1e9, rebuildSpread: 1},
       modern: [1966, 45],
@@ -90,7 +91,7 @@ export const TAK: CityConfig = {
       centers: [[24, -28], [22, 14], [-22, 12], [-24, 32], [16, 34], [-20, -6], [26, 0]],
       built: [1100, 10],
     },
-    forestCity: 1805.2,
+    forestCity: 1810.2,
     clearings: [
       // the cover's field under the horseman, and the duel's plain (open from the start)
       [COVER_AT[0] + 5, COVER_AT[1] - 0.5, 11, -1e9],
@@ -102,7 +103,7 @@ export const TAK: CityConfig = {
       // Nong Luang's shore
       [NONG_C[0], NONG_C[1], 5.6, -1e9],
       // the landing where the families come ashore at บ้านระแหง (inside the raheng beat)
-      [MOVE_BANK[0] + 1.5, MOVE_BANK[1], 3.0, 1801],
+      [MOVE_BANK[0] + 1.5, MOVE_BANK[1], 3.0, 1810],
       // the landing and Trok Ban Chin (teak beat)
       [LANDING[0] + 0.6, LANDING[1], 1.4, 1858],
       [YARD[0], YARD[1], 1.4, 1858],
@@ -131,6 +132,8 @@ export const TAK: CityConfig = {
       ...BAN_CHIN_HOUSES.map(([x, z], j) => ({fp: {rect: [x, z, 0.8, 0.8] as [number, number, number, number]}, from: 1866, label: `Ban Chin house ${j}`})),
     ],
     openGround: [
+      // the dam's valley (the real dam stands in the hills of อ.สามเงา, 41 km from any town) and the forest north of town
+      {x0: -40, x1: -14, z0: -42, z1: -14},
       // Nong Luang and its park
       {x0: -8.5, x1: 2.5, z0: -17.5, z1: -4.6},
       // the shrine's square and the festival bank
@@ -155,7 +158,7 @@ export const TAK: CityConfig = {
     ],
     ringRoadYear: 1e9,
     cars: [1950, 2026],
-    boats: [1800, 2026],
+    boats: [1810, 2026],
     finale: 'loykrathong',
     krathongPonds: [[NONG_C[0], NONG_C[1], 2.6]],
     life: {
