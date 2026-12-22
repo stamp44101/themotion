@@ -42,7 +42,8 @@ export const heroPose = (t: number) => {
   const sword = smooth((t - 1.6) / 0.8);
   // the gait slows as it reins in; legs still while it rears
   const step = Math.sin(t * 9.5) * (1 - run * 0.6) * (1 - rear);
-  const k = 1 - smooth((t - 3.3) / 1.0);
+  // sinks over 2.7-3.7 s (≥ 1 s), gone before the camera closes in on the duel (a 9.4 luma step at 3.8 s otherwise)
+  const k = 1 - smooth((t - 2.7) / 1.0);
   return {x, z, rear, sword, step, k};
 };
 export {COVER_AT, COVER_S};

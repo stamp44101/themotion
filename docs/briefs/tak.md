@@ -108,3 +108,4 @@ Stills: `tak_v2_contact.jpg`. Soundtrack re-synthesised: −16.0 LUFS, score +0.
   corner, seen end-on. That river is now clipped at the tile edge, and the reservoir is inset 1.2 from the edges so its
   raised side never shows. Merged origin/main (the engine's paddy fix, PR #111); the whole-tile `urbanBox` stays because
   the town reads better with the steeper rate.
+- [local]'s first render failed check_render by a hair: a 9.4 luma step at 3.80 s, as the camera swooped past the half-sunk gilt horseman. He now sinks over 2.7–3.7 s, gone before the camera closes in. Frames 105–130 at scale 0.5: the largest mean-luma step is 3.2.
