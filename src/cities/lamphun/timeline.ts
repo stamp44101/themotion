@@ -47,7 +47,7 @@ const CE_IN: Key = [50.0, -1.2, 3.2, 1.4, 34, 10, 36, 30];
 const CE_END: Key = [54.0, -1.2, 3.2, 1.4, 30, 24, 34, 30];
 // the landing: close on the golden chedi lit at night, the queen's statue beside it, the end card above (lead review v1:
 // the clip ends on something big, not on a far whole-tile view)
-const END: Key = [56.4, -0.8, 3.6, 1.0, 34, 16, 30, 30];
+const END: Key = [56.4, -0.8, 6.0, 1.0, 34, 16, 19, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -67,7 +67,7 @@ export const STORY = buildStory({
     ...between(TR_END, CE_IN, 3),
     ...between(CE_END, END, 4),
     END,
-    [60, -0.8, 3.6, 1.0, 38, 8, 30, 30],
+    [60, -0.8, 6.0, 1.0, 38, 8, 18, 30],
   ],
   beats: [
     {

@@ -92,4 +92,6 @@ Grow beat: 7.6 s, 172 → 200 out. The landing closes on the lit golden chedi an
 6. Rail: the line reached Chiang Mai on 1 Jan 2464 (old count; Jan 1922 CE; en.wiki Chiang Mai station), Lamphun being on the
    last section past the Khun Tan tunnel (2450-2461). The train pulls into Lamphun station at ราว 2464 on the counter (v2 sheet
    34.7 s), and the sub names no year. The station's own opening date is not found; it stays approximate.
+7. End card (lead polish): the landing camera is lower (elevation 19 → 18) and aimed higher, so the kicker, title and
+   tagline sit on the dark night sky above the town, with the lit chedi and the statue below.
 Contact sheet: `lamphun_v2_contact.jpg`. Soundtrack re-cut for the split beat: -16.0 LUFS, score +2.4 LU over the effects.
