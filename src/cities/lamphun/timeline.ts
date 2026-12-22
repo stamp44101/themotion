@@ -13,19 +13,22 @@ import {KU_KUT, MONUMENT, NRIE_C, STATION, WAT_PHRA_THAT} from './places';
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant queen tracing the conch-shaped city on the whole tile, from the south
-const C0: Key = [0, 4, 6, 3, 330, 8, 34, 30];
-const C1: Key = [2.8, 4, 6, 3, 316, 10, 35, 30];
+const C0: Key = [0, 0, 24, 3, 320, 8, 34, 30];
+const C1: Key = [2.8, 0, 24, 3, 306, 10, 35, 30];
 // queen: Chamadevi's boats come up the Kuang to the landing below the city site, from the south
 const PR_IN: Key = [4.2, 2.6, 0.6, 9.6, 21, 14, 44, 30];
-const PR_END: Key = [8.4, 1.6, 0.6, 3.4, 20, 34, 46, 30];
-// city: the moat dug round the conch shape, the wall up; then west to Ku Kut, from the south-west
-const BU_IN: Key = [10.2, -1.2, 1, 0.6, 40, -24, 48, 30];
-const BU_END: Key = [14.4, -8.6, 1, -2.4, 46, -40, 46, 30];
+const PR_END: Key = [8.0, 1.6, 0.6, 3.4, 20, 34, 46, 30];
+// city: the moat dug round the conch shape from the Kuang, the wall begun, from the south-west
+const BU_IN: Key = [9.6, -1.2, 1, 0.6, 40, -24, 48, 30];
+const BU_END: Key = [12.0, -1.4, 1, 0.2, 36, -12, 50, 30];
+// kukut: the wall finished; west to Ku Kut rising tier by tier, from the south-west
+const KK_IN: Key = [13.6, -7.4, 1, -1.6, 44, -32, 46, 30];
+const KK_END: Key = [16.0, -9.0, 1, -2.6, 40, -48, 46, 30];
 // relic: the relic found and the chedi raised at the middle of the city, close
-const DI_IN: Key = [16.0, 0, 1.4, 0, 30, 18, 54, 30];
-const DI_END: Key = [20.0, 0, 1.8, 0, 26, 44, 48, 30];
+const DI_IN: Key = [17.4, 0, 1.4, 0, 30, 18, 54, 30];
+const DI_END: Key = [20.6, 0, 1.8, 0, 26, 44, 48, 30];
 // mangrai: the Lanna army down from the north to the north gate, from the north
-const FI_IN: Key = [21.8, 0.8, 1, -8.4, 40, -152, 44, 30];
+const FI_IN: Key = [22.2, 0.8, 1, -8.4, 40, -152, 44, 30];
 const FI_END: Key = [25.4, 0.0, 1, -4.8, 36, -170, 44, 30];
 // tilok: the chedi raised and plated in gold, close from the west
 const TL_IN: Key = [27.2, 0, 2.0, 0, 26, -122, 50, 30];
@@ -42,8 +45,9 @@ const TR_END: Key = [48.2, NRIE_C[0] - 4, 1, NRIE_C[1] + 1, 38, 78, 42, 30];
 // fest: the golden chedi with the crowd and the queen's statue back at the monument, from the south
 const CE_IN: Key = [50.0, -1.2, 3.2, 1.4, 34, 10, 36, 30];
 const CE_END: Key = [54.0, -1.2, 3.2, 1.4, 30, 24, 34, 30];
-// the landing: the whole tile again at the cover's distance, now a town on the Kuang
-const END: Key = [56.4, 4, 6, 3, 330, 8, 34, 30];
+// the landing: close on the golden chedi lit at night, the queen's statue beside it, the end card above (lead review v1:
+// the clip ends on something big, not on a far whole-tile view)
+const END: Key = [56.4, -0.8, 3.6, 1.0, 34, 16, 30, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -53,7 +57,8 @@ export const STORY = buildStory({
   camera: [
     ...between(C1, PR_IN, 4),
     ...between(PR_END, BU_IN, 3, 0.2),
-    ...between(BU_END, DI_IN, 3),
+    ...between(BU_END, KK_IN, 3),
+    ...between(KK_END, DI_IN, 3),
     ...between(DI_END, FI_IN, 3),
     ...between(FI_END, TL_IN, 3, 0.2),
     ...between(TL_END, RA_IN, 3),
@@ -62,7 +67,7 @@ export const STORY = buildStory({
     ...between(TR_END, CE_IN, 3),
     ...between(CE_END, END, 4),
     END,
-    [60, 4, 6, 3, 345, 14, 34, 30],
+    [60, -0.8, 3.6, 1.0, 38, 8, 30, 30],
   ],
   beats: [
     {
@@ -77,39 +82,49 @@ export const STORY = buildStory({
       // Chamadevi comes from Lavo up the Ping (the chronicles: ราว 1200-1205; never held, no พ.ศ. on screen)
       id: 'queen',
       kind: 'procession',
-      t: [3.0, 8.8],
+      t: [3.0, 8.4],
       year: [656, 668],
       caption: {t0: 3.1, title: 'จามเทวีเสด็จจากละโว้', sub: 'ขบวนเรือทวนแม่น้ำปิง ตามตำนานจามเทวีวงศ์'},
       era: 'หริภุญชัย',
       camera: [PR_IN, PR_END],
     },
     {
-      // the conch-shaped city: the moat dug, the wall up on the Kuang; Ku Kut (Wat Chamathewi) rises to the west
+      // the conch-shaped city: the moat dug round it from the Kuang, the wall begun
       id: 'city',
       kind: 'build',
-      t: [8.8, 14.8],
-      year: [669, 894],
-      caption: {t0: 8.9, title: 'เมืองรูปหอยสังข์', sub: 'ขุดคูเมือง ก่อกำแพงริมแม่น้ำกวง'},
-      callouts: [{label: 'กู่กุด วัดจามเทวี', dx: -110, dy: -150, p: [KU_KUT[0], 2.6, KU_KUT[1]], t0: 12.8, t1: 14.6}],
+      t: [8.4, 12.4],
+      year: [669, 770],
+      caption: {t0: 8.5, title: 'ขุดคูเมืองรูปหอยสังข์', sub: 'แม่น้ำกวงเป็นคูเมืองด้านตะวันออก'},
       camera: [BU_IN, BU_END],
+    },
+    {
+      // Ku Kut (Wat Chamathewi) rises tier by tier west of the walls (the legend gives it to Chamadevi's line; the style is
+      // 13th-16th c. BE): no year named
+      id: 'kukut',
+      kind: 'legend',
+      t: [12.4, 16.6],
+      year: [771, 894],
+      caption: {t0: 12.5, title: 'กู่กุด วัดจามเทวี', sub: 'เจดีย์ซ้อนชั้น พระพุทธรูปในซุ้มรอบองค์'},
+      callouts: [{label: 'กู่กุด', dx: -110, dy: -150, p: [KU_KUT[0], 2.6, KU_KUT[1]], t0: 14.0, t1: 16.4}],
+      camera: [KK_IN, KK_END],
     },
     {
       // King Athitayarat finds the relic and raises the first chedi (dates by source: 1440 / 1527 / 1607)
       id: 'relic',
       kind: 'discover',
-      t: [14.8, 20.4],
+      t: [16.6, 20.8],
       year: [895, 1100],
-      caption: {t0: 14.9, title: 'อาทิตยราชพบพระธาตุ', sub: 'สร้างพระธาตุหริภุญชัย กลางเมือง'},
-      callouts: [{label: 'พระธาตุหริภุญชัย', dx: 110, dy: -150, p: [WAT_PHRA_THAT[0], 2.4, WAT_PHRA_THAT[1]], t0: 17.4, t1: 20.2}],
+      caption: {t0: 16.7, title: 'อาทิตยราชพบพระธาตุ', sub: 'สร้างพระธาตุหริภุญชัย กลางเมือง'},
+      callouts: [{label: 'พระธาตุหริภุญชัย', dx: 110, dy: -150, p: [WAT_PHRA_THAT[0], 2.4, WAT_PHRA_THAT[1]], t0: 18.6, t1: 20.6}],
       camera: [DI_IN, DI_END],
     },
     {
       // Mangrai takes Hariphunchai (1824 or 1835 by source); armies meet, no violence; Yi Ba leaves south
       id: 'mangrai',
       kind: 'fight',
-      t: [20.4, 25.8],
+      t: [20.8, 25.8],
       year: [1270, 1300],
-      caption: {t0: 20.5, title: 'พญามังรายยึดหริภุญชัย', sub: 'หริภุญชัยเข้ารวมกับอาณาจักรล้านนา'},
+      caption: {t0: 20.9, title: 'พญามังรายยึดหริภุญชัย', sub: 'หริภุญชัยเข้ารวมกับอาณาจักรล้านนา'},
       era: 'ล้านนา',
       camera: [FI_IN, FI_END],
     },

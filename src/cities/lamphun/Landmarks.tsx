@@ -1,14 +1,13 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {LandmarkProps} from '../../engine/types';
-import {Army} from '../../engine/army';
 import {Elephant, HipRoof, SmallChedi, Viharn, lathe} from '../../engine/parts';
 import {Walker} from '../nan/figures';
 import {Smoke, SteamLoco} from '../kanchanaburi/figures';
 import {Truck} from '../phetchabun/figures';
 import {
-  BEARERS, CITY_HOUSES, houseK, modernK, BOATS, CALLBACK_H, CITY_RING, CITY_RING_L, COVER_AT, COVER_H, DIGGERS, FACTORIES, FAITHFUL, FEST_CROWD, PARTY,
-  PLATERS, RAIL_N, SHOULDER, TRAIN_CARS, TRUCKS, WORKERS, along, armyFront, armyK, bearerAt, beatK, boatAt, boatK, callbackK,
+  BEARERS, CITY_HOUSES, houseK, modernK, BOATS, CALLBACK_H, CITY_RING, CITY_RING_L, COVER_AT, COVER_H, COVER_W, DIGGERS, FACTORIES, FAITHFUL, FEST_CROWD, PARTY,
+  PLATERS, RAIL_N, SHOULDER, TRAIN_CARS, TRUCKS, WORKERS, along, ARMY_ELEPHANTS, ARMY_SOLDIERS, armyAt, armyK, bearerAt, beatK, boatAt, boatK, callbackK,
   callbackT, faithfulAt, faithfulK, festCrowdAt, festK, fingerAt, gateOpenK, glowK, goldK, heroK, kuKutK, lengthOf, moatF, nrieK,
   partyAt, partyK, platerAt, platerK, railK, relicK, smooth, templesK, tilokK, traceAt, traceF, trainAt, trainCarAt, truckAt, workerAt,
 } from './actors';
@@ -147,23 +146,23 @@ const Hero: React.FC<{t: number}> = ({t}) => {
   const glow = smooth((k - 0.2) / 0.5);
   return (
     <group>
-      <group position={[COVER_AT[0], drop, COVER_AT[1]]} rotation-y={Math.PI / 2} scale={COVER_H}>
+      <group position={[COVER_AT[0], drop, COVER_AT[1]]} rotation-y={Math.PI / 2} scale={[COVER_H * COVER_W, COVER_H, COVER_H * COVER_W]}>
         <QueenBody />
       </group>
-      <Rod a={shoulder} b={finger} r0={0.019 * COVER_H} r1={0.015 * COVER_H} c="#c99a72" />
+      <Rod a={shoulder} b={finger} r0={0.019 * COVER_H * COVER_W} r1={0.015 * COVER_H * COVER_W} c="#c99a72" />
       {glow > 0.02 && (
         <>
-          <Rod a={finger} b={[p.x, 0.2, p.z]} r0={0.32} r1={0.12} c="#ffd76a" basic opacity={0.8 * glow} />
+          <Rod a={finger} b={[p.x, 0.2, p.z]} r0={0.55} r1={0.2} c="#ffd76a" basic opacity={0.8 * glow} />
           <mesh position={[p.x, 0.22, p.z]}>
-            <cylinderGeometry args={[1.1, 1.1, 0.06, 20]} />
+            <cylinderGeometry args={[1.5, 1.5, 0.06, 20]} />
             <meshBasicMaterial color="#ffe08a" toneMapped={false} transparent opacity={0.6 * glow} />
           </mesh>
           <mesh position={finger}>
-            <sphereGeometry args={[0.5, 12, 10]} />
+            <sphereGeometry args={[0.9, 12, 10]} />
             <meshBasicMaterial color="#ffe08a" toneMapped={false} transparent opacity={0.85 * glow} />
           </mesh>
           {pieces(CITY_RING, drawn).map(([a, b], i) => (
-            <Strip key={i} a={a} b={b} w={0.7} h={0.12} y={0.18} c="#ffcf4a" basic opacity={glow} />
+            <Strip key={i} a={a} b={b} w={1.0} h={0.12} y={0.18} c="#ffcf4a" basic opacity={glow} />
           ))}
         </>
       )}
@@ -438,19 +437,28 @@ const Platers: React.FC<{t: number}> = ({t}) => {
 // ------------------------------------------------------------------ Mangrai's army at the north gate
 const Mangrai: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terrainH']}> = ({t, Y, terrainH}) => {
   const ak = armyK(t);
-  const front = armyFront(t);
+  const moving = Math.max(0, 1 - beatK('mangrai', t) / 0.5);
   const banner = gateOpenK(t, Y) * (1 - smooth((beatK('mangrai', t) - 1.0) / 0.2));
   return (
     <group>
       {ak > 0.02 && (
         <group scale={[1, ak, 1]}>
-          <Army f={{at: [front.x - Math.sin(front.rot) * 1.6, front.z - Math.cos(front.rot) * 1.6], face: GATE_N}} color="#7a2a22" terrainH={terrainH} />
-          {[-1, 1].map((s) => {
-            const x = front.x - Math.sin(front.rot) * 3.4 + Math.cos(front.rot) * s * 1.6;
-            const z = front.z - Math.cos(front.rot) * 3.4 - Math.sin(front.rot) * s * 1.6;
+          {ARMY_SOLDIERS.map((off, i) => {
+            const p = armyAt(off, t);
+            if (!p) return null;
+            const side = i % 2 ? 1 : -1;
             return (
-              <group key={s} position={[x, 0, z]} rotation-y={front.rot - Math.PI / 2} scale={0.42}>
-                <Elephant step={t * 1.2 + s} howdah />
+              <group key={i} position={[p.x + Math.cos(p.rot) * side * 0.17, 0, p.z - Math.sin(p.rot) * side * 0.17]} rotation-y={p.rot} scale={0.3}>
+                <Walker step={t * 1.4 + i * 0.23} i={i} still={moving < 0.02} />
+              </group>
+            );
+          })}
+          {ARMY_ELEPHANTS.map((off, s) => {
+            const p = armyAt(off, t);
+            if (!p) return null;
+            return (
+              <group key={s} position={[p.x, 0, p.z]} rotation-y={p.rot - Math.PI / 2} scale={0.42}>
+                <Elephant step={t * 1.2 * (moving > 0.02 ? 1 : 0) + s} howdah />
               </group>
             );
           })}

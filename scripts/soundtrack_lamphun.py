@@ -24,8 +24,8 @@ tl = Timeline("out/timeline_lamphun.json")
 Y = tl.YEAR
 music, amb, sfx = stereo(), stereo(), stereo()
 B = tl.beat
-hero, queen, city, relic, mangrai, tilok, rail, grow, nrie, fest, today = (
-    B("hero"), B("queen"), B("city"), B("relic"), B("mangrai"), B("tilok"), B("rail"), B("grow"), B("nrie"), B("fest"), B("today"))
+hero, queen, city, kukut, relic, mangrai, tilok, rail, grow, nrie, fest, today = (
+    B("hero"), B("queen"), B("city"), B("kukut"), B("relic"), B("mangrai"), B("tilok"), B("rail"), B("grow"), B("nrie"), B("fest"), B("today"))
 at = lambda b, p: b[0] + p * (b[1] - b[0])
 MUSIC_GAIN = 2.75  # the score 0 to +3 LU over the effects across the clip, never ducked (owner); measured below
 
@@ -36,7 +36,8 @@ Am, C, G, Dm, F = [45, 52, 57, 60], [48, 55, 60, 64], [43, 50, 55, 59], [50, 57,
 sections = (
     (0.0, queen[0], Am, 1.0),
     (queen[0], city[0], C, 1.0),
-    (city[0], relic[0], Am, 1.0),
+    (city[0], kukut[0], Am, 1.0),
+    (kukut[0], relic[0], Dm, 0.95),
     (relic[0], mangrai[0], F, 1.0),
     (mangrai[0], tilok[0], Dm, 0.95),
     (tilok[0], rail[0], C, 1.0),
@@ -97,8 +98,9 @@ def klong(t0, t1, gain, pat=(1.0, 0, 0.5, 0, 0.8, 0.4, 0.6, 0)):
 khlui_line(0.4, hero[1] + 0.5, 0.06)
 reed_line(queen[0], queen[1], 0.05)
 klong(queen[0] + 0.3, queen[1], 0.08)
-sueng_line(city[0], city[1], 0.08, prob=0.6)
+sueng_line(city[0], kukut[1], 0.08, prob=0.6)
 klong(city[0] + 0.4, city[1], 0.07)
+khlui_line(kukut[0], kukut[1], 0.05)
 khlui_line(relic[0], relic[1], 0.06)
 sueng_line(relic[0] + 1.0, relic[1], 0.06, prob=0.5)
 klong(mangrai[0], mangrai[1], 0.12, pat=(1.0, 0, 0.7, 0, 1.0, 0, 0.7, 0.5))  # war drums
@@ -148,7 +150,7 @@ def frogs(dur, gain=1.0):
     return filt(out, "low", 1600) * gain
 
 
-add(amb, frogs(city[1] + 1.0), 0.0, pan=-0.3)
+add(amb, frogs(kukut[1] + 1.0), 0.0, pan=-0.3)
 add(amb, frogs(tilok[1] - relic[0]), relic[0], pan=0.3, gain=0.6)
 
 
@@ -216,13 +218,13 @@ while t < queen[1] + 1.0:
     t += BEAT / 2
 # the city: spades in the moat, bricks on the wall, a bell as Ku Kut rises
 t = city[0] + 0.3
-while t < city[1] - 0.3:
+while t < kukut[1] - 0.3:
     add(sfx, tick(0.5), t, pan=rng.uniform(-0.5, 0.5))
     if t > at(city, 0.4) and rng.random() < 0.6:
         add(sfx, knock(0.5), t + 0.12, pan=rng.uniform(-0.4, 0.4))
     t += rng.uniform(0.22, 0.34)
-add(sfx, babble(city[1] - city[0] - 0.6, 0.9), city[0] + 0.4, pan=-0.1, gain=0.2)
-add(sfx, filt(bell(330, 3.0, decay=1.4), "low", 2200), 13.0, pan=-0.2, gain=0.18)
+add(sfx, babble(kukut[1] - city[0] - 0.6, 0.9), city[0] + 0.4, pan=-0.1, gain=0.2)
+add(sfx, filt(bell(330, 3.0, decay=1.4), "low", 2200), at(kukut, 0.55), pan=-0.2, gain=0.18)
 # the relic: a chime where it is found, the crowd's murmur, a bell as the chedi tops out
 add(sfx, shimmer(1.2, 0.14), relic[0] + 0.3, pan=0.1)
 add(sfx, babble(relic[1] - relic[0] - 0.4, 0.7), relic[0] + 0.3, pan=0.15, gain=0.18)
@@ -303,7 +305,7 @@ def bridge_gap(t0, t1):
         step = max(0.09, step * 0.85)
 
 
-order = [queen, city, relic, mangrai, tilok, rail, grow, nrie, fest]
+order = [queen, city, kukut, relic, mangrai, tilok, rail, grow, nrie, fest]
 for a_, b_ in zip(order, order[1:]):
     bridge_gap(a_[1] - 0.9, b_[0] + 0.05)
     add(sfx, gong(74, 2.6, 0.2), b_[0], pan=0.05)

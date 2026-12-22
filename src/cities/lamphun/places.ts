@@ -85,8 +85,10 @@ export const CMROAD: P[] = [[11.2, -24.03], [16.51, -30.6], [18.63, -36.51], [20
 export const R116: P[] = [[35.6, 22.8], [20.7, 42.0]];
 
 // ---- the cover: the giant queen on the plain west of the city site, tracing the conch-shaped city with her hand
-export const COVER_AT: P = [-11.0, 6.0];
-export const COVER_H = 34;
+export const COVER_AT: P = [-12.0, 5.0];
+export const COVER_H = 52;
+/** her width over her height's scale: a stout giant reads at phone size, a thin one does not (lead review v1) */
+export const COVER_W = 1.5;
 
 // ---- Chamadevi's boats: up the Kuang from the south-west to the landing below the east wall
 export const BOAT_LANE: P[] = [[-5.8, 16.24], [-3.66, 12.56], [-2.43, 11.73], [1.07, 12.72], [2.88, 12.48], [4.11, 10.95], [4.31, 10.01], [2.26, 6.04], [2.1, 3.9], [2.08, 1.0]];

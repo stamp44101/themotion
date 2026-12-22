@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  ARMY_LANE, BOAT_LANE, COVER_AT, KU_KUT, COVER_H, GATE_N, LANDING, MONUMENT, WAT_CHANG_RONG, NRIE, NRIE_GATE, OLD_CITY, RAIL, STATION, THA_NANG, TRUCK_LANE, WAT_PHRA_THAT,
+  ARMY_LANE, BOAT_LANE, COVER_AT, KU_KUT, COVER_H, COVER_W, GATE_N, LANDING, MONUMENT, WAT_CHANG_RONG, NRIE, NRIE_GATE, OLD_CITY, RAIL, STATION, THA_NANG, TRUCK_LANE, WAT_PHRA_THAT,
 } from './places';
 import {STORY} from './timeline';
 
@@ -59,10 +59,10 @@ const CITY_RING: P[] = [...OLD_CITY, OLD_CITY[0]];
 export const CITY_RING_L = lengthOf(CITY_RING);
 /** the point on the conch outline the beam is drawing at */
 export const traceAt = (t: number) => along(CITY_RING, traceF(t) * CITY_RING_L);
-export {CITY_RING, COVER_AT, COVER_H};
+export {CITY_RING, COVER_AT, COVER_H, COVER_W};
 /** the queen's right shoulder (she faces east, +x; her right is +z) */
-export const SHOULDER: [number, number, number] = [COVER_AT[0] + 0.01 * COVER_H, 0.69 * COVER_H, COVER_AT[1] + 0.08 * COVER_H];
-export const ARM_L = 0.3 * COVER_H;
+export const SHOULDER: [number, number, number] = [COVER_AT[0] + 0.01 * COVER_H * COVER_W, 0.69 * COVER_H, COVER_AT[1] + 0.08 * COVER_H * COVER_W];
+export const ARM_L = 0.32 * COVER_H;
 /** her fingertip: the arm points from the shoulder at the drawing point */
 export const fingerAt = (t: number): [number, number, number] => {
   const p = traceAt(t);
@@ -97,7 +97,7 @@ export const partyK = (t: number) => (t < 6.6 || t > 11.4 ? 0 : smooth((t - 6.6)
 
 // ------------------------------------------------------------------ city: the moat dug round the conch, the wall raised
 /** how far round the moat the diggers have got (0..1 of its length) */
-export const moatF = (t: number, Y: number) => (Y > 894 ? 1 : Y < 669 ? 0 : smooth((beatK('city', t) - 0.04) / 0.55));
+export const moatF = (t: number, Y: number) => (Y > 894 ? 1 : Y < 669 ? 0 : smooth((beatK('city', t) - 0.04) / 0.8));
 export const DIGGERS = 10;
 /** Ku Kut (Wat Chamathewi), the stepped chedi west of the city */
 export const kuKutK = (Y: number) => smooth((Y - 780) / 60);
@@ -177,9 +177,20 @@ export const faithfulK = (t: number) => {
 // ------------------------------------------------------------------ mangrai: the Lanna army to the north gate
 const ARMY_L = lengthOf(ARMY_LANE);
 /** the head of the Lanna column: down the west bank of the Kuang, halting before the north gate */
-export const armyFront = (t: number) => {
-  const k = beatK('mangrai', t);
-  return along(ARMY_LANE, smooth((k + 0.1) / 0.6) * (ARMY_L - 0.6));
+export const armyD = (t: number) => smooth((beatK('mangrai', t) + 0.1) / 0.6) * (ARMY_L - 0.6);
+export const armyFront = (t: number) => along(ARMY_LANE, armyD(t));
+/** the column strung out behind the front, two abreast on the lane (figures strung out, not stacked: lead review v1); the
+ * two war elephants walk in it. Offsets back from the front, in units. */
+export const ARMY_SOLDIERS: number[] = [];
+export const ARMY_ELEPHANTS = [1.7, 5.3];
+for (let o = 0, n = 0; n < 40; o += 0.42) {
+  if (ARMY_ELEPHANTS.some((e) => Math.abs(o - e) < 0.7)) continue;
+  ARMY_SOLDIERS.push(o, o);
+  n += 2;
+}
+export const armyAt = (off: number, t: number) => {
+  const d = armyD(t) - off;
+  return d < 0 ? null : along(ARMY_LANE, d);
 };
 export const armyK = (t: number) => {
   const k = beatK('mangrai', t);
@@ -311,7 +322,7 @@ export const ACTORS: Actor[] = [
   {id: 'queen', role: 'hero', during: [0, 3.0], size: COVER_H * 0.28, tall: COVER_H * 0.48, at: () => [COVER_AT[0], COVER_H * 0.5, COVER_AT[1]]},
   ...Array.from({length: 2}, (_, i): Actor => ({
     id: `boat${i}`,
-    during: [3.4, 8.6],
+    during: [3.4, 8.2],
     size: 0.9,
     minInFrame: 0.7,
     at: (t) => {
@@ -321,7 +332,7 @@ export const ACTORS: Actor[] = [
   })),
   {
     id: 'diggers',
-    during: [9.4, 12.6],
+    during: [8.8, 11.6],
     size: 1.0,
     minInFrame: 0.6,
     at: (t, c) => {
@@ -329,10 +340,10 @@ export const ACTORS: Actor[] = [
       return f > 0.02 && f < 0.99 ? [0, 0.4, 0] : null;
     },
   },
-  {id: 'kukut', during: [13.0, 14.6], size: 1.4, at: (_t, c) => (kuKutK(c.Y) > 0.02 ? [KU_KUT[0], 1.0, KU_KUT[1]] : null)},
+  {id: 'kukut', during: [12.8, 16.2], size: 1.4, at: (_t, c) => (kuKutK(c.Y) > 0.02 ? [KU_KUT[0], 1.0, KU_KUT[1]] : null)},
   {
     id: 'faithful',
-    during: [15.2, 20.0],
+    during: [17.0, 20.6],
     size: 1.2,
     at: (t) => {
       const [x, z] = faithfulAt(0, t);
@@ -341,7 +352,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'army',
-    during: [20.8, 25.4],
+    during: [21.2, 25.4],
     size: 2.0,
     minInFrame: 0.6,
     at: (t) => {
