@@ -104,3 +104,7 @@ Stills: `tak_v2_contact.jpg`. Soundtrack re-synthesised: −16.0 LUFS, score +0.
 - The end goes back to Bhumibol at night (the lit crest and the reservoir) at the scale of the opening shot. The dam's
   valley is open ground, so no town sprawls next to it.
 - The cover hero is 24 units tall (legend scale, most of the tile), and the camera sits it under the title.
+- Lead's second pass: the end shot had a blue slab above the crest. It was the upstream Ping running off the tile's NW
+  corner, seen end-on. That river is now clipped at the tile edge, and the reservoir is inset 1.2 from the edges so its
+  raised side never shows. Merged origin/main (the engine's paddy fix, PR #111); the whole-tile `urbanBox` stays because
+  the town reads better with the steeper rate.

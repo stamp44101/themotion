@@ -19,7 +19,8 @@ export const PING: P[] = [
   [3.24, 32.37], [3.88, 36.52], [5.83, 40.88], [8.61, 45.01],
 ];
 /** the Ping above the dam: from the tile's north-west corner to the dam (under the reservoir from 1958) */
-export const PING_UP: P[] = [[-46.6, -39.4], [-43.26, -34.94], [-39.93, -30.53], [-35.0, -28.4], [-31.3, -27.0]];
+// clipped at the tile's west edge (x -38): past it, the ribbon stood up as a blue slab behind the dam in the night end shot
+export const PING_UP: P[] = [[-38.0, -29.7], [-35.0, -28.4], [-31.3, -27.0]];
 /** น้ำแม่โต่ (OSM way 337113474 / water 374912769), a small river from the west into the Ping below the town */
 export const MAE_TO: P[] = [[-38.6, 30.4], [-33.5, 33.9], [-30.8, 32.1], [-28.5, 28.9], [-24.8, 29.0], [-18.8, 26.0], [-13.3, 27.5], [-10.0, 26.5], [-7.0, 25.0], [-3.9, 22.3], [-1.2, 22.2]];
 export const MAE_TO_W = 0.5;
@@ -92,7 +93,8 @@ export const DAM: P = [-31.3, -27.0];
 export const CREST: [P, P] = [[-35.76, -22.99], [-26.84, -31.01]];
 export const DAM_H = 4.4;
 /** the reservoir on the tile: the corner upstream of the crest, cut at the tile's edges */
-export const RESERVOIR: P[] = [[-35.76, -22.99], [-26.84, -31.01], [-26.2, -34.0], [-28.6, -37.4], [-31.6, -40.0], [-38.0, -40.0], [-38.0, -24.2]];
+// inset 1.2 from the tile's edges: the lake stands 1.7 above the ground, so at the edge its side read as a blue wall
+export const RESERVOIR: P[] = [[-35.76, -22.99], [-26.84, -31.01], [-26.2, -34.0], [-28.6, -37.0], [-31.4, -38.8], [-36.8, -38.8], [-36.8, -25.0]];
 /** the power line from the dam's switchyard to the town's substation (drawn in the opening) */
 export const POWER: P[] = [[-27.6, -25.8], [-20.0, -24.5], [-12.0, -22.0], [-4.0, -19.5], [4.0, -17.0], [9.6, -12.0], [10.6, -4.0], [9.4, 3.0]];
 
