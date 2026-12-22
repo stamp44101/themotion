@@ -151,7 +151,7 @@ const buildWorld = (L: CityLayout) => {
       const d = cityDist(cx, cz);
       const ub = L.urbanBox;
       const inUrban = !ub || (cx > ub.x0 && cx < ub.x1 && cz > ub.z0 && cz < ub.z1);
-      const urban = inUrban ? L.urban.from + d * L.urban.rate + random(`pu${k}`) * 30 : Infinity;
+      const urban = inUrban ? L.urban.from + d * L.urban.rate + random(`pu${k}`) * 30 : FOREVER;
       if (random(`p${k}`) < 0.7) {
         paddies.push({x: cx, z: cz, appear: L.paddies[0] + random(`pa${k}`) * (L.paddies[1] - L.paddies[0]), urban, tone: random(`pt${k}`)});
       }
