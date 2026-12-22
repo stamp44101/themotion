@@ -36,7 +36,8 @@ export const shapeOf = (pts: P[], holes: P[][] = []) => {
 export const FlatWater: React.FC<{shape: THREE.Shape; y?: number; color?: string}> = ({shape, y = 0, color = SEA_C}) => (
   <mesh position={[0, -1.3 + y, 0]} rotation-x={-Math.PI / 2} receiveShadow>
     <extrudeGeometry args={[shape, {depth: 1.4, bevelEnabled: false}]} />
-    <meshStandardMaterial color={color} roughness={0.12} metalness={0.25} />
+    {/* rough enough that the sun glint spreads wide and dim: at 0.12 it bloomed to white as the camera swung off the battle (34.9 s, 8.7 luma a frame on [local]) */}
+    <meshStandardMaterial color={color} roughness={0.42} metalness={0.1} />
   </mesh>
 );
 
