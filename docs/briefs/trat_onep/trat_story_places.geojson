@@ -1,0 +1,145 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "City pillar shrine (origin)",
+    "source": "OSM node 14252013179"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.5083874,
+     12.2431959
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Pier 112, Khlong Bang Phra",
+    "source": "OSM node 1651157668"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.5129405,
+     12.240728
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Laem Ngop",
+    "source": "OSM node 369495330"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3938881,
+     12.1718717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ko Chang naval battle memorial",
+    "source": "OSM node 2510102809"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3889573,
+     12.1787299
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Laem Ngop pier",
+    "source": "OSM node 2223926452"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3868607,
+     12.1753583
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Centrepoint ferry pier",
+    "source": "OSM node 307385609"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3676157,
+     12.1890886
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Dan Khao ferry pier, Ko Chang",
+    "source": "OSM node 12566757326"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3062638,
+     12.1401198
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Tan Mayom pier",
+    "source": "OSM node 2507794747"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3568857,
+     12.1099759
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Khao Salak Phet 744 m",
+    "source": "OSM node 2507757432"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.3401047,
+     12.0229496
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Khao Chom Prasat 630 m",
+    "source": "OSM node 14318240611"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.2919629,
+     12.1004024
+    ]
+   }
+  }
+ ]
+}
