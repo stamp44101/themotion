@@ -4,6 +4,7 @@
 A landmark reel, not a province clip: the province series stays code only, with no generated voice.
 Status: stills passed (owner, 23 Dec: "render"); rendered on a rented L40S (25.11 credits: a first render to review, then the fixes). Two upload files, same picture:
 `out/traimit_social.mp4` (voice) and `out/traimit_novoice_social.mp4`. Not posted yet.
+Their sound is muxed from the wavs at AAC 320k: at `encode`'s 192k the codec pushed the no-voice drums (18-22 s) to -0.1 dBTP.
 
 ## Decisions (owner)
 - Chiang Mai's own story was dropped (repeats the old clip); หลวงพ่อขาว was dropped (no source for the white paint).
