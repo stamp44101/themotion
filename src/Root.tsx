@@ -96,6 +96,8 @@ import {CHANTHABURI_A1, CHANTHABURI_A2, CHANTHABURI_B} from './styleframes/chant
 import {UTTARADIT_A1, UTTARADIT_A2, UTTARADIT_B} from './styleframes/uttaradit';
 import {YASOTHON_A1, YASOTHON_A2, YASOTHON_B} from './styleframes/yasothon';
 import {SAMUTSONGKHRAM_A1, SAMUTSONGKHRAM_A2, SAMUTSONGKHRAM_B} from './styleframes/samutsongkhram';
+import {TRAIMIT_CRACK, TRAIMIT_FALL, TRAIMIT_LAY} from './styleframes/traimitCover';
+import {TraimitStudy} from './styleframes/traimit';
 import {WAT_RAI_KHING_FRAMES, WatRaiKhing} from './landmarks/watraikhing/WatRaiKhing';
 
 const Korat: React.FC = () => <DioramaComposition city={KORAT} />;
@@ -252,6 +254,9 @@ const SskStyleA2: React.FC = () => <DioramaComposition city={SAMUTSONGKHRAM_A2} 
 const SskStyleB: React.FC = () => <DioramaComposition city={SAMUTSONGKHRAM_B} />;
 const LopburiStyleHanuman: React.FC = () => <DioramaComposition city={LOPBURI_HANUMAN} />;
 const LampangStyleElephant: React.FC = () => <DioramaComposition city={LAMPANG_ELEPHANT} />;
+const TraimitLay: React.FC = () => <DioramaComposition city={TRAIMIT_LAY} />;
+const TraimitCrack: React.FC = () => <DioramaComposition city={TRAIMIT_CRACK} />;
+const TraimitFall: React.FC = () => <DioramaComposition city={TRAIMIT_FALL} />;
 const LampangStyleChedi: React.FC = () => <DioramaComposition city={LAMPANG_CHEDI} />;
 const LampangStyleCarriage: React.FC = () => <DioramaComposition city={LAMPANG_CARRIAGE} />;
 const LampangStyleHorse: React.FC = () => <DioramaComposition city={LAMPANG_HORSE} />;
@@ -267,6 +272,10 @@ export const RemotionRoot: React.FC = () => (
       width={W}
       height={H}
     />
+    <Composition id="TraimitLay" component={TraimitLay} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="TraimitCrack" component={TraimitCrack} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="TraimitFall" component={TraimitFall} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="TraimitStudy" component={TraimitStudy} durationInFrames={6} fps={FPS} width={1000} height={1000} />
     <Composition id="WatRaiKhing" component={WatRaiKhing} durationInFrames={WAT_RAI_KHING_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Chachoengsao" component={Chachoengsao} durationInFrames={(CHACHOENGSAO.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NakhonSawan" component={NakhonSawan} durationInFrames={(NAKHONSAWAN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
