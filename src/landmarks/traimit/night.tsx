@@ -5,12 +5,11 @@ import * as THREE from 'three';
 import {clamp01, sstep} from '../../lib';
 import {IND, RAW, WHT} from './cover';
 import {Statue, type Room} from './Image';
-import {Halo, Sky, Stage, ease, hash, move, puff, type V} from './kit';
+import {Halo, Sky, Stage, ease, HASH, hash, move, puff, type V} from './kit';
 import {Person, Pole} from './People';
 import {when} from './timeline';
 
-const NOISE = /* glsl */ `
-float h1(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+const NOISE = /* glsl */ `${HASH}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return vn(p)*.5+vn(p*2.1+3.)*.28+vn(p*4.3+7.)*.14+vn(p*9.+1.)*.08;}
 `;
@@ -33,7 +32,7 @@ const Wall: React.FC<{t: number}> = ({t}) => {
         // how far inside the plaster: < 0 is the opening
         float field(vec2 q,out float last){float w=(fb(q*9.)-.5)*.11;float d=length(q*vec2(1.,.68))-.285+w;last=9.;
           for(int i=0;i<9;i++){if(uG[i]>0.){vec2 b=mix(uD[i].xy,uD[i].zw,uG[i]);float c=.135*smoothstep(0.,.3,uG[i])-cap(q,uD[i].xy,b)+w*.7;if(c>d){d=c;last=float(i);}}}
-          return d;}
+          return d+.32*smoothstep(16.7,17.75,uT);} // the last pinholes close with the last stroke
         float relief(vec2 q,float l){vec2 c=vec2(sin(l*2.3),cos(l*1.7))*.6;return fb(q*6.+l)*.55+.18*sin(length(q-c)*120.+fb(q*14.)*5.)*vn(q*7.+l)+vn(q*46.)*.12;}
         void main(){float l;float d=field(p,l);if(d<-.004)discard;
           float a=smoothstep(-.004,.004,d);float n=relief(p,l),e=.004;
@@ -207,12 +206,14 @@ export const Lamps: React.FC<{t: number}> = ({t}) => {
   const a1 = when('lost', 20.4);
   const lit = (i: number) => 1 - sstep(a0 + ((a1 - a0) * i) / KEEPERS, a0 + ((a1 - a0) * i) / KEEPERS + 0.34, t);
   const R = 3.35;
+  // the moon takes over as the lamps go, so the empty ring still reads on a phone
+  const moon = ease(a0, a1 + 0.3, t);
   const turn = 0.06 * (t - 22);
   return (
     <Stage cam={move(t, [[22, {p: [0, 27, 0.9], at: [0, 0, -1.7], fov: 30, up: [0, 0, -1]}], [27.1, {p: [0, 22, 0.5], at: [0, 0, -1.35], fov: 30, up: [0, 0, -1]}]])} bloom={0.8} bloomFrom={0.8} ao={0.5} exposure={1.3}>
       <Sky top="#1b2140" low="#1b2140" />
-      <hemisphereLight args={['#6f82c8', '#2a2438', 0.75]} />
-      <spotLight position={[-5, 14, -4]} target-position={[0, 1, 0]} angle={0.3} penumbra={0.9} intensity={420} color="#a9bdff" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} />
+      <hemisphereLight args={['#6f82c8', '#2a2438', 0.95 + 1.5 * moon]} />
+      <spotLight position={[-5, 14, -4]} target-position={[0, 1, 0]} angle={0.3} penumbra={0.9} intensity={420 + 260 * moon} color="#a9bdff" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} />
       <group rotation-y={turn}>
         <mesh rotation-x={-Math.PI / 2} receiveShadow>
           <circleGeometry args={[9, 96]} />

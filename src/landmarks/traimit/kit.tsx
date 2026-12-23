@@ -27,6 +27,17 @@ export const move = (t: number, keys: [number, Pose][]): Pose => {
   const l = (x: V, y: V) => x.map((v, k) => v + (y[k] - v) * e) as V;
   return {p: l(a.p, b.p), at: l(a.at, b.at), fov: a.fov + (b.fov - a.fov) * e, up: a.up};
 };
+/** Noise for the shaders, hashed in whole numbers. The usual fract(sin(dot())) rounds differently on each side of a
+ *  cell on a real graphics card (never in the software renderer), which cut the ripples into rectangles. Takes whole-number cells. */
+export const HASH = /* glsl */ `
+uint hu(uint x){x^=x>>16;x*=0x7feb352dU;x^=x>>15;x*=0x846ca68bU;x^=x>>16;return x;}
+uint hc(vec3 p){ivec3 i=ivec3(floor(p+.5));return hu(uint(i.x)+hu(uint(i.y)+hu(uint(i.z)+0x9e3779b9U)));}
+float hf(uint x){return float(x>>8)/16777216.;}
+float h1(vec3 p){return hf(hc(p));}
+float h1(vec2 p){return hf(hc(vec3(p,0.)));}
+vec3 h3(vec3 p){uint a=hc(p),b=hu(a+1U);return vec3(hf(a),hf(b),hf(hu(b+1U)));}
+`;
+
 export const hash = (i: number, k = 0) => Math.abs(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
 
 let PUFF: THREE.Texture | null = null;

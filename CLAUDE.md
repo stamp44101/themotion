@@ -29,6 +29,7 @@ layout + audit every hand-placed coordinate, camera keys last.
 
 ## Environment (cloud container)
 - 3D needs `--gl=angle`; software render ~35–50 min / 1800 frames; a GPU machine ([local]) ~1–5 min.
+  A rented Higgsfield L40S does it in ~2.5 min (owner's yes on the hourly price first; steps in the full guide).
 - Stills: `npx remotion still <Comp> out.png --frame=N --gl=angle --scale=0.5`; never during a full render.
 - Python audio: `pip install numpy scipy`. Kill by PID, never `pkill -f` on your own pattern.
 - Videos are gitignored; finished clips go on the `renders` release (`<city>_look_social.mp4`).
@@ -89,6 +90,8 @@ layout + audit every hand-placed coordinate, camera keys last.
 - **Light must never snap** (≤ 8 luma per frame, > 35 before the finale).
 - **Nothing grows on a year the counter jumps over** (station, track, clearings): grow it inside the beat's years or on `beat(id)`.
 - **A year that never comes is `1e9`, never `Infinity`** (`ramp` of Infinity is NaN: white paddies, vanished meshes).
+- **Shader noise is hashed in whole numbers** (`HASH` in `traimit/kit.tsx`), never `fract(sin(dot()))`: a real GPU cuts it into rectangles.
+- **Watch the whole first render at 1 fps before calling it final.** Stills miss dissolves (a crack over a face), leftover holes, dark tails.
 
 ## Physical plausibility checklist (before calling a city done)
 Nothing on open water but bridges/boats/houseboats · the wall opens with a water gate where a river

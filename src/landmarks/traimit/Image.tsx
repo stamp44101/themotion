@@ -3,6 +3,7 @@ import {useThree} from '@react-three/fiber';
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {curls, imageGeometry} from './buddha';
+import {HASH} from './kit';
 
 /** A small lit room, baked to an environment map: gold has nothing to show without one.
  *  `key`/`fill` colour the soft boxes, `floor` the light from below. */
@@ -33,8 +34,7 @@ export const useRoom = (r: Room) => {
 };
 
 const VORONOI = /* glsl */ `
-vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
-float h1(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+${HASH}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
 // distance to the nearest cell wall, and that cell's own centre
@@ -89,13 +89,14 @@ export const Image: React.FC<{shell?: Shell; env: THREE.Texture; envK?: number; 
           diffuseColor.rgb*=.86+.2*grain;
           if(uMode<1.5||uMode>2.5){
             const float S=3.1;
-            vec3 q=vP*S+.35*(vec3(vn(vP*5.),vn(vP*5.+7.),vn(vP*5.+13.))-.5);
-            vec3 cc;float e=vor(q,cc);vec3 c=cc/S;
+            const vec3 AT=vec3(21.,49.,7.); // the pattern whose first cracks star out from the chest
+            vec3 q=vP*S+AT+.35*(vec3(vn(vP*5.),vn(vP*5.+7.),vn(vP*5.+13.))-.5);
+            vec3 cc;float e=vor(q,cc);vec3 c=(cc-AT)/S;
             float near;bool gone;
             if(uMode<.5){
-              vec3 o=vec3(.02,1.6,.22);float R=uK*2.6;
+              vec3 o=vec3(.02,1.6,.22);float R=max(uK*2.6,1e-3);
               near=(1.-smoothstep(R*.35,R,length(vP-o)))*(1.-smoothstep(2.12,2.3,vP.y));
-              gone=length(c-o)<R*.42&&h1(floor(cc*7.))<.8&&c.y<2.1;
+              gone=length(c-o)<R*.3&&h1(floor(cc*7.))<.8&&c.y<2.1;
             }else if(uMode>2.5){
               vec3 o=vec3(.02,1.6,.22);float edge=uK*3.4;
               gone=length(c-o)+.5*(h1(floor(cc*7.))-.5)<edge;

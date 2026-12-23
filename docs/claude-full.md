@@ -460,6 +460,21 @@ Thai text uses Kanit. Everything is code-generated; the soundtrack is synthesize
 - Use a fast/slow year curve so key events get screen time. For cities built with `buildStory` the
   curve is derived from the beats (above): drive motion with `beat(id)` and visibility with the
   year. Only the older key-list cities drive everything from the year.
+- **Shader noise is hashed in whole numbers.** Wat Traimit: the ripples, the plaster and the cracks all used
+  `fract(sin(dot(cell, k)) * 43758.5)`. In the software renderer the stills were clean; on a real card (L40S) the
+  same cell gets a slightly different value from each neighbour, and the noise broke into hard rectangles. `HASH`
+  in `src/landmarks/traimit/kit.tsx` hashes the integer cell with `uint` arithmetic and is identical everywhere. A new
+  hash is a new pattern: re-pick the seed where the pattern matters (the first crack must star, not drop a slab).
+- **Watch the whole first render at 1 fps before calling it final.** Wat Traimit's 12 stills passed, and the first
+  full render still had pinholes left in the closing plaster, a lamp ring at luma 25 (limit 35), and a crack that lay
+  across the image's face for half a second inside a dissolve. Tile `fps=1` into one sheet and read every cell.
+- **Rendering on a rented Higgsfield L40S (71 credits/hour; ~2.5 min for 1800 frames).** Only after the owner's yes on
+  the hourly price. The sequence: `npx remotion bundle --public-dir <only the files used>` (public/ is 550 MB), keep the
+  `.map` files (Remotion reads `bundle.js.map`), tar, `media_upload` + PUT with `If-None-Match: *`, then on the box Node
+  22, `@remotion/renderer` and chrome-headless-shell 123. Remotion's own `vulkan` flag pins a software Vulkan: use a wrapper
+  as `browserExecutable` that passes `--use-gl=angle --use-angle=vulkan`. Compare four frames with the approved stills,
+  render muted, mux the sound here, stop the box at once. An exec call dies after 60 s here: use `nohup` and poll.
+  The network must allow `upload.higgsfield.ai` and `d2ol7oe51mr4n9.cloudfront.net` (the `themotion` environment does).
 
 ## Starting a new city — do it in this order
 

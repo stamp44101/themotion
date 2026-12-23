@@ -2,7 +2,8 @@
 
 60 s, 9:16, Thai voice-over, posted as an Instagram **trial reel** (non-followers first, share-on set to manual).
 A landmark reel, not a province clip: the province series stays code only, with no generated voice.
-Status: the whole reel is built; 12 stills and the draft mix are with the owner. No full render until they pass.
+Status: stills passed (owner, 23 Dec: "render"); rendered on a rented L40S (18.73 credits). Two upload files, same picture:
+`out/traimit_social.mp4` (voice) and `out/traimit_novoice_social.mp4`. Not posted yet.
 
 ## Decisions (owner)
 - Chiang Mai's own story was dropped (repeats the old clip); หลวงพ่อขาว was dropped (no source for the white paint).

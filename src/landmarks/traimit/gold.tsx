@@ -69,7 +69,8 @@ const Rope: React.FC<{a: V; b: V; r?: number; cuts?: [number, number, number]; a
 export const Crack: React.FC<{t: number}> = ({t}) => {
   const room = {key: '#ffd9a0', keyK: 7, fill: '#6f8ad0', fillK: 1.6, floor: '#8a5a2a', sky: '#2a2220'};
   const a = when('moved', 31.6);
-  const k = 0.05 + 0.1 * ease(a, a + 0.6, t) + 0.09 * ease(SNAP, SNAP + 0.35, t) + 0.34 * ease(SNAP + 0.35, BREAK + 0.1, t);
+  // nothing opens until the dissolve is over, or the crack would lie across the last shot's face
+  const k = 0.05 * ease(38.75, 39.2, t) + 0.1 * ease(a, a + 0.6, t) + 0.09 * ease(SNAP, SNAP + 0.35, t) + 0.34 * ease(SNAP + 0.35, BREAK + 0.1, t);
   const shake = 0.012 * ease(SNAP - 0.02, SNAP + 0.1, t) * Math.exp(-Math.max(0, t - SNAP) * 2) + 0.007 * ease(BREAK - 0.6, BREAK, t);
   const cam = move(t, [
     [38.1, {p: [-1.25, 0.95, 2.5], at: [-0.1, 1.3, 0.3], fov: 33}],
@@ -245,7 +246,7 @@ export const Burst: React.FC<{t: number}> = ({t}) => {
   const cam = move(t, [
     [BREAK, {p: [0.12, 1.7, 2.5], at: [0, 1.8, 0.2], fov: 33}],
     [BREAK + 2.5, {p: [0.35, 0.5, 9.4], at: [0, 2.5, 0], fov: 43}],
-    [51.1, {p: [0.15, 0.55, 8.7], at: [0, 2.5, 0], fov: 43}],
+    [51.1, {p: [0.15, 0.55, 8.3], at: [0, 2.5, 0], fov: 43}],
   ]);
   const rest = ease(0.1, 2.5, u);
   const tell: V = [0.3 + 0.35 * rest, 0.1 + 1.3 * (1 - rest) ** 1.4 + 0.3 * Math.sin(Math.PI * rest), 1.1 + 4.4 * rest];

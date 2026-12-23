@@ -156,6 +156,7 @@ def crumble(d=1.4, k=60):
 for t, g in ((38.7, 0.5), (40.0, 0.6), (41.0, 0.7), (41.9, 0.8), (42.75, 0.8), (43.15, 0.9)):
     add(sfx, creak(0.7), t, pan=0.3, gain=g)
 t_crack = AT["moved"]["at"] + 31.6 - AT["moved"]["src"][0]
+add(sfx, snap(0.25, 2800), 38.85, pan=-0.1, gain=0.32)  # the first hairline opens
 add(sfx, snap(0.3, 2600), t_crack, pan=-0.1, gain=0.45)
 add(sfx, crumble(0.9, 20), t_crack + 0.1, gain=0.4)
 add(sfx, snap(0.4, 1700), SNAP - 0.85, pan=0.3, gain=0.6)

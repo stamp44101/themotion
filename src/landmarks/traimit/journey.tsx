@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {clamp01, mix, sstep} from '../../lib';
 import {DAY, Pedestal} from './cover';
 import {Statue, type Room} from './Image';
-import {Box, Halo, halo, Sky, Stage, ease, hash, move, type V} from './kit';
+import {Box, Halo, halo, Sky, Stage, ease, HASH, hash, move, type V} from './kit';
 import {Person, Pole, WAI_KNEEL} from './People';
 import {when} from './timeline';
 
@@ -195,7 +195,7 @@ const Ripples: React.FC<{t: number; z: number; opacity: number; c: string; c2: s
         uniforms: {uT: {value: 0}, uO: {value: 1}, a: {value: new THREE.Color(c)}, b: {value: new THREE.Color(c2)}},
         vertexShader: 'varying vec2 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
         fragmentShader: /* glsl */ `varying vec2 p;uniform float uT,uO;uniform vec3 a,b;
-        float h1(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+        ${HASH}
         float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
         void main(){float d=-p.y;float s=mix(16.,4.5,smoothstep(0.,6.,d));
           float n=vn(vec2(p.x*.55+uT*.35,p.y*s+uT*.5))*.6+vn(vec2(p.x*1.5-uT*.5,p.y*s*1.7-uT*.3))*.4;

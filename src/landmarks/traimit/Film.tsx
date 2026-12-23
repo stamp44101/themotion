@@ -10,7 +10,7 @@ import {FPS, H, W, clamp01, sstep} from '../../lib';
 import {TRAIMIT_LAY} from './cover';
 import {Burst, Crack, Today} from './gold';
 import {Hall, River, TinRoof} from './journey';
-import {ease} from './kit';
+import {ease, hash} from './kit';
 import {Inside, Lamps, Torch} from './night';
 import {BREAK, DURATION, SHOTS, SNAP, WORDS} from './timeline';
 
@@ -42,7 +42,17 @@ const Strokes: React.FC<{t: number}> = ({t}) => (
         const k = ease(10.95 + i * 0.075, 11.45 + i * 0.045, t);
         const y = 1960 - i * 330;
         const d = i % 2 ? `M1250 ${y} Q540 ${y - 190} -170 ${y + 40}` : `M-170 ${y} Q540 ${y - 190} 1250 ${y + 40}`;
-        return k > 0 ? <path key={i} d={d} stroke={['#5a4431', '#644c34', '#53402e'][i % 3]} strokeWidth={430} pathLength={1} strokeDasharray={`${k} 2`} /> : null;
+        if (k <= 0) return null;
+        const dash = {pathLength: 1, strokeDasharray: `${k} 2`};
+        return (
+          <g key={i}>
+            <path d={d} stroke={['#6b5038', '#755939', '#624a33'][i % 3]} strokeWidth={430} {...dash} />
+            {/* the ridges the trowel leaves, lit from above */}
+            {Array.from({length: 15}, (_, j) => (
+              <path key={j} d={d} transform={`translate(0 ${-195 + j * 28 + 12 * hash(i * 15 + j)})`} strokeLinecap="butt" stroke={j % 2 ? '#a8845a' : '#3d2c1e'} strokeOpacity={(0.12 + 0.4 * hash(i * 15 + j, 1)) * (j % 2 ? 1.15 - j / 18 : 0.45 + j / 24)} strokeWidth={4 + 17 * hash(i * 15 + j, 2)} {...dash} />
+            ))}
+          </g>
+        );
       })}
     </g>
   </svg>
