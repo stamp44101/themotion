@@ -241,7 +241,7 @@ const cover = (kind: 'lay' | 'crack' | 'fall'): CityConfig => {
       yearAt: STORY.yearAt,
       beat: STORY.beat,
       beats: STORY.beats,
-      intro: {kicker: 'ตำนาน', title: 'หลวงพ่อทองคำ', sub: 'ใครจะไปเชื่อ ว่ารอดเพราะปูนขาว'},
+      intro: {kicker: 'ตำนานใน 1 นาที', title: 'หลวงพ่อทองคำ', sub: 'ใครจะไปเชื่อ ว่ารอดเพราะปูนขาว'},
       finale: KORAT.story.finale,
       approxBefore: 1650,
     },

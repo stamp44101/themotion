@@ -9,7 +9,7 @@ Status: style frames sent; the owner picks the cover and the voice take. Nothing
 - "เลือกจากที่ตามตำนานได้": Wat Traimit was picked over วัดพะเยาว์ (Saraburi, kept for a second episode) and พระแก้วมรกต.
 - Voice: a woman's voice. Alisa (`WSrFXLNqqWiHEmjFIAR7`, eleven_v4), two takes: `public/vo/traimit_alisa_1.mp3`
   (40.8 s) and `_2.mp3` (41.9 s). Six takes in three voices cost ~1,623 of the 5,000 ElevenLabs credits approved.
-- Cover text: the legend's name is the big line (หลวงพ่อทองคำ), the hook is the small one under it.
+- Cover text: yellow line "ตำนานใน 1 นาที", the legend's name big (หลวงพ่อทองคำ), the hook small under it.
 
 ## Script (as recorded)
 | s | picture | voice |
