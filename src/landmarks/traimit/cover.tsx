@@ -4,44 +4,23 @@
 // LAY: villagers on bamboo plaster over the gold as the town burns behind.
 // CRACK: the plaster image, a crack running out from the chest with the gold behind it.
 // FALL: 2498, people on the ropes, the shell coming away from one side.
-import React, {useLayoutEffect, useMemo, useRef} from 'react';
+import React, {useLayoutEffect, useRef} from 'react';
 import * as THREE from 'three';
-import {KORAT} from '../cities/korat';
-import {glowTexture} from '../engine/parts';
-import {buildStory} from '../engine/story';
-import type {CityConfig, LandmarkProps} from '../engine/types';
-import {sstep} from '../lib';
-import {Image, useRoom, type Shell} from '../landmarks/traimit/Image';
-import {Pail, Person, Pole} from '../landmarks/traimit/People';
+import {KORAT} from '../../cities/korat';
+import {glide, type CameraKey} from '../../engine/glide';
+import {buildStory} from '../../engine/story';
+import type {CityConfig, LandmarkProps} from '../../engine/types';
+import {sstep} from '../../lib';
+import {Image, useRoom, type Shell} from './Image';
+import {Sky, puff, type V} from './kit';
+import {Pail, Person, Pole} from './People';
 
-type V = [number, number, number];
-let PUFF: THREE.Texture | null = null;
-const puff = () => (PUFF ??= glowTexture('rgba(255,255,255,0.85)', 'rgba(255,255,255,0.75)'));
-/** A sky the lens can blur: with nothing behind the tile the depth of field draws a dark rim on every edge. */
-const Sky: React.FC<{top: string; low: string}> = ({top, low}) => {
-  const m = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        uniforms: {a: {value: new THREE.Color(top)}, b: {value: new THREE.Color(low)}},
-        vertexShader: 'varying vec4 p;void main(){p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p;}',
-        fragmentShader: 'varying vec4 p;uniform vec3 a,b;void main(){float y=p.y/p.w*.5+.5;gl_FragColor=vec4(mix(b,a,smoothstep(.3,1.,y)),1.);}',
-      }),
-    [top, low],
-  );
-  return (
-    <mesh material={m} renderOrder={-10} frustumCulled={false}>
-      <sphereGeometry args={[900, 32, 16]} />
-    </mesh>
-  );
-};
 const AT: [number, number] = [5, -4];
 const S = 12.2;
 const BASE = 0.62; // the pedestal's height, metres
-const DAY = {key: '#fff0d2', keyK: 7, fill: '#a9ccff', fillK: 2.2, floor: '#c9a868', sky: '#6d86a8'};
+export const DAY = {key: '#fff0d2', keyK: 7, fill: '#a9ccff', fillK: 2.2, floor: '#c9a868', sky: '#6d86a8'};
 
-const Pedestal: React.FC = () => (
+export const Pedestal: React.FC = () => (
   <group>
     {[[2.25, 1.55, 0.16, 0, '#a4573a'], [2.05, 1.38, 0.14, 0.16, '#b8694a'], [1.86, 1.22, 0.32, 0.3, '#a4573a']].map(([x, z, h, y, c], i) => (
       <mesh key={i} position={[0, (y as number) + (h as number) / 2, 0.02]} castShadow receiveShadow>
@@ -84,9 +63,9 @@ const Scaffold: React.FC = () => (
   </group>
 );
 
-const IND = '#34466e';
-const RAW = '#cdb890';
-const WHT = '#efe9dc';
+export const IND = '#34466e';
+export const RAW = '#cdb890';
+export const WHT = '#efe9dc';
 
 const Builders: React.FC<{t: number}> = ({t}) => {
   const w = (p: number) => Math.sin(t * 5 + p) * 0.09;
@@ -197,17 +176,17 @@ const Movers: React.FC<{t: number}> = ({t}) => (
 );
 
 const cover = (kind: 'lay' | 'crack' | 'fall'): CityConfig => {
-  const camera: [number, number, number, number, number, number, number, number][] = [
+  const camera: CameraKey[] = [
     [0, 4, 27, 0, 322, kind === 'fall' ? 12 : -12, 24, 30],
     [3, 4, 28, 0, 282, kind === 'fall' ? 5 : -5, 22, 30],
-    [6, 4, 28, 0, 170, 0, 18, 30],
+    ...(kind === 'lay' ? glide([3, 4, 28, 0, 282, -5, 22, 30], [7.2, 5, 31, -4, 96, 9, 9, 30], 8, 0) : [[6, 4, 28, 0, 170, 0, 18, 30] as CameraKey]),
   ];
   const STORY = buildStory({duration: 60, before: 400, after: 2026, camera: [], beats: [{id: 'open', t: [0, 8], year: [500, 501], camera}]});
   const Landmarks: React.FC<LandmarkProps> = ({t, terrainH}) => {
     const env = useRoom(DAY);
     const go = sstep(0, 3, t);
     const shell: Shell =
-      kind === 'lay' ? {mode: 'lay', k: 0.3 + 0.3 * go, glow: 0} : kind === 'crack' ? {mode: 'crack', k: 0.34 + 0.42 * go, glow: 1.3} : {mode: 'split', k: 0.44 + 0.2 * go, glow: 0.7};
+      kind === 'lay' ? {mode: 'lay', k: 0.3 + 0.3 * go + 0.16 * sstep(3.4, 7, t), glow: 0} : kind === 'crack' ? {mode: 'crack', k: 0.34 + 0.42 * go, glow: 1.3} : {mode: 'split', k: 0.44 + 0.2 * go, glow: 0.7};
     return (
       <group>
         {kind === 'lay' ? <Sky top="#2f2a48" low="#f29a4e" /> : kind === 'crack' ? <Sky top="#1f4a78" low="#ffdca0" /> : <Sky top="#2f86cf" low="#bfe4ff" />}

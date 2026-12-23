@@ -19,9 +19,9 @@ const Limb: React.FC<{a: V; b: V; r: number; c: string}> = ({a, b, r, c}) => {
 };
 const SKIN = ['#a86f46', '#b97d52', '#96603c'];
 
-/** Faces +z. `hands`: where each hand is, in the person's own frame; `lean` bends at the hip. */
-export const Person: React.FC<{at: V; yaw?: number; hands: [V, V]; cloth: string; shirt?: string; lean?: number; kneel?: boolean; i?: number; tool?: 'trowel' | 'pail'; monk?: boolean}> = ({
-  at, yaw = 0, hands, cloth, shirt, lean = 0, kneel, i = 0, tool, monk,
+/** Faces +z. `hands`: where each hand is, in the person's own frame; `lean` bends at the hip, `stride` swings the legs. */
+export const Person: React.FC<{at: V; yaw?: number; hands: [V, V]; cloth: string; shirt?: string; lean?: number; kneel?: boolean; i?: number; tool?: 'trowel' | 'pail'; monk?: boolean; stride?: number}> = ({
+  at, yaw = 0, hands, cloth, shirt, lean = 0, kneel, i = 0, tool, monk, stride = 0,
 }) => {
   const sk = SKIN[i % 3];
   const hip = kneel ? 0.42 : 0.82;
@@ -41,8 +41,8 @@ export const Person: React.FC<{at: V; yaw?: number; hands: [V, V]; cloth: string
           </group>
         ) : (
           <group key={s}>
-            <Limb a={[s * 0.09, hip, 0]} b={[s * 0.13, 0.42, 0.04 * s]} r={0.1} c={cloth} />
-            <Limb a={[s * 0.13, 0.42, 0.04 * s]} b={[s * 0.13, 0.05, 0.02 * s]} r={0.05} c={sk} />
+            <Limb a={[s * 0.09, hip, 0]} b={[s * 0.13, 0.42, 0.04 * s + 0.6 * s * stride]} r={0.1} c={cloth} />
+            <Limb a={[s * 0.13, 0.42, 0.04 * s + 0.6 * s * stride]} b={[s * 0.13, 0.05 + 0.12 * Math.max(0, -s * stride), 0.02 * s + s * stride]} r={0.05} c={sk} />
           </group>
         ),
       )}
@@ -68,6 +68,7 @@ export const Person: React.FC<{at: V; yaw?: number; hands: [V, V]; cloth: string
           </group>
         );
       })}
+      <Limb a={[0, top[1], top[2]]} b={[0, top[1] + 0.18, top[2] + 0.015]} r={0.048} c={sk} />
       <mesh position={[0, top[1] + 0.25, top[2] + 0.02]} scale={[0.1, 0.125, 0.115]} castShadow>
         <sphereGeometry args={[1, 16, 12]} />
         <meshStandardMaterial color={sk} roughness={0.8} />
@@ -103,3 +104,7 @@ export const Pail: React.FC<{at: V; s?: number}> = ({at, s = 1}) => (
 );
 
 export const Pole: React.FC<{a: V; b: V; r?: number; c?: string}> = ({a, b, r = 0.035, c = '#c39a55'}) => <Limb a={a} b={b} r={r} c={c} />;
+
+/** hands pressed together at the chest */
+export const WAI: [V, V] = [[-0.025, 1.12, 0.24], [0.025, 1.12, 0.24]];
+export const WAI_KNEEL: [V, V] = [[-0.025, 0.72, 0.24], [0.025, 0.72, 0.24]];

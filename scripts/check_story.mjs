@@ -580,8 +580,8 @@ for (const city of cities) {
 
   }
 
-  // real compass directions (geo.ts next to index.ts)
-  {
+  // real compass directions (geo.ts next to index.ts); a reel of separate stage sets has none
+  if (!cfg.stages) {
     const gMsg = GEO_WAIVED.has(city) ? warn : err;
     const gp = `src/${dir}/${city}/geo.ts`;
     if (!fs.existsSync(gp)) gMsg(`no ${gp}: give each landmark (and a point on the water) its real lat/lon so directions can be checked (src/engine/geo.ts).`);

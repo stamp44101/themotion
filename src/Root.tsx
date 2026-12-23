@@ -96,8 +96,9 @@ import {CHANTHABURI_A1, CHANTHABURI_A2, CHANTHABURI_B} from './styleframes/chant
 import {UTTARADIT_A1, UTTARADIT_A2, UTTARADIT_B} from './styleframes/uttaradit';
 import {YASOTHON_A1, YASOTHON_A2, YASOTHON_B} from './styleframes/yasothon';
 import {SAMUTSONGKHRAM_A1, SAMUTSONGKHRAM_A2, SAMUTSONGKHRAM_B} from './styleframes/samutsongkhram';
-import {TRAIMIT_CRACK, TRAIMIT_FALL, TRAIMIT_LAY} from './styleframes/traimitCover';
+import {TRAIMIT_CRACK, TRAIMIT_FALL, TRAIMIT_LAY} from './landmarks/traimit/cover';
 import {TraimitStudy} from './styleframes/traimit';
+import {TRAIMIT_FRAMES, TraimitFilm} from './landmarks/traimit/Film';
 import {WAT_RAI_KHING_FRAMES, WatRaiKhing} from './landmarks/watraikhing/WatRaiKhing';
 
 const Korat: React.FC = () => <DioramaComposition city={KORAT} />;
@@ -272,6 +273,8 @@ export const RemotionRoot: React.FC = () => (
       width={W}
       height={H}
     />
+    <Composition id="Traimit" component={TraimitFilm} durationInFrames={TRAIMIT_FRAMES} fps={FPS} width={W} height={H} defaultProps={{voice: true}} />
+    <Composition id="TraimitNoVoice" component={TraimitFilm} durationInFrames={TRAIMIT_FRAMES} fps={FPS} width={W} height={H} defaultProps={{voice: false}} />
     <Composition id="TraimitLay" component={TraimitLay} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="TraimitCrack" component={TraimitCrack} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />
     <Composition id="TraimitFall" component={TraimitFall} durationInFrames={10 * FPS} fps={FPS} width={W} height={H} />

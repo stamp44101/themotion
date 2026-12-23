@@ -135,10 +135,10 @@ export const imageSdf = (x: number, y: number, z: number, soft: number) => {
   h = smin(h, chain(ax, y, z, BROW, [0.021 * f, 0.021 * f, 0.018 * f, 0.009 * f]), 0.026);
   // the downcast lid: a full oval, cut below by one curved line
   h = smin(h, ell(ax, y, z, EYE, [0.098, 0.052, 0.055]), 0.03);
-  h += 0.011 * (1 + soft * 1.2) * dent(chain(ax, y, z, LID, [0, 0, 0, 0]), 0.013 + soft * 0.008);
+  h += 0.011 * (1 - soft) * dent(chain(ax, y, z, LID, [0, 0, 0, 0]), 0.013);
   h = smin(h, chain(ax, y, z, LIP, [0.027, 0.026, 0.018, 0.008]), 0.02);
   h = smin(h, ell(x, y, z, LOWER, [0.06, 0.026, 0.034]), 0.02);
-  h += 0.009 * (1 + soft * 1.2) * dent(chain(ax, y, z, SEAM, [0, 0, 0, 0]), 0.01 + soft * 0.008);
+  h += 0.009 * (1 - soft) * dent(chain(ax, y, z, SEAM, [0, 0, 0, 0]), 0.01);
   // long ears
   let ear = ell(ax, y, z, [0.31, 2.67, -0.03], [0.036, 0.17, 0.085]);
   ear = smin(ear, cap(ax, y, z, [0.31, 2.56, -0.01], [0.315, 2.31, 0.02], 0.04, 0.03), 0.05);
@@ -162,12 +162,25 @@ export const imageSdf = (x: number, y: number, z: number, soft: number) => {
 const lumps = (x: number, y: number, z: number) =>
   Math.sin(x * 9.1 + y * 4.3) * Math.sin(y * 8.3 - z * 6.7) * Math.sin(z * 10.7 + x * 3.1) + 0.5 * Math.sin(x * 21 + z * 13) * Math.sin(y * 19 - x * 11);
 
+/** The lids and the mouth as a thumb would press them into wet plaster: grooves drawn on the face
+ *  seen from the front. (Cut to the gold's own lines, the shell pinched open at the eye's corner.) */
+const line2 = (x: number, y: number, p: V[]) => {
+  let d = 1e9;
+  for (let i = 0; i < p.length - 1; i++) d = Math.min(d, cap(x, y, 0, [p[i][0], p[i][1], 0], [p[i + 1][0], p[i + 1][1], 0], 0, 0));
+  return d;
+};
+const pressed = (x: number, y: number, z: number) => {
+  if (z < 0.05 || y < 2.4 || y > 2.8) return 0;
+  const ax = Math.abs(x);
+  return (0.013 * dent(line2(ax, y, LID), 0.017) + 0.009 * dent(line2(ax * 1.18, y, SEAM), 0.011)) * sstep(0.05, 0.14, z);
+};
+
 export const SHELL = 0.036;
 export type Skin = 'gold' | 'plaster';
 const fieldOf = (skin: Skin) =>
   skin === 'gold'
     ? (x: number, y: number, z: number) => imageSdf(x, y, z, 0)
-    : (x: number, y: number, z: number) => imageSdf(x, y, z, 1) - SHELL * (1 - 0.5 * sstep(2.3, 2.45, y) + 0.95 * Math.max(sstep(2.9, 3.02, y + Math.max(0, -z) * 1.4), sstep(0.2, 0.26, Math.abs(x)) * sstep(2.78, 2.86, y))) - 0.007 * lumps(x, y, z) * (y > 2.3 ? 0.35 : 1);
+    : (x: number, y: number, z: number) => imageSdf(x, y, z, 1) - SHELL * (1 - 0.92 * sstep(3.45, 3.93, y)) * (1 - 0.5 * sstep(2.3, 2.45, y) + 0.95 * sstep(-0.07, 0.05, y - 2.965 + 0.6 * Math.max(0, Math.abs(x) - 0.12) + 1.4 * Math.max(0, -z))) - 0.007 * lumps(x, y, z) * (y > 2.3 ? 0.35 : 1) + pressed(x, y, z);
 
 // two boxes: the body, and the head at twice the detail; they overlap by a sliver at the neck
 const BODY: [V, V] = [[-1.72, -0.06, -0.86], [1.72, 2.26, 1.0]];

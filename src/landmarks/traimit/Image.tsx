@@ -46,9 +46,9 @@ float vor(vec3 x,out vec3 cc){vec3 n=floor(x),f=fract(x),mr,mg;float md=8.;
 `;
 
 /** How the shell goes: `crack` spreads from the chest, `split` breaks away from one side,
- *  `lay` is the plaster climbing up the gold. `k` 0..1 in each. */
-export type Shell = {mode: 'crack' | 'split' | 'lay'; k: number; glow: number};
-const MODES = {crack: 0, split: 1, lay: 2};
+ *  `lay` is the plaster climbing up the gold, `burst` lets go outward from the chest until none is left. `k` 0..1 in each. */
+export type Shell = {mode: 'crack' | 'split' | 'lay' | 'burst'; k: number; glow: number};
+const MODES = {crack: 0, split: 1, lay: 2, burst: 3};
 
 export const Image: React.FC<{shell?: Shell; env: THREE.Texture; envK?: number; step?: number; tint?: string}> = ({shell, env, envK = 1, step, tint = '#e9e2d3'}) => {
   const gold = useMemo(() => imageGeometry('gold', step), [step]);
@@ -87,7 +87,7 @@ export const Image: React.FC<{shell?: Shell; env: THREE.Texture; envK?: number; 
           float gHot=0.;
           float grain=vn(vP*38.)*.5+vn(vP*9.)*.5;
           diffuseColor.rgb*=.86+.2*grain;
-          if(uMode<1.5){
+          if(uMode<1.5||uMode>2.5){
             const float S=3.1;
             vec3 q=vP*S+.35*(vec3(vn(vP*5.),vn(vP*5.+7.),vn(vP*5.+13.))-.5);
             vec3 cc;float e=vor(q,cc);vec3 c=cc/S;
@@ -96,6 +96,10 @@ export const Image: React.FC<{shell?: Shell; env: THREE.Texture; envK?: number; 
               vec3 o=vec3(.02,1.6,.22);float R=uK*2.6;
               near=(1.-smoothstep(R*.35,R,length(vP-o)))*(1.-smoothstep(2.12,2.3,vP.y));
               gone=length(c-o)<R*.42&&h1(floor(cc*7.))<.8&&c.y<2.1;
+            }else if(uMode>2.5){
+              vec3 o=vec3(.02,1.6,.22);float edge=uK*3.4;
+              gone=length(c-o)+.5*(h1(floor(cc*7.))-.5)<edge;
+              near=1.-smoothstep(edge,edge+1.1,length(vP-o));
             }else{
               float side=c.x*.92+(c.y-1.9)*.34+.16*(h1(floor(cc*7.))-.5);
               float cut=mix(1.9,-1.9,uK);
@@ -120,14 +124,16 @@ export const Image: React.FC<{shell?: Shell; env: THREE.Texture; envK?: number; 
     };
     return m;
   }, [tint]);
+  const sealed = shell?.mode === 'lay' && shell.k > 1.3;
   const glow = shell && shell.mode !== 'lay' ? shell.glow : 0;
   const goldMat = <meshStandardMaterial color="#ffc04a" metalness={1} roughness={0.27} envMap={env} envMapIntensity={envK} emissive="#ff9a1a" emissiveIntensity={0.05 + 0.3 * glow} />;
   return (
     <group>
-      <mesh geometry={gold} castShadow receiveShadow>
+      {/* once the plaster is over the flame nothing of the gold may glint through a thin spot */}
+      <mesh geometry={gold} visible={!sealed} castShadow receiveShadow>
         {goldMat}
       </mesh>
-      <instancedMesh ref={inst} args={[undefined, undefined, seats.length]} castShadow frustumCulled={false}>
+      <instancedMesh ref={inst} args={[undefined, undefined, seats.length]} visible={!sealed} castShadow frustumCulled={false}>
         <sphereGeometry args={[1, 8, 6]} />
         {goldMat}
       </instancedMesh>
@@ -135,3 +141,6 @@ export const Image: React.FC<{shell?: Shell; env: THREE.Texture; envK?: number; 
     </group>
   );
 };
+
+/** The image with the room it reflects; for a stage that has no other use for the map. */
+export const Statue: React.FC<{room: Room} & Omit<React.ComponentProps<typeof Image>, 'env'>> = ({room, ...p}) => <Image env={useRoom(room)} {...p} />;
