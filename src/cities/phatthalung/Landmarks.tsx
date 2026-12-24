@@ -1,6 +1,5 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {Army} from '../../engine/army';
 import {Elephant, HipRoof, SMALL_CHEDI, Viharn, lathe, prism} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Walker} from '../nan/figures';
@@ -8,12 +7,12 @@ import {
   ARRIVE_BOATS, BR_CARS, BUILDERS, CALL_S, CHAI_HUTS, COVER_S, CROWD, LAMPAM_HUTS, MOVERS, SETTLERS, STAGE_DANCERS, TRADERS,
   arriveBoatAt, beatK, builderAt, callPose, callRise, canalBoatAt, carAt, chaiGone, chaiHut, chaiHutK, chediK, crowdAt, deckK,
   fortK, heroPose, lampamHut, lampamHutK, moverAt, newPalaceK, oldPalaceK, settlerAt, smooth, stageDancerPose, stageK, traderAt,
-  warAt, watWangK,
+  warAt, watWangK, burmaMan, siamMan, SIAM_N, STOCKADE_Z, WAR_COLS, WAR_COL_N,
 } from './actors';
 import {NoraDancer} from './nora';
 import {
   BAY, BRIDGE, CALLBACK_AT, CALL_H, COVER_AT, COVER_H, HOLE_Y, OK_THALU, OK_THALU_L, OK_THALU_ROT, OK_THALU_SY, OK_THALU_TOP, OK_THALU_W, STAGE, STAR_FORT,
-  THALE_NOI, THALE_NOI_C, THA_SAMET_KHLONG, WANG, WAT_WANG,
+  THALE_NOI, THALE_NOI_C, THA_SAMET, THA_SAMET_KHLONG, WANG, WAT_WANG,
 } from './places';
 
 type P = [number, number];
@@ -241,19 +240,51 @@ const Chaiburi: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 };
 
 // ------------------------------------------------------------------ the stand at Khlong Tha Samet
-const War: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = ({t, terrainH}) => {
+const War: React.FC<{t: number}> = ({t}) => {
   const w = warAt(t);
   if (w.fade < 0.02) return null;
   return (
     <group scale={[1, w.fade, 1]}>
-      <Army f={{at: w.burma, face: [w.burma[0], w.siam[1]]}} color="#8f2b22" terrainH={terrainH} />
-      <Army f={{at: w.siam, face: [w.siam[0], w.burma[1]]}} color="#e9e3d2" terrainH={terrainH} />
+      {/* the Burmese columns down their tracks, a banner near each head */}
+      {WAR_COLS.map((_, c) =>
+        Array.from({length: WAR_COL_N}, (_, j) => {
+          const m = burmaMan(c, j, t);
+          if (!m) return null;
+          return (
+            <group key={`${c}-${j}`} position={[m.x, 0, m.z]} rotation-y={m.rot} scale={0.55}>
+              <Walker step={t * 1.6 + j * 0.37 + c * 0.2} i={j + c} spear still={!m.moving} />
+              {j === 1 && (
+                <>
+                  <Box p={[0.35, 1.9, 0]} s={[0.07, 3.8, 0.07]} c="#4d3420" />
+                  <mesh position={[0.85, 3.3, 0]} rotation-y={Math.sin(t * 3 + c) * 0.3}>
+                    <boxGeometry args={[1.0, 0.7, 0.03]} />
+                    <meshStandardMaterial color="#8f2b22" roughness={0.9} side={2} />
+                  </mesh>
+                </>
+              )}
+            </group>
+          );
+        }),
+      )}
+      {/* the stockade on the south bank, the townsmen in two lines behind it */}
+      {Array.from({length: 31}, (_, i) => (
+        <Box key={`p${i}`} p={[THA_SAMET[0] - 4.6 + i * 0.3, 0.3, STOCKADE_Z + (hash(i) - 0.5) * 0.05]} s={[0.11, 0.6 + hash(i + 3) * 0.1, 0.11]} c="#7a5a36" />
+      ))}
+      <Box p={[THA_SAMET[0], 0.42, STOCKADE_Z]} s={[9.2, 0.06, 0.05]} c="#5e4428" />
+      {Array.from({length: SIAM_N}, (_, i) => {
+        const [x, z] = siamMan(i);
+        return (
+          <group key={`s${i}`} position={[x, 0, z]} rotation-y={Math.PI} scale={0.55}>
+            <Walker step={0} i={i + 2} still />
+          </group>
+        );
+      })}
       {/* Phraya Phatthalung on his elephant behind his men, the town's banner beside him */}
-      <group position={[w.siam[0] + 3.4, 0, w.siam[1] + 1.6]} rotation-y={Math.PI} scale={0.42}>
+      <group position={[THA_SAMET[0] + 3.2, 0, THA_SAMET[1] + 3.6]} rotation-y={Math.PI} scale={0.42}>
         <Elephant step={Math.sin(t * 2) * 0.3} howdah />
       </group>
-      <Box p={[w.siam[0] + 2.2, 1.2, w.siam[1] + 1.2]} s={[0.05, 2.4, 0.05]} c="#4d3420" />
-      <mesh position={[w.siam[0] + 2.55, 2.1, w.siam[1] + 1.2]} rotation-y={Math.sin(t * 3) * 0.3}>
+      <Box p={[THA_SAMET[0] + 1.6, 1.2, THA_SAMET[1] + 3.3]} s={[0.05, 2.4, 0.05]} c="#4d3420" />
+      <mesh position={[THA_SAMET[0] + 1.95, 2.1, THA_SAMET[1] + 3.3]} rotation-y={Math.sin(t * 3) * 0.3}>
         <boxGeometry args={[0.7, 0.45, 0.02]} />
         <meshStandardMaterial color="#c9342a" roughness={0.9} side={2} />
       </mesh>
@@ -529,7 +560,7 @@ export const PhatthalungLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terr
     <Hero t={t} />
     <OkThalu Y={Y} night={night} />
     <Chaiburi t={t} Y={Y} />
-    {t > 8.0 && t < 15.4 && <War t={t} terrainH={terrainH} />}
+    {t > 8.0 && t < 15.4 && <War t={t} />}
     <Lampam t={t} Y={Y} />
     {t > 28 && t < 34 && <Movers t={t} />}
     <BridgeAcross t={t} Y={Y} night={night} />

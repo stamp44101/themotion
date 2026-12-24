@@ -85,7 +85,7 @@ export const CALLBACK_AT: P = [17.6, -14.4];
 export const CALL_H = 9;
 /** the cover: the giant dancer on the plain between the town and the lake */
 export const COVER_AT: P = [30.0, -20.0];
-export const COVER_H = 60;
+export const COVER_H = 72;
 
 // ---- the far places (geo.ts)
 /** คลองท่าเสม็ด (อ.ชะอวด): ~40 km NNW. The stand is drawn on the open ground at the tile's north edge */
@@ -102,8 +102,8 @@ export const THALE_NOI: P[] = NOI_RAW.map(([x, z]) => [x - 6, z + 12] as P);
 /** สะพานเฉลิมพระเกียรติ 80 พรรษา: from the shore east of ทะเลน้อย across the lake to the tile's east edge */
 export const BRIDGE_Z = -45.0;
 export const BRIDGE: P[] = [[30.6, -44.0], [42.0, -44.6], [52.0, -45.0], [74.6, -45.0]];
-/** the open water and marsh between ทะเลน้อย and ทะเลหลวง that the bridge crosses (the lake's northern reach) */
-export const BAY: P[] = [[32.0, -47.6], [40.0, -48.4], [52.0, -48.0], [62.4, -48.6], [62.8, -41.2], [52.0, -41.8], [40.0, -41.0], [32.0, -41.2]];
+/** ทะเลหลวง's wide northern reach between ทะเลน้อย and the lake band, which the bridge crosses (open water to the frame edges) */
+export const BAY: P[] = [[31.6, -52.0], [36.0, -56.4], [44.0, -58.6], [54.0, -59.6], [62.6, -61.0], [62.8, -38.6], [54.0, -38.4], [44.0, -39.4], [36.0, -40.0], [31.6, -42.0]];
 
 // ---- roads (OSM, simplified to ~100 m; moved where noted so no road runs through a landmark)
 /** ถนนอภัยบริรักษ์ / ทล.4047: the town to ลำปำ (kept north of คลองลำปำ all the way, ~400 m north of the palaces) */

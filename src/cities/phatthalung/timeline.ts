@@ -12,8 +12,8 @@ import {BRIDGE_Z, CALLBACK_AT, CHAIBURI, COVER_AT, LAMPAM, OK_THALU, STAGE, STAT
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant Nora dancer on the plain, the whole tile from the south
-const C0: Key = [0, COVER_AT[0] - 6, 33, COVER_AT[1] + 4, 330, 8, 32, 30];
-const C1: Key = [2.8, COVER_AT[0] - 6, 33, COVER_AT[1] + 4, 318, 11, 33, 30];
+const C0: Key = [0, COVER_AT[0] - 6, 47, COVER_AT[1] + 4, 330, 8, 32, 30];
+const C1: Key = [2.8, COVER_AT[0] - 6, 47, COVER_AT[1] + 4, 318, 11, 33, 30];
 // chaiburi: the star fort and the town going up in the ring of hills, from the south-east
 const CH_IN: Key = [4.4, CHAIBURI[0] + 0.6, 0.8, CHAIBURI[1] - 0.8, 34, 30, 40, 30];
 const CH_END: Key = [8.4, CHAIBURI[0] + 0.4, 0.8, CHAIBURI[1] - 1.4, 30, 8, 40, 30];
@@ -33,8 +33,8 @@ const RA_END: Key = [32.2, STATION[0] + 2.2, 2.0, STATION[1] - 1.8, 46, 66, 32, 
 const GR_IN: Key = [34.2, 8, 1, -4, 166, -6, 40, 30];
 const GR_END: Key = [40.2, 10, 1, -6, 182, 22, 40, 30];
 // bridge: the 5.45 km road across the lake from Thale Noi, from the south-west
-const BR_IN: Key = [42.0, 50, 0.8, BRIDGE_Z + 0.6, 40, 104, 30, 30];
-const BR_END: Key = [45.0, 47, 0.8, BRIDGE_Z + 0.4, 36, 86, 30, 30];
+const BR_IN: Key = [42.0, 50, 0.8, BRIDGE_Z - 2.0, 50, 114, 34, 30];
+const BR_END: Key = [45.0, 46, 0.8, BRIDGE_Z - 1.6, 46, 98, 32, 30];
 void THALE_NOI_C;
 // nora: the stage at the foot of the mountain, the giant dancer rising beside the ridge, from the south-east
 const NO_IN: Key = [46.8, 16.4, 5.4, -11.0, 60, 82, 28, 30];

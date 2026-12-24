@@ -90,12 +90,30 @@ export const warAt = (t: number) => {
   const come = smooth((k + 0.1) / 0.5);
   const back = smooth((k - 0.7) / 0.3);
   return {
-    burma: [THA_SAMET[0] + 0.4, -62.0 + come * 1.7 - back * 1.4] as P,
-    siam: [THA_SAMET[0] - 0.2, THA_SAMET[1] + 3.4] as P,
+    /** the head of the Burmese columns: down the tracks from the north edge to the canal's north bank, then back */
+    head: -66.0 + come * 7.0 - back * 4.4,
+    back: back > 0.02,
     k,
     fade: smooth((k + 0.15) / 0.12) * (1 - smooth((k - 1.05) / 0.12)),
   };
 };
+/** three Burmese columns strung out along their tracks (spearmen 1.05 apart, a banner near each head) */
+export const WAR_COLS = [-3.0, 0, 3.0];
+export const WAR_COL_N = 11;
+export const burmaMan = (c: number, j: number, t: number) => {
+  const w = warAt(t);
+  const z = w.head - j * 1.3 - Math.abs(WAR_COLS[c]) * 0.25;
+  if (z < -63.5) return null;
+  return {x: THA_SAMET[0] + 0.4 + WAR_COLS[c] + (hash(c * 31 + j) - 0.5) * 0.18, z, rot: w.back ? Math.PI : 0, moving: !(w.k > 0.42 && w.k < 0.72)};
+};
+/** the townsmen in two strung-out lines behind a stockade on the canal's south bank */
+export const SIAM_N = 24;
+export const siamMan = (i: number): P => {
+  const row = i % 2;
+  const n = Math.floor(i / 2);
+  return [THA_SAMET[0] - 4.4 + n * 0.78 + row * 0.39 + (hash(i + 5) - 0.5) * 0.12, THA_SAMET[1] + 1.35 + row * 1.1 + (hash(i + 9) - 0.5) * 0.12];
+};
+export const STOCKADE_Z = THA_SAMET[1] + 0.75;
 
 // ------------------------------------------------------------------ the move to บ้านลำปำ: boats in from the lake
 /** from the lake down the shore to the canal mouth; they stop in the water off the mouth */
@@ -241,7 +259,7 @@ export const ACTORS: Actor[] = [
     minInFrame: 0.8,
     at: (t) => {
       const w = warAt(t);
-      return [w.burma[0], 0.5, w.burma[1] + 1.6];
+      return [THA_SAMET[0] + 0.4, 0.4, Math.max(-63, w.head) + 0.8];
     },
   },
   {

@@ -124,7 +124,7 @@ export const PHATTHALUNG: CityConfig = {
       [THALE_NOI_C[0], THALE_NOI_C[1], 8.4, -1e9],
       [BRIDGE[0][0] + 1, BRIDGE[0][1], 2.0, -1e9],
       // the lake's northern reach under the bridge
-      ...[34, 39, 44, 49, 54, 59].flatMap((x) => [[x, -46.4, 3.6, -1e9], [x, -43.0, 3.6, -1e9]] as [number, number, number, number][]),
+      ...[34, 38, 42, 46, 50, 54, 58, 61].flatMap((x) => [-58, -54.5, -51, -47.5, -44, -40.5].map((z) => [x, z, 2.9, -1e9] as [number, number, number, number])),
       [LAMPAM[0] - 2, LAMPAM[1] + 1.4, 4.4, 1800.5],
     ],
     paddies: [1650, 1900],
@@ -140,7 +140,7 @@ export const PHATTHALUNG: CityConfig = {
       [WANG[0] - 0.4, WANG[1] - 0.2, 2.3],
       [THALE_NOI_C[0], THALE_NOI_C[1], 7.4],
       [THA_SAMET[0], THA_SAMET[1], 6.0],
-      ...[35, 41, 47, 53, 59].map((x) => [x, -44.8, 4.4] as [number, number, number]),
+      ...[34, 38, 42, 46, 50, 54, 58, 61].flatMap((x) => [-58, -54.5, -51, -47.5, -44, -40.5].map((z) => [x, z, 2.9] as [number, number, number])),
     ],
     footprints: [
       ...Array.from({length: CHAI_HUTS}, (_, j) => ({fp: {rect: [...chaiHut(j), 0.7, 0.9] as [number, number, number, number]}, from: 1626, label: `Chaiburi hut ${j}`})),
@@ -155,7 +155,7 @@ export const PHATTHALUNG: CityConfig = {
       // Chaiburi's ring of hills and the Tha Samet stand: no town there today
       {x0: -30, x1: 4, z0: -64, z1: -30},
       // Thale Noi and the bridge's shore
-      {x0: 14, x1: 75, z0: -50, z1: -34},
+      {x0: 14, x1: 75, z0: -62, z1: -34},
       // the Lampam shore and the palaces
       {x0: 48, x1: 62, z0: -8, z1: 2},
     ],
