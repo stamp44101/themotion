@@ -74,7 +74,7 @@ export const BYPASS: P[] = [[-3.6, 22.6], [0.4, 23.3], [15.5, 16.8], [31.3, 3.6]
 
 // ---- the cover: Chao Pho Phraya Lae at legend scale, standing on the forest where Ban Luang will be
 export const COVER_AT: P = [-6.0, 4.0];
-export const COVER_H = 40;
+export const COVER_H = 66;
 
 // ---- the Khmer era: ปรางค์กู่ (ราว พ.ศ. 18th century), builders haul laterite in from the east
 export const LATERITE_LANE: P[] = [[22.0, 2.4], [19.0, 1.2], [15.6, 0.4]];
@@ -99,6 +99,6 @@ export const TULIP: P = [-47.0, 11.0];
 export const TULIP_R = 5.2;
 
 // ---- the festival: elephants walk round the monument; the crowd on the square
-export const FEST_RING = 4.2;
+export const FEST_RING = 3.0;
 /** the monument statue (the callback): the bronze-gilt governor standing on a tall plinth */
 export const STATUE_H = 3.6;

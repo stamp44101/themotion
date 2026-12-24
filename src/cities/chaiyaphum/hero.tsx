@@ -10,7 +10,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 export const GILT = '#e2b04a';
 const GILT_DK = '#a8762a';
 
-const Mat: React.FC<{c: string}> = ({c}) => <meshStandardMaterial color={c} flatShading roughness={0.55} metalness={0.25} />;
+const Mat: React.FC<{c: string}> = ({c}) => <meshStandardMaterial color={c} flatShading roughness={0.6} metalness={0.1} />;
 const Seg: React.FC<{a: V; b: V; r0: number; r1: number; c: string}> = ({a, b, r0, r1, c}) => {
   const {pos, quat, len} = useMemo(() => {
     const va = new THREE.Vector3(...a);
@@ -103,7 +103,7 @@ export const MonumentStatue: React.FC<{H: number; drop?: number; plinth?: number
           </mesh>
           <mesh position={[0, 0.3 + PH - 0.08, 0]}>
             <boxGeometry args={[1.0, 0.14, 1.0]} />
-            <meshStandardMaterial color={GILT} roughness={0.6} metalness={0.2} />
+            <meshStandardMaterial color={GILT} roughness={0.6} metalness={0.1} />
           </mesh>
         </group>
       )}

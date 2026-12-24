@@ -18,9 +18,9 @@ v1 and the v1 stills pass are cloud's own calls, made without stopping for appro
 - One page (silpa-mag) refused the fetch (403) and was not used.
 
 ## Cover: the gilt Phraya Lae (cloud's pick)
-- **A พญาแล (picked).** A giant gilt Phraya Lae (legend scale, 40 units ≈ 4 km tall at 100 m/unit) stands on the forested
-  tile, viewed whole from the south. He raises his sword over 0–1.3 s, then sweeps it down at 1.8–2.5 s to point at the
-  ground where Ban Luang will stand: a ring of light marks the spot. He sinks into the forest over 2.7–3.7 s, before the
+- **A พญาแล (picked).** A giant gilt Phraya Lae (legend scale, 66 units ≈ 6.6 km tall at 100 m/unit (v2)) stands on the forested
+  tile, viewed whole from the south. He raises his sword forward and up over 0–1.3 s (its tip stays no higher than his head, under the subtitle), then sweeps it down at 1.6–2.3 s to point at the
+  ground where Ban Luang will stand: a ring of light marks the spot. He sinks into the forest over 2.5–3.5 s, before the
   camera closes in. Identity: the slogan names him ("เมืองผู้กล้า พญาแล"), he is the town's founder, and his gilt statue at
   the roundabout is the town's emblem. **Callback:** the same figure as the monument statue, set on its plinth in the
   monument beat and lit at the festival, where the clip ends.
@@ -104,3 +104,12 @@ festival; soft bells over the lanterns. Measured: -16.0 LUFS, true peak -2.1 dBT
 darker thatch with an overhang); the end statue was a dark silhouette (now two warm floodlights at night); captions that
 wrapped were shortened; the army and shrine shots were re-aimed so the column and the shrine stay in frame; the crane moved behind the statue (north-east, off the roads) and its boom tip now rides just above the statue, under the caption band. Luma across the
 giant's sink (frames 80–136) falls ~3 per frame at most (limit 8).
+
+## v2 (lead review of v1, 24 Dec 2569)
+`chaiyaphum_v2_contact.jpg`. Fixed:
+1. **Cover:** the giant was about a quarter of the tile. He is now 66 units tall and fills most of it. The camera frames him lower so his head and sword stay under the subtitle's last line, and the sword is raised diagonally forward instead of straight up. Gilt is matte (roughness 0.6, metalness 0.1). He sinks over 2.5–3.5 s, before the camera closes in; luma falls ≤ 3.9 per frame across the sink.
+2. **2365 shows its verb:** woodcutters fell trees (they tip and fade over > 1 s); two men raise the beams at each hut as it goes up; the headman's house (เรือนขุน, bigger, with a ladder) rises mid-beat and the village shrine (ศาลปู่ตา) after it. The camera comes in to 22 and pulls back to 30 for the หนองปลาเฒ่า callout.
+   **2367 shows its verb:** a procession forms at the new pillar and walks south down the track (flag bearer, two drummers, five pairs with gold on carrying poles, then three elephants with chests). The camera follows at 22–26.
+3. **Ending:** the camera closes to 19 (from 38), so the floodlit statue fills the lower half. The engine's lanterns (3.4-unit glow sprites around the origin, which here is the monument) made out-of-focus blobs in a close lens, so the engine finale is off for this city (`finale` set to a value Diorama does not draw). Landmarks.tsx draws 140 small, sharp lanterns that rise beside and behind the statue, never in front of the lens. The festival bulbs are halved, and the elephants walk a tighter ring (r 3.0) at the base. Luma across the dusk move (54–60 s) changes ≤ ~1.1 per frame.
+4. **Monument (40 s):** the crane stands behind the statue (north-west of the plinth, off the roads), and its boom tip rides just above the head, under the caption band.
+`npm run check`: 0 errors; soundtrack re-synthesised to the new cover timings, -16.0 LUFS.

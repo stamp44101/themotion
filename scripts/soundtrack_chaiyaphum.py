@@ -213,10 +213,10 @@ def applause(dur, gain=1.0):
 add(sfx, thud(1.0, 62), 0.08, pan=0.0)
 add(sfx, filt(pink(int(0.6 * SR)), "low", 260) * env_ar(int(0.6 * SR), 0.02, 0.5) * 0.35, 0.1, pan=0.0)
 add(sfx, filt(whoosh(1.1, 0.6), "low", 1400), 0.15, pan=-0.1, gain=0.55)
-add(sfx, filt(whoosh(0.7, 0.4), "low", 1400), 1.75, pan=0.1, gain=0.5)
-add(sfx, gong(74, 2.8, 0.28), 2.35, pan=0.0)
-add(sfx, filt(bell(523, 2.0, decay=1.6), "low", 2300), 2.45, pan=0.15, gain=0.14)
-add(sfx, filt(pink(int(1.2 * SR)), "low", 280) * env_ar(int(1.2 * SR), 0.3, 0.7) * 0.32, 2.7, pan=0.0)
+add(sfx, filt(whoosh(0.7, 0.4), "low", 1400), 1.55, pan=0.1, gain=0.5)
+add(sfx, gong(74, 2.8, 0.28), 2.2, pan=0.0)
+add(sfx, filt(bell(523, 2.0, decay=1.6), "low", 2300), 2.3, pan=0.15, gain=0.14)
+add(sfx, filt(pink(int(1.2 * SR)), "low", 280) * env_ar(int(1.2 * SR), 0.3, 0.7) * 0.32, 2.5, pan=0.0)
 # ปรางค์กู่: ox carts creak in, blocks set down course by course, the builders' voices
 t = khmer[0] + 0.3
 while t < khmer[1] - 0.2:

@@ -1,7 +1,7 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {ChaiyaphumLandmarks} from './Landmarks';
-import {ACTORS, HUTS} from './actors';
+import {ACTORS, HEADMAN, HUTS, PUTA} from './actors';
 import {
   ARMY_PATH, BAN_LUANG, BANKHWAO, BANNAKAN_E, BANNAKAN_W, BYPASS, CHI_RONG, CHI_RONG_W, COVER_AT, FORD, LAE_STAND, LATERITE_LANE,
   MIGRATE, MO_HIN, MONUMENT, NIWET, NONG_C, NONG_PLA_THAO, OLD_TOWN, PILLAR, PRANG_KU, R201S, SHRINE, SIAO, SIAO_W, TA_DAM,
@@ -106,7 +106,9 @@ export const CHAIYAPHUM: CityConfig = {
         [TAMARIND[0], TAMARIND[1], 1.0],
         [PILLAR[0], PILLAR[1], 1.0],
         [MONUMENT[0], MONUMENT[1], 8.4],
-        [2.5, -2.5, 1.2],
+        [-1.6, -3.6, 1.2],
+        [HEADMAN[0], HEADMAN[1], 0.9],
+        [PUTA[0], PUTA[1], 0.5],
         ...HUTS.map(([x, z]) => [x, z, 0.55] as [number, number, number]),
       ],
     },
@@ -154,12 +156,16 @@ export const CHAIYAPHUM: CityConfig = {
       [TULIP[0], TULIP[1], TULIP_R * 1.35],
       [MO_HIN[0], MO_HIN[1], 3.4],
     ],
-    footprints: HUTS.map(([x, z], j) => ({
+    footprints: [
+      {fp: {rect: [HEADMAN[0], HEADMAN[1], 1.4, 1.1] as [number, number, number, number]}, from: 1822.05, to: 1905, label: 'headman house'},
+      {fp: {rect: [PUTA[0], PUTA[1], 0.6, 0.6] as [number, number, number, number]}, from: 1822.05, to: 1905, label: 'village shrine'},
+      ...HUTS.map(([x, z], j) => ({
       fp: {rect: [x, z, 0.8, 0.7] as [number, number, number, number]},
       from: 1822.05,
       to: 1905,
       label: `Ban Luang hut ${j}`,
-    })),
+      })),
+    ],
     openGround: [
       bbox(NONG_PLA_THAO, 0.8),
       bbox(TA_DAM, 0.8),
@@ -188,7 +194,9 @@ export const CHAIYAPHUM: CityConfig = {
     ringRoadYear: 1e9,
     cars: [1950, 2026],
     boats: [1e9, 1e9],
-    finale: 'lanterns',
+    // the lanterns are drawn in Landmarks.tsx (small and sharp, kept out of the close end lens): the engine's finale is off for
+    // this city. Diorama's Finale draws only the three named modes, so any other value draws nothing.
+    finale: 'none' as unknown as 'lanterns',
     krathongPonds: [],
     life: {
       buffalo: [

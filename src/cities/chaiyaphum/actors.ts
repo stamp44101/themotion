@@ -37,16 +37,17 @@ export const along = (pts: P[], d: number) => {
 export const lengthOf = (pts: P[]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
 // ------------------------------------------------------------------ the cover: the giant Phraya Lae (legend scale)
-/** raises the sword overhead over 0-1.3 s, sweeps it down to point at the ground ahead (where Ban Luang will stand) at
- *  1.8-2.5 s, turns a little toward it; sinks into the forest over 2.7-3.7 s (≥ 1 s), gone before the camera closes in */
+/** raises the sword forward and up (its tip no higher than his head, under the title) over 0-1.3 s, sweeps it down to point
+ *  at the ground ahead (where Ban Luang will stand) at 1.6-2.3 s, turns a little toward it; sinks into the forest over
+ *  2.5-3.5 s (≥ 1 s), gone before the camera closes in */
 export const heroPose = (t: number) => {
   const up = smooth(t / 1.3);
-  const down = smooth((t - 1.8) / 0.7);
+  const down = smooth((t - 1.6) / 0.7);
   // the arm's angle from hanging (0) through forward to overhead (~2.9)
-  const arm = 0.3 + up * 2.6 - down * 2.0;
+  const arm = 0.3 + up * 1.75 - down * 1.25;
   const turn = -0.25 + smooth(t / 2.6) * 0.55;
   const sash = Math.sin(t * 3.1) * 0.25;
-  const k = 1 - smooth((t - 2.7) / 1.0);
+  const k = 1 - smooth((t - 2.5) / 1.0);
   return {arm, turn, sash, k, glow: down};
 };
 export {COVER_AT, COVER_H};
@@ -100,6 +101,19 @@ export const HUTS: P[] = Array.from({length: 14}, (_, j) => {
 });
 /** each hut rises on the beat (the counter holds on 2365, so nothing may ride the year) and stays */
 export const hutK = (j: number, t: number, Y: number) => (Y > 1822.5 ? 1 : smooth((beatK('banluang', t) - 0.12 - j * 0.045) / 0.18));
+/** the forest is cleared first: a tree beside each of the first huts tips over and fades (> 1 s) as a woodcutter works it */
+export const FELLED = 8;
+export const fellAt = (j: number): P => [HUTS[j + 1][0] + 0.55, HUTS[j + 1][1] + 0.5];
+export const fellK = (j: number, t: number, Y: number) => {
+  if (Y > 1822.5) return {tilt: 1, fade: 1};
+  const k = beatK('banluang', t);
+  return {tilt: smooth((k - 0.02 - j * 0.03) / 0.1), fade: smooth((k - 0.1 - j * 0.03) / 0.2)};
+};
+/** the headman's house (เรือนขุนภักดีชุมพล) rises in the middle of the beat, the village shrine (ศาลปู่ตา) after it */
+export const HEADMAN: P = [-13.9, 4.6];
+export const PUTA: P = [-12.9, 1.4];
+export const headK = (t: number, Y: number) => (Y > 1822.5 ? 1 : smooth((beatK('banluang', t) - 0.3) / 0.3));
+export const putaK = (t: number, Y: number) => (Y > 1822.5 ? 1 : smooth((beatK('banluang', t) - 0.62) / 0.2));
 export const SETTLERS = 12;
 /** settlers walk from the end of the track to their huts */
 export const settlerAt = (i: number, t: number) => {
@@ -115,15 +129,26 @@ export const settlerAt = (i: number, t: number) => {
 /** the town's pillar goes up at the start of the beat and stays */
 export const pillarK = (t: number, Y: number) => (Y > 1825.5 ? 1 : smooth((beatK('tribute', t) - 0.02) / 0.25));
 const TRI_L = lengthOf(TRIBUTE);
+/** how far the procession walks south down the track in the beat (it stays in the shot) */
+const TRI_S = TRI_L * 0.36;
+void TRI_L;
 export const TRIBUTE_ELEPHANTS = 3;
 /** the caravan loads at the pillar, then walks south along the track to the tile edge */
 export const tributeAt = (i: number, t: number) => {
   const k = beatK('tribute', t);
   if (k < -0.05 || k > 1.1) return null;
   const go = smooth((k - 0.3) / 0.7);
-  const d = go * (TRI_L * 0.62) + 1.0 - i * 1.5;
+  const d = go * TRI_S + 1.0 - i * 1.5;
   if (d < 0) return {...along(TRIBUTE, 0), x: PILLAR[0] + 0.8 + i * 0.8, z: PILLAR[1] + 0.2, loading: true};
   return {...along(TRIBUTE, d), loading: k < 0.3};
+};
+/** the procession's head, in front of the elephants: a flag bearer, two drummers, then five pairs carrying gold on poles */
+export const BEARERS = 5;
+export const processionAt = (slot: number, t: number) => {
+  const k = beatK('tribute', t);
+  if (k < -0.05 || k > 1.1) return null;
+  const go = smooth((k - 0.3) / 0.7);
+  return {...along(TRIBUTE, 2.2 + go * TRI_S + slot * 0.7), moving: go > 0.01 && go < 0.99};
 };
 export const PORTERS = 8;
 /** porters carry chests from the pillar to the elephants while they load */
@@ -254,7 +279,7 @@ export const ACTORS: Actor[] = [
     size: 1.2,
     minInFrame: 0.7,
     at: (t) => {
-      const p = settlerAt(2, t);
+      const p = settlerAt(4, t);
       return p ? [p.x, 0.4, p.z] : [BAN_LUANG[0], 0.4, BAN_LUANG[1]];
     },
   },

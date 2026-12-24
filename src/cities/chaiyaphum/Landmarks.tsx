@@ -4,7 +4,7 @@ import {Elephant, HipRoof, Prang} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Bull, Cart, Walker} from '../nan/figures';
 import {
-  BUILDERS, FEST_CROWD, FEST_ELEPHANTS, HAULERS, HUTS, LAE_MEN, MIGRANTS, PORTERS, SETTLERS, SOLDIERS, TRIBUTE_ELEPHANTS,
+  BEARERS, BUILDERS, FELLED, FEST_CROWD, HEADMAN, PUTA, fellAt, fellK, headK, processionAt, putaK, FEST_ELEPHANTS, HAULERS, HUTS, LAE_MEN, MIGRANTS, PORTERS, SETTLERS, SOLDIERS, TRIBUTE_ELEPHANTS,
   VISITORS, WATCHERS, armyElephantAt, beatK, bloomK, builderAt, callbackK, clamp01, craneK, festCrowdAt, festElephantAt, festK,
   haulerAt, hash, heroPose, hutK, laeManAt, leadElephantAt, memorialK, migrantAt, pillarK, plinthK, porterAt, prangK,
   settlerAt, smooth, soldierAt, statueDrop, tributeAt, visitorAt, watcherAt,
@@ -204,6 +204,67 @@ const BanLuang: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           </group>
         ) : null;
       })}
+      {/* the clearing: trees tip over under the woodcutters' axes and fade */}
+      {Y < 1822.5 &&
+        Array.from({length: FELLED}, (_, j) => {
+          const [x, z] = fellAt(j);
+          const f = fellK(j, t, Y);
+          if (f.fade > 0.98) return null;
+          const s = 1 - f.fade;
+          const swing = f.tilt < 0.05 ? Math.max(0, Math.sin(t * 7 + j)) : 0;
+          return (
+            <group key={`f${j}`}>
+              <group position={[x, 0, z]} rotation-z={f.tilt * 1.45 * (j % 2 ? 1 : -1)} scale={0.62 * s}>
+                <Tree s={1} />
+              </group>
+              {s > 0.3 && (
+                <group position={[x + 0.5, 0, z + 0.35]} rotation-y={-Math.PI / 2} scale={0.32}>
+                  <Walker step={0} i={j} still />
+                  <group position={[0.35, 1.5, 0.3]} rotation-x={-0.6 - swing * 1.4}>
+                    <Box p={[0, 0.5, 0]} s={[0.08, 1.1, 0.08]} c="#6a4a2a" />
+                  </group>
+                </group>
+              )}
+            </group>
+          );
+        })}
+      {/* the raisers: two men at each hut lift its beams while it goes up */}
+      {Y < 1822.5 &&
+        HUTS.map(([x, z], j) => {
+          const hk = hutK(j, t, Y);
+          if (hk < 0.02 || hk > 0.97) return null;
+          const lift = 1.6 + hk * 0.9;
+          return (
+            <group key={`r${j}`} position={[x, 0, z]} rotation-y={hash(j) * 0.6}>
+              {[-1, 1].map((s) => (
+                <group key={s} position={[s * 0.62, 0, 0.1]} rotation-y={-s * Math.PI / 2} scale={0.32}>
+                  <Walker step={t * 1.2 + j} i={j + s} still />
+                  <Box p={[0, lift, 0.25]} s={[0.12, 0.12, 1.6]} c="#7a5a3a" />
+                </group>
+              ))}
+            </group>
+          );
+        })}
+      {/* the headman's house: a bigger raised house with a gable-high roof and a ladder; the village shrine on its post */}
+      {headK(t, Y) > 0.02 && (
+        <group position={[HEADMAN[0], 0, HEADMAN[1]]} rotation-y={0.2} scale={[1, headK(t, Y) * (1 - smooth((Y - 1878) / 26)), 1]}>
+          {[-1, 0, 1].map((x) => [-1, 1].map((z) => <Box key={`${x}${z}`} p={[x * 0.5, 0.25, z * 0.36]} s={[0.07, 0.5, 0.07]} c="#5a4030" />))}
+          <Box p={[0, 0.5, 0]} s={[1.2, 0.06, 0.9]} c="#7a5a3a" />
+          <Box p={[0, 0.72, 0]} s={[1.0, 0.4, 0.7]} c="#9a7446" />
+          <HipRoof w={1.3} l={1.0} h={0.7} y={0.92} color="#6f5a34" overhang={1.12} />
+          <group position={[0.2, 0.25, 0.62]} rotation-x={0.5}>
+            <Box p={[0, 0, 0]} s={[0.3, 0.6, 0.04]} c="#5a4030" />
+          </group>
+        </group>
+      )}
+      {putaK(t, Y) > 0.02 && (
+        <group position={[PUTA[0], 0, PUTA[1]]} scale={[1, putaK(t, Y) * (1 - smooth((Y - 1878) / 26)), 1]}>
+          <Box p={[0, 0.3, 0]} s={[0.08, 0.6, 0.08]} c="#5a4030" />
+          <Box p={[0, 0.7, 0]} s={[0.36, 0.24, 0.32]} c="#b48a52" />
+          <HipRoof w={0.46} l={0.42} h={0.28} y={0.82} color="#8a3b2a" />
+          <Box p={[0, 0.03, 0.3]} s={[0.5, 0.06, 0.2]} c="#e6dfcf" />
+        </group>
+      )}
       {k > -0.05 &&
         k < 1.08 &&
         Array.from({length: SETTLERS}, (_, i) => {
@@ -258,6 +319,47 @@ const Tribute: React.FC<{t: number; Y: number}> = ({t, Y}) => {
               <group position={[0, 0, 1.9]} scale={0.95}>
                 <Walker step={t * 1.5 + i} i={i + 1} still={p.loading} />
               </group>
+            </group>
+          );
+        })}
+      {/* the procession's head: a flag, two drummers, five pairs with gold on carrying poles */}
+      {k > -0.05 &&
+        k < 1.1 &&
+        Array.from({length: BEARERS + 2}, (_, slot) => {
+          const p = processionAt(slot, t);
+          if (!p) return null;
+          const step = p.moving ? t * 1.6 + slot * 0.3 : 0;
+          if (slot === BEARERS + 1)
+            return (
+              <group key={`p${slot}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.32}>
+                <Walker step={step} i={1} still={!p.moving} />
+                <Box p={[0.35, 1.9, 0]} s={[0.06, 2.6, 0.06]} c="#5a4030" />
+                <Box p={[0.35, 2.9, -0.35]} s={[0.03, 0.6, 0.7]} c="#c23a2a" />
+              </group>
+            );
+          if (slot === BEARERS)
+            return (
+              <group key={`p${slot}`} position={[p.x, 0, p.z]} rotation-y={p.rot}>
+                {[-1, 1].map((s) => (
+                  <group key={s} position={[s * 0.22, 0, 0]} scale={0.32}>
+                    <Walker step={step + s} i={4 + s} still={!p.moving} />
+                    <mesh position={[0, 1.0, 0.35]} rotation-x={Math.PI / 2}>
+                      <cylinderGeometry args={[0.28, 0.28, 0.5, 12]} />
+                      <meshStandardMaterial color="#8a3b2a" roughness={0.8} />
+                    </mesh>
+                  </group>
+                ))}
+              </group>
+            );
+          return (
+            <group key={`p${slot}`} position={[p.x, 0, p.z]} rotation-y={p.rot}>
+              {[-0.28, 0.28].map((o) => (
+                <group key={o} position={[0, 0, o]} scale={0.32}>
+                  <Walker step={step + o} i={slot + 2} still={!p.moving} />
+                </group>
+              ))}
+              <Box p={[0.08, 0.62, 0]} s={[0.04, 0.04, 0.8]} c="#6a4a2a" />
+              <Box p={[0.08, 0.44, 0]} s={[0.22, 0.16, 0.2]} c="#d9a63a" />
             </group>
           );
         })}
@@ -460,9 +562,9 @@ const TulipField: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terra
 };
 
 // ------------------------------------------------------------------ the monument: the crane sets the statue; the festival
-/** the crane that lowers the statue: it stands off the roads, behind the statue from the camera (between the north and east roads), and swings
+/** the crane that lowers the statue: it stands off the roads, behind the statue from the camera (between the west road and Tatton road, north-west of the plinth), and swings
  *  its hook over the plinth; the hook line runs from the boom tip down to the statue's head */
-const CRANE_AT: P = [2.5, -2.5];
+const CRANE_AT: P = [-1.6, -3.6];
 const Crane: React.FC<{k: number; drop: number}> = ({k, drop}) => {
   const dx = MONUMENT[0] - CRANE_AT[0];
   const dz = MONUMENT[1] - CRANE_AT[1];
@@ -553,7 +655,7 @@ const Festival: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}
         const r = 7.4;
         return (
           <mesh key={i} position={[MONUMENT[0] + Math.cos(a) * r, 1.0, MONUMENT[1] + Math.sin(a) * r]}>
-            <sphereGeometry args={[0.1, 6, 5]} />
+            <sphereGeometry args={[0.05, 6, 5]} />
             <meshBasicMaterial color={i % 3 ? '#ffd98a' : '#ff9a6a'} toneMapped={false} transparent opacity={k * (0.25 + 0.75 * night)} />
           </mesh>
         );
@@ -562,6 +664,40 @@ const Festival: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}
   );
 };
 void callbackK;
+
+/** the lanterns of the last seconds, drawn here instead of the engine's (whose 3.4-unit glow sprites fill a close lens with
+ *  out-of-focus blobs): small sharp lights rising from the square, all beside and behind the statue, never in front of the
+ *  lens (the end camera looks from the south-south-east) */
+const LANTERN_N = 140;
+const LANTERNS = Array.from({length: LANTERN_N}, (_, i) => {
+  const a = -Math.PI * 0.95 + hash(i + 401) * Math.PI * 1.1; // from the west round the north to the east
+  const r = 2.2 + hash(i + 77) * 9;
+  return {x: MONUMENT[0] + Math.cos(a) * r, z: MONUMENT[1] + Math.sin(a) * r * 0.9, t0: 54.9 + hash(i + 9) * 4.6, v: 0.5 + hash(i + 3) * 0.6, w: hash(i) * 6};
+});
+const Lanterns: React.FC<{t: number}> = ({t}) => {
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  const o = useMemo(() => new THREE.Object3D(), []);
+  React.useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    LANTERNS.forEach((l, i) => {
+      const age = t - l.t0;
+      if (age < 0) o.scale.setScalar(0.0001);
+      else o.scale.setScalar(Math.min(1, age / 0.6));
+      o.position.set(l.x + Math.sin(age * 1.3 + l.w) * 0.25, 0.8 + Math.max(0, age) * l.v, l.z - Math.max(0, age) * 0.15);
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  });
+  if (t < 54.8) return null;
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, LANTERN_N]}>
+      <sphereGeometry args={[0.07, 8, 6]} />
+      <meshBasicMaterial color="#ffc870" toneMapped={false} />
+    </instancedMesh>
+  );
+};
 
 export const ChaiyaphumLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => (
   <group>
@@ -580,5 +716,6 @@ export const ChaiyaphumLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terra
     <TulipField t={t} Y={Y} terrainH={terrainH} />
     <Monument t={t} Y={Y} night={night} />
     <Festival t={t} Y={Y} night={night} />
+    <Lanterns t={t} />
   </group>
 );
