@@ -1,0 +1,131 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "คฤหาสน์กูเด็น (origin)",
+    "source": "OSM node 5535178219"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.06618,
+     6.61757
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "มัสยิดกลางสตูล",
+    "source": "OSM amenity=place_of_worship"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.06624,
+     6.61503
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "ท่าเรือตำมะลัง",
+    "source": "OSM node 2508186670"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.06899,
+     6.53343
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "ควนโดน",
+    "source": "OSM node 1196313105"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.07965,
+     6.78671
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "ละงู",
+    "source": "OSM node 1179960375"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.78458,
+     6.88179
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "ท่าเทียบเรือปากบารา",
+    "source": "OSM node 5356469821"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.72176,
+     6.86009
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "เกาะเขาใหญ่ (หมู่เกาะเภตรา)",
+    "source": "OSM way 476892539"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.691,
+     6.8339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "อ่าวตะโละพันเตมะละกา เกาะตะรุเตา",
+    "source": "OSM node 12471448684"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.64066,
+     6.69742
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "เกาะหลีเป๊ะ",
+    "source": "OSM relation 15406584 (centroid)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     99.2973,
+     6.4873
+    ]
+   }
+  }
+ ]
+}

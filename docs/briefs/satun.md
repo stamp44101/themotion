@@ -1,0 +1,99 @@
+# Satun (สตูล, สงบ สะอาด ธรรมชาติบริสุทธิ์): brief
+
+Research, map and build by cloud alone, 24 Dec 2569, in one session on branch `claude/satun`: `satun_research.md` (sources
+and what is disputed) and `satun_onep/` (OSM pins and the map; README there). Free web search and the free Overpass mirror
+only; no paid tools.
+
+**The owner delegated every gate** (style frames, storyline, contact-sheet picks) through the lead session. Cloud took its
+own recommendation at each one and records it here; nothing was asked of the owner.
+
+## Cover: a giant trilobite crawling through the bay (cloud's pick, delegated)
+A matte low-poly trilobite at legend scale (×21: ~63 units long, ~42 wide, over half the tile's width) crawls
+north-north-west through the bay between เกาะตะรุเตา and the mainland at frame 0, its legs rippling and its antennae
+sweeping, then sinks into the bay at 3.2–4.3 s as the camera leaves for คลองมำบัง.
+- **Why the trilobite.** Satun is Thailand's first UNESCO Global Geopark (2561), and its emblem is the Ordovician seabed
+  (~470 million years) that the limestone keeps: trilobites and nautiloids in the rock of เกาะเขาใหญ่'s fossil bay. BIG (half
+  the tile), IDENTITY (the geopark), MOVING (legs, crawl, antennae), SURPRISING (a sea creature older than the dinosaurs, the
+  size of the bay).
+- **Rejected:** Ku Den mansion as the hero (it does not move or surprise, and it is the subject of its own build beat); a
+  giant Kedah-style royal barge (the raja's procession already carries it at people scale).
+- **Callback:** at the payoff the same trilobite is a fossil in the rock of the fossil bay on เกาะเขาใหญ่ (callout
+  "ไทรโลไบต์ 470 ล้านปี"), with visitors round it and longtails pulled in; the clip ends close on เกาะเขาใหญ่'s spires at
+  dusk with ปากบารา's lights.
+
+## Map in one paragraph
+600 m/unit, origin the town by คฤหาสน์กูเด็น (OSM node 5535178219), tile x −96..6, z −76..26 (61 km square), every place at
+true scale and on its real bearing (OSM). The town sits at the tile's east edge on คลองมำบัง, which runs south to the sea at
+ตำมะลัง (traced as a centreline; 0.9 wide so the water shows inside the engine's banks). The sea is one polygon from the OSM
+coastline, cleaned of repeated and collinear points, with 34 islands as holes (เกาะตะรุเตา the largest, filling the
+south-west; the bay's karst islets from their OSM rings). The coast runs north-west to ละงู and ปากบารา; เกาะเขาใหญ่
+(หมู่เกาะเภตรา, the geopark's fossil bay and ปราสาทหินพันยอด) lies off ปากบารา. Langkawi was left off the tile (the tile was
+moved north so it stays out). เกาะหลีเป๊ะ is 47 km west of the tile: drawn as a far islet at the west edge on its true
+bearing from ปากบารา (the line cut at x −94.5). Roads ทล.406, ทล.404/4052, ทล.4051 and ถนนศุลกานุกูล from OSM, simplified;
+ถนนศุลกานุกูล crosses คลองมำบัง on a bridge above its mouth. เกาะตะรุเตา's ridge from the island's shape (708 m, the highest,
+×7 so it stands 8.2 high; every peak's 1.7 r stays on the island). The istana (the raja's house) and the old kampung on the
+canal's west bank have no pin: drawn beside the landing (estimate). The mosque is drawn 0.5 units from its pin so it clears
+the mansion at drawing scale.
+
+## Years for the screen
+| fact | status | use |
+|---|---|---|
+| Setul Mambang Segara founded on คลองมำบัง under Kedah | **1808 = 2351** (en.wiki); th.wiki's governor list starts with ตนกูบิศนู 2356–2358 | approximate: the counter runs 2346 → 2356 (~0.6 s a year), **not held**; the caption ends at 6.5 s as the counter passes 2351; "ราว" on the counter |
+| Rama III appoints Tunku Muhammad Akib to rule Satun | **1843 = 2386** (en.wiki, a UPSI paper); 1839 in the Royal Ark | disputed: the counter runs 2382 → 2391, **not held**, "ราว" |
+| คฤหาสน์กูเด็น built by พระยาภูมินารถภักดี (ตนกูบาฮารุดดิน) to receive Rama V, who never came | **2441** (the ASA conservation award text); 2445 on some sites; the "2443" in the lead's notes was not found | approximate: the counter runs 2438 → 2446, **not held**, "ราว"; museum since 9 มิ.ย. 2543 (not on screen) |
+| **The Anglo-Siamese treaty**: Kedah and Perlis to Britain, Satun stays Siamese | **10 มี.ค. ร.ศ. 127 = 2452** modern count (2451 old count), th/en wiki | **held 2452**, the day in the sub |
+| **Tarutao national park** | **19 เม.ย. 2517** (1974), en.wiki / DNP; sources differ on whether it was Thailand's first or second marine park, so neither is claimed | **held 2517**, the day in the sub; the island's prison past (1939–1946, not verified) is a sub line with no year |
+| The town's growth; the central mosque | the mosque's date is only on one user-edited site (1974?), so no year is claimed; Rama IX opened its basement 20 ก.ย. 2525 | the counter runs 2518 → 2540, no year named |
+| Speedboats from ปากบารา to เกาะหลีเป๊ะ | a period (2540s–2550s) | the counter runs 2541 → 2559, no year named |
+| **Satun UNESCO Global Geopark**, Thailand's first | **April 2018 = เม.ย. 2561** (UNESCO, en.wiki) | **held 2561**, the month in the sub |
+| Today | 2569 | the counter lands on 2569 for 3.9 s (exact, no "ราว") |
+
+Approximate or disputed, for the owner: **ราว 2351** (founding; the governor list starts 2356); **ราว 2386** (the raja; 1839 in
+one source); **ราว 2441** (the mansion; 2445 elsewhere). The treaty's year is **2452** by the modern count (2451 by the old).
+The fossils' age is given as ~470 million years (Ordovician; sources give 450–490). Every year without a sourced day reads
+"ราว พ.ศ." and keeps moving; the three held years (2452, 2517, 2561) and today read without it (index.ts wraps `yearAt` and
+makes `approxBefore` a getter: −1e9 on a held year, 1e9 elsewhere).
+
+## Storyline v1 (cloud's pick; the owner delegated it)
+```
+Hero (0-3 s): a giant trilobite crawls north through the bay, legs rippling  BIG IDENTITY MOVING SURPRISING
+Hero sound: its legs pattering, the shell scraping, the swell on its rim, a low gong
+Open loop: "why is a trilobite in Satun's sea?" -> the payoff (46.3 s): the fossil in the rock at เกาะเขาใหญ่
+First event (3-9 s, people): Malay settlers paddle up คลองมำบัง and raise stilt houses on the west bank
+Spectacle (by 12 s): the raja's barge procession up the canal to the nobat, the retinue under yellow parasols (from 9.3 s)
+Middle beats: build (Ku Den mansion) / arrive (the Siamese launch, the flag up: Satun stays Siamese) / discover (the park
+  boat to Tarutao)
+Grow shot: 33.7-41.0 s, 2518-2540, wide 105 -> 88 over the town, the mosque's dome rising; then the speedboats to Ko Lipe
+Payoff (46.3-52.6 s): the fossil bay at golden hour, visitors at the trilobite, longtails pulled in (callback)
+Tagline: "สงบ สะอาด ธรรมชาติบริสุทธิ์" (the provincial slogan, th.wiki)
+Facts with nothing to show: the name from Malay สะตุล (กระท้อน); the 2453 เมืองจัตวา and the 2475 province; ไก่ดำ, จำปาดะ
+```
+
+| id | kind | t (s) | counter | held | caption / sub | on screen |
+|---|---|---|---|---|---|---|
+| hero | legend | 0–3.0 | 2339–2342 | – | (title card) | the giant trilobite crawling, legs rippling, antennae sweeping |
+| settle | build | 3.0–9.0 | 2346–2356 (caption to 6.5 s) | – | กำเนิดเมืองมำบังสาครา / ราว พ.ศ. 2351 ชาวมลายูตั้งบ้านริมคลองมำบัง | 4 perahu paddle up the canal; 8 stilt houses rise on the west bank; settlers carry loads |
+| raja | procession | 9.3–15.2 | 2382–2391 | – | ขบวนแห่เจ้าเมืองสตูล / ราว พ.ศ. 2386 ร.3 ตั้งตนกูมูฮัมหมัดอาเก็บครองเมือง | the royal barge rowed up the canal with escorts; the raja and retinue under yellow parasols walk to the istana between lines of people |
+| kuden | build | 15.5–21.3 | 2438–2446 | – | คฤหาสน์รอรับเสด็จ ร.5 / ราว พ.ศ. 2441 เจ้าเมืองสร้างไว้ แต่ไม่ได้เสด็จมาประทับ | the mansion rises in its scaffold; 8 builders carry timbers (callout คฤหาสน์กูเด็น) |
+| treaty | arrive | 21.6–27.4 | 2452 | **2452** | สตูลอยู่กับสยาม / 10 มี.ค. 2452 ไทรบุรีไปเป็นของอังกฤษ สตูลยังเป็นของไทย | the Siamese launch lands 6 officials in white; the crowd gathers; the white-elephant flag goes up in front of the mansion |
+| tarutao | discover | 27.7–33.4 | 2517 | **2517** | อุทยานแห่งชาติตะรุเตา / 19 เม.ย. 2517 เกาะที่เคยเป็นทัณฑสถาน กลายเป็นอุทยานทะเล | the park's longtail to the new pier at อ่าวพันเตมะละกา; the park office; visitors walk up from the pier |
+| grow | grow | 33.7–41.0 | 2518–2540 | – | เมืองสตูลขยายตัว / บ้านเรือนแผ่จากคลองมำบัง ตามถนนสู่ทุกทิศ | wide over the town; it spreads along its roads; the mosque's dome rises (callout มัสยิดกลางสตูล) |
+| islands | arrive | 41.3–46.0 | 2541–2559 | – | เรือเร็วสู่เกาะหลีเป๊ะ / จากท่าเรือปากบารา สู่ทะเลอันดามัน | 3 speedboats out of ปากบารา round เกาะเขาใหญ่ and away to the far islet (callout เกาะหลีเป๊ะ) |
+| geopark | celebrate | 46.3–52.6 | 2561 | **2561** | อุทยานธรณีโลกสตูล / เม.ย. 2561 ยูเนสโกรับรอง เป็นแห่งแรกของไทย | the fossil bay at golden hour: visitors at the trilobite in the rock (callout ไทรโลไบต์ 470 ล้านปี), longtails pulled in and circling |
+| today | today | 52.9–56.8 | 2569 | – | (end card) สงบ สะอาด ธรรมชาติบริสุทธิ์ | close on เกาะเขาใหญ่'s spires at dusk, longtails with lamps, ปากบารา's lights |
+
+## v1 build notes
+- Code: `src/cities/satun/` (places, timeline, actors, models, Landmarks, index, geo), `scripts/soundtrack_satun.py`
+  (-16.0 LUFS, score +2.0 LU over the effects, ambience 10.5 LU under). A southern Malay palette: serunai, gambus, rebana,
+  the nobat's drum and gong in the raja's beat; D hijaz.
+- People: Malay dress for the 19th-century beats (white or undyed baju, indigo sarong, songkok; women in a tudung); the Siamese
+  officials in white; visitors in bright colours. All figures at people scale (0.27–0.28).
+- Water: everything on the sea is a boat, a pier or a speedboat; the actors' paths are checked with `inSea` (the Ko Lipe route
+  goes south round เกาะเขาใหญ่: a straight line crossed it). The fossil bay's people stand on land (`!inSea`).
+- Gilt and water are matte (the sea's roughness 0.62, the dome's 0.6); the trilobite roughness 0.92.
+- The flag on the mansion's pole: the white-elephant flag before 2460, the tricolour after.
+- Satun is rubber, oil-palm and fishing country: no paddy squares (`paddies: [2100, 2101]`); no 4×4 field cell may touch the
+  sea. `urban.rate` 2.5 keeps the late clearing to the mainland; เกาะตะรุเตา stays forest (a park since 2517).
+- check_story's grandeur warning (the old town 0.4% of the tile) stands: Satun is a small town on a big sea; the early beats
+  are framed close (dist 9.5–18, el 36–42) and the clip ends on the spires, not the town.
+- Deviation noted for the lead: the today beat counts as exact (2569 reads without "ราว").
