@@ -45,8 +45,10 @@ const KH_IN: Key = [48.6, KH_C[0] - 0.6, 3.4, KH_C[1] - 2.2, 34, -14, 30, 30];
 const KH_END: Key = [53.6, KH_C[0] - 0.6, 3.4, KH_C[1] - 2.2, 32, 6, 30, 30];
 // the landing at night: เขาขนาบน้ำ's two peaks over the river, the lit riverfront and longtails below, the crossed swords
 // glowing behind, เขาพนมเบญจา the dark mass at the back; the end card on the sky
-const END: Key = [56.4, KH_C[0] - 0.4, 3.6, KH_C[1] - 4.0, 50, -2, 30, 30];
-const END2: Key = [60, KH_C[0] - 0.4, 3.6, KH_C[1] - 4.0, 56, 4, 30, 30];
+// close and low from the south: the peaks fill the lower middle under the end card, the finale's fireworks burst above
+// and behind the camera (out of frame) instead of across the lens
+const END: Key = [56.4, KH_C[0] - 0.8, 3.6, KH_C[1] - 1.8, 28, -2, 18, 30];
+const END2: Key = [60, KH_C[0] - 0.8, 3.6, KH_C[1] - 1.8, 26, 4, 18, 30];
 export const STORY = buildStory({
   duration: 60,
   standard: 1,

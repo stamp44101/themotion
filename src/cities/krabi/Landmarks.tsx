@@ -469,6 +469,11 @@ export const KrabiLandmarks: React.FC<LandmarkProps> = ({Y, t, terrainH, night})
     <Park t={t} Y={Y} />
     <Riverfront t={t} Y={Y} night={night} />
     <Payoff t={t} Y={Y} terrainH={terrainH} night={night} />
+    {/* moonlight from high in the west-north-west: rims the limestone peaks' west faces against the night sky, and stays out
+        of the river's reflection toward the camera */}
+    {night > 0.02 && (
+      <directionalLight position={[KKN_W[0] - 40, 34, KKN_W[1] - 14]} intensity={1.1 * smooth(night / 0.6)} color="#b8c8ff" target-position={[KKN_W[0], 0, KKN_W[1]]} />
+    )}
   </group>
 );
 void CHAO_FA;

@@ -107,3 +107,15 @@ Contact sheet: `krabi_v2_contact.jpg`, 12 stills at 0, 2, 5, 11, 14, 18, 24, 31,
    cloth. The engine's people blob at the market is removed. The stalls are drawn at full size.
 5. **11 s and 14 s** are one beat (`town`, ราว 2415 → 2418): the town is founded and becomes a เมืองจัตวา. That is
    one verb, so one caption.
+
+## v2.1: the end frame (lead, 24 Dec 2569)
+**The problem:** the end frame was dominated by big out-of-focus blobs. Those are the engine's fireworks, which burst at
+y 16–26 between the far camera and the peaks.
+
+**The new framing:** the camera is now close and low from the south (25–28 units, elevation 18°). The fireworks burst above and behind it, out of frame.
+- เขาขนาบน้ำ fills the lower middle under the end card, and the crossed swords stand beside it.
+- The lamps and longtail lights are small and sharp along the river.
+- A cool moonlight from high in the west-north-west rims the limestone. It shines only at night, and from the side so that
+  the river doesn't throw it back at the camera.
+
+**Luma:** measured on consecutive stills, frames 1590–1799, the largest step is 2.5 per frame.
