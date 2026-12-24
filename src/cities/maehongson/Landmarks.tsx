@@ -28,11 +28,46 @@ const shapeOf = (pts: P[]) => {
 };
 const LAKE_SHAPE = shapeOf(LAKE);
 /** Nong Chong Kham: flat, matte water (roughness ≥ 0.5 so the sun's glint never flashes) */
-const Lake: React.FC<{night: number}> = ({night}) => (
-  <mesh position={[0, 0.12 - 1.2, 0]} rotation-x={-Math.PI / 2} receiveShadow>
-    <extrudeGeometry args={[LAKE_SHAPE, {depth: 1.2, bevelEnabled: false}]} />
-    <meshStandardMaterial color={night > 0.5 ? '#2f5a78' : '#4f8fb3'} roughness={0.55} metalness={0.1} />
-  </mesh>
+const inLake = (x: number, z: number) => {
+  let c = false;
+  for (let i = 0, j = LAKE.length - 1; i < LAKE.length; j = i++) {
+    const [xi, zi] = LAKE[i];
+    const [xj, zj] = LAKE[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+  }
+  return c;
+};
+/** the night ending's camera azimuth: the reflection's dashes lie across its line of sight */
+const END_AZ = (235 * Math.PI) / 180;
+/** the lit temples' image on the water: a column of gold dashes from the shore below each temple out across the lake
+ *  (stylised: the column runs from the temple towards the lake's middle, so it lies on the water from any camera) */
+const REFLECT: {x: number; z: number; w: number; o: number}[] = [];
+[CHONG_KHAM, CHONG_KLANG].forEach(([tx, tz], j) => {
+  const L = Math.hypot(tx, tz);
+  for (let d = 0.2; d < L; d += 0.14) {
+    const x = tx - (tx / L) * d;
+    const z = tz - (tz / L) * d;
+    // a reflection only on the water, a little in from the shore; brightest near the temple's own image
+    if (inLake(x, z) && inLake(x + 0.12, z) && inLake(x - 0.12, z)) REFLECT.push({x, z, w: j ? 0.22 : 0.3, o: Math.exp(-d * 0.25)});
+  }
+});
+const lakeCol = (night: number) => new THREE.Color('#4f8fb3').lerp(new THREE.Color('#223f58'), Math.min(1, Math.max(0, night)));
+
+const Lake: React.FC<{night: number; glow: number}> = ({night, glow}) => (
+  <group>
+    <mesh position={[0, 0.12 - 1.2, 0]} rotation-x={-Math.PI / 2} receiveShadow>
+      <extrudeGeometry args={[LAKE_SHAPE, {depth: 1.2, bevelEnabled: false}]} />
+      <meshStandardMaterial color={lakeCol(night)} roughness={0.55} metalness={0.1} />
+    </mesh>
+    {/* the lit temples' image on the still water: broken gold streaks towards the camera, only after dark */}
+    {night > 0.05 &&
+      REFLECT.map((r, i) => (
+        <mesh key={i} position={[r.x, 0.135, r.z]} rotation-x={-Math.PI / 2} rotation-z={END_AZ}>
+          <planeGeometry args={[r.w * (0.7 + 0.3 * Math.sin(i * 2.3)), 0.11]} />
+          <meshBasicMaterial color="#ffc46a" transparent opacity={r.o * 0.75 * night * glow} depthWrite={false} toneMapped={false} />
+        </mesh>
+      ))}
+  </group>
 );
 
 // ------------------------------------------------------------------ the mist (เมืองสามหมอก)
@@ -188,8 +223,12 @@ const Temples: React.FC<{Y: number; glow: number}> = ({Y, glow}) => (
       const k = templeK(j, Y);
       if (k < 0.02) return null;
       return (
-        <group key={j} position={[x, 0, z]} scale={[1, k, 1]}>
-          <ShanTemple big={j === 1} glow={glow} />
+        <group key={j} position={[x, 0, z]}>
+          <group scale={[1, k, 1]}>
+            <ShanTemple big={j === 1} glow={glow} />
+          </group>
+          {/* the floodlights after dark: the gilt and teak tiers glow over the water */}
+          {glow > 0.02 && k > 0.98 && <pointLight position={[0.2, 1.8, -1.4]} color="#ffc070" intensity={glow * 7} distance={5} decay={2} />}
         </group>
       );
     })}
@@ -301,9 +340,20 @@ const Airport: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         <group position={[RW.mid[0], 0, RW.mid[1]]} rotation-y={RW.ang}>
           {/* the strip is cleared from the west end eastward (grows along its length, never popping in full width) */}
           <mesh position={[0, 0.05, -RW.len / 2 + (RW.len * k) / 2]} rotation-x={-Math.PI / 2} receiveShadow>
-            <planeGeometry args={[1.0, RW.len * k]} />
-            <meshStandardMaterial color={Y > 1960 ? '#5c5f63' : '#a3a07a'} roughness={1} />
+            <planeGeometry args={[1.3, RW.len * k]} />
+            <meshStandardMaterial color={Y > 1960 ? '#5c5f63' : '#c79a62'} roughness={1} />
           </mesh>
+          {/* white edge markers every few hundred metres, laid as the strip is cleared */}
+          {Array.from({length: 24}, (_, i) => {
+            const z = -RW.len / 2 + (Math.floor(i / 2) + 0.5) * (RW.len / 12);
+            if (z > -RW.len / 2 + RW.len * k) return null;
+            return (
+              <mesh key={`e${i}`} position={[i % 2 ? 0.72 : -0.72, 0.08, z]}>
+                <boxGeometry args={[0.14, 0.06, 0.4]} />
+                <meshStandardMaterial color="#f4f1e6" roughness={0.8} />
+              </mesh>
+            );
+          })}
           {Y > 1960 &&
             Array.from({length: 10}, (_, i) => (
               <mesh key={i} position={[0, 0.07, -RW.len / 2 + (i + 0.5) * (RW.len / 10)]} rotation-x={-Math.PI / 2}>
@@ -372,7 +422,7 @@ const Switchback: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terra
           const p = truckAt(i, t);
           const y = terrainH(p.x, p.z) + 0.1;
           return (
-            <group key={i} position={[p.x, y, p.z]} rotation-y={p.rot + (p.up ? 0 : Math.PI)} scale={1.0}>
+            <group key={i} position={[p.x, y, p.z]} rotation-y={p.rot + (p.up ? 0 : Math.PI)} scale={1.3}>
               <Box p={[0, 0.35, 0]} s={[0.55, 0.5, 1.2]} c={['#d8402a', '#2f6aa8', '#e8b22a', '#2a8a4a', '#f2f2f2'][i % 5]} />
               <Box p={[0, 0.3, 0.75]} s={[0.5, 0.4, 0.35]} c="#3a3a3a" />
             </group>
@@ -454,9 +504,15 @@ const ChongPara: React.FC<{t: number}> = ({t}) => {
 const Callback: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = ({t, terrainH}) => {
   const k = callbackK(t);
   if (k < 0.02) return null;
+  const y0 = terrainH(CALLBACK_AT[0], CALLBACK_AT[1]);
   return (
-    <group position={[CALLBACK_AT[0], terrainH(CALLBACK_AT[0], CALLBACK_AT[1]) - (1 - k) * CALLBACK_S * 2.6, CALLBACK_AT[1]]} rotation-y={Math.PI / 2 + 0.3} scale={CALLBACK_S}>
-      <WildElephant trunk={0.6 + 0.3 * Math.sin(t * 1.2)} step={0} ears={Math.sin(t * 1.6)} />
+    <group>
+      {/* the cover's legend giant come back: it rises out of the mist at the valley's edge and stands over the night town */}
+      <group position={[CALLBACK_AT[0], y0 - (1 - k) * CALLBACK_S * 2.6, CALLBACK_AT[1]]} rotation-y={Math.PI * 1.2} scale={CALLBACK_S}>
+        <WildElephant trunk={0.5 + 0.35 * smooth((t - 55.0) / 1.2)} step={0} ears={Math.sin(t * 1.4)} />
+      </group>
+      {/* soft moonlight on it (a key from the town side, so it reads against the dark ridge); fades in with it */}
+      <pointLight position={[CALLBACK_AT[0] - 4, y0 + 10, CALLBACK_AT[1] - 8]} color="#b9c8ff" intensity={60 * k} distance={40} decay={2} />
     </group>
   );
 };
@@ -465,7 +521,7 @@ export const MaeHongSonLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terra
   const glow = Math.max(night, paraK(t) * 0.6);
   return (
     <group>
-      <Lake night={night} />
+      <Lake night={night} glow={glow} />
       <Hero t={t} />
       <Camp t={t} Y={Y} />
       {t > 8.0 && t < 15.4 && <Caravan t={t} />}

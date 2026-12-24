@@ -192,13 +192,13 @@ export const slAt = (i: number, t: number, n: number, gap: number, lead: number)
 /** the lights come up through the payoff; the night is the engine's cycle and the finale */
 export const paraK = (t: number) => smooth((beatK('chongpara', t) + 0.02) / 0.25) * (1 - smooth((t - 58.0) / 1.4));
 /** the wild elephant comes back in the mist on the ridge behind the hill (≥ 1 s fades) */
-export const callbackK = (t: number) => smooth((t - 50.4) / 1.2) * (1 - smooth((t - 57.6) / 1.4));
+export const callbackK = (t: number) => smooth((t - 54.2) / 2.0);
 export {CALLBACK_AT, CALLBACK_S, CHONG_KHAM, CHONG_KLANG};
 
 // ------------------------------------------------------------------ the mist (เมืองสามหมอก)
 /** valley mist: thick at the cover, thin in the day beats, a sea of mist at the payoff and the landing (fades ≥ 1 s) */
 export const mistK = (t: number) =>
-  Math.max(0.85 * (1 - smooth((t - 3.0) / 1.6)), 0.25 * smooth((t - 25.5) / 1.5) * (1 - smooth((t - 33.0) / 1.2)), 0.45 * smooth((t - 54.2) / 2.0));
+  Math.max(0.85 * (1 - smooth((t - 3.0) / 1.6)), 0.25 * smooth((t - 25.5) / 1.5) * (1 - smooth((t - 33.0) / 1.2)), 0.5 * smooth((t - 53.6) / 2.4));
 
 export const ACTORS: Actor[] = [
   {
@@ -257,7 +257,7 @@ export const ACTORS: Actor[] = [
   {
     id: 'truck',
     during: [39.4, 43.8],
-    size: 0.8,
+    size: 1.0,
     // whichever truck is nearest the ridge's middle bends, where the camera looks
     at: (t) => {
       let best = truckAt(0, t);
@@ -282,7 +282,7 @@ export const ACTORS: Actor[] = [
   {
     id: 'elephant-callback',
     role: 'callback',
-    during: [51.0, 54.2],
+    during: [56.0, 59.5],
     size: CALLBACK_S * 2.4,
     tall: CALLBACK_S * 2.3,
     at: () => [CALLBACK_AT[0], CALLBACK_S * 1.1, CALLBACK_AT[1]],

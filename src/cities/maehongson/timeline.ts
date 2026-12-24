@@ -30,19 +30,20 @@ const MU_END: Key = [24.8, -11.0, 5.4, -3.2, 44, 100, 26, 30];
 const GR_IN: Key = [26.6, 2, 1, 0, 165, 10, 40, 30];
 const GR_END: Key = [33.4, 2, 1, 0, 185, 34, 40, 30];
 // airport: the runway north-east of the lake, from the south
-const AI_IN: Key = [35.2, 29.0, 1.5, -1.5, 32, -10, 46, 30];
-const AI_END: Key = [38.4, 18.0, 1.0, -5.2, 28, 8, 44, 30];
+const AI_IN: Key = [35.2, 27.0, 1.0, -2.5, 34, -12, 50, 30];
+const AI_END: Key = [38.4, 19.0, 0.6, -5.0, 32, 6, 50, 30];
 // road: the switchbacks on the ridge north-east of the valley, from the south
-const RO_IN: Key = [40.2, 22, 4, -25, 33, 22, 50, 30];
-const RO_END: Key = [43.2, 22, 4, -25, 36, 4, 52, 30];
+const RO_IN: Key = [40.2, 22, 4, -25, 38, 22, 58, 30];
+const RO_END: Key = [43.2, 22, 4, -25, 40, 4, 58, 30];
 // sanglong: the procession round the lake's west shore to the temples, from the north-west
 const SA_IN: Key = [46.0, -1.6, 0.6, 1.2, 15, 222, 30, 30];
 const SA_END: Key = [48.8, -0.6, 0.6, 2.6, 13, 200, 28, 30];
 // chongpara: night, from the east across the lake to the lit temples and the hill glowing behind
 const CP_IN: Key = [50.6, -7, 5.0, 2.3, 40, 96, 22, 30];
 const CP_END: Key = [54.0, -8, 5.0, 2.3, 42, 88, 24, 30];
-// the landing: the whole valley again at the cover's distance
-const END: Key = [56.6, 3, 8, 1, 300, 20, 34, 30];
+// the landing (night): from over the lake's north-west shore, the twin temples lit and mirrored in Nong Chong Kham, Doi Kong
+// Mu's chedi glowing on the hill to the right, the mist band in the valley and the legend giant standing beyond the town
+const END: Key = [56.6, -2.5, 3.6, 2.0, 46, 235, 20, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -61,7 +62,7 @@ export const STORY = buildStory({
     ...between(SA_END, CP_IN, 3),
     ...between(CP_END, END, 4),
     END,
-    [60, 3, 8, 1, 306, 28, 34, 30],
+    [60, -2.5, 3.8, 2.0, 48, 231, 21, 30],
   ],
   beats: [
     {
@@ -161,10 +162,16 @@ export const STORY = buildStory({
       t: [49.0, 54.4],
       year: [2015, 2025.5],
       caption: {t0: 49.1, t1: 53.8, title: 'จองพาราริมหนองจองคำ', sub: 'ปราสาทไม้รับเสด็จวันออกพรรษา'},
-      callouts: [{label: 'ช้างป่าปางจับช้าง', dx: -120, dy: -160, p: [CALLBACK_AT[0], CALLBACK_S * 2.2, CALLBACK_AT[1]], t0: 51.2, t1: 54.0}],
       camera: [CP_IN, CP_END],
     },
-    {id: 'today', kind: 'today', t: [54.6, 56.4], year: [2025.6, 2026]},
+    {
+      id: 'today',
+      kind: 'today',
+      t: [54.6, 56.4],
+      year: [2025.6, 2026],
+      // the cover's legend giant stands again at the valley's edge, over the lit lake temples (no label: the finale title
+      // is up, and the cover already named it)
+    },
   ],
 });
 

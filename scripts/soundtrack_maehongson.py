@@ -4,7 +4,7 @@ appears or moves: the giant tusker's footfalls, trumpet and sink; the wild eleph
 posts, the ropes and the mahouts' calls; the Shan families' feet and the oxen's wooden bells; hammers and a temple bell at
 the twin temples; the founding's gong, drum and cheer; the town's pops; the airliner's engines, touchdown and rollout;
 the trucks grinding up the switchbacks; the ปอยส่างลอง drum, cymbals and crowd; a soft pluck for each jong para lamp; the
-tusker's rumble at the callback; fireworks at the end. All code (no generated audio), kept under ~2.4 kHz.
+legend giant's rumble and trumpet as it rises again at the end; fireworks at the end. All code (no generated audio), kept under ~2.4 kHz.
 
 Run:  node scripts/export_timeline.mjs src/cities/maehongson/timeline.ts out/timeline_maehongson.json
       python3 scripts/soundtrack_maehongson.py
@@ -302,8 +302,10 @@ while t < today[1]:
     add(sfx, filt(pluck(rng.choice(PENTA[4:]), 0.6, bright=0.5), "low", 2000) * 0.5, t, pan=rng.uniform(-0.5, 0.5), gain=0.3)
     t += rng.uniform(0.35, 0.7)
 add(sfx, babble(today[1] - chongpara[0], 0.9), chongpara[0], pan=0.2, gain=0.2)
-add(sfx, filt(rumble(1.3, 1.8), "low", 400), 50.6, pan=-0.3, gain=0.7)
-add(sfx, filt(trumpet(1.2), "low", 2300), 51.4, pan=-0.3, gain=0.55)
+# the legend giant rises out of the mist beyond the town (54.2-56.2 s): its rumble, then the trumpet as the trunk lifts
+add(sfx, filt(rumble(1.4, 2.0), "low", 400), 54.3, pan=0.25, gain=0.75)
+add(sfx, filt(trumpet(1.4), "low", 2300), 55.1, pan=0.25, gain=0.6)
+add(sfx, gong(62, 3.0, 0.22), 55.1, pan=0.0)
 add(sfx, filt(bell(262, 3.4, decay=1.8), "low", 2200), at(chongpara, 0.45), pan=0.2, gain=0.2)
 
 

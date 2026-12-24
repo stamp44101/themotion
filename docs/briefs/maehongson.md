@@ -11,8 +11,12 @@ v1 stills pass below are cloud's own calls, made without stopping for approval.
   open valley floor. It lifts its trunk at 1.4–2.9 s, then sinks into the ground over 1.1 s (2.6–3.7 s) before the
   camera closes on the camp. Identity: the town's name comes from the elephant pen. "ฮ่อง" is Lanna for ร่อง (gully), so
   the name is the "gully where elephants were trained", and mist is the town's byword (เมืองสามหมอก). It comes back in the
-  payoff (51–54 s) as a tusker standing on the meadow below Doi Kong Mu, with a callout ช้างป่าปางจับช้าง. In the night
-  finale it stands in the middle of the lit tile.
+  night ending (from 54.2 s, standing by 56 s): the same giant rises out of the mist at the town's south edge, beyond the
+  lit lake temples. **What it stands for:** the legend, not a monument. I found no elephant statue or monument in the town
+  to point at, so it is drawn as the cover's legend giant returning. It is the same model, at legend scale (~0.35 km
+  tall), softly moonlit, and stands on its own meadow off the street grid, never among houses at street scale. It carries
+  the town's origin: the wild elephants caught and trained in the gully that gave แม่ฮ่องสอน its name. There is no
+  callout, because the finale title is up and the cover already named it.
 - **B พระธาตุดอยกองมูเรืองแสงบนยอดดอย.** Rejected for the cover because it is static, and it already gets its own beat
   (2417) and the night ending. A walking giant reads faster at 1 s than a white chedi on a green hill.
 
@@ -32,7 +36,8 @@ Drawing liberties (all in `places.ts`, with comments):
   east ridge, in the SE corner, as one hairpin flight standing for the whole road, and no curve count is captioned.
 - **The airport road** is drawn round the runway's west end to the terminal; OSM has only the apron.
 - **The Pai river** is ~3 km west, off the tile at this scale, so it is not drawn.
-- **The callback tusker** stands on an open meadow 250 m west of the main street (a site and open ground keep houses off it).
+- **The legend giant** at the end stands on a meadow at the town's south edge, 600 m south of the lake (a site and open
+  ground keep houses off it). It is the legend returning, not a real figure in the town.
 - **Mist** is a set of soft banks over the valley floor: thick on the cover, thin in the grow shot, a sea of mist at the end.
 
 ## Years for the screen
@@ -69,11 +74,11 @@ the counter keeps moving through them.
 | airport | arrive | 33.6–38.6 | **2490** | **2490** | "เครื่องบินลงหุบเขา" / "1 มี.ค. 2490 เที่ยวบินประจำเที่ยวแรก" | the runway is cleared; a twin-engine airliner lands and rolls out; callout สนามบินแม่ฮ่องสอน |
 | road | trade | 38.6–44.0 | ราว 2491→2547 | – | "ถนนพันโค้งข้ามดอย" / "ทางหลวง 1095 ผ่านปายไปเชียงใหม่" | the hairpins climb the ridge bend by bend; trucks crawl up and down |
 | sanglong | procession | 44.0–49.0 | ราว 2548→2557 | – | "ปอยส่างลอง" / "แห่ลูกแก้วบนบ่ารอบหนองจองคำ" | novices in pink and gold on their carriers' shoulders under gold parasols round the lake |
-| chongpara | celebrate | 49.0–54.4 | ราว 2558→2568 | – | "จองพาราริมหนองจองคำ" / "ปราสาทไม้รับเสด็จวันออกพรรษา" | jong para castles light up round the lake; dusk; the chedis glow; the tusker comes back (callback, callout ช้างป่าปางจับช้าง) |
-| today | today | 54.6–56.4 | 2569 | 2569 | finale "แม่ฮ่องสอน" / "เมืองสามหมอก ภูพระธาตุ" | night: the whole tile, temples and Doi Kong Mu lit, fireworks, a sea of mist |
+| chongpara | celebrate | 49.0–54.4 | ราว 2558→2568 | – | "จองพาราริมหนองจองคำ" / "ปราสาทไม้รับเสด็จวันออกพรรษา" | jong para castles light up round the lake; dusk; the chedis glow |
+| today | today | 54.6–56.4 | 2569 | 2569 | finale "แม่ฮ่องสอน" / "เมืองสามหมอก ภูพระธาตุ" | night, close (~2.3 km out): the twin temples floodlit, with gold reflections on Nong Chong Kham; Doi Kong Mu's chedis glowing on the hill in the right foreground; the mist band; the legend giant risen beyond the town (callback); fireworks |
 
 Kinds: legend / arrive / procession / build / celebrate / grow / arrive / trade / procession / celebrate / today. No kind
-repeats back to back. The spectacle starts by 3 s. The clip ends on something big: the tusker on the night tile, with the
+repeats back to back. The spectacle starts by 3 s. The clip ends on something big: the legend giant over the night town, with the
 lit hill temple and the mist. Finale kicker "ราว พ.ศ. 2374 – 2569", approximate because the camp year is.
 
 ## v1 build (cloud, 24 Dec)
@@ -87,3 +92,23 @@ lit hill temple and the mist. Finale kicker "ราว พ.ศ. 2374 – 2569", 
   - The mist banks were kept inside the tile.
   - The airport shot was 30° through forest. It is now 44–46°, so the landing airliner reads on the runway.
 - For [local]: check_render (luma step) on the cover sink (2.6–3.7 s) and on the dusk→night of 49–56 s.
+
+## v2 (cloud, 24 Dec; lead's review of v1)
+- **Ending.** v1 ended on a dark, far view of the whole tile. Now the camera comes in at night from over the lake's
+  north-west shore. The twin temples are floodlit (warm point lights) and their gold reflection runs across Nong Chong
+  Kham. The chedis of Doi Kong Mu glow on the hill in the right foreground, with the valley's mist band beyond. Houses
+  and people read small.
+  - Liberty: Doi Kong Mu is really WSW of the temples and the lake is north of them, so no single camera puts the lake in
+    front of the temples and the hill behind them. The hill sits in the foreground instead.
+  - Liberty: the reflections are stylised, a column of gold dashes from each temple towards the lake's middle.
+- **The lake's colour** now fades into night. In v1 it switched at night = 0.5, a light snap.
+- **Airport (36 s).** The runway sat on the east ridge's slope. That peak moved 6 units NE, so the strip is level ground
+  (openGround). The 2490 strip is now a laterite runway 65 m wide with white edge markers laid as it is cleared. The
+  camera is at 50°, and the airliner is seen landing along the runway and rolling out on it.
+- **Route 1095 (41 s).** The camera is lifted to 58° and pulled back to 38–40, so the hairpin flight reads as a whole.
+  The trucks are 1.3× larger (the truck actor checks ≥ 80 px).
+- **Callback.** Now the legend giant (see Cover). The callout is dropped.
+
+- Light check on consecutive frames: 48.0–54.7 s rendered at 0.1 scale, every frame. The largest step between frames is
+  3.4 luma (at 49.7 s; the limit is 8), and luma never drops below 62.9 (the limit is 35). The stills are in
+  `maehongson_v2_contact.jpg`.

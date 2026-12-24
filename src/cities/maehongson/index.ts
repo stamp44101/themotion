@@ -77,7 +77,7 @@ export const MAEHONGSON: CityConfig = {
     peaks: [
       [KONG_MU[0], KONG_MU[1], KONG_MU_H, KONG_MU_R],
       // the east ridge (the switchbacks climb the middle one), the Pai side to the west, the valley's north and south ends
-      [33, -10, 9, 6],
+      [36, -15, 9, 6],
       [RIDGE[0] + 5, RIDGE[1] + 6, 10, 7],
       [33, 24, 9, 6],
       [-32, -20, 10, 7],
@@ -118,7 +118,7 @@ export const MAEHONGSON: CityConfig = {
       ],
     },
     villages: {
-      centers: [[-20, 26], [18, 22], [-24, -22], [22, -14], [-28, 18]],
+      centers: [[-20, 26], [18, 22], [-24, -22], [22, -14], [10, 28]],
       built: [1850, 60],
     },
     forestCity: 1838.2,
@@ -144,7 +144,7 @@ export const MAEHONGSON: CityConfig = {
       ...alongPath(SANGLONG, 0.8, 0.8, 1874),
       ...PARA_SHORE.map(([x, z]) => [x, z, 0.7, 1874] as [number, number, number, number]),
       // the callback tusker's meadow west of the lake
-      [CALLBACK_AT[0], CALLBACK_AT[1], 3.6, -1e9],
+      [CALLBACK_AT[0], CALLBACK_AT[1], 4.0, -1e9],
     ],
     paddies: [1845, 1900],
     sites: [
@@ -155,15 +155,15 @@ export const MAEHONGSON: CityConfig = {
       [TERMINAL[0], TERMINAL[1], 1.3],
       [PEN[0], PEN[1], 2.3],
       // the callback elephant's meadow: no village, no house, no sprawl on it
-      [CALLBACK_AT[0], CALLBACK_AT[1], 3.0],
+      [CALLBACK_AT[0], CALLBACK_AT[1], 3.6],
     ],
     footprints: PARA_SHORE.map(([x, z], j) => ({fp: {rect: [x, z, 0.6, 0.6] as [number, number, number, number]}, from: 2015, label: `jong para ${j}`})),
     openGround: [
       ...RW_BOXES,
       // the lake's shore park and the temples' ground
       {x0: -3.0, x1: 3.0, z0: -2.4, z1: 3.8},
-      // the callback tusker's meadow west of the lake
-      {x0: -16, x1: -9.5, z0: 3, z1: 10},
+      // the legend giant's meadow at the town's south edge
+      {x0: 0, x1: 6.5, z0: 9.5, z1: 15.5},
     ],
     urban: {from: 1955, rate: 2.0},
     // the whole tile: outside the box the engine gives paddies urban = Infinity (white squares, Tak)

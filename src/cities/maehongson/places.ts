@@ -76,6 +76,7 @@ export const SANGLONG: P[] = [[-3.2, -3.6], [-2.6, -2.2], [-2.8, 0.2], [-2.8, 2.
 
 // ---- the payoff: จองพารา on the shore, the temples lit, the hill's chedis glowing; the hero comes back in the mist
 export const PARA_SHORE: P[] = [[2.6, -1.6], [3.0, 0.4], [2.6, 1.8], [-2.6, -1.8], [-2.8, -0.2]];
-// the callback tusker on the valley floor west of the lake, in front of Doi Kong Mu as the payoff camera sees it
-export const CALLBACK_AT: P = [-12.5, 6.5];
-export const CALLBACK_S = 2.2;
+// the callback: the cover's legend giant come back, standing in the mist at the town's south edge (its site keeps the
+// houses off its meadow); the night ending's camera, from the lake's north-west shore, sees it beyond the lit temples
+export const CALLBACK_AT: P = [3.2, 12.4];
+export const CALLBACK_S = 3.0;
