@@ -41,7 +41,7 @@ export const heroPose = (t: number) => {
   const off = smooth((t - 2.5) / 1.4);
   const x = lerp(lerp(COVER_FROM[0], COVER_AT[0], land), LIFT_TO[0], off * 0.35);
   const z = lerp(lerp(COVER_FROM[1], COVER_AT[1], land), LIFT_TO[1], off * 0.35);
-  const air = (1 - land) * 0.22 + off * 0.5;
+  const air = (1 - land) * 0.06 + off * 0.5;
   // big wing beats in the air, slower and smaller as it lands, a last spread on the ground, beating again to lift off
   const beatAmp = t < 2.0 ? 1 - land * 0.55 : t < 2.5 ? 0.2 : 0.9;
   const flap = Math.sin(t * 7.2) * beatAmp;

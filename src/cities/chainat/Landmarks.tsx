@@ -28,7 +28,7 @@ const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c
 const WHITE = '#e9e7df';
 const BLACK = '#22211f';
 const Wing: React.FC<{s: number; flap: number; fold: number}> = ({s, flap, fold}) => (
-  <group position={[s * 0.14, 1.12, 0.04]} rotation-z={s * (0.06 + flap * 0.38)} scale={[1 - 0.7 * fold, 1, 1]}>
+  <group position={[s * 0.14, 1.12, 0.04]} rotation-z={s * (0.06 + flap * (flap > 0 ? 0.14 : 0.38))} scale={[1 - 0.7 * fold, 1, 1]}>
     {/* the inner wing white-grey, the outer flight feathers black, a long broad soaring wing */}
     <mesh position={[s * 0.38, 0, 0]} scale={[0.4, 0.03, 0.14]} castShadow>
       <sphereGeometry args={[1, 14, 6]} />
