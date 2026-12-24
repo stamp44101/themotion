@@ -129,7 +129,7 @@ export const MAHASARAKHAM: CityConfig = {
       // the kut north-west of the town
       {x0: -12, x1: -2, z0: -18.5, z1: -12.5},
       // the far place: Na Dun is 55 km out, rice fields round Champa Si and the stupa's park; no sprawl south of the town
-      {x0: TILE.x0, x1: TILE.x1, z0: 26, z1: TILE.z1},
+      {x0: TILE.x0, x1: TILE.x1, z0: 20, z1: TILE.z1},
       // the campuses' lawns
       {x0: RAJABHAT[0] - 4, x1: RAJABHAT[0] + 4, z0: RAJABHAT[1] - 3.5, z1: RAJABHAT[1] + 3},
       {x0: MSU[0] - 3.4, x1: MSU[0] + 3.4, z0: MSU[1] - 3, z1: MSU[1] + 5},

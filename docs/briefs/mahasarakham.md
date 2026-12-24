@@ -22,7 +22,7 @@ sits round the pillar between the kut (NW) and วัดมหาชัย (ESE)
 ถนนถีนานนท์ (213) north over the Chi, 23 south-west, 2040 south. **The Chi** meanders west to east 3–5 km north of town (OSM way
 435094294); **แก่งเลิงจาน** is the reservoir 2.3–4 km WSW (drawn as open water, no founding role). The Rajabhat is 2.8 km WNW
 and the MSU old campus 2.4 km NW, both on their OSM spots. **One far place:** Na Dun (Champa Si's oval moat and Phra That Na
-Dun, really 54.6 km at 188°) sits near the tile's south edge on its bearing (drawn 183–195°). The whole southern band is kept
+Dun, really 54.6 km at 188°) sits near the tile's south edge on its bearing (drawn 184–199°). The whole southern band is kept
 rural (open ground), so the town's sprawl never reaches it. Maha Sarakham was never walled: no wall, no moat round the town.
 
 Drawing liberties (comments in `places.ts`):
@@ -78,6 +78,6 @@ ambience −11.3 LU under the score, master −16.0 LUFS / −2.5 dBTP.
 
 ## v1 stills pass (cloud)
 First stills found: Champa Si's moat drawn as an engine river ring read as a stadium wall at close range (redrawn as a flat
-water ring with an earthen bank); Na Dun sat on the tile's cliff edge and the town's sprawl reached it (moved 300 m north, the
-southern band kept open); the casket came up behind the mound (moved to the mound's foot on the camera's side); the found shot
+water ring with an earthen bank); Na Dun sat on the tile's cliff edge and the town's sprawl reached it (moved 760 m north, the
+land south of z = 2 km kept open); the casket came up behind the mound (moved to the mound's foot on the camera's side); the found shot
 missed the settlers (camera now follows the column). Contact sheet: `mahasarakham_v1_contact.jpg`.
