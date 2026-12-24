@@ -54,7 +54,7 @@ const Hero: React.FC<{t: number}> = ({t}) => {
   if (h.v < 0.02) return null;
   return (
     <group>
-      <group position={[h.x, -(1 - h.v) * HERO_H, h.z]} rotation-y={h.rot} scale={COVER_S}>
+      <group position={[h.x, -(1 - h.rise) * HERO_H - (1 - h.v) * HERO_H * 0.2, h.z]} rotation-y={h.rot} scale={COVER_S * (0.06 + 0.94 * h.v)}>
         <Reliquary glow={h.glow} />
       </group>
       {/* earth thrown up round the base as it rises, and again as it sinks */}

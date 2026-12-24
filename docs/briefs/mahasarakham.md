@@ -9,8 +9,9 @@ stills pass are cloud's own calls, made without stopping for approval.
 
 ## Cover: the giant bronze reliquary (cloud's pick)
 - **A. The Na Dun reliquary (picked).** A legend-scale bronze model stupa (the casket found at Na Dun in 2522), already half
-  out of the earth at frame 0. It rises to full height by 1.3 s, glows from inside at 1.0–2.6 s, and sinks back into the ground
-  over 2.7–3.7 s (≥ 1 s, gone before the camera closes in). Identity: the province's slogan "พุทธมณฑลอีสาน". It is the clip's
+  out of the earth at frame 0, its base filling most of the tile (v2: `COVER_S` 30, spire tip below the subtitle's last line).
+  It rises to full height by 1.3 s, glows from inside at 1.0–2.6 s, then sinks a little and shrinks into the ground over
+  2.5–3.6 s (≥ 1 s; a deep sink showed under the tile). The camera holds wide until 3.6 s and only then closes in. Identity: the province's slogan "พุทธมณฑลอีสาน". It is the clip's
   thread: the relic is enshrined at Champa Si (relic beat), found in the rice field (nadun beat, the callback), and Phra That
   Na Dun is built on its shape (that beat) and lit at night for the ending.
 - **B. A giant scholar (ตักสิลานคร).** Rejected: a generic figure with no single real object behind it, and it does not tie the
@@ -22,7 +23,7 @@ sits round the pillar between the kut (NW) and วัดมหาชัย (ESE)
 ถนนถีนานนท์ (213) north over the Chi, 23 south-west, 2040 south. **The Chi** meanders west to east 3–5 km north of town (OSM way
 435094294); **แก่งเลิงจาน** is the reservoir 2.3–4 km WSW (drawn as open water, no founding role). The Rajabhat is 2.8 km WNW
 and the MSU old campus 2.4 km NW, both on their OSM spots. **One far place:** Na Dun (Champa Si's oval moat and Phra That Na
-Dun, really 54.6 km at 188°) sits near the tile's south edge on its bearing (drawn 184–199°). The whole southern band is kept
+Dun, really 54.6 km at 188°) sits near the tile's south edge on its bearing (drawn 183–195°). The whole southern band is kept
 rural (open ground), so the town's sprawl never reaches it. Maha Sarakham was never walled: no wall, no moat round the town.
 
 Drawing liberties (comments in `places.ts`):
@@ -81,3 +82,13 @@ First stills found: Champa Si's moat drawn as an engine river ring read as a sta
 water ring with an earthen bank); Na Dun sat on the tile's cliff edge and the town's sprawl reached it (moved 760 m north, the
 land south of z = 2 km kept open); the casket came up behind the mound (moved to the mound's foot on the camera's side); the found shot
 missed the settlers (camera now follows the column). Contact sheet: `mahasarakham_v1_contact.jpg`.
+
+## v2 (lead review of PR #125)
+- **Na Dun reads as far away.** Champa Si and Phra That Na Dun moved to the tile's south edge (z = 3.96 km, drawn bearing
+  183–195° vs the real 188°), and everything south of z = 1.3 km is open ground, so 2.6 km of rice fields lie between the town and
+  the stupa. The that and wian shots look down at 36–46°, so the town stays out of frame. The finale looks low (12°, wider lens)
+  across the fields, with the town's lights as a thin band on the horizon behind the lit Phra That.
+- **Cover at legend scale.** See the cover section. The mean-luma step during the shrink measured ≤ 1.0 per frame (frames 88–101).
+- **2408 across two stills is one beat** (`found`, 8.8–14.6 s): the caravan from Roi Et arrives, then the pillar shrine goes up.
+  It has one caption and one held year by design.
+- Contact sheet: `mahasarakham_v2_contact.jpg`.

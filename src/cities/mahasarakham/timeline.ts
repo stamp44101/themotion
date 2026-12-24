@@ -12,10 +12,10 @@ import {CHAMPA, COVER_AT, MSU, NADUN, PILLAR, RAJABHAT} from './places';
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant bronze reliquary on the whole tile, from the south
-const C0: Key = [0, COVER_AT[0] + 1, 18, COVER_AT[1] - 4, 330, 8, 34, 30];
-const C1: Key = [2.8, COVER_AT[0] + 1, 18, COVER_AT[1] - 4, 318, 11, 35, 30];
+const C0: Key = [0, COVER_AT[0] + 1, 44, COVER_AT[1] - 4, 420, 8, 34, 30];
+const C1: Key = [3.6, COVER_AT[0] + 1, 44, COVER_AT[1] - 4, 405, 11, 35, 30];
 // relic: monks circle the brick stupa of Champa Si inside its oval moat, from the south
-const RE_IN: Key = [4.2, CHAMPA[0], 0.8, CHAMPA[1] - 0.2, 24, 10, 42, 30];
+const RE_IN: Key = [5.4, CHAMPA[0], 0.8, CHAMPA[1] - 0.2, 24, 10, 42, 30];
 const RE_END: Key = [8.4, CHAMPA[0], 0.8, CHAMPA[1], 22, 40, 44, 30];
 // found: carts and families come in from Roi Et (east) to the pillar, from the south-east
 const FO_IN: Key = [10.4, 18.0, 0.8, 7.0, 34, 38, 40, 30];
@@ -33,16 +33,16 @@ const GR_END: Key = [33.4, -6, 1, -4, 195, 35, 40, 30];
 const ND_IN: Key = [35.2, CHAMPA[0], 0.6, CHAMPA[1], 18, 20, 40, 30];
 const ND_END: Key = [38.4, CHAMPA[0], 0.6, CHAMPA[1], 16, 45, 38, 30];
 // that: Phra That Na Dun rises on its terrace, from the south, low
-const TH_IN: Key = [40.0, NADUN[0], 3, NADUN[1], 30, 20, 30, 30];
-const TH_END: Key = [42.8, NADUN[0], 3.4, NADUN[1], 32, 0, 28, 30];
+const TH_IN: Key = [40.0, NADUN[0], 3, NADUN[1], 30, 20, 46, 30];
+const TH_END: Key = [42.8, NADUN[0], 3.4, NADUN[1], 32, 0, 44, 30];
 // univ: the students fill the lawn of the old campus, from the south-west
 const UN_IN: Key = [44.6, MSU[0], 0.8, MSU[1] + 1.6, 30, -20, 42, 30];
 const UN_END: Key = [48.0, MSU[0], 0.8, MSU[1] + 1.8, 26, -40, 42, 30];
 // wian: the candles circle the Phra That at dusk
-const WI_IN: Key = [50.0, NADUN[0], 2.6, NADUN[1], 26, 30, 30, 30];
-const WI_END: Key = [53.8, NADUN[0], 3.0, NADUN[1], 30, 10, 28, 30];
+const WI_IN: Key = [50.0, NADUN[0], 2.6, NADUN[1], 26, 30, 44, 30];
+const WI_END: Key = [53.8, NADUN[0], 3.0, NADUN[1], 30, 10, 36, 34];
 // the end: close on the lit Phra That at night, big and gilt
-const END: Key = [56.6, NADUN[0], 4.0, NADUN[1], 26, 0, 20, 30];
+const END: Key = [56.6, NADUN[0], 3.8, NADUN[1], 17, 0, 12, 42];
 
 export const STORY = buildStory({
   duration: 60,
@@ -50,7 +50,7 @@ export const STORY = buildStory({
   before: 700,
   after: 2026,
   camera: [
-    ...between(C1, RE_IN, 4),
+    ...between(C1, RE_IN, 5),
     ...between(RE_END, FO_IN, 4),
     ...between(FO_END, NA_IN, 3),
     ...between(NA_END, TE_IN, 3),
@@ -61,7 +61,7 @@ export const STORY = buildStory({
     ...between(UN_END, WI_IN, 4),
     ...between(WI_END, END, 4),
     END,
-    [60, NADUN[0], 4.2, NADUN[1], 28, -8, 20, 30],
+    [60, NADUN[0], 4.0, NADUN[1], 18.5, -8, 12, 42],
   ],
   beats: [
     {

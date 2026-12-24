@@ -68,10 +68,10 @@ export const R2040: P[] = [[15.9, 11.9], [10.1, 25.7], [6.7, 35.6], [7.6, 39.2],
 
 // ---- the cover: the bronze reliquary at legend scale, rising out of the plain in the middle of the tile
 export const COVER_AT: P = [0.0, 2.0];
-export const COVER_S = 18;
+export const COVER_S = 30;
 
 // ---- Na Dun (far place, 54.6 km at 188 deg): the Dvaravati moat of Champa Si and Phra That Na Dun east of it
-export const CHAMPA: P = [-10.4, 31.0];
+export const CHAMPA: P = [-10.4, 39.6];
 export const CHAMPA_RX = 3.4;
 export const CHAMPA_RZ = 2.7;
 export const MOAT_W = 0.45;
@@ -82,7 +82,7 @@ export const CHAMPA_MOAT: P[] = Array.from({length: 28}, (_, i) => {
 /** the brick stupa at the middle of Champa Si, where the reliquary was found in 2522 */
 export const STUPA: P = CHAMPA;
 /** พระบรมธาตุนาดูน (2530), in the park east of the old town */
-export const NADUN: P = [-2.2, 31.0];
+export const NADUN: P = [-2.2, 39.6];
 export const THAT_S = 1.35;
 
 // ---- the settlers' track from Roi Et (east) to the town site

@@ -41,13 +41,13 @@ export const distLine = (p: P, pts: P[]) => Math.min(...pts.slice(1).map((b, i) 
 
 // ------------------------------------------------------------------ the cover: the bronze reliquary at legend scale
 /** already half out of the earth at frame 0, it rises to full height by 1.3 s, the relic glows in its bell 1.0-2.6 s, and it
- *  sinks back into the ground over 2.7-3.7 s (>= 1 s), gone before the camera closes in on Champa Si */
+ *  sinks a little and shrinks into the ground over 2.5-3.6 s (a deep sink showed under the tile) (>= 1 s), gone before the camera closes in on Champa Si */
 export const heroPose = (t: number) => {
-  const rise = 0.45 + 0.55 * smooth(t / 1.3);
-  const sink = 1 - smooth((t - 2.7) / 1.0);
-  const v = rise * sink;
+  const rise = 0.8 + 0.2 * smooth(t / 1.3);
+  const sink = 1 - smooth((t - 2.5) / 1.1);
+  const v = sink;
   const glow = smooth((t - 1.0) / 0.6) * (1 - smooth((t - 2.4) / 0.6));
-  return {x: COVER_AT[0], z: COVER_AT[1], v, glow, rot: t * 0.18, k: sink};
+  return {x: COVER_AT[0], z: COVER_AT[1], v, rise, glow, rot: t * 0.18, k: sink};
 };
 export {COVER_AT, COVER_S};
 
@@ -235,7 +235,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'monks',
-    during: [3.8, 8.6],
+    during: [5.4, 8.6],
     size: 1.2,
     minInFrame: 0.8,
     at: (t) => {
