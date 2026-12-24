@@ -108,6 +108,9 @@ export const UTHAITHANI: CityConfig = {
       [12.6, 0.2, 2.6, 1712],
       [11.6, -2.2, 2.4, 1712],
       [15.0, -2.0, 2.4, 1712],
+      // both banks of the reach up-river of the market, under the end camera
+      [5.5, -3.5, 2.0, 1712],
+      ...RIVER.slice(34, 38).map(([x, z]) => [x, z, 2.2, 1712] as [number, number, number, number]),
     ],
     paddies: [1100, 1200],
     sites: [
@@ -129,7 +132,7 @@ export const UTHAITHANI: CityConfig = {
       // the hill and its temple
       {x0: -17.8, x1: -11.2, z0: 2.6, z1: 9.0},
       // the raft-house waterfront: the market bank and Wat Uposatharam's bank stay low and open
-      {x0: -4.4, x1: 16, z0: -4.2, z1: 4.6},
+      {x0: -4.4, x1: 22, z0: -8.6, z1: 4.6},
     ],
     urban: {from: 1945, rate: 3.0},
     // the whole tile: outside the box the engine gives paddies urban = Infinity and ramp() a NaN colour (white squares)

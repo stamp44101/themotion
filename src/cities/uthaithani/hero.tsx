@@ -115,29 +115,47 @@ export const Tiger: React.FC<{step: number; walk: number; roar: number}> = ({ste
 export const RaftHouse: React.FC<{i: number; lit: number; k?: number}> = ({i, lit, k = 1}) => {
   const wall = ['#8a5a36', '#9a6a42', '#7a4e2e', '#a8794c'][i % 4];
   const roof = ['#8e4a32', '#6e5a48', '#9a5838', '#5e6a72'][i % 4];
+  const on = lit > 0.05;
+  const win = on ? '#ffc864' : '#3e2a1a';
   return (
     <group scale={[k, k, k]}>
-      {/* the bamboo floats */}
-      {[-0.17, -0.06, 0.06, 0.17].map((x) => (
-        <mesh key={x} position={[x, 0.04, 0]} rotation-x={Math.PI / 2}>
-          <cylinderGeometry args={[0.05, 0.05, 0.62, 6]} />
-          <meshStandardMaterial color="#b9a46a" roughness={0.9} />
+      {/* the bamboo pontoon: bundles of bamboo riding on the water, wider than the deck, so it reads as a raft */}
+      {[-0.25, -0.15, -0.05, 0.05, 0.15, 0.25].map((x) => (
+        <mesh key={x} position={[x, 0.03, 0]} rotation-x={Math.PI / 2}>
+          <cylinderGeometry args={[0.055, 0.055, 0.74, 7]} />
+          <meshStandardMaterial color="#c2ab6a" roughness={0.95} />
         </mesh>
       ))}
-      <Box p={[0, 0.1, 0]} s={[0.46, 0.04, 0.62]} c="#8a6a44" />
-      <Box p={[0, 0.25, -0.06]} s={[0.4, 0.26, 0.4]} c={wall} />
-      <Box p={[0, 0.22, 0.155]} s={[0.12, 0.2, 0.01]} c="#3e2a1a" />
+      {/* cross-ties over the bamboo */}
+      {[-0.3, 0, 0.3].map((z) => (
+        <Box key={z} p={[0, 0.085, z]} s={[0.6, 0.025, 0.04]} c="#6b4a2a" />
+      ))}
+      <Box p={[0, 0.11, 0]} s={[0.5, 0.03, 0.68]} c="#8a6a44" />
+      <Box p={[0, 0.26, -0.08]} s={[0.4, 0.26, 0.4]} c={wall} />
+      <Box p={[0, 0.23, 0.125]} s={[0.12, 0.2, 0.01]} c={on ? '#e0a050' : '#3e2a1a'} glow={on} />
       {[-1, 1].map((s) => (
-        <Box key={s} p={[s * 0.12, 0.28, 0.14]} s={[0.07, 0.07, 0.01]} c={lit > 0.05 ? '#ffd27a' : '#3e2a1a'} glow={lit > 0.05} />
+        <Box key={s} p={[s * 0.12, 0.29, 0.125]} s={[0.08, 0.08, 0.01]} c={win} glow={on} />
       ))}
-      <HipRoof w={0.5} l={0.52} h={0.2} y={0.38} color={roof} />
-      {/* the porch rail */}
-      <Box p={[0, 0.17, 0.29]} s={[0.46, 0.03, 0.02]} c="#6b4a2a" />
-      {lit > 0.05 && (
-        <mesh position={[0.18, 0.3, 0.27]}>
-          <sphereGeometry args={[0.035, 8, 6]} />
-          <meshBasicMaterial color="#ffcf6a" toneMapped={false} transparent opacity={lit} />
-        </mesh>
+      {/* side windows */}
+      {[-1, 1].map((s) => (
+        <Box key={`w${s}`} p={[s * 0.205, 0.29, -0.08]} s={[0.01, 0.08, 0.14]} c={win} glow={on} />
+      ))}
+      <HipRoof w={0.5} l={0.52} h={0.2} y={0.39} color={roof} />
+      {/* the porch rail, and the gangway plank ashore (the house faces the bank it is moored to) */}
+      <Box p={[0, 0.17, 0.32]} s={[0.48, 0.03, 0.02]} c="#6b4a2a" />
+      <Box p={[0.12, 0.14, 0.5]} s={[0.09, 0.02, 0.36]} c="#7a5a3a" />
+      {on && (
+        <>
+          <mesh position={[0.2, 0.31, 0.3]}>
+            <sphereGeometry args={[0.04, 8, 6]} />
+            <meshBasicMaterial color="#ffcf6a" toneMapped={false} transparent opacity={lit} />
+          </mesh>
+          {/* the lamplight on the water round the raft: a soft matte pool, not a mirror */}
+          <mesh position={[0, 0.012, 0]} rotation-x={-Math.PI / 2}>
+            <circleGeometry args={[0.55, 24]} />
+            <meshBasicMaterial color="#ffb85a" toneMapped={false} transparent opacity={lit * 0.22} depthWrite={false} />
+          </mesh>
+        </>
       )}
     </group>
   );
@@ -173,7 +191,7 @@ export const Mondop: React.FC<{H: number; glow: number}> = ({H, glow}) => {
       {glow > 0.05 && (
         <mesh position={[0, 1.2, 0]}>
           <sphereGeometry args={[0.65, 16, 12]} />
-          <meshBasicMaterial color="#ffc85a" toneMapped={false} transparent opacity={glow * 0.18} depthWrite={false} />
+          <meshBasicMaterial color="#ffc85a" toneMapped={false} transparent opacity={glow * 0.32} depthWrite={false} />
         </mesh>
       )}
     </group>

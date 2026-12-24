@@ -92,3 +92,16 @@ Fixed during the stills pass:
 - Gaps of 0.6–1 s between beats at the big year jumps (2274→2376, 2376→2449, 2520→2522, 2522→2534), so the town fills in on a
   smooth roll rather than in one frame.
 - ถนนศรีอุทัย moved inland (cars were on the water); ถนนท่าช้าง starts clear of the temple; the market stalls stand off the road.
+
+## v2 (cloud, 24 Dec; lead's review of v1)
+Contact sheet: `uthaithani_v2_contact.jpg`. `npm run check`: 0 errors; soundtrack unchanged (−16.0 LUFS).
+1. **The ending, big and lit.** The end camera sits low over the Sakae Krang up-river of the market (fov 30, 2° down). From
+   there the raft-lined reach points straight at Khao Sakae Krang, so the lit raft houses on both banks fill the lower part,
+   and Wat Sangkat, the lit stair, the mondop and the pavilion glow above them under the end card, which reads on the night sky.
+   The mondop and the temple are floodlit (warm point lights) with stronger halos. A soft moonlight from behind the hill (cool,
+   west, high) and a cool fill follow the smooth night ramp, so the hill's silhouette reads. Each raft casts a soft matte pool
+   of lamplight on the water (an opacity disc, no mirror). Luma on consecutive frames (`--scale=0.25`): dusk onset 45.2–46.5 s
+   max step 1.9; night and end move 53.3–57.3 s max step 3.1 (limit 8); the darkest of those frames is 54 luma.
+2. **Raft houses float.** Each raft sits on the water (not under its surface) on a wider bamboo pontoon with cross-ties. A
+   gangway plank runs ashore; side windows are lit. The rafts are scaled to 0.72 and moored 0.33 off the centreline, so two rows
+   leave the channel open; the longtails run the middle.

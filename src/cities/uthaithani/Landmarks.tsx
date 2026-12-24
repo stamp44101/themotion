@@ -3,7 +3,7 @@ import {Elephant, Viharn} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Box, CLOTHES, Figure, Flag, LongTail, PlankBoat} from '../trat/models';
 import {
-  BANK_CROWD, BUILDERS, CLIMBERS, COVER_L, FAMILY, HERD, LONGTAILS, MOVERS, OLD_HOUSES, RAFTS, RICE_BOATS, ROYAL_BOATS,
+  BANK_CROWD, BUILDERS, RAFT_S, CLIMBERS, COVER_L, FAMILY, HERD, LONGTAILS, MOVERS, OLD_HOUSES, RAFTS, RICE_BOATS, ROYAL_BOATS,
   STALLS, STOCKADE_N, STOCKADE_R, bankCrowdAt, beatK, builderAt, climberAt, dusk, familyAt, familyBoatAt, heroPose, herdAt,
   homeK, longtailAt, mondopK, moverAt, oldHouseK, pavilionK, raftK, riceBoatAt, royalBoatAt, smooth, stallK, stockadeK, tigerAt,
   TIGER_S, unveilK,
@@ -151,7 +151,7 @@ const Rafts: React.FC<{t: number; Y: number; lit: number}> = ({t, Y, lit}) => (
       if (k < 0.02) return null;
       // the house faces the bank it is moored to; it rides a slow swell
       return (
-        <group key={r.i} position={[r.x, Math.sin(t * 1.3 + r.i) * 0.01, r.z]} rotation-y={r.rot + (r.side > 0 ? -Math.PI / 2 : Math.PI / 2)}>
+        <group key={r.i} position={[r.x, 0.09 + Math.sin(t * 1.3 + r.i) * 0.008, r.z]} rotation-y={r.rot + (r.side > 0 ? -Math.PI / 2 : Math.PI / 2)} scale={RAFT_S}>
           <RaftHouse i={r.i} lit={lit * (0.6 + 0.4 * ((r.i * 7) % 5) / 4)} k={k} />
         </group>
       );
@@ -219,9 +219,11 @@ const Hill: React.FC<{t: number; Y: number; lit: number; terrainH: TH}> = ({t, Y
           {lit > 0.05 && (
             <mesh position={[TEMPLE[0], terrainH(TEMPLE[0], TEMPLE[1]) + 0.5, TEMPLE[1]]}>
               <sphereGeometry args={[0.5, 12, 10]} />
-              <meshBasicMaterial color="#ffc85a" toneMapped={false} transparent opacity={lit * 0.2} depthWrite={false} />
+              <meshBasicMaterial color="#ffc85a" toneMapped={false} transparent opacity={lit * 0.3} depthWrite={false} />
             </mesh>
           )}
+          {/* the temple floodlit at night */}
+          {lit > 0.05 && <pointLight position={[TEMPLE[0] + 1.2, terrainH(TEMPLE[0], TEMPLE[1]) + 1.2, TEMPLE[1] - 0.4]} color="#ffc070" intensity={lit * 3} distance={4} decay={1.5} />}
         </group>
       )}
       {sk > 0.02 && (
@@ -247,6 +249,8 @@ const Hill: React.FC<{t: number; Y: number; lit: number; terrainH: TH}> = ({t, Y
           <Mondop H={1.0} glow={lit} />
         </group>
       )}
+      {/* the mondop and the pavilion floodlit at night, so the crown glows over the town */}
+      {mk > 0.02 && lit > 0.05 && <pointLight position={[HILL[0] + 1.0, hy + 1.0, HILL[1] - 0.3]} color="#ffd08a" intensity={lit * 3.5} distance={4} decay={1.5} />}
       {pk > 0.02 && (
         <group position={[PAVILION[0], py - 0.05, PAVILION[1]]} rotation-y={Math.PI / 2 + 0.2}>
           <Pavilion H={0.85} k={pk} unveil={uv} glow={lit * 0.8} />
@@ -330,8 +334,17 @@ const Dusk: React.FC<{t: number}> = ({t}) => {
 
 export const UthaiThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => {
   const lit = dusk(t, night);
+  // a soft moonlight from behind the hill (west, high) rims its silhouette at night, and a cool fill lifts the dusk; both follow
+  // the smooth night ramp, so the light never snaps
+  const moon = smooth((lit - 0.3) / 0.5);
   return (
     <group>
+      {moon > 0.01 && (
+        <>
+          <directionalLight position={[-60, 40, 20]} color="#a8c0ff" intensity={moon * 0.9} />
+          <hemisphereLight args={['#8ea6d8', '#2c2a36', moon * 0.35]} />
+        </>
+      )}
       <Hero t={t} />
       <OldTown t={t} Y={Y} />
       <Thongdi t={t} Y={Y} />

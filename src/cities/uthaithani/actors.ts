@@ -130,11 +130,13 @@ export const stallK = (j: number, t: number, Y: number) => (Y > 1834 ? 1 : smoot
 const RAFT_LANE: P[] = RIVER.slice(RAFT_FROM, RAFT_TO + 1);
 const RAFT_L = lengthOf(RAFT_LANE);
 export const RAFT_N = 36;
-/** each raft house: its spot (alternating banks, moored 0.4 off the centreline so the middle stays open), its year */
+/** the raft houses' scale: two rows (one per bank) must leave the channel open on a 130 m river */
+export const RAFT_S = 0.72;
+/** each raft house: its spot (alternating banks, moored 0.33 off the centreline with a gangway ashore, so the channel stays open), its year */
 export const RAFTS = Array.from({length: RAFT_N}, (_, i) => {
   const side = i % 2 ? 1 : -1;
   const d = 0.8 + (i * (RAFT_L - 1.6)) / (RAFT_N - 1) + (hash(i) - 0.5) * 0.3;
-  const p = offsetAlong(RAFT_LANE, d, side * (RIVER_W / 2 - 0.24));
+  const p = offsetAlong(RAFT_LANE, d, side * (RIVER_W / 2 - 0.32));
   // the first ten tie up in the 2376 market (on the beat), the next ten in the 2449 visit (on the beat), the rest in the
   // grow beat (the counter runs 2450-2520 there, so none appears on a year the counter jumps over)
   const wave = i < 10 ? 0 : i < 20 ? 1 : 2;
@@ -224,7 +226,7 @@ export const longtailAt = (i: number, t: number) => {
   const d0 = (i * DUSK_L) / LONGTAILS;
   let d = (d0 + (t - t0) * v) % DUSK_L;
   if (dir < 0) d = DUSK_L - d;
-  const p = offsetAlong(DUSK_LANE, d, dir * 0.12);
+  const p = offsetAlong(DUSK_LANE, d, dir * 0.04);
   return {x: p.x, z: p.z, rot: p.rot + (dir < 0 ? Math.PI : 0), fade: smooth(Math.min(d, DUSK_L - d) / 1.2)};
 };
 /** the raft lamps and the hill's lights come on with the night, and by the payoff whatever the hour */

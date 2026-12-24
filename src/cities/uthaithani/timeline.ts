@@ -38,8 +38,9 @@ const HE_END: Key = [45.0, LICK[0] + 0.2, 0.6, LICK[1] + 0.2, 18, 52, 34, 30];
 // rafts: dusk on the river, the raft houses lit, longtails passing, the hill and Wat Sangkat behind; from the east across the water
 const RF_IN: Key = [46.8, -1.5, 0.7, 1.0, 22, 115, 16, 30];
 const RF_END: Key = [53.8, -3.0, 1.0, 2.0, 18, 104, 8, 30];
-// the end: close on the lit raft houses at the market with Wat Sangkat and the mondop glowing on the hill behind, from the east
-const END: Key = [56.6, -4.0, 1.3, 2.36, 16.6, 107, 5, 30];
+// the end: low over the Sakae Krang up-river of the market, looking down the raft-lined channel, which points straight at Khao
+// Sakae Krang: the lit rafts on both banks fill the lower half, Wat Sangkat and the mondop glow above, the end card on the sky
+const END: Key = [56.6, -2.97, 1.18, -0.88, 12.0, 119, 2.0, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -57,7 +58,7 @@ export const STORY = buildStory({
     ...between(HE_END, RF_IN, 3),
     ...between(RF_END, END, 3),
     END,
-    [60, -4.0, 1.3, 2.36, 15.8, 109, 5, 30],
+    [60, -2.97, 1.18, -0.88, 11.5, 120, 2.0, 30],
   ],
   beats: [
     {
