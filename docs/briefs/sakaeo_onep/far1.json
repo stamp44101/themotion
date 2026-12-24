@@ -1,0 +1,209 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T02:58:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  ,
+    "note": "Served by backend: Overpass8"},
+  "elements": [
+
+{
+  "type": "way",
+  "id": 177360760,
+  "center": {
+    "lat": 13.8456634,
+    "lon": 102.7276403
+  },
+  "nodes": [
+    1878016619,
+    2648068908,
+    1878016660,
+    13164748356,
+    2648068905,
+    13164748359,
+    1878016653,
+    13164748358,
+    13164775400,
+    13164775393,
+    1878016651,
+    13164748413,
+    4567948578,
+    1878016644,
+    1878016641,
+    4567948577,
+    4567948576,
+    1878016638,
+    1878016706,
+    13164748691,
+    1878016930,
+    4567948575,
+    13164748676,
+    1878016814,
+    1878016714,
+    13167891635,
+    1878016703,
+    1878016700,
+    13164747984,
+    13164747983,
+    13167891632,
+    1878016697,
+    13167891631,
+    4567948579,
+    1878016698,
+    13167891630,
+    13167891629,
+    1878016695,
+    13167891670,
+    1878016693,
+    13167891686,
+    13167891623,
+    13167891628,
+    13167914101,
+    13167891626,
+    13167891622,
+    1878016773,
+    1878032321
+  ],
+  "tags": {
+    "highway": "unclassified",
+    "lanes": "2",
+    "name": "ถนนอุทยานสด๊กก๊อกธม",
+    "name:th": "ถนนอุทยานสด๊กก๊อกธม",
+    "oneway": "no",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 259154255,
+  "center": {
+    "lat": 13.8438530,
+    "lon": 102.7415226
+  },
+  "nodes": [
+    2645055409,
+    2645055387,
+    2645055388,
+    2645055410,
+    2645055409
+  ],
+  "tags": {
+    "country": "ไทย",
+    "description": "A large 400x200m rectangular intact man-made reservoir located 200m east of Prasat Sdok Kok Thom. Upon reviewing satellite imagery, we suspect that there may be a Prasat Mebon Sdok Kok Thom in the centre of the baray, though this has yet to be confirme or",
+    "name": "บารายปราสาทสด๊กก๊อกธม",
+    "name:en": "Baray Prasat Sdok Kok Thom",
+    "name:km": "បារាយណ៍ប្រាសាទ​ស្តុក​គោក​ធំ",
+    "name:th": "บารายปราสาทสด๊กก๊อกธม",
+    "natural": "water",
+    "note": "Part of\tPrasat Sdok Kok Thom\nBuilder\tUdayadityavarman II\nArt Style\tBaphuon",
+    "source": "GPS, Bing",
+    "start_date": "mid-11th century",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 461264826,
+  "center": {
+    "lat": 13.8435298,
+    "lon": 102.7373367
+  },
+  "nodes": [
+    10873123499,
+    4567914087,
+    4567914088,
+    4567915189,
+    10873123499
+  ],
+  "tags": {
+    "access": "yes",
+    "alt_name:en": "Sdok Kok Thom",
+    "archaeological_site": "fortification",
+    "country": "ไทย",
+    "description": "The largest and most intact Khmer temple in Eastern Thailand, Sdok Kok Thok is situated a mere 2kms from the Cambodia border at approximately the halfway point between Aranyaprathet and Tha Phraya.",
+    "historic": "archaeological_site",
+    "historic:civilization": "khmer",
+    "name": "ปราสาทสด๊กก๊อกธม",
+    "name:en": "Sadok Kok Thom",
+    "name:km": "ប្រាសាទ​ស្តុក​គោក​ធំ",
+    "name:th": "ปราสาทสด๊กก๊อกธม",
+    "name:th-Latn": "Prasat Sadok Kok Thom",
+    "note": "Builder\tUdayadityavarman IIArt Style\tBaphuonMaterial\tSandstone, Laterite",
+    "old_name": "ปราสาทเมืองพร้าว",
+    "old_name:th": "ปราสาทเมืองพร้าว",
+    "province": "สระแก้ว",
+    "religion": "hindu",
+    "start_date": "mid-11th century",
+    "website": "http://virtualhistoricalpark.finearts.go.th/prasatsadokkokthom/index.php/th/",
+    "wikidata": "Q638906"
+  }
+},
+{
+  "type": "way",
+  "id": 1425042190,
+  "center": {
+    "lat": 13.8428914,
+    "lon": 102.7398438
+  },
+  "nodes": [
+    13098678740,
+    13098679025,
+    13164748704,
+    13098678741,
+    13164775390,
+    13098678742,
+    13098678743,
+    13098678744,
+    13098678745,
+    13098678746,
+    13098678747,
+    13098678748,
+    13164748301,
+    13164748300,
+    13098678749,
+    12367375402,
+    12367375403,
+    13098678750,
+    13098678914,
+    13098678917,
+    13098678751,
+    13098678740
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "อุทยานประวัติศาสตร์สด๊กก๊อกธม",
+    "name:en": "Sadok Kok Thom Historical Park",
+    "name:th": "อุทยานประวัติศาสตร์สด๊กก๊อกธม",
+    "wikidata": "Q638906",
+    "wikipedia": "th:อุทยานประวัติศาสตร์สด๊กก๊อกธม"
+  }
+},
+{
+  "type": "way",
+  "id": 1432236314,
+  "center": {
+    "lat": 13.8418729,
+    "lon": 102.7349847
+  },
+  "nodes": [
+    13164775391,
+    13164775392,
+    13164748308,
+    13164748307,
+    13164748306,
+    13164748395,
+    13164748305,
+    13164748304,
+    13164748303,
+    13164775391
+  ],
+  "tags": {
+    "amenity": "monastery",
+    "name": "สำนักปฏิบัติธรรมปราสาทสด๊กก๊อกธม",
+    "name:th": "สำนักปฏิบัติธรรมปราสาทสด๊กก๊อกธม"
+  }
+}
+
+  ]
+}

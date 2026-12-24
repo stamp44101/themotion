@@ -1,0 +1,70 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-20T16:47:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  ,
+    "note": "Served by backend: Overpass3"},
+  "elements": [
+
+{
+  "type": "way",
+  "id": 650378553,
+  "center": {
+    "lat": 13.6676712,
+    "lon": 102.5503562
+  },
+  "nodes": [
+    6101374507,
+    12124421246,
+    6101374508,
+    6101374509,
+    12124421245,
+    6101374510,
+    6101374511,
+    6101374512,
+    6101374513,
+    6101374514,
+    6101374515,
+    6101374516,
+    6101374517,
+    6101374518,
+    6101374519,
+    6101374520,
+    6101374521,
+    6101374522,
+    6101374523,
+    6101374524,
+    6101374525,
+    6101374526,
+    6101374527,
+    6101374532,
+    6101374531,
+    6101374530,
+    6101374529,
+    6101374528,
+    6101374507
+  ],
+  "tags": {
+    "addr:country": "Thailand",
+    "addr:district": "อรัญประเทศ",
+    "addr:district:en": "Aranyaprathet",
+    "addr:postcode": "27120",
+    "addr:province": "สระแก้ว",
+    "addr:province:en": "Sa Kaeo",
+    "addr:subdistrict": "อรัญประเทศ",
+    "alt_name": "ตลาดชายแดนบ้านคลองลึก",
+    "alt_name:en": "Talat Chaidaen Ban Khlong Luek",
+    "amenity": "marketplace",
+    "country": "ไทย",
+    "landuse": "retail",
+    "name": "ตลาดโรงเกลือ",
+    "name:en": "Rong Kluea Market",
+    "name:th": "ตลาดโรงเกลือ",
+    "name:th-Latn": "Talat Rong Kluea"
+  }
+}
+
+  ]
+}
