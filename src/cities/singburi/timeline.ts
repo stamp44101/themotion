@@ -12,8 +12,8 @@ import {CAMP, COVER_AT, FAIR, FOUNDRY, KILNS, MAE_LA_FISH, MONUMENT, PHRA_NON} f
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant bronze heroes over the plain of Bang Rachan, the whole tile from the south
-const C0: Key = [0, -21, 16, 21, 425, 2, 36, 30];
-const C1: Key = [3.0, -22, 16, 21, 408, 7, 37, 30];
+const C0: Key = [0, -21, 40, 21, 425, 2, 36, 30];
+const C1: Key = [3.0, -22, 38, 21, 408, 7, 37, 30];
 // kilns: the kilns smoke on the Noi's left bank, the jar boats go down the river; from the south across the water
 const KI_IN: Key = [4.6, KILNS[0] + 1.2, 0.8, KILNS[1] - 0.4, 30, 8, 40, 30];
 const KI_END: Key = [7.4, KILNS[0] + 3.2, 0.8, KILNS[1] + 0.8, 28, 24, 40, 30];
