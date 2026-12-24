@@ -3,7 +3,7 @@ import {HipRoof, SmallChedi, Viharn} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Cart, Walker} from '../nan/figures';
 import {
-  BANK_DIR, BARGES, BUDDHA_H, CARTS, DRUMMERS, FAIR, FAIR_CROWD, FAIR_DRUM_R, FERRIES, HAULERS, HAUL_DIR, HAUL_FROM, HAUL_TO,
+  BANK_DIR, BARGES, BUDDHA_H, CARTS, DRUMMERS, FAIR, FAIR_CROWD, FINALE_STALLS, FAIR_DRUM_R, FERRIES, HAULERS, HAUL_DIR, HAUL_FROM, HAUL_TO,
   MARCHERS, PAIRS, PORTERS, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
   clamp01, drummerAt, fairBoom, fairCrowdAt, ferryAt, festK, floodK, giltK, hash, haulerAt, heroPose, imageAt, leaderAt,
   marcherAt, pairAt, pavilionK, porterAt, riceK, ringAt, riseK, scaffoldK, settlerAt, smooth, wisetBoatAt, wisetHouseK,
@@ -79,9 +79,9 @@ const Hero: React.FC<{t: number}> = ({t}) => {
         ) : null;
       })}
       {/* the golden rice under it: a ripe field */}
-      <mesh position={[(COVER_AT[0] - 2), 0.03, COVER_AT[1]]} rotation-x={-Math.PI / 2} scale={[R * 2.2, R * 1.3, 1]} receiveShadow>
+      <mesh position={[(COVER_AT[0] - 2), 0.03, COVER_AT[1]]} rotation-x={-Math.PI / 2} scale={[R * 1.6, R * 1.0, 1]} receiveShadow>
         <circleGeometry args={[1, 48]} />
-        <meshStandardMaterial color="#d4b24a" roughness={1} transparent opacity={1 - smooth((t - 3.2) / 0.9)} depthWrite={false} />
+        <meshStandardMaterial color="#d4b24a" roughness={1} transparent opacity={1 - smooth((t - 3.0) / 0.9)} depthWrite={false} />
       </mesh>
     </group>
   );
@@ -413,6 +413,11 @@ const WatMuang: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}
           </group>
         </group>
       )}
+      {/* the finale (lead's review): the landing is close on the great image at night, and the people at its feet are tiny
+          beside it. A drum troupe in a row before the lap (the cover's drum, one last time), pilgrims in an arc, stalls and
+          lanterns round the plaza. All of it is east of the image, on the side it faces; it rises over 53.4-54.6 s, before
+          the last 4 s. */}
+      {t > 53.4 && <FinaleCrowd t={t} />}
       {/* the floodlights at night: warm pools at the image's feet */}
       {fk > 0.02 &&
         [-1, 1].map((s) => (
@@ -421,6 +426,53 @@ const WatMuang: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}
             <meshBasicMaterial color="#ffd27a" toneMapped={false} transparent opacity={fk * 0.7} />
           </mesh>
         ))}
+    </group>
+  );
+};
+
+const FinaleCrowd: React.FC<{t: number}> = ({t}) => {
+  const k = smooth((t - 53.4) / 1.2);
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {/* the drum troupe: five drums in a row across the plaza before the lap, a drummer behind each, bobbing on the beat */}
+      {Array.from({length: 5}, (_, i) => {
+        const z = (i - 2) * 0.5;
+        const bob = Math.max(0, Math.sin(t * 9.6 + i * 0.7)) * 0.04;
+        return (
+          <group key={`d${i}`} position={[4.3, 0, z]} rotation-y={-Math.PI / 2} scale={[1, k, 1]}>
+            <group position={[0, 0, 0.32]}>
+              <DrumShell />
+            </group>
+            <group position={[0, bob, 0]} scale={PERSON}>
+              <Walker step={0} i={i % 2 ? 0 : 3} still />
+            </group>
+          </group>
+        );
+      })}
+      {/* pilgrims in an arc behind the troupe, facing the image */}
+      {Array.from({length: 30}, (_, i) => {
+        const a = -0.75 + (i / 29) * 1.5 + (hash(i * 3) - 0.5) * 0.06;
+        const r = 5.0 + (i % 3) * 0.3 + hash(i) * 0.1;
+        const x = Math.cos(a) * r;
+        const z = Math.sin(a) * r;
+        return (
+          <group key={`p${i}`} position={[x, 0, z]} rotation-y={Math.atan2(-x, -z)} scale={PERSON * k}>
+            <Walker step={0} i={i} still />
+          </group>
+        );
+      })}
+      {/* stalls with a lantern each on the plaza's south arc */}
+      {FINALE_STALLS.map(([x, z], i) => (
+        <group key={`s${i}`} position={[x, 0, z]} rotation-y={-Math.atan2(z, x)} scale={[1, k, 1]}>
+          <Box p={[0, 0.16, 0]} s={[0.55, 0.32, 0.4]} c="#e8dcc0" />
+          <Box p={[0, 0.36, 0]} s={[0.65, 0.08, 0.5]} c={i % 2 ? '#b23a2a' : '#d9a33a'} />
+          <mesh position={[0.4, 0.55, 0]}>
+            <sphereGeometry args={[0.07, 8, 6]} />
+            <meshBasicMaterial color="#ffcf73" toneMapped={false} transparent opacity={k * 0.9} />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 };

@@ -102,8 +102,8 @@ const Part: React.FC<{k: number; y0?: number; children: React.ReactNode}> = ({k,
 export const GreatBuddha: React.FC<{rise: number; gilt: number; flood?: number}> = ({rise, gilt, flood = 0}) => {
   const c = mix(CONCRETE, GILT, gilt);
   const cd = mix('#a49e92', GILT_DK, gilt);
-  const M = <meshStandardMaterial color={c} roughness={0.55 - gilt * 0.15} metalness={gilt * 0.35} emissive="#ffb648" emissiveIntensity={flood * 0.35} />;
-  const MD = <meshStandardMaterial color={cd} roughness={0.6} metalness={gilt * 0.3} emissive="#ffb648" emissiveIntensity={flood * 0.25} />;
+  const M = <meshStandardMaterial color={c} roughness={0.62 - gilt * 0.07} metalness={gilt * 0.12} emissive="#ffb648" emissiveIntensity={flood * 0.18} />;
+  const MD = <meshStandardMaterial color={cd} roughness={0.65} metalness={gilt * 0.1} emissive="#ffb648" emissiveIntensity={flood * 0.12} />;
   const BASE = <meshStandardMaterial color={mix('#c9c2b4', '#efe6d2', gilt)} roughness={0.85} />;
   // each part goes up in its turn, bottom to top
   const p = (a: number, b: number) => Math.max(0, Math.min(1, (rise - a) / (b - a)));
@@ -242,8 +242,8 @@ export const GreatBuddha: React.FC<{rise: number; gilt: number; flood?: number}>
 
 // ------------------------------------------------------------------ the reclining image of Wat Pa Mok
 export const RecliningBuddha: React.FC<{glow?: number}> = ({glow = 0}) => {
-  const M = <meshStandardMaterial color={GILT} roughness={0.42} metalness={0.35} emissive="#ffb648" emissiveIntensity={glow * 0.3} />;
-  const MD = <meshStandardMaterial color={GILT_DK} roughness={0.5} metalness={0.3} />;
+  const M = <meshStandardMaterial color={GILT} roughness={0.55} metalness={0.12} emissive="#ffb648" emissiveIntensity={glow * 0.2} />;
+  const MD = <meshStandardMaterial color={GILT_DK} roughness={0.6} metalness={0.1} />;
   return (
     <group>
       {/* the brick base, whitewashed */}

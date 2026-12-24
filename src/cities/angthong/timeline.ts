@@ -12,8 +12,8 @@ import {BANG_CHAK, CHAI_SONGKHRAM, COVER_AT, FAIR, HAUL_TO, KHUN_IN, LANDING, MO
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant drum on the rice plain, the whole tile from the south
-const C0: Key = [0, -9, 12, 22, 410, 4, 36, 30];
-const C1: Key = [2.8, -9, 12, 22, 394, 8, 37, 30];
+const C0: Key = [0, -9, 21, 22, 430, 4, 36, 30];
+const C1: Key = [3.0, -9, 21, 22, 412, 8, 37, 30];
 // wiset: boats come up the Noi to the east-bank landing, the town goes up; from the east across the fields
 const WI_IN: Key = [4.6, WISET[0] - 5.1, 1, WISET[1] + 7.7, 30, -30, 40, 30];
 const WI_END: Key = [8.2, WISET[0] - 2.4, 1, WISET[1] + 1.2, 26, -40, 40, 30];
@@ -38,9 +38,9 @@ const BU_END: Key = [45.0, WAT_MUANG[0], 7.0, WAT_MUANG[1], 56, 98, 30, 30];
 // fair: the drum festival at the drum village, the giant drum back among the drummers; from the south-east
 const FA_IN: Key = [47.4, FAIR[0], 1, FAIR[1], 30, 30, 38, 30];
 const FA_END: Key = [53.0, FAIR[0] + 0.3, 1, FAIR[1] + 0.2, 36, 4, 37, 30];
-// the landing (standard v2 rule 5): the whole tile again at the cover's distance and side, now full of town, at night;
-// the gilt image of Wat Muang and the lantern-lit river are the big things in it
-const END: Key = [56.6, -9, 8, 22, 372, 18, 37, 30];
+// the landing (lead's review of v1): close on the great seated image at night, facing it from the east, low enough that it
+// towers; the drum troupe, pilgrims and stalls at its feet are tiny beside it; the end card sits in the sky above its head
+const END: Key = [56.6, WAT_MUANG[0] + 1.2, 6.2, WAT_MUANG[1], 46, 76, 24, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -58,7 +58,7 @@ export const STORY = buildStory({
     ...between(BU_END, FA_IN, 5, 0.6),
     ...between(FA_END, END, 6, 0.5),
     END,
-    [60, -9, 8, 22, 392, 26, 37, 30],
+    [60, WAT_MUANG[0] + 1.2, 6.4, WAT_MUANG[1], 50, 66, 24, 30],
   ],
   beats: [
     {

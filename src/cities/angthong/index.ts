@@ -1,7 +1,7 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {AngThongLandmarks} from './Landmarks';
-import {ACTORS, SHELLS, WISET_HOUSES} from './actors';
+import {ACTORS, FINALE_STALLS, SHELLS, WISET_HOUSES} from './actors';
 import {
   BANG_CHAK, BANG_KAEO, BANG_KAEO_W, CHAI_SONGKHRAM, CHAO, CHAO_W, DRUMS, FAIR, HAUL_FROM, HAUL_TO, KHUN_IN, LANDING, MARCH,
   MOVE_TOWN, MOVE_TRACK, NOI, NOI_W, R309N, R309S, R32, R33, R3195, TILE, TOWN, WAT_MUANG, WISET,
@@ -47,20 +47,34 @@ const xs = TOWN.map((p) => p[0]);
 const zs = TOWN.map((p) => p[1]);
 const PA_MOK_MID: P = [(HAUL_FROM[0] + HAUL_TO[0]) / 2, (HAUL_FROM[1] + HAUL_TO[1]) / 2];
 
+/**
+ * "ราว" on the counter. Only two years are sourced exactly: 2127 (the chronicle first names Wiset Chai Chan; held) and
+ * today. Every span between them is approximate or disputed: Pa Mok, Palat Chu, the move (no year at all), the rice era,
+ * Wat Muang and the drum festival. The engine marks "ราว" only *before* one year (`approxBefore`), which cannot leave an
+ * exact year in front of approximate ones. So the story's `yearAt` remembers the last year it gave, and `approxBefore` is a
+ * getter that reads it. The Overlay calls `story.yearAt(t)` and then compares `Y < story.approxBefore` in the same
+ * synchronous render, with no yearAt call in between. The result: the exact years read without "ราว" and every other year
+ * reads "ราว".
+ */
+let lastY = 0;
+const exactYear = (Y: number) => (Y >= 1583.99 && Y < 1584.6) || Y >= 2025.55;
+const yearAtTracked = (t: number) => (lastY = STORY.yearAt(t));
+
 export const ANGTHONG: CityConfig = {
   id: 'angthong',
   look: 'shader',
   story: {
     captions: STORY.captions,
     eras: STORY.eras,
-    yearAt: STORY.yearAt,
+    yearAt: yearAtTracked,
     beat: STORY.beat,
     beats: STORY.beats,
     intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'อ่างทอง', sub: 'ถิ่นฐานทำกลอง ริมเจ้าพระยา'},
     finale: {kicker: 'พ.ศ. 2127 – 2569', title: 'อ่างทอง', sub: 'ถิ่นฐานทำกลอง เมืองสองพระนอน'},
-    // the chronicle's 2127 is the only dated year before the clip's last decades: every later span moves through without a
-    // hold, and no caption names a disputed year (docs/briefs/angthong.md)
-    approxBefore: 1584,
+    // exact only at the held 2127 and today; "ราว" everywhere else (see exactYear above)
+    get approxBefore() {
+      return exactYear(lastY) ? -1e9 : 1e9;
+    },
     duration: STORY.duration,
   },
   layout: {
@@ -104,7 +118,7 @@ export const ANGTHONG: CityConfig = {
     clearings: [
       ...RICE_PLAIN,
       // the cover's rice field, the temples, the old town and the ground every beat plays on (open from the start)
-      [-24, 16, 14, -1e9],
+      [-12, 18, 16, -1e9],
       [WAT_MUANG[0], WAT_MUANG[1], 7.2, -1e9],
       [KHUN_IN[0], KHUN_IN[1], 3.4, -1e9],
       [PA_MOK_MID[0], PA_MOK_MID[1], 2.4, -1e9],
@@ -134,6 +148,7 @@ export const ANGTHONG: CityConfig = {
     footprints: [
       ...WISET_HOUSES.map(([x, z], j) => ({fp: {disc: [x, z, 0.5] as [number, number, number]}, from: 1584, to: 1826, label: `Wiset house ${j}`})),
       ...SHELLS.map(([x, z], j) => ({fp: {disc: [x, z, 0.2] as [number, number, number]}, from: 1940, label: `drum shell ${j}`})),
+      ...FINALE_STALLS.map(([x, z], j) => ({fp: {disc: [WAT_MUANG[0] + x, WAT_MUANG[1] + z, 0.4] as [number, number, number]}, from: 2025, label: `Wat Muang stall ${j}`})),
     ],
     openGround: [
       // the festival field and the drum village

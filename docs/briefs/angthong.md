@@ -85,7 +85,7 @@ the landing (~380), all from the south. 5. The landing is the whole tile at nigh
 | grow | grow | 31.8–39.6 | 2459→2530 | – | "อ่างทองโตริมเจ้าพระยา" / "สะพานข้ามแม่น้ำ ถนนสายเอเชีย ตลาดริมน้ำ" | wide: roads, bridges, the town ribbon along the river; callout วัดขุนอินทประมูล |
 | buddha | build | 39.6–45.4 | 2533→2551 | – | "สร้างพระใหญ่วัดม่วง" / "ปางมารวิชัย สูงราว 92 เมตร" | the seated image rises in grey concrete inside scaffolding under a crane, then turns gilt |
 | fair | celebrate | 45.4–53.4 | 2552→2568 | – | "จังหวะกลอง จังหวะโลก" / "หมู่บ้านทำกลองเอกราช อำเภอป่าโมก" | the drum village: shells drying, drummers round the festival drum, the crowd (callback) |
-| today | today | 53.6–56.4 | 2569 | 2569 | finale "อ่างทอง" / "ถิ่นฐานทำกลอง เมืองสองพระนอน" | the whole tile at night from the cover's side, the gilt image and lanterns on the river |
+| today | today | 53.6–56.4 | 2569 | 2569 | finale "อ่างทอง" / "ถิ่นฐานทำกลอง เมืองสองพระนอน" | (v2) close on Wat Muang's great image at night, a drum troupe, pilgrims and stalls tiny at its feet |
 
 Kinds: legend / arrive / procession / fight / arrive / trade / grow / build / celebrate / today. No two kinds repeat back to
 back, and the spectacle comes by 12 s. The clip ends on something big: the 92 m image, then the whole tile full of town at
@@ -96,7 +96,7 @@ night. Tagline: from the province slogan and the two reclining images. Finale ki
 centrelines from OSM (Chao Phraya, Noi, Khlong Bang Kaeo). Houses from 2364 (`houses.built` [1821, 140]). Modern sprawl from
 1925 (`urban.rate` 0.6, `urbanBox` x −22..26), towers held back (`highRise` 1e9). Roads open on their real decades: 309N 1940,
 309S 1942, 3195 1955, 32 1962, 33 1965. The rice plain is open from the start (a grid of `clearings` away from the rivers and
-villages), so the cover reads golden and green, not forest. Stills: `angthong_v1_contact.jpg`. Sound:
+villages), so the cover reads golden and green, not forest. Stills: `angthong_v1_contact.jpg` (v2: `angthong_v2_contact.jpg`). Sound:
 `scripts/soundtrack_angthong.py`: −16 LUFS, the score +0.8 LU over the effects, ambience −10.5 LU under the score.
 
 Fixed on the stills before handing them over:
@@ -119,3 +119,26 @@ Notes for the owner:
   Kaeo (no year at all); Wat Muang's height (92 or 95 m) and years (from travel sources); the name's origin (three theories);
   the drum festival's start (~2555).
 - Drawn larger than life: Wat Muang's image (~20×), the Pa Mok haul distance, the Khun In image.
+
+## v2 (cloud, 24 Dec; lead's review of v1)
+- **"ราว" on every approximate year.** Only 2127 (held, 3.0–8.6 s) and 2569 read exact. Pa Mok, Palat Chu, the move, the
+  rice era, the grow shot, Wat Muang (2533–2551) and the festival all read "ราว พ.ศ." and keep moving.
+  - The engine has only `approxBefore`, which cannot leave an exact year *before* approximate ones, and it has no per-beat
+    flag. So the city's story wraps `yearAt` to remember the last year it gave, and `approxBefore` is a getter that returns
+    −1e9 at the exact years and 1e9 elsewhere (`index.ts`, `exactYear`).
+  - It relies on the Overlay calling `story.yearAt(t)` just before it reads `approxBefore`. A per-beat `approx` flag in
+    the engine would be cleaner (proposed to the lead).
+- **Palat Chu is one beat** (fight, 14.4–20.2 s, one caption). The volunteers drill at Bang Chak, then march out behind
+  ขุนรองปลัดชู. The 16.8 s and 18.7 s stills are its two halves.
+- **The ending is close on Wat Muang's great seated image at night** (distance 46–50, elevation 24, from the east, which
+  it faces), with the end card in the sky above its head. A drum troupe of five (the cover's drum, one last time), 30
+  pilgrims and 10 stalls with lanterns stand tiny at its feet. They rise over 53.4–54.6 s, before the last 4 s, and the
+  stalls are in the occupancy map. The v1 whole-tile landing (standard v2 rule 5) gave way to the lead's "end on something
+  big": the tile's growth already shows at the grow shot and in the dusk pull-in.
+- **Luma.** The gilt is matte: roughness 0.55–0.65, metalness ≤ 0.12, floodlight emission halved. The cover's sink and
+  camera move measured a max mean-luma step of 4.96 over frames 75–130 (scale 0.25); the move into the finale and the night
+  fall measured 3.67 over frames 1590–1799 (at 55.4 s, as the dusk falls). Both are well under 8.
+- **The cover drum is at legend scale:** radius 30 (a 60-unit face on the 112-unit tile), centred under the title, its top
+  below the caption line. It sinks over 2.55–3.55 s; the camera starts moving at 3.0 s. The strike rings are scaled to it.
+- Wat Muang: the counter reads ราว through 2533–2551. The image rises over 2533–2548 and is gilt by 2551, inside the beat's
+  own years.

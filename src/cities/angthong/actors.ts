@@ -38,7 +38,7 @@ export const hash = (i: number) => {
 
 // ------------------------------------------------------------------ the cover: the giant drum (legend scale)
 /** rolls in from the east on its belly over 0-1.5 s and settles; the giant beater strikes at 1.7 s and 2.35 s; each strike
- *  sends a ring out over the paddies; the drum sinks away over 2.7-3.7 s (≥ 1 s), gone before the camera closes in */
+ *  sends a ring out over the paddies; the drum sinks away over 2.55-3.55 s (≥ 1 s), gone before the camera closes in */
 export const STRIKES = [1.7, 2.35];
 export const heroPose = (t: number) => {
   const run = smooth(t / 1.6);
@@ -50,14 +50,14 @@ export const heroPose = (t: number) => {
   const lift = smooth((t - 1.2) / 0.3) * (1 - smooth((t - 2.75) / 0.4));
   // the head shivers after a strike
   const shiver = STRIKES.reduce((m, s) => (t >= s ? Math.max(m, Math.exp(-(t - s) * 6) * Math.sin((t - s) * 70)) : m), 0);
-  const k = 1 - smooth((t - 2.7) / 1.0);
+  const k = 1 - smooth((t - 2.55) / 1.0);
   return {x, z: COVER_AT[1], roll, beat, lift, shiver, k};
 };
 /** the ring a strike sends out over the paddies: radius and fade for strike s at t */
 export const ringAt = (s: number, t: number) => {
   const u = (t - s) / 1.4;
   if (u < 0 || u > 1) return null;
-  return {r: COVER_R * (1.1 + u * 2.4), o: (1 - u) * 0.7};
+  return {r: COVER_R * (1.05 + u * 0.75), o: (1 - u) * 0.7};
 };
 export {COVER_AT, COVER_R};
 
@@ -315,3 +315,12 @@ export const ACTORS: Actor[] = [
   {id: 'great-buddha', during: [41.0, 45.2], size: 4.5, tall: BUDDHA_H, at: () => [WAT_MUANG[0], 0.5, WAT_MUANG[1]]},
   {id: 'drum', role: 'callback', during: [47.4, 52.8], size: 1.6, tall: FAIR_DRUM_R * 2.4, at: () => [FAIR[0], FAIR_DRUM_R, FAIR[1]]},
 ];
+
+// ------------------------------------------------------------------ the finale at Wat Muang (lead's review of v1)
+/** the stalls round the image's plaza in the finale, relative to WAT_MUANG: on the south arc only, clear of ถนน 3195 to the
+ *  north and of the old viharn and chedi to the east */
+export const FINALE_STALLS: P[] = Array.from({length: 10}, (_, i) => {
+  const a = 0.5 + (i / 9) * 1.4;
+  return [Math.cos(a) * 6.4, Math.sin(a) * 6.4] as P;
+});
+

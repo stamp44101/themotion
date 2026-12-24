@@ -87,10 +87,10 @@ export const R32: P[] = [[10.15, -38.0], [11.21, -29.41], [8.31, -10.25], [9.29,
 export const R33: P[] = [[48.0, 55.0], [14.0, 53.9], [5.55, 53.54], [-1.49, 49.99], [-19.37, 47.34], [-35.0, 48.5], [-50.7, 50.3], [-64.0, 58.7]];
 
 // ---- the cover: the giant drum (กลองทัด) at legend scale on the rice plain between the two rivers
-export const COVER_FROM: P = [-6.0, 16.0];
-export const COVER_AT: P = [-24.0, 16.0];
+export const COVER_FROM: P = [6.0, 18.0];
+export const COVER_AT: P = [-12.0, 18.0];
 /** the drum's radius (its heads face south, toward the cover's camera) */
-export const COVER_R = 17;
+export const COVER_R = 30;
 
 // ---- วิเศษไชยชาญ (2127): boats come up the Noi to the east-bank landing, houses go up
 export const NOI_LANE: P[] = [[-51.62, 10.66], [-53.15, 10.58], [-54.87, 5.61], [-56.58, 3.91], [-56.26, 1.72], [-54.98, -0.04], [-55.44, -1.46], [-53.2, -2.73]];
