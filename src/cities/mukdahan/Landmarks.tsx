@@ -74,7 +74,7 @@ const Palm7: React.FC<{H: number}> = ({H}) => {
       {Array.from({length: 7}, (_, i) => {
         const a = (i / 7) * Math.PI * 2 + 0.3;
         const lean = i === 0 ? 0 : 0.72;
-        const len = H * (i === 0 ? 0.36 : 0.34);
+        const len = H * (i === 0 ? 0.36 : 0.4);
         const dx = Math.cos(a) * Math.sin(lean) * len;
         const dz = Math.sin(a) * Math.sin(lean) * len;
         const dy = Math.cos(lean) * len;
@@ -85,7 +85,7 @@ const Palm7: React.FC<{H: number}> = ({H}) => {
               <meshStandardMaterial color="#6b5a44" roughness={1} />
             </mesh>
             <group position={[dx, fork + dy, dz]}>
-              <Crown r={H * 0.17} />
+              <Crown r={H * 0.2} />
             </group>
           </group>
         );
@@ -99,7 +99,7 @@ const Pearl: React.FC<{r: number; glow?: number}> = ({r, glow = 0}) => (
   <group>
     <mesh>
       <sphereGeometry args={[r, 32, 24]} />
-      <meshStandardMaterial color={PEARL} roughness={0.5} metalness={0.05} emissive="#fff1d2" emissiveIntensity={0.28 + glow} />
+      <meshStandardMaterial color={PEARL} roughness={0.5} metalness={0.05} emissive="#fff1d2" emissiveIntensity={0.16 + glow} />
     </mesh>
     <mesh scale={1.22}>
       <sphereGeometry args={[r, 24, 18]} />

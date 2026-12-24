@@ -35,10 +35,10 @@ export const laoX = (z: number) => bankX(LAO_BANK, z);
 // ------------------------------------------------------------------ the cover: the seven-crowned palm and the gem
 /** the legend-scale palm stands on the bank west of the creek's mouth */
 export const GIANT_PALM: P = [-9.0, -3.0];
-export const PALM_H = 36;
-/** both stand through the cover and sink away over 1.4 s as the camera leaves for the creek (gone by 4.3 s) */
-export const coverK = (t: number) => 1 - smooth((t - 2.9) / 1.4);
-export const PEARL_R = 6.4;
+export const PALM_H = 48;
+/** both stand through the cover and sink away over 1.2 s, before the camera closes in on the creek (gone by 3.5 s) */
+export const coverK = (t: number) => 1 - smooth((t - 2.3) / 1.2);
+export const PEARL_R = 8.5;
 /** the gem rises out of the crowns and drifts east over the Mekong (y, the height of its centre) */
 export const pearlAt = (t: number): [number, number, number] => {
   const u = smooth(t / 2.6);

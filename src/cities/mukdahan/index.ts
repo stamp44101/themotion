@@ -178,8 +178,15 @@ export const MUKDAHAN: CityConfig = {
         {x: -24, z: -14, r: 3, count: 4, from: 1790, to: 1990},
         {x: 30, z: -36, r: 3, count: 4, from: 1790, to: 1990},
       ],
-      people: [{x: MARKET[0] + 0.2, z: MARKET[1], r: 1.6, count: 22, from: 2000, to: 2027}],
-      stalls: [{x: MARKET[0] + 0.3, z: MARKET[1], r: 1.4, count: 8, from: 1790, to: 2027}],
+      // the market strip between the riverside street and the bank (the bank is ~1.0 east of MARKET here): on land only
+      people: [
+        {x: MARKET[0] - 0.3, z: MARKET[1] - 1.4, r: 0.6, count: 10, from: 2000, to: 2027},
+        {x: MARKET[0] - 0.1, z: MARKET[1] + 1.4, r: 0.6, count: 10, from: 2000, to: 2027},
+      ],
+      stalls: [
+        {x: MARKET[0] - 0.6, z: MARKET[1] - 0.4, r: 0.45, count: 4, from: 1790, to: 2027},
+        {x: MARKET[0] - 0.4, z: MARKET[1] + 2.4, r: 0.45, count: 4, from: 1790, to: 2027},
+      ],
     },
     cameraKeys: STORY.cameraKeys,
   },

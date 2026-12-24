@@ -13,8 +13,8 @@ import {BRIDGE, HALL, MARKET, TOWER, WAT_SMT} from './places';
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the whole tile from the south-south-west, the Mekong running up the frame, the town on its left bank
-const C0: Key = [0, 4, 4, -20, 345, -12, 40, 30];
-const C1: Key = [2.8, 4, 4, -19, 320, -10, 40, 30];
+const C0: Key = [0, 4, 15, -20, 345, -12, 40, 30];
+const C1: Key = [2.8, 4, 13, -19, 320, -10, 40, 30];
 // hunter: the dugout crosses from the Lao bank to the creek's mouth, from the south-west over the town's bank
 const HU_IN: Key = [4.6, 1.6, 1, -6.4, 40, -30, 40, 30];
 const HU_END: Key = [8.0, -0.8, 1, -5.0, 32, -18, 40, 30];
@@ -36,15 +36,16 @@ const PR_END: Key = [38.0, HALL[0] - 0.4, 1, HALL[1] + 0.2, 28, -44, 40, 30];
 // tower: the tower rises by the river south of the town; the pearl comes back to its top. From the south-west, the river behind.
 const TW_IN: Key = [39.6, TOWER[0] + 0.6, 2.4, TOWER[1] + 1.0, 28, -42, 32, 30];
 const TW_END: Key = [43.4, TOWER[0] + 0.4, 2.6, TOWER[1] + 0.4, 25, -28, 32, 30];
-// bridge: the spans across the river from the south, Savannakhet on the right
+// bridge: low over the Thai bank from the south-west, the deck and piers receding to the Lao bank, trucks crossing
 const BM: [number, number] = [(BRIDGE[0][0] + BRIDGE[1][0]) / 2, (BRIDGE[0][1] + BRIDGE[1][1]) / 2];
-const BR_IN: Key = [45.8, BM[0], 1, BM[1], 50, -14, 36, 30];
-const BR_END: Key = [49.2, BM[0], 1, BM[1], 42, 0, 36, 30];
+const BR_IN: Key = [45.8, BM[0] - 5.5, 0.8, BM[1], 30, -58, 20, 30];
+const BR_END: Key = [48.6, BM[0] - 2.5, 0.8, BM[1] + 0.2, 26, -40, 18, 30];
 // night: the riverside market at dusk, from the south, the lit bridge far up the river
-const NI_IN: Key = [50.6, MARKET[0] + 2.0, 1, MARKET[1] - 1.0, 44, 12, 36, 30];
+const NI_IN: Key = [51.2, MARKET[0] + 2.0, 1, MARKET[1] - 1.0, 44, 12, 36, 30];
 const NI_END: Key = [54.4, MARKET[0] + 2.0, 1, MARKET[1] - 1.0, 38, 24, 36, 30];
-// the landing: the whole tile again at the cover's distance, now a city on both banks, the bridge and the tower lit
-const END: Key = [56.4, 4, 4, -20, 345, -12, 40, 30];
+// the landing: close on the lit bridge from up the river (north), the Mekong running south past it to the lit town and Ho
+// Kaeo's gem on the Thai (right) bank, Savannakhet's lights on the left; the sky above for the end card
+const END: Key = [57.2, 11.0, 2.5, -58, 40, 164, 10, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -60,10 +61,10 @@ export const STORY = buildStory({
     ...between(GR_END, PR_IN, 4, 0.1),
     ...between(PR_END, TW_IN, 3, 0.3),
     ...between(TW_END, BR_IN, 5, 0.5),
-    ...between(BR_END, NI_IN, 3, 0.2),
-    ...between(NI_END, END, 4),
+    ...between(BR_END, NI_IN, 5, 0.3),
+    ...between(NI_END, END, 5, 0.3),
     END,
-    [60, 4, 4, -20, 355, -8, 40, 30],
+    [60, 11.4, 2.5, -58, 43, 168, 10, 30],
   ],
   beats: [
     {

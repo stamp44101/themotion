@@ -30,7 +30,7 @@ is drawn closer. The tower is drawn x5 tall (it would be a pin otherwise); the 7
 |---|---|---|
 | A hunter of Chao Kinnari's (เจ้าจันทกินรี, from บ้านหลวงโพนสิม on the left bank) crosses and finds a ruined town, a ruined wat and a seven-crowned sugar palm at ปากห้วยบังมุก | legend; Wikipedia (th) says building began ราว 2310 | **ราว** 2309-2312, keeps moving |
 | The gem legend (แก้วมุกดาหาร rising from the palms at night) | legend | the cover; sub line "ตั้งชื่อตามดวงแก้วที่เห็นยามค่ำ", no year |
-| เมืองมุกดาหาร established | **2313** (Thai and English Wikipedia; provincial pages); one travel article gives **2331** (disputed) | **held 2313** (told to the owner as disputed) |
+| เมืองมุกดาหาร established | **2313**: Thai and English Wikipedia and the province's own history pages agree; a single travel article gives 2331, too weak to count as a dispute (lead review, v2) | **held 2313**; the sub names no day or month |
 | Taksin makes Chao Kinnari the first ruler (พระยาจันทรศรีสุราชอุปราชามันธาตุราช) | **2321** (Wikipedia) | **held 2321** |
 | Trade between the two banks | period, no year | the counter moves (ราว) |
 | Reduced to an amphoe under Nakhon Phanom | 2450 (district office 1 ต.ค. 2450) | sub line "ขึ้นกับจังหวัดนครพนมอยู่ 75 ปี", no year named |
@@ -52,7 +52,7 @@ Open loop: "what is the gem?" -> the town's name at 8.5 s; the gem settles on Ho
 ```
 | id | kind | t (s) | counter | held | caption / sub | on screen |
 |---|---|---|---|---|---|---|
-| hero | legend | 0-3.0 | (hidden) | - | title มุกดาหาร / sub "เมืองแห่งดวงแก้ว ริมฝั่งโขง" | the palm and the gem over a forest tile, the Mekong |
+| hero | legend | 0-3.0 | (hidden) | - | title มุกดาหาร / sub "เมืองแห่งดวงแก้ว ริมฝั่งโขง" | the palm (48 units tall, crowns ~40 across) and the gem over a forest tile; both sink away 2.3-3.5 s, before the camera closes in |
 | hunter | discover | 3.0-8.4 | ราว 2309 → 2312 | - | "พรานพบต้นตาลเจ็ดยอด" / "ข้ามโขงมาเจอเมืองร้างที่ปากห้วยบังมุก" | a dugout crosses from the Lao bank; the hunter walks up past the ruins to the palm |
 | found | procession | 8.4-14.4 | **2313** | ✓ | "เจ้ากินรีข้ามโขงมาตั้งเมือง" / "ตั้งชื่อตามดวงแก้วที่เห็นยามค่ำ" | seven boats cross and land; settlers walk up; stilt houses and the sim rise |
 | thonburi | arrive | 14.4-19.8 | **2321** | ✓ | "ขึ้นกับกรุงธนบุรี" / "พระเจ้าตากตั้งเจ้ากินรีเป็นเจ้าเมืองคนแรก" | four elephants with a parasol and escorts come in along the main street to the ruler's hall |
@@ -60,9 +60,9 @@ Open loop: "what is the gem?" -> the town's name at 8.5 s; the gem settles on Ho
 | grow | grow | 25.8-33.0 | ราว 2449 → 2524 | - | "อำเภอริมโขงค่อย ๆ โต" / "ขึ้นกับจังหวัดนครพนมอยู่ 75 ปี" | wide >= 178: the town spreads on both banks, roads and paddies |
 | province | celebrate | 33.0-38.4 | **2525** | ✓ | "ยกฐานะเป็นจังหวัดที่ 73" / "แยกจากนครพนม 27 ก.ย. 2525" | a parade with flags to the new provincial hall, which goes up as it comes |
 | tower | build | 38.4-44.0 | **2539** | ✓ | "หอแก้วสูง 65.5 เมตร" / "ยอดคือลูกแก้วมุกดาหาร เปิด 18 ก.ค. 2539" | the tower rises; the cover's gem flies in over the river and settles on its top (callback) |
-| bridge | trade | 44.0-49.6 | **2549** | ✓ | "สะพานมิตรภาพแห่งที่ 2" / "มุกดาหาร–สะหวันนะเขต เปิด ธ.ค. 2549" | the spans reach out from both banks and meet; trucks cross at dusk |
+| bridge | trade | 44.0-49.6 | **2549** | ✓ | "สะพานมิตรภาพแห่งที่ 2" / "มุกดาหาร–สะหวันนะเขต เปิด ธ.ค. 2549" | low (18-20°) from the Thai bank, the deck and piers receding to the Lao bank; the spans meet; trucks cross at dusk |
 | night | celebrate | 49.6-54.6 | ราว 2550 → 2568 | - | "ตลาดอินโดจีนริมโขง" / "แปดเผ่าชนพื้นเมือง ตระการตาชายโขง" | the riverside market at night, strollers and lights; the tower's gem and the bridge lamps lit |
-| today | today | 54.6-56.4 | 2569 >= 1 s | 2569 | finale + tagline "ตระการตาชายโขง เชื่อมโยงอินโดจีน" | the whole tile at night at the cover's distance |
+| today | today | 54.6-56.4 | 2569 >= 1 s | 2569 | finale + tagline "ตระการตาชายโขง เชื่อมโยงอินโดจีน" | the ending: close on the lit bridge from up the river, the Mekong running south to the lit town, Ho Kaeo's gem on the Thai bank, Savannakhet's lights on the far bank, the end card on dark sky |
 
 Kinds: legend / discover / procession / arrive / trade / grow / celebrate / build / trade / celebrate / today: no two alike
 in a row, one `build`, the spectacle by 12 s (the boats at 8.4 s). Savannakhet is on the tile, on its real bearing.
@@ -86,3 +86,17 @@ palm (legend). Score `scripts/soundtrack_mukdahan.py`. Stills: `mukdahan_v1_cont
   road turns into lanes) and the main street through the waiting crowd (the crowd lines the street's north side).
 - Left as it is: the grandeur warning (the old town is 1.2% of the tile) is the town's true size; the early beats are framed
   at 30-46 units.
+
+## v2 (lead review of PR #115, cloud)
+1. **Ending.** The finale was a far whole-tile view (bridge and tower specks). It now ends close on the Second Friendship
+   Bridge lit at night (camera up the river, north, 40 units out, 10° low over the water), the river running south to the
+   lit town with Ho Kaeo's gem on the Thai bank and Savannakhet's lights on the far bank; the end card sits on dark sky.
+2. **Stalls on land.** The market umbrellas (from 1790, and the 2561 market) were a 1.4-unit disc reaching over the bank;
+   now two small groups on the strip between the riverside street and the bank, and the market crowd likewise.
+3. **Bridge beat.** Was a flat strip side-on from 42-50 units; now low and angled from the Thai bank (26-30 units, 18-20°),
+   piers, deck and trucks reading, the Lao bank at the far end.
+4. **Cover.** The palm is 48 units tall with crowns ~40 across (was 36 / ~25), the gem 8.5 units, framed under the title;
+   palm and gem sink away over 1.2 s (2.3-3.5 s) before the camera closes in; the gem's glow lowered (emissive 0.16).
+5. **2313** stays held; the single 2331 source is noted above as too weak to call a dispute.
+Brightness, consecutive frames at 0.25 scale: the cover and its exit (0-4 s) max step 2.8; the bridge, the night market and
+the ending (48-60 s) max step 3.1. Stills: `mukdahan_v2_contact.jpg`.
