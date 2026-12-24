@@ -82,6 +82,8 @@
     "render:phangnga": "node scripts/check_story.mjs phangnga && remotion render Phangnga out/phangnga_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:trat": "node scripts/export_timeline.mjs src/cities/trat/timeline.ts out/timeline_trat.json && python3 scripts/soundtrack_trat.py",
     "render:trat": "node scripts/check_story.mjs trat && remotion render Trat out/trat_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
+    "audio:ranong": "node scripts/export_timeline.mjs src/cities/ranong/timeline.ts out/timeline_ranong.json && python3 scripts/soundtrack_ranong.py",
+    "render:ranong": "node scripts/check_story.mjs ranong && remotion render Ranong out/ranong_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "render:trang": "node scripts/check_story.mjs trang && remotion render Trang out/trang_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "render:pattani": "node scripts/check_story.mjs pattani && remotion render Pattani out/pattani_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "render:nongkhai": "node scripts/check_story.mjs nongkhai && remotion render NongKhai out/nongkhai_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
