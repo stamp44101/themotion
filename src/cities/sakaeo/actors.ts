@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  ARMY_IN, ARMY_OUT, CAMP, CART_TRACK, COVER_AT, COVER_FROM, COVER_S, GATE, MARKET, POND_E_C, POND_W_C, PRASAT, RAIL,
+  ARMY_IN, ARMY_OUT, CAMP, CART_TRACK, COVER_AT, COVER_FROM, COVER_ROT, COVER_S, GATE, MARKET, POND_E_C, POND_W_C, PRASAT, RAIL,
   SQUARE, STATION,
 } from './places';
 import {STORY} from './timeline';
@@ -52,9 +52,9 @@ export const heroPose = (t: number) => {
   const spray = smooth((t - 2.25) / 0.2) * (1 - smooth((t - 3.0) / 0.4));
   // sinks over 2.7-3.7 s (>= 1 s), gone before the camera reaches the prasat
   const k = 1 - smooth((t - 2.7) / 1.0);
-  return {x, z, rot: Math.atan2(COVER_AT[0] - COVER_FROM[0], COVER_AT[1] - COVER_FROM[1]) * (1 - run * 0.6), walk, stride, trunk, drink, spray, k};
+  return {x, z, rot: COVER_ROT, walk, stride, trunk, drink, spray, k};
 };
-export {COVER_AT, COVER_S};
+export {COVER_AT, COVER_ROT, COVER_S};
 
 // ------------------------------------------------------------------ Prasat Sdok Kok Thom (far place)
 /** the sanctuary rises through the beat (counter ราว 1046-1058) */
@@ -254,7 +254,7 @@ export const ACTORS: Actor[] = [
     tall: COVER_S * 2.8,
     at: (t) => {
       const h = heroPose(t);
-      return [h.x, COVER_S * 1.4, h.z + COVER_S * 0.3];
+      return [h.x, COVER_S * 1.4, h.z];
     },
   },
   {id: 'masons', during: [3.6, 8.6], size: 2.4, minInFrame: 0.8, at: (t) => (crewK(t) > 0.05 ? [PRASAT[0] - 2.6, 0.4, PRASAT[1] + 1.4] : null)},
@@ -306,6 +306,6 @@ export const ACTORS: Actor[] = [
     during: [48.4, 52.6],
     size: COVER_S * 1.2,
     tall: COVER_S * 2.8,
-    at: (t) => (callbackPose(t).k > 0.05 ? [COVER_AT[0], COVER_S * 1.4, COVER_AT[1] + COVER_S * 0.3] : null),
+    at: (t) => (callbackPose(t).k > 0.05 ? [COVER_AT[0], COVER_S * 1.4, COVER_AT[1]] : null),
   },
 ];

@@ -10,11 +10,11 @@ import {COVER_AT, MARKET, PANG_SIDA, POND_E_C, PRASAT, SQUARE, STATION, WAT} fro
 
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
-// the cover: the giant war elephant at the ponds on the whole tile, from the south
-const C0: Key = [0, COVER_AT[0] + 1, 9, COVER_AT[1] + 6, 300, 4, 36, 30];
-const C1: Key = [2.8, COVER_AT[0] + 1, 9, COVER_AT[1] + 6, 288, 8, 37, 30];
+// the cover: the giant war elephant (legend scale) at the ponds on the whole tile, from the south, under the title
+const C0: Key = [0, -5, 24, -14, 310, 4, 36, 30];
+const C1: Key = [2.8, -5, 24, -14, 298, 8, 37, 30];
 // prasat: the Khmer sanctuary rises at the east edge, from the east (its gopura faces east)
-const PR_IN: Key = [4.4, PRASAT[0] - 0.4, 0.8, PRASAT[1], 22, 78, 34, 30];
+const PR_IN: Key = [4.6, PRASAT[0] - 0.4, 0.8, PRASAT[1], 22, 78, 34, 30];
 const PR_END: Key = [8.0, PRASAT[0] - 0.6, 0.8, PRASAT[1] + 0.2, 19, 108, 32, 30];
 // army: the column comes down from the north-west to the ponds, from the south-west
 const AR_IN: Key = [10.0, -4.0, 0.8, -11.0, 34, -28, 40, 30];
@@ -34,11 +34,11 @@ const PV_END: Key = [40.0, SQUARE[0] + 0.3, 0.8, SQUARE[1] - 0.2, 22, 55, 34, 30
 // market: Rong Kluea at the south-east corner, the carts through the border gate, from the south-west
 const MK_IN: Key = [42.2, MARKET[0] + 1.0, 0.5, MARKET[1], 24, -30, 46, 30];
 const MK_END: Key = [46.4, MARKET[0] + 2.4, 0.5, MARKET[1] - 0.4, 21, -10, 46, 30];
-// ponds: the town at dusk round the twin ponds, from the east; the giant comes back to drink north of them
-const PO_IN: Key = [48.6, POND_E_C[0], 16, -10, 165, 80, 38, 30];
-const PO_END: Key = [53.0, POND_E_C[0], 16, -10, 157, 95, 38, 30];
+// ponds: the town at dusk round the twin ponds, from the south-west; the giant (legend scale, softly lit) comes back beside them
+const PO_IN: Key = [48.6, -7, 27, -9, 190, -58, 30, 30];
+const PO_END: Key = [53.0, -7, 27, -9, 186, -48, 30, 30];
 // the end: CLOSE on Prasat Sdok Kok Thom lit at night, the sanctuary from the east over the gopura
-const END: Key = [55.6, PRASAT[0] - 0.4, 0.6, PRASAT[1], 9.0, 96, 21, 30];
+const END: Key = [55.6, PRASAT[0] - 0.4, 0.6, PRASAT[1], 10.0, 96, 40, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -56,7 +56,7 @@ export const STORY = buildStory({
     ...between(MK_END, PO_IN, 4),
     ...between(PO_END, END, 4),
     END,
-    [60, PRASAT[0] - 0.4, 0.6, PRASAT[1], 10.0, 106, 21, 30],
+    [60, PRASAT[0] - 0.4, 0.6, PRASAT[1], 11.0, 106, 39, 30],
   ],
   beats: [
     {
@@ -110,12 +110,12 @@ export const STORY = buildStory({
       camera: [RA_IN, RA_END],
     },
     {
-      // the grow shot: the town spreads along the line and Route 33 (อำเภอ 23 Jul 2501; the 2522 refugee camp is a sub line only)
+      // the grow shot: the town spreads along the line and Route 33 (อำเภอ 23 Jul 2501, not named: the counter only passes it)
       id: 'grow',
       kind: 'grow',
       t: [26.4, 35.0],
       year: [1927, 1992],
-      caption: {t0: 26.5, title: 'เมืองโตตามทางรถไฟ', sub: 'ยกเป็นอำเภอ แล้วเปิดค่ายพักพิงผู้หนีภัยสงครามจากกัมพูชา'},
+      caption: {t0: 26.5, title: 'เมืองโตตามทางรถไฟ', sub: 'ยกเป็นอำเภอสระแก้ว ถนนสุวรรณศรตัดผ่านเมือง'},
       era: 'ปัจจุบัน',
       callouts: [{label: 'ป่าปางสีดา มรดกโลก', dx: -110, dy: -140, p: [PANG_SIDA[0], 2.6, PANG_SIDA[1]], t0: 31.0, t1: 34.6}],
       camera: [GR_IN, GR_END],

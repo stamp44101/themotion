@@ -85,13 +85,15 @@ export const SAKAEO: CityConfig = {
       ],
     },
     villages: {
-      centers: [[-18, 14], [-22, -6], [30, -26], [8, 26], [26, 30], [-10, 32]],
+      centers: [[-18, 14], [-26, 4], [30, -26], [8, 26], [26, 30], [-10, 32]],
       built: [1890, 20],
     },
     forestCity: 1892.2,
     clearings: [
       // the cover's ground under the giant and the ponds' shore (open from the start)
-      [COVER_AT[0], COVER_AT[1] + 3, 5.5, -1e9],
+      // the meadow under the giant, north-west of the ponds (open from the start; the callback stands on it again)
+      [COVER_AT[0], COVER_AT[1], 11, -1e9],
+      [COVER_AT[0] + 7, COVER_AT[1] + 8, 6, -1e9],
       [PARK_C[0], PARK_C[1], 3.6, -1e9],
       // the old track the army comes down, and its camp
       ...alongPath(ARMY_IN, 1.0, 1.6, -1e9),
@@ -125,10 +127,13 @@ export const SAKAEO: CityConfig = {
       ...RAIL.slice(1).map((b, i) => ({fp: {band: [RAIL[i], b, 0.7] as [P, P, number]}, label: `railway ${i}`})),
     ],
     openGround: [
+      // the meadow north-west of the ponds where the giant stands (cover and callback): never built over
+      {x0: COVER_AT[0] - 12, x1: COVER_AT[0] + 13, z0: COVER_AT[1] - 13, z1: COVER_AT[1] + 12},
       // the park round the ponds
       {x0: PARK.x0 - 0.6, x1: PARK.x1 + 0.6, z0: PARK.z0 - 0.6, z1: PARK.z1 + 0.6},
-      // the historical park round Prasat Sdok Kok Thom and its baray
-      {x0: 43, x1: 50, z0: -11.5, z1: 0.5},
+      // the historical park round Prasat Sdok Kok Thom and its baray, wide, so the town's grid stays well west of it (the real
+      // site is in the fields of อ.โคกสูง, far from any town)
+      {x0: 36.5, x1: 50, z0: -16, z1: 3.5},
       // Rong Kluea and the border gate
       {x0: 36.5, x1: 47.5, z0: 9.6, z1: 16.6},
       // the square by the district office

@@ -6,7 +6,7 @@ import {Cart, Walker} from '../nan/figures';
 import {SurinElephant} from '../surin/figures';
 import {Dust} from '../suphanburi/warElephant';
 import {
-  ARMY_ELEPHANTS, ARMY_MEN, CARS, CARTS, CARTS_M, COVER_S, CROWD, HALL, MASONS, RAIL_L, SHOPPERS, SLEDGES, TENTS, TRAINS,
+  ARMY_ELEPHANTS, ARMY_MEN, CARS, CARTS, CARTS_M, COVER_ROT, COVER_S, CROWD, HALL, MASONS, RAIL_L, SHOPPERS, SLEDGES, TENTS, TRAINS,
   WALKERS, along, armyElephantAt, armyK, armyManAt, beatK, callbackPose, carAt, cartAt, cartK, crewK, crowdAt, crowdK,
   flagK, hallK, heroPose, litK, marketBusyK, marketK, masonAt, platformK, prasatK, pushcartAt, ruinK, shopperAt, sledgeAt,
   smooth, stationK, tentK, trackK, trainHead, trainSteam, walkerAt, walkersK, watK,
@@ -60,7 +60,7 @@ const Lamp: React.FC<{p: [number, number, number]; k: number; r?: number; c?: st
 
 // ------------------------------------------------------------------ the giant war elephant (cover and callback)
 const GILT = '#d6a443';
-const WarGiant: React.FC<{walk: number; stride: number; trunk: number; t: number}> = ({walk, stride, trunk, t}) => (
+const WarGiant: React.FC<{walk: number; stride: number; trunk: number; t: number; glow?: number}> = ({walk, stride, trunk, t, glow = 0}) => (
   <group>
     <SurinElephant walk={walk} stride={stride} trunk={trunk} t={t} />
     {/* the war caparison: a red saddle cloth with a gilt hem, the gilt howdah (สัปคับ) and its tiered red canopy */}
@@ -77,7 +77,7 @@ const WarGiant: React.FC<{walk: number; stride: number; trunk: number; t: number
     {[-1, 1].map((s) => (
       <mesh key={`h${s}`} position={[s * 0.9, 1.56, 0.15]} rotation-z={s * 0.18}>
         <boxGeometry args={[0.06, 0.08, 1.52]} />
-        <meshStandardMaterial color={GILT} roughness={0.55} metalness={0.25} />
+        <meshStandardMaterial color={GILT} roughness={0.55} metalness={0.25} emissive="#ffc46a" emissiveIntensity={glow * 0.35} />
       </mesh>
     ))}
     <group position={[0, 2.62, 0.05]}>
@@ -91,7 +91,7 @@ const WarGiant: React.FC<{walk: number; stride: number; trunk: number; t: number
       </mesh>
       <mesh position={[0, 1.32, 0]} rotation-y={Math.PI / 4} castShadow>
         <coneGeometry args={[0.3, 0.42, 4]} />
-        <meshStandardMaterial color={GILT} roughness={0.55} metalness={0.25} />
+        <meshStandardMaterial color={GILT} roughness={0.55} metalness={0.25} emissive="#ffc46a" emissiveIntensity={glow * 0.35} />
       </mesh>
     </group>
     {/* the mahout on the neck */}
@@ -162,8 +162,16 @@ const Callback: React.FC<{t: number}> = ({t}) => {
   if (c.k < 0.02) return null;
   return (
     <group>
-      <group position={[c.x, -(1 - c.k) * COVER_S * 3.4, c.z]} scale={COVER_S}>
-        <WarGiant walk={0} stride={0} trunk={c.trunk} t={t} />
+      <group position={[c.x, -(1 - c.k) * COVER_S * 3.4, c.z]} rotation-y={COVER_ROT} scale={COVER_S}>
+        <WarGiant walk={0} stride={0} trunk={c.trunk} t={t} glow={c.k} />
+        {/* the legend returns softly lit: a warm light over the howdah and one on its flank */}
+        <pointLight position={[0, 5.2, 1.2]} intensity={c.k * 1.6} distance={9} color="#ffd59a" />
+        <pointLight position={[2.4, 2.6, 2.0]} intensity={c.k * 0.9} distance={7} color="#ffcf8a" />
+        {/* a soft warm pool of light on the meadow round its feet (fades with it) */}
+        <mesh position={[0, 0.02, 0.2]} rotation-x={-Math.PI / 2}>
+          <circleGeometry args={[2.2, 40]} />
+          <meshBasicMaterial color="#ffd89a" transparent opacity={c.k * 0.22} depthWrite={false} toneMapped={false} />
+        </mesh>
         <Spray u={c.spray * c.k} t={t} />
       </group>
       <Ripples at={POND_E_C} u={c.k * smooth((c.trunk - 0.4) / 0.4)} t={t} r={1.2} />

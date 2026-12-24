@@ -58,11 +58,15 @@ export const WAT: P = [12.1, 1.8];
 export const DISTRICT: P = [15.9, 4.6];
 export const SQUARE: P = [17.0, 7.4];
 
-// ---- the cover: a war elephant at legend scale drinking from the east pond, from the north, facing south
-export const COVER_S = 8.5;
-/** the elephant's feet: north of the east pond, so the trunk (~2.1 of its own units ahead) reaches the water */
-export const COVER_AT: P = [1.0, -18.8];
-export const COVER_FROM: P = [-3.4, -30.0];
+// ---- the cover: a war elephant at legend scale (12x: its body ~41 units long, half the tile) drinking from the east pond. It
+// stands north-west of the ponds at three-quarters to the camera, facing south-east, so its trunk (~2.1 of its own units
+// ahead) reaches the water. The callback stands on the same spot; the ground under it is kept open (index.ts).
+export const COVER_S = 12;
+export const COVER_ROT = 0.7;
+const REACH = 2.1 * COVER_S;
+export const COVER_AT: P = [1.0 - REACH * Math.sin(COVER_ROT), -0.95 - REACH * Math.cos(COVER_ROT)];
+/** it walks in along its heading from the north-west */
+export const COVER_FROM: P = [COVER_AT[0] - 9 * Math.sin(COVER_ROT), COVER_AT[1] - 9 * Math.cos(COVER_ROT)];
 
 // ---- the Khmer era: Prasat Sdok Kok Thom (far place, OSM way 461264826, 13.84353 N 102.73734 E: 74 km E). Drawn 4x its real
 // size (outer laterite wall 126 x 120 m -> 5.0 x 4.8 units) at the east edge on its bearing (drawn 94 deg, real 88). Both far

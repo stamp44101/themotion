@@ -109,3 +109,20 @@ Notes for the owner:
 - กิ่งอำเภอ 2452 has one source only; the counter only passes it.
 - Held, sourced years: 2469 (the railway) and 2536 (the province).
 - Rong Kluea's first year is unknown, so it is a span. The 2568 border conflict is left out.
+
+## v2 (cloud, 24 Dec; lead's review of v1)
+Stills: `sakaeo_v2_contact.jpg`. Soundtrack re-synthesised: −16.0 LUFS, score +1.0 LU over the effects, ambience −11.7 LU under.
+- **Cover at legend scale.** The giant is 12× (its body ~41 units long, half the tile; ~50 to the finial). It stands
+  north-west of the ponds at three-quarters to the camera, facing south-east, with its trunk in the east pond. It sits
+  under the title and still sinks over 2.7–3.7 s. Frames 78–118 at scale 0.5: largest mean-luma step 4.8, minimum 55.5.
+- **The grow sub.** The refugee-camp line is out; it did not match a counter at ~2505. The sub is now "ยกเป็นอำเภอสระแก้ว
+  ถนนสุวรรณศรตัดผ่านเมือง", with no year. The counter's 2505 at 31 s is unsourced; it only passes (2470→2535 over 26.4–35 s).
+  The camps are not on screen at all now: no beat covers 2522 with something to show, so the line is dropped rather than
+  moved.
+- **The prasat stays at the east edge on its real bearing** (drawn 94°, real 88°; the site is ~74 km from the ponds by its
+  coordinates). Its historical park is now open ground 13.5 × 19.5 units, so the town grid stays well west of it. The
+  finale camera looks down at 40° from the east, so the background is the park, not the town lights.
+- **The callback reads as the legend returning.** The giant is the same 12× figure on the same meadow beside the ponds; the
+  meadow is open ground, never built on. It rises over 1.2 s with a warm light on its howdah and flank and a soft pool of
+  light at its feet. The camera comes from the south-west, so the giant and the ponds stand side by side, and the finial
+  stays under the caption.
