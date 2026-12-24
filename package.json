@@ -61,6 +61,8 @@
     "render:kamphaengphet": "node scripts/check_story.mjs kamphaengphet && remotion render KamphaengPhet out/kamphaengphet_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:tak": "node scripts/export_timeline.mjs src/cities/tak/timeline.ts out/timeline_tak.json && python3 scripts/soundtrack_tak.py",
     "render:tak": "node scripts/check_story.mjs tak && remotion render Tak out/tak_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
+    "audio:phatthalung": "node scripts/export_timeline.mjs src/cities/phatthalung/timeline.ts out/timeline_phatthalung.json && python3 scripts/soundtrack_phatthalung.py",
+    "render:phatthalung": "node scripts/check_story.mjs phatthalung && remotion render Phatthalung out/phatthalung_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:lamphun": "node scripts/export_timeline.mjs src/cities/lamphun/timeline.ts out/timeline_lamphun.json && python3 scripts/soundtrack_lamphun.py",
     "render:lamphun": "node scripts/check_story.mjs lamphun && remotion render Lamphun out/lamphun_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:roiet": "node scripts/export_timeline.mjs src/cities/roiet/timeline.ts out/timeline_roiet.json && python3 scripts/soundtrack_roiet.py",
