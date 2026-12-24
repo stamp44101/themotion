@@ -1,0 +1,121 @@
+# Ang Thong (อ่างทอง, ถิ่นฐานทำกลอง ริมเจ้าพระยา): brief
+
+Research and map by cloud alone (no [gemini] / [local] pass), 24 Dec 2569, with free web search and fetch only. Details are in
+`angthong_research.md`. Map pull: `angthong_onep/` (OSM Overpass JSON and README; no ONEP layer yet, so [local] should trace
+the footprint and pin the drum village).
+
+**The lead delegated every gate of this city to cloud** (owner's standing delegation). The cover pick, storyline v1 and the v1
+stills pass below are cloud's own calls, made without stopping for approval.
+
+## Cover: the giant drum (cloud's pick)
+- **A. กลองยักษ์ (picked).** A giant red-lacquered drum (legend scale, ~16 units across the tile) rolls in over the golden rice
+  plain. A beater strikes it twice (1.7 s, 2.35 s); each strike sends a ring out over the fields and shakes the hide. It
+  sinks into the ground over 2.7–3.7 s, before the first close shot. Identity: the province's slogan opens with "ถิ่นฐานทำกลอง",
+  and บ้านเอกราช (อ.ป่าโมก) is the drum-making village of the central plains. It comes back at the payoff as the festival drum
+  among the drum shells. Sound: the drum is the strongest hook in the series (a boom at frame 0).
+- **B. นายดอก / นายทองแก้ว (บางระจัน).** Rejected: Bang Rachan is in Sing Buri, off the tile, and the heroes would need their
+  own beat.
+- **C. อ่างทองคำ (the golden bowl in the name).** Rejected: static and silent. It stays as a sub line in the rice beat.
+
+## Map in one paragraph
+The town is on the **west bank of the Chao Phraya** at บางแก้ว. The city pillar is the origin; ศาลากลาง stands just SE and
+วัดไชยสงคราม just S. The **แม่น้ำน้อย** runs parallel ~9 km to the west, past **วิเศษไชยชาญ**, the old seat before the move.
+**วัดม่วง** (the great seated Buddha) stands between the two rivers, NW of the old Wiset town. **วัดขุนอินทประมูล** (the
+brick reclining image) lies 6 km NNW. **วัดป่าโมก** (the reclining image that was hauled back from the eroding bank) and the
+drum village are 12 km S near Pa Mok. The **Khun Rong Palat Chu monument** (14.5539 N, 100.3644 E) is drawn at
+บ้านบางจัก on the Noi. Routes 309 (along the river), 3195 (west across to Wiset), 32 (ถนนสายเอเชีย, east of town) and 33 cross
+the plain. The tile is 22.4 × 22.4 km at 200 m/unit, origin the pillar, x = east and z = south. Every place is on the tile:
+there are no far places.
+
+Drawing liberties (all in `places.ts` with comments):
+- Wat Muang's image is drawn ~20× life (10.5 units ≈ 2.1 km), so that a 92 m statue reads on a 22 km tile. Its base is
+  moved 360 m north of OSM so it clears ถนน 3195.
+- The Pa Mok image is hauled 400 m in the clip. The sources say ~150–168 m (the old viharn to the new one).
+- The Khun In image is enlarged (scale 4.6) so the grow beat's callout has something to point at.
+- The drum village is not in OSM. It is drawn west of Pa Mok on the Route 33 side (approximate; [local] to pin).
+- The town ribbon (`urbanBox` x −22..26) stands for the continuous settlement along the Chao Phraya, Route 309 and Route 32.
+- The new Pa Mok viharn gets its roof at the end of the beat, so the image is seen arriving.
+- The tile is square: the engine's ground is a square of the tile's width. It runs 2 km past Pa Mok to the south and 7 km
+  east of Route 32 over the plain.
+
+## Years for the screen
+| fact | status | use |
+|---|---|---|
+| วิเศษไชยชาญ first named in the royal chronicle (Naresuan's campaigns) | **ยืนยัน 2127** (th.wiki อำเภอวิเศษชัยชาญ; จังหวัดอ่างทอง) | **held 2127 ≥ 1 s**, named in the sub |
+| วัดป่าโมก: the reclining image hauled away from the eroding bank | **ขัดแย้ง**: 2269 in some sources; the king (ท้ายสระ or บรมโกศ) differs by source | counter runs 2263→2275, sub says "สมัยอยุธยาตอนปลาย", no year named |
+| ขุนรองปลัดชู and the อาทมาต volunteers of Wiset Chai Chan fight the Burmese at Wa Khao (Tha Wa Khao) | **ราว 2302**; 400 men or "5,000" by chronicle version (**ขัดแย้ง**) | counter runs 2298→2305, no year and no number named |
+| The town moves from the Noi to บางแก้ว on the Chao Phraya | **ไม่ทราบปี**: after Rama II's 2356 attempt to dam the Noi; "สมัยรัชกาลที่ 2–3" | counter runs 2356→2368, no year named |
+| Rice barges down the Chao Phraya; "อ่างทอง" (golden bowl) for the yellow fields | span ~2400–2460; the name origin has **three theories** | counter runs 2403→2458, the sub names the image, not a theory |
+| The town grows: bridges, ถนนสายเอเชีย, the riverside market | span 2460s–2530 | grow beat 2459→2530 |
+| วัดม่วง great seated Buddha (ปางมารวิชัย) | **ราว 2533–2551** (travel sources); height **92 m or 95 m** (**ขัดแย้ง**) | counter runs 2533→2551, the sub says "สูงราว 92 เมตร" |
+| หมู่บ้านทำกลองเอกราช, drums for temples across the country; the drum festival | festival start **ราว 2555** (news) | counter runs 2552→2568, no start year named |
+| today | 2569 | held at the end |
+
+Excluded: the 2554 flood (within living memory; nothing to build); the San Chao Rong Thong / 2420 province claim (unverified);
+Khun In as "the longest reclining image in Thailand" (disputed, not said).
+
+## Worksheet (storyline §5, v2)
+```
+Hero (0-3 s): the giant drum rolls in and is struck      BIG ✓  IDENTITY ✓  MOVING ✓  SURPRISING ✓
+Hero sound: rolling rumble, two deep booms with a hide buzz, a ring sweep
+Open loop: why a drum? -> the drum village festival, 45.4-53.4 s
+First event (3-9 s, people): boats on the Noi; Wiset Chai Chan's houses go up
+Spectacle (by 12 s): a gilt reclining image hauled on rollers by two rope teams, the old viharn tilting into the river
+Middle beats, one verb each: fight (Palat Chu's volunteers) / arrive (carts, ferry: the move to Bang Kaeo) / trade (rice barges) / build (Wat Muang's image rises)
+Grow shot (31.8-39.6 s, 2459-2530 at distance 165-190): the town spreads along the Chao Phraya; bridges, Route 32
+Payoff (45.4-53.4 s, people + hero back): drummers and a crowd round the festival drum among the drum shells
+Tagline: ถิ่นฐานทำกลอง เมืองสองพระนอน
+Facts with nothing to show (sub lines only): the golden-bowl name; the volunteers' hometown; the shallowing Noi
+```
+v2 rules: 1. Start small: at the cover the tile is rice plain with tree lines and villages; the town's houses start at 2364.
+2. The middle beats stand at the old town (Wiset), at the new town (the move, the rice landing) and at its edge (Wat Muang).
+3. There are no far places (every place is on the tile). 4. Wide shots come back: the cover (~400), the grow beat (165–190),
+the landing (~380), all from the south. 5. The landing is the whole tile at night from the cover's side. 6. The grow beat is
+7.8 s at 165–190.
+
+## Storyline v1 (cloud's call under the delegation)
+| id | kind | t (s) | counter | held | caption / sub | on screen |
+|---|---|---|---|---|---|---|
+| hero | legend | 0–3.0 | hidden | – | title อ่างทอง / "ถิ่นฐานทำกลอง ริมเจ้าพระยา" | the giant drum rolls in over the rice and is struck twice; rings sweep the plain |
+| wiset | arrive | 3.0–8.6 | **2127** | **2127 ≥ 1 s** | "วิเศษไชยชาญริมแม่น้ำน้อย" / "พงศาวดารกล่าวถึงครั้งแรก พ.ศ. 2127" | boats on the Noi; houses, a chedi and a viharn rise on the bank; callout เมืองวิเศษไชยชาญ |
+| pamok | procession | 8.6–14.4 | 2263→2275 | – | "ชะลอพระนอนหนีตลิ่งพัง" / "พระนอนวัดป่าโมก สมัยอยุธยาตอนปลาย" | two rope teams haul the gilt reclining image on rollers inland; the old viharn tilts at the bank |
+| palatchu | fight | 14.4–20.2 | 2298→2305 | – | "กองอาทมาตออกสู้พม่า" / "ขุนรองปลัดชู ชาววิเศษไชยชาญ" | pairs sparring with swords, then the column marches out behind its leader |
+| move | arrive | 20.2–26.0 | 2356→2368 | – | "ย้ายเมืองมาริมเจ้าพระยา" / "แม่น้ำน้อยตื้นเขิน ตั้งเมืองอ่างทองที่บางแก้ว" | ox carts east along the track, a ferry across, settlers at Bang Kaeo; the town's first houses; callout บางแก้ว |
+| rice | trade | 26.0–31.8 | 2403→2458 | – | "เรือข้าวล่องเจ้าพระยา" / "ท้องทุ่งเหลืองอร่ามดั่งอ่างทองคำ" | rice barges in a line down the river; porters carry sacks to the store at the landing |
+| grow | grow | 31.8–39.6 | 2459→2530 | – | "อ่างทองโตริมเจ้าพระยา" / "สะพานข้ามแม่น้ำ ถนนสายเอเชีย ตลาดริมน้ำ" | wide: roads, bridges, the town ribbon along the river; callout วัดขุนอินทประมูล |
+| buddha | build | 39.6–45.4 | 2533→2551 | – | "สร้างพระใหญ่วัดม่วง" / "ปางมารวิชัย สูงราว 92 เมตร" | the seated image rises in grey concrete inside scaffolding under a crane, then turns gilt |
+| fair | celebrate | 45.4–53.4 | 2552→2568 | – | "จังหวะกลอง จังหวะโลก" / "หมู่บ้านทำกลองเอกราช อำเภอป่าโมก" | the drum village: shells drying, drummers round the festival drum, the crowd (callback) |
+| today | today | 53.6–56.4 | 2569 | 2569 | finale "อ่างทอง" / "ถิ่นฐานทำกลอง เมืองสองพระนอน" | the whole tile at night from the cover's side, the gilt image and lanterns on the river |
+
+Kinds: legend / arrive / procession / fight / arrive / trade / grow / build / celebrate / today. No two kinds repeat back to
+back, and the spectacle comes by 12 s. The clip ends on something big: the 92 m image, then the whole tile full of town at
+night. Tagline: from the province slogan and the two reclining images. Finale kicker "พ.ศ. 2127 – 2569" (both exact).
+
+## v1 build (cloud, 24 Dec)
+`src/cities/angthong/`, 200 m/unit, origin the city pillar. No walled city (`noWall`, `noMoat`). The rivers are traced as
+centrelines from OSM (Chao Phraya, Noi, Khlong Bang Kaeo). Houses from 2364 (`houses.built` [1821, 140]). Modern sprawl from
+1925 (`urban.rate` 0.6, `urbanBox` x −22..26), towers held back (`highRise` 1e9). Roads open on their real decades: 309N 1940,
+309S 1942, 3195 1955, 32 1962, 33 1965. The rice plain is open from the start (a grid of `clearings` away from the rivers and
+villages), so the cover reads golden and green, not forest. Stills: `angthong_v1_contact.jpg`. Sound:
+`scripts/soundtrack_angthong.py`: −16 LUFS, the score +0.8 LU over the effects, ambience −10.5 LU under the score.
+
+Fixed on the stills before handing them over:
+- The cover showed forest, and the drum was too far for the title. The plain is now open rice with tree lines along the rivers
+  and clumps round the villages. The camera sits ~400 out with the whole tile under the title.
+- The Pa Mok close shot looked off the tile's south edge into the void. The tile now runs 2 km past Pa Mok and the camera
+  looks south-west over land.
+- The engine's ground is a square of the tile's width, so a non-square tile left bare strips at the edges. The tile is
+  square now (x −64..48, z −38..74).
+- Callouts and actors out of frame, cars on water and roads through sites were fixed in city data. See
+  `angthong_research.md` §Layout audit.
+- Wiset's town sat off the frame's right edge behind riverside trees. The shot now runs SW→NE, so the boats on the
+  Noi (near) and the town (far) line up along the camera's depth. The bank is cleared, and the drill field at Bang Chak is
+  cleared too.
+- The landing was a close shot of the Buddha. It is now the whole tile from the cover's side (standard v2 rule 5).
+
+Notes for the owner:
+- 2127 (Wiset first named) is the one held year. Pa Mok, Palat Chu, the move and Wat Muang only pass on the counter.
+- Disputed: the Pa Mok haul (2269 or not, which king); Palat Chu's numbers (400 or 5,000) and year (~2302); the move to Bang
+  Kaeo (no year at all); Wat Muang's height (92 or 95 m) and years (from travel sources); the name's origin (three theories);
+  the drum festival's start (~2555).
+- Drawn larger than life: Wat Muang's image (~20×), the Pa Mok haul distance, the Khun In image.
