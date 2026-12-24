@@ -1,0 +1,6 @@
+[out:json][timeout:60];
+(
+ way["waterway"](14.90,100.29,14.97,100.37);
+ way["natural"="water"](14.92,100.31,14.96,100.36);
+);
+out geom tags;
