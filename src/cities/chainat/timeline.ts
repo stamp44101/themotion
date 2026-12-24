@@ -12,8 +12,8 @@ import {AVIARY, BATTLE, COVER_AT, DAM, OPENING_BANK, PAK_KHLONG, SWIRL, THAMMAMU
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant stork on the whole tile, from the south
-const C0: Key = [0, COVER_AT[0] + 1, 9, COVER_AT[1] + 9, 330, 4, 37, 30];
-const C1: Key = [2.9, COVER_AT[0] + 1, 9, COVER_AT[1] + 9, 318, 7, 38, 30];
+const C0: Key = [0, COVER_AT[0] + 1, 13, COVER_AT[1] + 9, 330, 4, 37, 30];
+const C1: Key = [2.9, COVER_AT[0] + 1, 12, COVER_AT[1] + 9, 318, 7, 38, 30];
 // thammamun: the vihara goes up at the foot of the hill on the east bank, from across the river (west-south-west)
 const TM_IN: Key = [4.8, THAMMAMUN[0] - 0.6, 0.8, THAMMAMUN[1] + 0.2, 20, -68, 30, 30];
 const TM_END: Key = [8.4, THAMMAMUN[0] - 0.4, 0.8, THAMMAMUN[1] + 0.5, 18, -50, 30, 30];

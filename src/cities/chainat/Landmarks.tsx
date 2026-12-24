@@ -1,5 +1,4 @@
 import React from 'react';
-import {Army} from '../../engine/army';
 import {HipRoof, SmallChedi, Viharn, lathe} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Walker} from '../nan/figures';
@@ -169,6 +168,41 @@ const Thammamun: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terrai
 
 // ------------------------------------------------------------------ the war on the plain (ราว)
 const BURMA = {cloth: '#2d3f6e', trim: '#c9a54a', rider: '#3a4f86'};
+const RANKS = 12;
+/** a column of spearmen two abreast, strung out along the track from z0 in direction dir; every third rank carries banners */
+const Column: React.FC<{x: number; z0: number; dir: number; face: number; t: number; moving: boolean; cloth: string; flag: string}> = ({
+  x, z0, dir, face, t, moving, cloth, flag,
+}) => (
+  <group>
+    {Array.from({length: RANKS * 2}, (_, i) => {
+      const rank = Math.floor(i / 2);
+      const side = i % 2 ? 0.3 : -0.3;
+      const z = z0 + dir * (rank * 0.85 + (i % 2) * 0.12);
+      const banner = rank % 3 === 1;
+      return (
+        <group key={i} position={[x + side, 0, z]} rotation-y={face} scale={0.4}>
+          <Walker step={moving ? t * 1.6 + rank * 0.21 : 0} i={i} spear={!banner} still={!moving} />
+          {banner && (
+            <group position={[0.35, 0, 0]}>
+              <mesh position={[0, 1.9, 0]} castShadow>
+                <cylinderGeometry args={[0.03, 0.03, 3.0, 5]} />
+                <meshStandardMaterial color="#6b4a2a" roughness={0.9} />
+              </mesh>
+              <mesh position={[0, 3.0, -0.38 - Math.sin(t * 3 + i) * 0.04]} castShadow>
+                <boxGeometry args={[0.04, 0.6, 0.75]} />
+                <meshStandardMaterial color={flag} roughness={0.9} />
+              </mesh>
+              <mesh position={[0, 2.62, -0.38]} castShadow>
+                <boxGeometry args={[0.045, 0.16, 0.75]} />
+                <meshStandardMaterial color={cloth} roughness={0.9} />
+              </mesh>
+            </group>
+          )}
+        </group>
+      );
+    })}
+  </group>
+);
 const War: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = ({t, terrainH}) => {
   const d = warAt(t);
   if (d.k < -0.15 || d.k > 1.12) return null;
@@ -180,8 +214,8 @@ const War: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = ({t, ter
   const stride = d.charging ? 1 : 0.6;
   return (
     <group scale={[1, fade, 1]}>
-      <mesh position={[x, 0.03, BATTLE[1]]} rotation-x={-Math.PI / 2} scale={[6, 10, 1]} receiveShadow>
-        <circleGeometry args={[1, 40]} />
+      <mesh position={[x, 0.03, BATTLE[1]]} rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[1.6, 30]} />
         <meshStandardMaterial color="#b9a06a" roughness={1} />
       </mesh>
       {/* Siam (south, facing north) holds; the Burmese (north) come on, meet, turn and go */}
@@ -191,8 +225,9 @@ const War: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = ({t, ter
       <group position={[x, 0, d.burmaZ]} rotation-y={d.turn} scale={S}>
         <WarElephant walk={gait + 0.5} stride={stride} t={t + 0.7} side={BURMA} swing={d.swing * 0.8} trunk={-0.5} />
       </group>
-      <Army f={{at: [x - 0.3, d.siamZ + 3.2], face: [x, BATTLE[1]]}} color="#9d2a22" terrainH={terrainH} />
-      <Army f={{at: [x + 0.3, d.burmaZ - 3.2], face: [x, d.turn > 1.5 ? BATTLE[1] - 20 : BATTLE[1]]}} color="#2f4a7a" terrainH={terrainH} />
+      {/* each army a column two abreast on the track behind its elephant, banners every few ranks */}
+      <Column x={x} z0={d.siamZ + 1.7} dir={1} face={Math.PI} t={t} moving={d.charging} cloth="#9d2a22" flag="#c9a54a" />
+      <Column x={x} z0={d.burmaZ - 1.7} dir={-1} face={d.turn > Math.PI / 2 ? Math.PI : 0} t={t} moving={d.charging || d.turn > 0.3} cloth="#2f4a7a" flag="#e8e2d6" />
       {Array.from({length: 8}, (_, i) => {
         const u = ((t + i * 0.16) % 1.2) / 1.2;
         const z = i % 2 ? d.siamZ + 1.4 * S : d.burmaZ - 1.4 * S;

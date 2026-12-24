@@ -41,13 +41,14 @@ export const heroPose = (t: number) => {
   const off = smooth((t - 2.5) / 1.4);
   const x = lerp(lerp(COVER_FROM[0], COVER_AT[0], land), LIFT_TO[0], off * 0.35);
   const z = lerp(lerp(COVER_FROM[1], COVER_AT[1], land), LIFT_TO[1], off * 0.35);
-  const air = (1 - land) * 0.45 + off * 0.5;
+  const air = (1 - land) * 0.22 + off * 0.5;
   // big wing beats in the air, slower and smaller as it lands, a last spread on the ground, beating again to lift off
   const beatAmp = t < 2.0 ? 1 - land * 0.55 : t < 2.5 ? 0.2 : 0.9;
   const flap = Math.sin(t * 7.2) * beatAmp;
   const legs = smooth((t - 1.3) / 0.6) * (1 - smooth((t - 2.6) / 0.4));
   const k = 1 - smooth((t - 2.6) / 1.2);
-  return {x, z, y: air * COVER_S, flap, legs, k, rot: off * Math.PI * 0.85};
+  // the flight height stays at the v1 value (17): only the bird grows, so it still flies under the title
+  return {x, z, y: air * 17, flap, legs, k, rot: off * Math.PI * 0.85};
 };
 export {COVER_AT, COVER_S};
 
@@ -247,7 +248,7 @@ export const ACTORS: Actor[] = [
     tall: COVER_S * 1.4,
     at: (t) => {
       const h = heroPose(t);
-      return [h.x, h.y + COVER_S * 0.6, h.z];
+      return [h.x, h.y + COVER_S * 0.3, h.z];
     },
   },
   {

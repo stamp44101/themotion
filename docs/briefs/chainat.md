@@ -96,3 +96,8 @@ start at 2439 inside the suk beat, so the cover and the early beats are forest, 
 and paddies start inside the thammamun beat (nothing grows on a year the counter jumps over). Modern sprawl from 2468, no
 high-rise (`highRise` 1e9). Rivers are traced as centrelines: the Chao Phraya above the dam (generic boats), below the dam, the
 Tha Chin and the Noi. Stills: `chainat_v1_contact.jpg`. Sound is code only: `scripts/soundtrack_chainat.py` at −16 LUFS.
+
+## v2 (lead review of PR #121)
+- **Cover:** the stork is now legend scale (×28, wings across the whole tile). The flight height stays at the v1 value, and the opening camera looks a little higher, so the bird stays under the subtitle's last line. It still shrinks away over 2.6–3.8 s.
+- **War (12.0 s):** the two armies are no longer packed blocks. Each is a column two abreast on a dirt track behind its war elephant, with spear-bearers and a banner every third rank. The two elephants meet between the columns. No gore.
+- **Landing year:** the counter reads พ.ศ. 2569, without "ราว", from 50.8 s to 55.4 s (4.6 s). The engine's overlay fades it out only once the end card arrives (55.4–56.2 s). The still at 56.0 s caught that fade. The still at 53.0 s shows it clear.

@@ -111,7 +111,7 @@ export const CROSS_B: P[] = [[2.9, 8.0], [9.2, 3.8]];
 // frame, lands on the plain north of the town, then lifts off and turns away up the river
 export const COVER_FROM: P = [-6.0, -40.0];
 export const COVER_AT: P = [-7.0, -27.0];
-export const COVER_S = 17;
+export const COVER_S = 28;
 /** the bird comes back at the bird park: down from เขาพลอง onto the top of the giant aviary (the callback) */
 export const CALLBACK_AT: P = AVIARY;
 export const CALLBACK_S = 1.5;
