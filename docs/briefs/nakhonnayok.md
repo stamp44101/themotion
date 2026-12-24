@@ -115,3 +115,6 @@ repeat back to back, and there are 2 `build` beats. The spectacle starts at 0 s,
     out of the lens.
   - The cover elephant is bigger (COVER_S 14) and its top stays below the subtitle.
   - The cadets were small behind trees: the camera is on them at el 44° and the route clearing is r 2.2.
+- Lead review of v1: the cover elephant's back and head rose into the intro subtitle at 0.5 s and 2.0 s. The cover camera
+  target was raised from y 12 to 28 at the same distance and elephant size, so the whole silhouette now sits below the
+  subtitle's last line. The camera's jerk limit still passes.

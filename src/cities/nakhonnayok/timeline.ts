@@ -11,8 +11,8 @@ import {CALLBACK_AT, COVER_AT, CRMA, DAM, DONG_LAKHON, NAYOK_FIELDS} from './pla
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant elephant stepping down onto the plain, the whole tile, from the south
-const C0: Key = [0, COVER_AT[0] - 2, 12, COVER_AT[1] + 14, 300, 4, 34, 30];
-const C1: Key = [2.8, COVER_AT[0] - 2, 12, COVER_AT[1] + 14, 290, 8, 35, 30];
+const C0: Key = [0, COVER_AT[0] - 2, 28, COVER_AT[1] + 14, 300, 4, 34, 30];
+const C1: Key = [2.8, COVER_AT[0] - 2, 28, COVER_AT[1] + 14, 290, 8, 35, 30];
 // dvaravati: the oval moat dug at Dong Lakhon, from the south-east
 const DV_IN: Key = [4.2, DONG_LAKHON[0], 0.6, DONG_LAKHON[1], 30, 20, 40, 30];
 const DV_END: Key = [7.0, DONG_LAKHON[0] + 0.4, 0.6, DONG_LAKHON[1] - 0.2, 27, 40, 38, 30];
