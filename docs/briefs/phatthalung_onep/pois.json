@@ -1,0 +1,313 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T21:29:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1583925159,
+  "lat": 7.6885466,
+  "lon": 100.0632520,
+  "tags": {
+    "name": "ชัยบุรี",
+    "name:en": "Chai Buri",
+    "name:th": "ชัยบุรี",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1583925193,
+  "lat": 7.6253251,
+  "lon": 100.1546107,
+  "tags": {
+    "name": "ลำปำรีสอร์ท",
+    "name:en": "Lampam Resort",
+    "tourism": "guest_house",
+    "website": "http://www.lampamresort.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1583925218,
+  "lat": 7.6821109,
+  "lon": 100.0571680,
+  "tags": {
+    "name": "อุทยาน เมือง เก่า ชัยบุรี",
+    "name:en": "Kao Chai Buri Forest Park",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 1641043404,
+  "lat": 7.6284691,
+  "lon": 100.0901268,
+  "tags": {
+    "alt_name": "ภูเขาอกทะลุ",
+    "alt_name:en": "Phukhao Ok Thalu",
+    "alt_name:th": "ภูเขาอกทะลุ",
+    "ele": "177",
+    "name": "เขาอกทะลุ",
+    "name:en": "Khao Ok Thalu",
+    "name:th": "เขาอกทะลุ",
+    "natural": "peak",
+    "wikidata": "Q6400447",
+    "wikipedia": "th:เขาอกทะลุ"
+  }
+},
+{
+  "type": "node",
+  "id": 1641043479,
+  "lat": 7.7877950,
+  "lon": 100.1241541,
+  "tags": {
+    "name": "ทะเลน้อย",
+    "name:en": "Thale Noi",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 1643213557,
+  "lat": 7.6199644,
+  "lon": 100.0802949,
+  "tags": {
+    "addr:district": "Mueang Phatthalung",
+    "addr:postcode": "93000",
+    "addr:province": "Phatthalung",
+    "addr:street": "Ramade Rd.",
+    "addr:subdistrict": "Khuha Sawan",
+    "amenity": "place_of_worship",
+    "name": "วัดคูหาสวรรค์ (พระอารามหลวง)",
+    "name:en": "Wat Khuha Sawan",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 1643214066,
+  "lat": 7.6227470,
+  "lon": 100.1428569,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "วัดวัง",
+    "name:de": "Wat Wang",
+    "name:en": "Wat Wang",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 5610494921,
+  "lat": 7.7679545,
+  "lon": 100.1217205,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ร้านอาหารสามกั๊ก ทะเลน้อย"
+  }
+},
+{
+  "type": "node",
+  "id": 8246405555,
+  "lat": 7.6198050,
+  "lon": 100.0892771,
+  "tags": {
+    "addr:city": "คูหาสวรรค์",
+    "addr:housenumber": "88",
+    "addr:postcode": "93000",
+    "addr:street": "อภัยบริรักษ์",
+    "amenity": "cafe",
+    "name": "คาเฟ่ อเมซอน ปั้มปตท. เขาอกทะลุ พัทลุง"
+  }
+},
+{
+  "type": "node",
+  "id": 8870095089,
+  "lat": 7.6752522,
+  "lon": 100.0805886,
+  "tags": {
+    "name": "ชัยบุรี",
+    "name:en": "Chai Buri",
+    "name:th": "ชัยบุรี",
+    "operator": "การรถไฟแห่งประเทศไทย",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:ref": "ไช",
+    "railway:station_category": "ที่หยุดรถ",
+    "ref": "ไช.",
+    "ref:station": "4324",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9521823826,
+  "lat": 7.6253437,
+  "lon": 100.1494306,
+  "tags": {
+    "name": "บ้านลำปำ",
+    "name:en": "Ban Lam Pam",
+    "name:th": "บ้านลำปำ",
+    "place": "village",
+    "source:name": "physical road sign"
+  }
+},
+{
+  "type": "node",
+  "id": 9816960724,
+  "lat": 7.7847406,
+  "lon": 100.1229274,
+  "tags": {
+    "admin_level": "7",
+    "name": "ทะเลน้อย",
+    "name:en": "Thale Noi",
+    "official_name": "เทศบาลตำบลทะเลน้อย",
+    "place": "town"
+  }
+},
+{
+  "type": "node",
+  "id": 11212240237,
+  "lat": 7.7887644,
+  "lon": 100.1242423,
+  "tags": {
+    "name": "หอคอยจุดชมวิวทะเลน้อย",
+    "name:en": "Thale Noi Watching Tower",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11212240639,
+  "lat": 7.7774262,
+  "lon": 100.1225815,
+  "tags": {
+    "name": "เขตห้ามล่าสัตว์ป่าทะเลน้อย",
+    "name:en": "Thale Noi Non-Hunting Area",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 12066990087,
+  "lat": 7.6253476,
+  "lon": 100.0910535,
+  "tags": {
+    "ele": "142",
+    "name": "เขาอกทะลุ",
+    "name:de": "Khao Ok Thalu",
+    "name:en": "Khao Ok Thalu",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13530674701,
+  "lat": 7.6038556,
+  "lon": 100.0668315,
+  "tags": {
+    "name": "Dusit Princess Phatthalung",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14377459566,
+  "lat": 7.5997312,
+  "lon": 100.0604157,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ศาลหลักเมืองจังหวัดพัทลุง",
+    "name:en": "Phatthalung City Pillar Shrine",
+    "name:th-Latn": "San Lak Mueang Changwat Phatthalung"
+  }
+},
+{
+  "type": "node",
+  "id": 14377459583,
+  "lat": 7.6236125,
+  "lon": 100.1455849,
+  "tags": {
+    "addr:district": "Mueang Phatthalung",
+    "addr:postcode": "93000",
+    "addr:province": "Phatthalung",
+    "addr:subdistrict": "Lam Pam",
+    "historic": "building",
+    "name": "วังเจ้าเมืองพัทลุง",
+    "name:en": "The Residence of Phatthalung Governor",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 14377562602,
+  "lat": 7.6261368,
+  "lon": 100.1569661,
+  "tags": {
+    "name": "หาดแสนสุขลำปำ",
+    "name:de": "Hat Saen Suk Lampam",
+    "name:en": "Hat Saen Suk Lampam",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 14380208183,
+  "lat": 7.6818025,
+  "lon": 100.0617412,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "วัดถ้ำพระนอนเขาเมือง (ถ้ำพระนอน)",
+    "name:en": "Wat Tham Phra Non Khao Mueang (Phra Non Cave)",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "way",
+  "id": 888242242,
+  "center": {
+    "lat": 7.6716519,
+    "lon": 100.0570929
+  },
+  "tags": {
+    "boundary": "protected_area",
+    "fixme": "approximately",
+    "name": "วนอุทยานเมืองเก่าชัยบุรี",
+    "name:en": "Mueang Kao Chai Buri Forest Park",
+    "protect_class": "3",
+    "wikidata": "Q99173205"
+  }
+},
+{
+  "type": "way",
+  "id": 1033487128,
+  "center": {
+    "lat": 7.6258295,
+    "lon": 100.1595554
+  },
+  "tags": {
+    "name": "ศาลาลำปำที่รัก",
+    "name:en": "Lampam Beloved Pavilion",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "way",
+  "id": 1310828461,
+  "center": {
+    "lat": 7.6166077,
+    "lon": 100.0729053
+  },
+  "tags": {
+    "amenity": "townhall",
+    "name": "ศาลากลางจังหวัดพัทลุง"
+  }
+}
+
+  ]
+}
