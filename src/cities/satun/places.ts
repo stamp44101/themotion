@@ -85,6 +85,8 @@ export const MAMBANG: P[] = [
 export const MAMBANG_W = 0.9;
 /** the old town's landing on the canal's east bank, by the mansion */
 export const LANDING: P = [-1.05, 0.2];
+/** the market hall east of the main street (estimate; the town's fresh market) */
+export const MARKET: P = [2.3, 2.9];
 /** the town (imagery; not a legal boundary): round the mansion and the canal, growing out along the roads */
 export const TOWN: P[] = [
   [-3.0, -3.0], [0.0, -3.6], [2.8, -2.6], [3.6, 0.0], [3.0, 3.0], [0.6, 4.0], [-2.6, 3.6], [-3.6, 1.0],
@@ -111,10 +113,21 @@ export const BAY_KARSTS: [number, number, number][] = [
 ];
 /** เกาะตะรุเตา: อ่าวตะโละพันเตมะละกา, the park's headquarters bay on the north-west (OSM node 12471448684) */
 export const PHANTE: P = [-78.4, -14.7];
-/** เกาะหลีเป๊ะ (relation 15406584) is 47 km west of the tile, at x -141.7, z 24.0. The speedboats run to it from ปากบารา, so it is
- *  drawn as a far islet at the tile's west edge on its true bearing from ปากบารา (the line from the pier cut at x -94.5) */
+/** หมู่เกาะอาดัง–ราวี–หลีเป๊ะ, 47–58 km west of the tile (OSM: เกาะหลีเป๊ะ relation 15406584, เกาะอาดัง way 26973058, เกาะราวี
+ *  relation 12094685). The speedboats run to them from ปากบารา, so each is drawn as a far island at the tile's west edge on its
+ *  true bearing from ปากบารา (the group's centre on the line from the pier, cut at x −90) */
 export const LIPE_TRUE: P = [-141.7, 24.0];
-export const LIPE: P = [-94.5, -44.7 + ((-94.5 + 63.5) / (-141.7 + 63.5)) * (24.0 + 44.7)];
+export const ADANG_TRUE: P = [-141.3, 13.85];
+export const RAWI_TRUE: P = [-157.5, 10.6];
+const PAKBARA_PIN: P = [-63.5, -44.7];
+// the group's centre on its true bearing from ปากบารา, cut at x −90; the three keep their layout round it at 0.3 scale
+const G_TRUE: P = [(LIPE_TRUE[0] + ADANG_TRUE[0] + RAWI_TRUE[0]) / 3, (LIPE_TRUE[1] + ADANG_TRUE[1] + RAWI_TRUE[1]) / 3];
+const G_X = -90;
+const G: P = [G_X, PAKBARA_PIN[1] + ((G_X - PAKBARA_PIN[0]) / (G_TRUE[0] - PAKBARA_PIN[0])) * (G_TRUE[1] - PAKBARA_PIN[1])];
+const inGroup = (p: P): P => [G[0] + (p[0] - G_TRUE[0]) * 0.3, G[1] + (p[1] - G_TRUE[1]) * 0.3];
+export const LIPE: P = inGroup(LIPE_TRUE);
+export const ADANG: P = inGroup(ADANG_TRUE);
+export const RAWI: P = inGroup(RAWI_TRUE);
 /** a step toward the sea: the first point from `from` along (dx, dz) that is open water, less `back` units */
 const shoreFrom = (from: P, dx: number, dz: number, back: number): P => {
   const n = Math.hypot(dx, dz);
@@ -135,7 +148,7 @@ export const PARK_HQ: P = [PHANTE_ROOT[0] + 0.9, PHANTE_ROOT[1] + 0.1];
 export const PB_ROOT: P = shoreFrom(PAKBARA, 0, 1, 0.3);
 export const PB_HEAD: P = [PB_ROOT[0] + 0.1, PB_ROOT[1] + 1.4];
 /** the speedboats' route from ปากบารา to เกาะหลีเป๊ะ, round เกาะเขาใหญ่ and north of เกาะตะรุเตา (every point open water) */
-export const LIPE_ROUTE: P[] = [PB_HEAD, [-66.5, -43.7], [-69.5, -44.2], [-72.5, -41.0], [-80.0, -32.0], [-88.0, -24.0], LIPE];
+export const LIPE_ROUTE: P[] = [PB_HEAD, [-66.5, -43.7], [-69.5, -44.2], [-72.5, -41.0], [-80.0, -32.0], [-84.5, -26.8], [LIPE[0] + 1.0, LIPE[1] - 0.3]];
 
 // ---- roads (OSM, simplified 0.6)
 /** ทล.406 north from the town toward ควนโดน and หาดใหญ่ */

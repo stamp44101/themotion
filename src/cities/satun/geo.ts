@@ -1,5 +1,5 @@
 import type {Geo} from '../../engine/geo';
-import {KHAOYAI, KHUANDON, KUDEN, LANGU, LIPE, MOSQUE, PAKBARA, PHANTE, TAMMALANG} from './places';
+import {ADANG, KHAOYAI, KHUANDON, KUDEN, LANGU, LIPE, MOSQUE, PAKBARA, PHANTE, RAWI, TAMMALANG} from './places';
 
 // OSM pins (fetched from the free Overpass mirror, docs/briefs/satun_onep/); the town by คฤหาสน์กูเด็น is the origin, 600 m/unit,
 // the whole tile at true scale (places.ts). เกาะหลีเป๊ะ is far (pulled onto the west edge on its bearing). The water points are the
@@ -14,6 +14,8 @@ export const GEO: Geo = {
     {name: 'Pak Bara pier', lat: 6.86009, lon: 99.72176, at: PAKBARA, source: 'OSM node 5356469821'},
     {name: 'Ko Khao Yai (Phetra islands)', lat: 6.8339, lon: 99.691, at: KHAOYAI, source: 'OSM way 476892539'},
     {name: 'Ao Pante Malaka, Ko Tarutao', lat: 6.69742, lon: 99.64066, at: PHANTE, water: true, source: 'OSM node 12471448684'},
-    {name: 'Ko Lipe', lat: 6.4873, lon: 99.2973, at: LIPE, far: true, source: 'OSM relation 15406584 (centroid)'},
+    {name: 'Ko Adang', lat: 6.5424, lon: 99.2997, at: ADANG, far: true, source: 'OSM way 26973058 (centre)'},
+    {name: 'Ko Rawi', lat: 6.5604, lon: 99.2116, at: RAWI, far: true, source: 'OSM relation 12094685 (centre)'},
+    {name: 'Ko Lipe', lat: 6.4876, lon: 99.2975, at: LIPE, far: true, source: 'OSM relation 15406584 (centre)'},
   ],
 };

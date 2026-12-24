@@ -192,16 +192,29 @@ export const visitorAt = (i: number, t: number) => {
 
 // ------------------------------------------------------------------ the grow shot: the mosque goes up in the growing town
 export const mosqueK = (Y: number) => smooth((Y - 1975) / 5);
+/** the shophouse rows down both sides of the main street south of the mansion (ถนนสตูลธานี), going up through the grow beat */
+export const SHOPS: {x: number; z: number; rot: number}[] = [0, 1, 2, 3, 4].flatMap((j) => {
+  const z = 2.5 + j * 0.62;
+  const x = 0.9 - (z - 2.2) * 0.12;
+  return [
+    {x: x - 0.55, z, rot: Math.PI / 2},
+    {x: x + 0.55, z, rot: -Math.PI / 2},
+  ];
+});
+export const shopK = (j: number, t: number) => smooth((beatK('grow', t) - 0.08 - j * 0.05) / 0.16);
+export const marketK = (t: number) => smooth((beatK('grow', t) - 0.3) / 0.16);
 
 // ------------------------------------------------------------------ the speedboats out of ปากบารา toward เกาะหลีเป๊ะ
 const ROUTE_L = lengthOf(LIPE_ROUTE);
-export const SPEEDBOATS = 3;
+export const SPEEDBOATS = 5;
 export const speedboatAt = (i: number, t: number) => {
   const k = beatK('islands', t);
   if (k < -0.25 || k > 1.3) return null;
-  const d = smooth((k + 0.2 - i * 0.12) / 1.1) * ROUTE_L;
+  // they leave the pier one after another and run strung out along the route
+  const d = smooth((k + 0.12 - i * 0.13) / 1.05) * ROUTE_L;
   const p = along(LIPE_ROUTE, d);
-  return {...p, x: p.x + (i - 1) * 0.25 * Math.cos(p.rot), z: p.z - (i - 1) * 0.25 * Math.sin(p.rot), moving: d > 0.05 && d < ROUTE_L - 0.05};
+  const off = ((i % 3) - 1) * 0.22;
+  return {...p, x: p.x + off * Math.cos(p.rot), z: p.z - off * Math.sin(p.rot), moving: d > 0.05 && d < ROUTE_L - 0.05};
 };
 export const PB_PIER: [P, P] = [[PB_HEAD[0] - 0.1, PB_HEAD[1] - 1.4], PB_HEAD];
 /** longtails moored off the pier and waiting (they stay; the fishing town) */

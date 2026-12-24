@@ -1,8 +1,8 @@
 import type {CityConfig} from '../../engine/types';
 import {SatunLandmarks} from './Landmarks';
-import {ACTORS, CROWD, FOSSIL_PEOPLE, ISTANA, KAMPUNG, LINERS, PARK_PIER, PB_LIGHTS, PILE} from './actors';
+import {ACTORS, CROWD, FOSSIL_PEOPLE, ISTANA, KAMPUNG, LINERS, PARK_PIER, PB_LIGHTS, PILE, SHOPS} from './actors';
 import {
-  FLAG, FOSSIL, ISLANDS, KHAOYAI, KHUANDON, KUDEN, LANDING, LANGU, MAMBANG, MAMBANG_W, MOSQUE, PAKBARA, PARK_HQ, PB_ROOT, RD404, RD406,
+  ADANG, FLAG, FOSSIL, ISLANDS, KHAOYAI, KHUANDON, KUDEN, LANDING, LANGU, LIPE, MAMBANG, MAMBANG_W, MARKET, MOSQUE, RAWI, PAKBARA, PARK_HQ, PB_ROOT, RD404, RD406,
   RD4051, RD_TML, SEA_CLEARINGS, TAMMALANG, TILE, TOWN, inSea,
 } from './places';
 import {STORY} from './timeline';
@@ -116,6 +116,8 @@ export const SATUN: CityConfig = {
         ...KAMPUNG.map(([x, z]) => [x, z, 0.4] as [number, number, number]),
         ...LINERS.map(([x, z]) => [x, z, 0.25] as [number, number, number]),
         ...CROWD.map(([x, z]) => [x, z, 0.2] as [number, number, number]),
+        ...SHOPS.map((h) => [h.x, h.z, 0.36] as [number, number, number]),
+        [MARKET[0], MARKET[1], 1.0],
       ],
     },
     villages: {
@@ -131,6 +133,8 @@ export const SATUN: CityConfig = {
       [FLAG[0], FLAG[1] + 0.6, 1.2, 1700],
       [LANDING[0], LANDING[1], 0.9, 1700],
       [ISTANA[0], ISTANA[1], 1.0, 1700],
+      [MARKET[0], MARKET[1], 1.1, 1700],
+      ...SHOPS.map((h) => [h.x, h.z, 0.4, 1700] as [number, number, number, number]),
       ...KAMPUNG.map(([x, z]) => [x, z, 0.5, 1700] as [number, number, number, number]),
       // the park's pier and office on เกาะตะรุเตา, the geopark's fossil bay, ปากบารา's pier and its lights
       [PARK_PIER[0][0], PARK_PIER[0][1], 0.7, 1700],
@@ -158,6 +162,11 @@ export const SATUN: CityConfig = {
       disc(KHAOYAI, 1.2),
       disc(FOSSIL, 0.5),
       disc(PARK_HQ, 0.5),
+      disc(MARKET, 0.9),
+      ...SHOPS.map((h) => disc([h.x, h.z], 0.25)),
+      disc(LIPE, 1.1),
+      disc(ADANG, 1.9),
+      disc(RAWI, 1.5),
       ...FOSSIL_PEOPLE.map((p) => disc(p, 0.1)),
     ],
     footprints: [],

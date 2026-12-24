@@ -32,13 +32,14 @@ const TR_END: Key = [27.0, 0.8, 0.8, -0.1, 11, -14, 38, 30];
 // 2517: the park boat lands at อ่าวพันเตมะละกา on เกาะตะรุเตา, seen from the north-west over the sea
 const TT_IN: Key = [29.4, PHANTE[0] + 0.6, 0.5, PHANTE[1], 22, -128, 36, 30];
 const TT_END: Key = [33.2, PHANTE[0] + 1.6, 0.8, PHANTE[1] + 0.2, 19, -112, 34, 30];
-// the grow shot: the town spreading, wide from the south-west, the mosque's dome in the middle of it
-const GR_IN: Key = [35.2, -1.5, 1, -1, 105, -24, 44, 30];
-const GR_END: Key = [40.8, MOSQUE[0] - 0.5, 1, MOSQUE[1] - 1, 88, -12, 42, 30];
-// the boats to เกาะหลีเป๊ะ: out of ปากบารา past เกาะเขาใหญ่ toward the tile's west edge, seen from beyond the islet (south-west)
-const IS_IN: Key = [42.8, -75.3, 0.5, -37.6, 36, -40, 38, 30];
-// they run toward the camera from beyond เกาะหลีเป๊ะ (the far islet low in the frame, below the caption band)
-const IS_END: Key = [45.8, -91.5, 0.5, -20.5, 36, -49, 38, 30];
+// the grow shot: close over the town from the south-west, the shophouses and the market going up down the main street and
+// the mosque's dome rising, then pulling back and round to the south-east as it spreads out along its roads
+const GR_IN: Key = [35.2, 0.4, 0.5, 1.4, 30, -32, 44, 30];
+const GR_END: Key = [40.8, -1.5, 0.5, -1.0, 102, 20, 44, 30];
+// the boats to เกาะหลีเป๊ะ: out of ปากบารา past เกาะเขาใหญ่ toward the tile's west edge, seen from behind the pier (north-east): the pier at the bottom, the boats strung out
+// away from it toward หมู่เกาะอาดัง–ราวี–หลีเป๊ะ on the horizon
+const IS_IN: Key = [42.8, -69.0, 0.5, -39.5, 26, 128, 22, 30];
+const IS_END: Key = [45.8, -83.0, 0.5, -28.5, 26, 124, 16, 30];
 // the payoff: เกาะเขาใหญ่'s spires at golden hour, seen head-on into the fossil bay (it faces south-east), the longtails and the
 // visitors at the trilobite
 const GP_IN: Key = [47.8, KHAOYAI[0] + 0.4, 1.0, KHAOYAI[1] + 0.6, 17, 40, 30, 30];
@@ -144,7 +145,7 @@ export const STORY = buildStory({
       t: [41.3, 46.0],
       year: [1998, 2016],
       caption: {t0: 41.4, title: 'เรือเร็วสู่เกาะหลีเป๊ะ', sub: 'จากท่าเรือปากบารา สู่ทะเลอันดามัน'},
-      callouts: [{label: 'เกาะหลีเป๊ะ', dx: -100, dy: -160, p: [LIPE[0], 0.6, LIPE[1]], t0: 44.9, t1: 46.0}],
+      callouts: [{label: 'เกาะหลีเป๊ะ', dx: 110, dy: -140, p: [LIPE[0], 0.6, LIPE[1]], t0: 44.2, t1: 46.0}],
       camera: [IS_IN, IS_END],
     },
     {

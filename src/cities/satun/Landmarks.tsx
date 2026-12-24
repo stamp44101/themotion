@@ -1,17 +1,18 @@
 // Satun's landmarks and moving things; every position comes from actors.ts (checked by check_story).
 import React, {useMemo} from 'react';
 import type {LandmarkProps} from '../../engine/types';
+import {HipRoof} from '../../engine/parts';
 import {
   BUILDERS, CROWD, ESCORTS, FOSSIL_PEOPLE, GP_BOATS, ISTANA, KAMPUNG, LINERS, OFFICIALS, PARK_PIER, PB_BOATS, PB_LIGHTS, PB_PIER, RETINUE, SAILS,
   SETTLERS, SETTLER_BOATS, SPEEDBOATS, VISITORS, bargeAt, builderAt, crowdK, duskK, escortAt, fadeAfter, fadeIn, flagUpK, gpBoatAt, heroK, istanaK,
-  kampungK, kudenK, launchAt, litK, mosqueK, officialAt, parkBoatAt, retinueAt, settlerAt, settlerBoatAt, smooth, speedboatAt, trilobiteAt, visitorAt,
+  kampungK, kudenK, marketK, shopK, SHOPS, launchAt, litK, mosqueK, officialAt, parkBoatAt, retinueAt, settlerAt, settlerBoatAt, smooth, speedboatAt, trilobiteAt, visitorAt,
 } from './actors';
 import {
   Box, CLOTHES, Deck, Figure, FlatWater, FossilSlab, INDIGO, Karst, KuDen, Launch, LongTail, Mosque, Parasol, ParkHut, PlankBoat, Speedboat, Spires,
-  StiltHouse, Trilobite, UNDYED, WHITE, hash, shapeOf,
+  Shophouse, StiltHouse, Trilobite, UNDYED, WHITE, hash, shapeOf,
 } from './models';
 import {STORY} from './timeline';
-import {BAY_KARSTS, FLAG, FOSSIL, FOSSIL_SHORE, HERO_S, ISLANDS, KHAOYAI, KHAOYAI_R, KUDEN, LIPE, MOSQUE, PARK_HQ, SEA, type P} from './places';
+import {ADANG, BAY_KARSTS, FLAG, FOSSIL, FOSSIL_SHORE, HERO_S, ISLANDS, KHAOYAI, KHAOYAI_R, KUDEN, LIPE, MARKET, RAWI, MOSQUE, PARK_HQ, SEA, type P} from './places';
 
 type TH = LandmarkProps['terrainH'];
 const SEA_SHAPE = shapeOf(SEA, ISLANDS);
@@ -346,20 +347,55 @@ const PakBara: React.FC<{t: number; Y: number}> = ({t, Y}) => {
             </group>
           );
         })}
-      {/* เกาะหลีเป๊ะ at the tile's edge on its bearing: a low island with a white beach */}
-      <group position={[LIPE[0], 0, LIPE[1]]}>
-        <mesh position={[0, 0.1, 0]} scale={[1.2, 0.25, 0.8]}>
-          <sphereGeometry args={[1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#f0e6c8" roughness={0.95} />
-        </mesh>
-        <mesh position={[0, 0.25, 0]} scale={[0.95, 0.5, 0.6]}>
-          <sphereGeometry args={[1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#3f7a34" roughness={0.95} flatShading />
-        </mesh>
-      </group>
+      {/* หมู่เกาะอาดัง–ราวี–หลีเป๊ะ at the tile's edge on their bearings: อาดัง and ราวี high and forested, หลีเป๊ะ low with
+          its white beach */}
+      <FarIsland at={ADANG} r={1.5} h={2.5} seed={1} />
+      <FarIsland at={RAWI} r={1.2} h={2.0} seed={2} />
+      <FarIsland at={LIPE} r={0.8} h={0.6} seed={3} beach />
     </group>
   );
 };
+
+/** a far island: a forested mound (or a low cay with a beach), matte */
+const FarIsland: React.FC<{at: P; r: number; h: number; seed: number; beach?: boolean}> = ({at, r, h, seed, beach}) => (
+  <group position={[at[0], 0, at[1]]} rotation-y={seed * 1.3}>
+    <mesh position={[0, 0.06, 0]} scale={[r * 1.25, 0.18, r * 0.95]}>
+      <sphereGeometry args={[1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      <meshStandardMaterial color={beach ? '#f0e6c8' : '#d8cca8'} roughness={0.95} />
+    </mesh>
+    <mesh position={[0, 0.1, 0]} scale={[r * 1.05, h, r * 0.8]}>
+      <sphereGeometry args={[1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      <meshStandardMaterial color="#3f7a34" roughness={0.95} flatShading />
+    </mesh>
+    {!beach && (
+      <mesh position={[r * 0.3, 0.1, -r * 0.1]} scale={[r * 0.55, h * 1.18, r * 0.5]}>
+        <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#386e2e" roughness={0.95} flatShading />
+      </mesh>
+    )}
+  </group>
+);
+
+// ------------------------------------------------------------------ the town's shophouses and market (the grow beat)
+const Shops: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => (
+  <group>
+    {SHOPS.map((s, j) => {
+      const k = shopK(j, t);
+      if (k < 0.02) return null;
+      return (
+        <group key={j} position={[s.x, terrainH(s.x, s.z), s.z]} rotation-y={s.rot}>
+          <Shophouse k={k} i={j} />
+        </group>
+      );
+    })}
+    {marketK(t) > 0.02 && (
+      <group position={[MARKET[0], terrainH(MARKET[0], MARKET[1]), MARKET[1]]} scale={[1, marketK(t), 1]}>
+        {[-0.6, -0.2, 0.2, 0.6].map((x) => [-0.3, 0.3].map((z) => <Box key={`${x}${z}`} p={[x, 0.2, z]} s={[0.05, 0.4, 0.05]} c="#cfc4ae" />))}
+        <HipRoof w={1.6} l={0.9} h={0.3} y={0.4} color="#8a5a3a" />
+      </group>
+    )}
+  </group>
+);
 
 // ------------------------------------------------------------------ the payoff and the finale: the fossil, the longtails, lights
 const Geopark: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t, Y, night, terrainH}) => {
@@ -432,6 +468,7 @@ export const SatunLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH})
       <Mansion t={t} Y={Y} terrainH={terrainH} />
       <Treaty t={t} terrainH={terrainH} />
       <MosqueAt Y={Y} terrainH={terrainH} />
+      <Shops t={t} terrainH={terrainH} />
       <Tarutao t={t} terrainH={terrainH} />
       <PakBara t={t} Y={Y} />
       <Geopark t={t} Y={Y} night={night} terrainH={terrainH} />

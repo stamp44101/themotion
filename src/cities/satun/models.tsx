@@ -641,3 +641,14 @@ export const ParkHut: React.FC = () => (
     </group>
   </group>
 );
+
+/** a two-storey shophouse (ห้องแถว), front to +z, scaled up by k */
+export const Shophouse: React.FC<{k: number; i: number}> = ({k, i}) =>
+  k < 0.02 ? null : (
+    <group scale={[1, k, 1]}>
+      <Box p={[0, 0.3, 0]} s={[0.52, 0.6, 0.5]} c={['#e8dcc0', '#d8c098', '#c8d0c0'][i % 3]} />
+      <Box p={[0, 0.18, 0.26]} s={[0.4, 0.3, 0.02]} c="#4a3424" />
+      <Box p={[0, 0.46, 0.26]} s={[0.3, 0.12, 0.02]} c="#6a8aa8" />
+      <HipRoof w={0.6} l={0.58} h={0.22} y={0.6} color={i % 2 ? '#a8523a' : '#8a5a42'} />
+    </group>
+  );

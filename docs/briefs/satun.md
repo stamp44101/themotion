@@ -28,8 +28,9 @@ true scale and on its real bearing (OSM). The town sits at the tile's east edge 
 coastline, cleaned of repeated and collinear points, with 34 islands as holes (เกาะตะรุเตา the largest, filling the
 south-west; the bay's karst islets from their OSM rings). The coast runs north-west to ละงู and ปากบารา; เกาะเขาใหญ่
 (หมู่เกาะเภตรา, the geopark's fossil bay and ปราสาทหินพันยอด) lies off ปากบารา. Langkawi was left off the tile (the tile was
-moved north so it stays out). เกาะหลีเป๊ะ is 47 km west of the tile: drawn as a far islet at the west edge on its true
-bearing from ปากบารา (the line cut at x −94.5). Roads ทล.406, ทล.404/4052, ทล.4051 and ถนนศุลกานุกูล from OSM, simplified;
+moved north so it stays out). หมู่เกาะอาดัง–ราวี–หลีเป๊ะ are 47–58 km west of the tile: the group's centre is drawn at the west
+edge on its true bearing from ปากบารา (the line cut at x −90), the three islands keeping their real layout round it at 0.3
+scale (OSM: อาดัง way 26973058, ราวี relation 12094685, หลีเป๊ะ relation 15406584). Roads ทล.406, ทล.404/4052, ทล.4051 and ถนนศุลกานุกูล from OSM, simplified;
 ถนนศุลกานุกูล crosses คลองมำบัง on a bridge above its mouth. เกาะตะรุเตา's ridge from the island's shape (708 m, the highest,
 ×7 so it stands 8.2 high; every peak's 1.7 r stays on the island). The istana (the raja's house) and the old kampung on the
 canal's west bank have no pin: drawn beside the landing (estimate). The mosque is drawn 0.5 units from its pin so it clears
@@ -63,7 +64,7 @@ First event (3-9 s, people): Malay settlers paddle up คลองมำบั�
 Spectacle (by 12 s): the raja's barge procession up the canal to the nobat, the retinue under yellow parasols (from 9.3 s)
 Middle beats: build (Ku Den mansion) / arrive (the Siamese launch, the flag up: Satun stays Siamese) / discover (the park
   boat to Tarutao)
-Grow shot: 33.7-41.0 s, 2518-2540, wide 105 -> 88 over the town, the mosque's dome rising; then the speedboats to Ko Lipe
+Grow shot: 33.7-41.0 s, 2518-2540, close 30 over the main street (shophouses, market, mosque) pulling back to 102; then the speedboats to Ko Lipe
 Payoff (46.3-52.6 s): the fossil bay at golden hour, visitors at the trilobite, longtails pulled in (callback)
 Tagline: "สงบ สะอาด ธรรมชาติบริสุทธิ์" (the provincial slogan, th.wiki)
 Facts with nothing to show: the name from Malay สะตุล (กระท้อน); the 2453 เมืองจัตวา and the 2475 province; ไก่ดำ, จำปาดะ
@@ -77,14 +78,14 @@ Facts with nothing to show: the name from Malay สะตุล (กระท้
 | kuden | build | 15.5–21.3 | 2438–2446 | – | คฤหาสน์รอรับเสด็จ ร.5 / ราว พ.ศ. 2441 เจ้าเมืองสร้างไว้ แต่ไม่ได้เสด็จมาประทับ | the mansion rises in its scaffold; 8 builders carry timbers (callout คฤหาสน์กูเด็น) |
 | treaty | arrive | 21.6–27.4 | 2452 | **2452** | สตูลอยู่กับสยาม / 10 มี.ค. 2452 ไทรบุรีไปเป็นของอังกฤษ สตูลยังเป็นของไทย | the Siamese launch lands 6 officials in white; the crowd gathers; the white-elephant flag goes up in front of the mansion |
 | tarutao | discover | 27.7–33.4 | 2517 | **2517** | อุทยานแห่งชาติตะรุเตา / 19 เม.ย. 2517 เกาะที่เคยเป็นทัณฑสถาน กลายเป็นอุทยานทะเล | the park's longtail to the new pier at อ่าวพันเตมะละกา; the park office; visitors walk up from the pier |
-| grow | grow | 33.7–41.0 | 2518–2540 | – | เมืองสตูลขยายตัว / บ้านเรือนแผ่จากคลองมำบัง ตามถนนสู่ทุกทิศ | wide over the town; it spreads along its roads; the mosque's dome rises (callout มัสยิดกลางสตูล) |
-| islands | arrive | 41.3–46.0 | 2541–2559 | – | เรือเร็วสู่เกาะหลีเป๊ะ / จากท่าเรือปากบารา สู่ทะเลอันดามัน | 3 speedboats out of ปากบารา round เกาะเขาใหญ่ and away to the far islet (callout เกาะหลีเป๊ะ) |
+| grow | grow | 33.7–41.0 | 2518–2540 | – | เมืองสตูลขยายตัว / บ้านเรือนแผ่จากคลองมำบัง ตามถนนสู่ทุกทิศ | close over the town (dist 30): the shophouse rows and the market go up down the main street, the mosque's dome rises (callout มัสยิดกลางสตูล); then pulling back to 102 as it spreads along its roads to ปากบารา and ควนโดน |
+| islands | arrive | 41.3–46.0 | 2541–2559 | – | เรือเร็วสู่เกาะหลีเป๊ะ / จากท่าเรือปากบารา สู่ทะเลอันดามัน | seen from behind ปากบารา's pier: 5 speedboats leave one after another, strung out past เกาะเขาใหญ่ toward อาดัง, ราวี and หลีเป๊ะ on the horizon (callout เกาะหลีเป๊ะ) |
 | geopark | celebrate | 46.3–52.6 | 2561 | **2561** | อุทยานธรณีโลกสตูล / เม.ย. 2561 ยูเนสโกรับรอง เป็นแห่งแรกของไทย | the fossil bay at golden hour: visitors at the trilobite in the rock (callout ไทรโลไบต์ 470 ล้านปี), longtails pulled in and circling |
 | today | today | 52.9–56.8 | 2569 | – | (end card) สงบ สะอาด ธรรมชาติบริสุทธิ์ | close on เกาะเขาใหญ่'s spires at dusk, longtails with lamps, ปากบารา's lights |
 
 ## v1 build notes
 - Code: `src/cities/satun/` (places, timeline, actors, models, Landmarks, index, geo), `scripts/soundtrack_satun.py`
-  (-16.0 LUFS, score +2.0 LU over the effects, ambience 10.5 LU under). A southern Malay palette: serunai, gambus, rebana,
+  (-16.0 LUFS, score +1.7 LU over the effects in v2, ambience 10.5 LU under). A southern Malay palette: serunai, gambus, rebana,
   the nobat's drum and gong in the raja's beat; D hijaz.
 - People: Malay dress for the 19th-century beats (white or undyed baju, indigo sarong, songkok; women in a tudung); the Siamese
   officials in white; visitors in bright colours. All figures at people scale (0.27–0.28).
@@ -97,3 +98,16 @@ Facts with nothing to show: the name from Malay สะตุล (กระท้
 - check_story's grandeur warning (the old town 0.4% of the tile) stands: Satun is a small town on a big sea; the early beats
   are framed close (dist 9.5–18, el 36–42) and the clip ends on the spires, not the town.
 - Deviation noted for the lead: the today beat counts as exact (2569 reads without "ราว").
+
+## v2 (the lead's review of v1, PR #120)
+1. The speedboat beat shows its verb: the camera sits behind ปากบารา's pier (north-east, el 22 → 16) with the mainland edge
+   and the moored longtails at the bottom; 5 speedboats leave one after another and run strung out past เกาะเขาใหญ่ toward
+   หมู่เกาะอาดัง–ราวี–หลีเป๊ะ, now three readable islands at the tile edge (อาดัง and ราวี high and forested, หลีเป๊ะ low with its
+   beach), their tops below the caption.
+2. The grow shot starts close over the town (dist 30, el 44): 10 shophouses down both sides of the main street and the market
+   hall go up through the beat (each over ≥ 1 s), with the mosque's dome, the cars and the roads; it pulls back to 102 at the
+   end so the town is seen spreading along the roads to ปากบารา and ควนโดน (check_story's wide-shot rule). The grandeur
+   warning (old town 0.4% of the tile) is a fixed measure of the old town and stays as a warning.
+3. Also: every fade is ≥ 1 s; the park's pier and the sails no longer change on years the counter jumps over (they run on the
+   beat's clock).
+4. Contact sheet: `satun_v2_contact.jpg` (the grow and speedboat stills new; the speedboat and shophouse sounds added to the score).

@@ -335,7 +335,10 @@ while t < tarutao[1] - 0.3:
     t += 0.28
 for k in range(5):
     add(sfx, filt(chirp_bird(), "low", 2200), at(tarutao, 0.1 + 0.18 * k), pan=rng.uniform(-0.6, 0.6), gain=0.6)
-# the grow shot: a pop per block, traffic, the mosque's dome rising (a soft low swell)
+# the grow shot: a pop per block, a post knocked in for each shophouse and the market, traffic, the mosque's dome rising
+for j in range(10):
+    add(sfx, thud(0.35, rng.uniform(130, 180)), grow[0] + (0.08 + (j // 2) * 0.05 + 0.08) * (grow[1] - grow[0]) + 0.05 * (j % 2), pan=-0.3 + 0.06 * j)
+add(sfx, thud(0.45, 110), grow[0] + 0.38 * (grow[1] - grow[0]), pan=0.3)
 t = at(grow, 0.05)
 while t < grow[1]:
     add(sfx, blip(gain=0.5), t, pan=rng.uniform(-0.7, 0.7))
@@ -344,9 +347,9 @@ n = int((grow[1] - grow[0]) * SR)
 add(sfx, filt(pink(n), "low", 160) * (0.7 + 0.3 * np.sin(2 * np.pi * 8 * np.arange(n) / SR)) * env_ar(n, 1.0, 1.0) * 0.18, grow[0], pan=-0.3)
 add(sfx, filt(whoosh(2.2, 0.5), "low", 900), tl.t_of(1976), pan=0.0, gain=0.35)
 # the speedboats out of ปากบารา: engines, horns, spray as they pass
-for k in range(3):
-    add(sfx, speedboat(islands[1] - islands[0] - k * 0.5, 0.9 - 0.2 * k), islands[0] + k * 0.5, pan=-0.3 + 0.3 * k)
-    add(sfx, spray(0.9, 0.6), at(islands, 0.3 + 0.2 * k), pan=-0.3 + 0.3 * k)
+for k in range(5):
+    add(sfx, speedboat(islands[1] - islands[0] - k * 0.6, 0.9 - 0.14 * k), islands[0] + k * 0.6, pan=-0.4 + 0.2 * k)
+    add(sfx, spray(0.9, 0.6), at(islands, 0.2 + 0.15 * k), pan=-0.4 + 0.2 * k)
 add(sfx, horn(1.2, 147, 0.6), at(islands, 0.1), pan=0.2)
 add(sfx, babble(1.6, 0.9), at(islands, 0.05), pan=-0.2, gain=0.15)
 # the payoff and the landing: longtails in the fossil bay, the visitors, the trilobite's legs (the cover's callback), insects
