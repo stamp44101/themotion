@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  CHAO_FA, CHAO_FA_PIER, CRAB, DIG, GROVE, HALL, HERO_AT, HERO_L, KKN_E, KKN_W, NIGHT_MARKET, OLD_HALL, OLD_LANDING, RACKS, RIVER,
+  CHAO_FA, CHAO_FA_PIER, CRAB, DIG, GROVE, HALL, HERO_AT, HERO_L, HERO_TILT, KKN_E, KKN_W, NIGHT_MARKET, OLD_HALL, OLD_LANDING, RACKS, RIVER,
   SWORDS_AT, SWORDS_H, inSea,
 } from './places';
 import {STORY} from './timeline';
@@ -41,23 +41,21 @@ export const COVER = {
   /** how much of the blade is out of the ground at frame 0, and when it is all out */
   rise0: 0.5,
   /** the share out at the end of the pull (the hilt stays under the intro title's lines) */
-  rise1: 0.72,
+  rise1: 0.74,
   riseEnd: 2.5,
 };
 /** share of the sword above the ground */
 export const riseK = (t: number) => COVER.rise0 + (COVER.rise1 - COVER.rise0) * smooth(t / COVER.riseEnd);
-/** the giant stands through the cover and sinks back into the earth over 1.3 s as the camera leaves (gone by 4.3 s) */
-export const heroK = (t: number) => 1 - smooth((t - 3.0) / 1.3);
+/** the giant stands through the cover and slides back into the earth over 1.3 s as the camera leaves (gone by 4.1 s) */
+export const heroK = (t: number) => 1 - smooth((t - 2.8) / 1.3);
 /** the pullers at legend scale: six villagers on two ropes, leaning back, stepping back as the sword comes up */
 export const PULLERS = 6;
 export const PULLER_S = 7.0;
 export const pullerAt = (i: number, t: number) => {
-  // two ropes, both running east over เกาะกลาง's dry ground (never toward the estuary)
-  const a = i < 3 ? -0.45 : 0.5;
+  // two ropes from the guard down to the west bank's dry ground, the way the blade leans (never in the estuary)
   const j = i % 3;
-  const r = 8 + j * 3.5 + 2 * smooth(t / COVER.riseEnd);
-  const x = HERO_AT[0] + Math.cos(a) * r;
-  const z = HERO_AT[1] + Math.sin(a) * r;
+  const x = HERO_AT[0] - (31 + j * 3.6 + 2 * smooth(t / COVER.riseEnd));
+  const z = HERO_AT[1] + (i < 3 ? -2.6 : 2.6) + j * 0.4;
   return {x, z, rot: Math.atan2(HERO_AT[0] - x, HERO_AT[1] - z), step: t * 0.9 + i * 0.3};
 };
 
@@ -196,13 +194,13 @@ export const cartAt = (t: number) => {
 };
 
 // ------------------------------------------------------------------ 2526: the national park, longtails out to the islands
-const OUT: P[] = [CHAO_FA_PIER[1], [2.6, 2.0], [2.4, 7.0], [1.6, 12.0], [-1.0, 17.0], [-6.0, 21.0], [-14.0, 25.0], [-24.0, 29.0], [-32.0, 31.0]];
+const OUT: P[] = [CHAO_FA_PIER[1], [2.6, 2.0], [2.4, 7.0], [1.6, 12.0], [-1.0, 17.0], [-6.0, 21.0], [-14.0, 25.0], [-24.0, 29.0], [-33.4, 31.4]];
 const OUT_L = lengthOf(OUT);
 export const LONGTAILS = 5;
 export const parkBoatAt = (i: number, t: number) => {
   const k = beatK('park', t);
   if (k < -0.1 || k > 1.3) return null;
-  const d = smooth((k + 0.05 - i * 0.07) / 0.92) * OUT_L * 0.8 - i * 1.2;
+  const d = smooth((k + 0.25 - i * 0.07) / 1.0) * OUT_L * 0.92 - i * 1.4;
   if (d < 0) return {...along(OUT, 0), wait: true};
   return {...along(OUT, d), wait: false};
 };
@@ -222,6 +220,12 @@ export const strollerAt = (i: number, t: number): {x: number; z: number; rot: nu
   const x = CRAB[0] + lane - (z - CRAB[1]) * 0.08;
   return {x, z, rot: dir > 0 ? Math.PI : 0};
 };
+/** the lamps along the riverfront promenade, on the west bank from the town's south point up to just short of the crab */
+export const LAMPS: P[] = Array.from({length: 11}, (_, i) => {
+  const z = 3.0 - i * 0.75;
+  const x = z > 0.6 ? -0.2 - (z - 0.6) * 0.55 : z > -2.4 ? 0.05 + (0.6 - z) * 0.05 : 0.15 - (-2.4 - z) * 0.2;
+  return [x, z];
+});
 export const STALLS: P[] = Array.from({length: 10}, (_, i) => [NIGHT_MARKET[0] - 0.65 - (i % 2) * 0.6, NIGHT_MARKET[1] - 1.8 + Math.floor(i / 2) * 0.75]);
 
 // ------------------------------------------------------------------ the payoff: longtails between the peaks, the swords rise
@@ -240,7 +244,14 @@ export const riverBoatAt = (i: number, t: number) => {
 export const swordsK = (t: number) => smooth((t - STORY.at('khanap')[0] - 1.6) / 2.2);
 
 export const ACTORS: Actor[] = [
-  {id: 'giant-sword', role: 'hero', during: [0, 3.0], size: HERO_L * 0.3, at: () => [HERO_AT[0], HERO_L * 0.3, HERO_AT[1]]},
+  {
+    id: 'giant-sword',
+    role: 'hero',
+    during: [0, 2.8],
+    size: HERO_L * 0.3,
+    // the middle of the blade out of the ground, along its lean
+    at: (t) => [HERO_AT[0] - Math.sin(HERO_TILT) * HERO_L * riseK(t) * 0.45, Math.cos(HERO_TILT) * HERO_L * riseK(t) * 0.45, HERO_AT[1]],
+  },
   {
     id: 'diggers',
     during: [3.4, 6.4],
@@ -314,7 +325,7 @@ export const ACTORS: Actor[] = [
   {
     id: 'longtails',
     during: [28.4, 33.6],
-    size: 1.2,
+    size: 1.5,
     minInFrame: 0.5,
     at: (t) => {
       const p = parkBoatAt(0, t);

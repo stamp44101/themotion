@@ -87,3 +87,23 @@ engines, the market crowd. Ambience runs bay → hill forest → landing → est
 
 `npm run check`: 0 errors. One warning: the old town covers 2.3% of the tile, so its beats are framed close (17–19 units,
 elevation 42°).
+
+## v2 (lead review, 24 Dec 2569)
+Contact sheet: `krabi_v2_contact.jpg`, 12 stills at 0, 2, 5, 11, 14, 18, 24, 31, 38, 44, 51 and 58 s.
+
+1. **Ending.** The clip ends at night on เขาขนาบน้ำ: the twin peaks over the river, the lamps along the riverfront and the
+   longtails below, the crossed swords glowing behind, and เขาพนมเบญจา as the dark mass at the back. The end card sits on
+   the sky. The beat at 51 s is daylight, so its caption is now "เขาขนาบน้ำ" (no longer "ยามค่ำ"). The riverfront lamps and
+   the glow follow the engine's own night.
+   - Measured on consecutive stills, frames 1630–1700: luma 98 → 47, largest step 2.9 per frame.
+2. **Cover.** The sword is now 84 units (~13 km), on เกาะกลาง, leaning west over the estuary and the town, so it spans
+   most of the tile under the title. The pullers stand on the west bank's dry ground. The sword slides back into the earth
+   over 1.3 s (2.8–4.1 s) before the camera closes in.
+   - Measured on frames 75–140: largest luma step 3.2 per frame.
+3. **Park (31 s).** The camera looks over the bay toward ไร่เลย์ and พีพี, which stand at the tile's south-west edge on
+   their bearings. Their karst is taller (5.0 and 5.2). The longtails run all the way to พีพี and are drawn larger.
+   The caption's sub line is shortened so the karst clears it.
+4. **Market (44 s).** The figures are at people scale (0.27, about half a stall's height) in white, indigo and undyed
+   cloth. The engine's people blob at the market is removed. The stalls are drawn at full size.
+5. **11 s and 14 s** are one beat (`town`, ราว 2415 → 2418): the town is founded and becomes a เมืองจัตวา. That is
+   one verb, so one caption.

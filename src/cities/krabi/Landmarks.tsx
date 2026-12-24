@@ -5,13 +5,13 @@ import type {LandmarkProps} from '../../engine/types';
 import {Karst, LongTail, hash} from '../phangnga/Cover';
 import {Cart} from '../nan/figures';
 import {
-  CARRIERS, DIGGERS, LINERS, LONGTAILS, MARCHERS, MARKET_PEOPLE, MOVE_BOATS, OLD_HUTS, PIER_PEOPLE, PULLERS, PULLER_S, RACK_HANDS,
+  CARRIERS, DIGGERS, LAMPS, LINERS, LONGTAILS, MARCHERS, MARKET_PEOPLE, MOVE_BOATS, OLD_HUTS, PIER_PEOPLE, PULLERS, PULLER_S, RACK_HANDS,
   RIVER_BOATS, RUBBER_TREES, STALLS, TAPPERS, LOOKERS, beatK, carrierAt, cartAt, crabK, diggerAt, digSwordAt, fadeAfter, fadeIn,
   govBoatAt, hallK, heroK, marcherAt, moveBoatAt, oldHallK, oldHutK, parkBoatAt, pierK, pitK, pullerAt, rackK, riseK, riverBoatAt,
   sheetK, smooth, steamerAt, strollerAt, swordsK, tapperAt, treeK,
 } from './actors';
 import {
-  CHAO_FA, CHAO_FA_PIER, CRAB, DIG, HALL, HERO_AT, HERO_L, ISLANDS, KKN_E, KKN_H, KKN_R, KKN_W, NIGHT_MARKET, OLD_HALL, OLD_LANDING,
+  CHAO_FA, CHAO_FA_PIER, CRAB, DIG, HALL, HERO_AT, HERO_L, HERO_TILT, ISLANDS, KKN_E, KKN_H, KKN_R, KKN_W, NIGHT_MARKET, OLD_HALL, OLD_LANDING,
   RACKS, SEA, SWORDS_AT, SWORDS_H, TOWERS, type P,
 } from './places';
 import {
@@ -20,7 +20,6 @@ import {
 } from './models';
 
 const SEA_C = '#2f8796';
-const TOURIST = ['#f2f2f2', '#3a6ab0', '#e8b030', '#c84a4a', '#2f9a5a'];
 const BOAT_C = ['#3a6aa0', '#c84a4a', '#e8b030', '#2f9a5a', '#f1ede2'];
 
 // ------------------------------------------------------------------ the sea: one flat shape, the islands cut out of it
@@ -106,30 +105,36 @@ const CoverSword: React.FC<{t: number; terrainH: LandmarkProps['terrainH']}> = (
   const L = HERO_L;
   const rise = riseK(t);
   const ground = terrainH(HERO_AT[0], HERO_AT[1]);
-  // the share out of the ground rises with the pull; as the camera leaves it sinks back over 1.3 s
-  const y = ground - (1 - rise) * L * 0.97 - (1 - k) * L * 1.05;
-  const tilt = 0.1 * (1 - smooth(t / 2.5));
-  const guardY = y + L * 0.76;
-  const pulling = 1 - smooth((t - 2.5) / 0.4);
+  // the blade slides out of the earth along its lean as the villagers haul; as the camera leaves it slides back in over 1.3 s.
+  // Nothing under the ground is drawn (cut): the tile is only 1.4 deep.
+  const slide = -(1 - rise) * L * 0.97 - (1 - k) * L * rise * 1.02;
+  const tilt = HERO_TILT - 0.06 * (1 - smooth(t / 2.5));
+  const out = L * 0.76 + slide; // the guard's distance out along the blade
+  const guard: [number, number, number] = [HERO_AT[0] - Math.sin(tilt) * out, ground + Math.cos(tilt) * out, HERO_AT[1]];
+  const pulling = (1 - smooth((t - 2.5) / 0.4)) * k;
   return (
     <group>
-      <group position={[HERO_AT[0], y, HERO_AT[1]]} rotation-z={-tilt}>
-        <Sword L={L} cut={ground - y - 0.4} />
+      <group position={[HERO_AT[0], ground, HERO_AT[1]]} rotation-z={tilt}>
+        <group position={[0, slide, 0]}>
+          <Sword L={L} cut={-slide - 0.3} />
+        </group>
       </group>
-      <group position={[HERO_AT[0], ground, HERO_AT[1]]}>
-        <Mound R={L * 0.09 * Math.min(1, k * 1.5)} t={t} rising={pulling * k} />
+      <group position={[HERO_AT[0] + 0.5, ground, HERO_AT[1]]}>
+        <Mound R={4.2 * Math.min(1, k * 1.5)} t={t} rising={pulling} />
       </group>
-      {/* the pullers on two ropes and the ropes from the guard */}
+      {/* the pullers on two ropes from the guard, leaning back */}
       {Array.from({length: PULLERS}, (_, i) => {
         const p = pullerAt(i, t);
         const gy = terrainH(p.x, p.z);
+        const s = PULLER_S * Math.min(1, k * 1.5);
+        if (s < 0.05) return null;
         return (
           <group key={i}>
-            <group position={[p.x, gy, p.z]} rotation-y={p.rot} scale={PULLER_S * Math.min(1, k * 1.5)}>
-              <Figure c={CLOTHES[i % 5]} hat={i % 2 ? '#c8b078' : undefined} lean={0.35 * pulling} hold step={pulling ? Math.sin(p.step) * 0.08 : 0} />
+            <group position={[p.x, gy, p.z]} rotation-y={p.rot} scale={s}>
+              <Figure c={CLOTHES[i % 5]} hat={i % 2 ? '#c8b078' : undefined} lean={0.35 * pulling} hold step={pulling > 0.02 ? Math.sin(p.step) * 0.08 : 0} />
             </group>
-            {i % 3 === 2 && guardY > ground + 1 && (
-              <Rope a={[HERO_AT[0] + (i < 3 ? 1.5 : 1.4), Math.max(ground + 1, guardY), HERO_AT[1] + (i < 3 ? -0.8 : 0.8)]} b={[p.x, gy + PULLER_S * 0.72, p.z]} r={0.35} />
+            {i % 3 === 2 && out > 2 && pulling > 0.02 && (
+              <Rope a={[guard[0], guard[1], guard[2] + (i < 3 ? -0.8 : 0.8)]} b={[p.x, gy + s * 0.72, p.z]} r={0.35} />
             )}
           </group>
         );
@@ -240,7 +245,7 @@ const NewTown: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night})
   const hk = hallK(t, Y);
   const pk = pierK(t, Y);
   const st = steamerAt(t);
-  const lit = Math.max(night, smooth((Y - 2021) / 3));
+  const lit = smooth(night / 0.3);
   return (
     <group>
       {hk > 0.02 && (
@@ -343,7 +348,7 @@ const Park: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const p = parkBoatAt(i, t);
         if (!p) return null;
         return (
-          <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={1.2 * fade}>
+          <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={1.5 * fade}>
             <LongTail c={BOAT_C[i % 5]} crew={4} roof={i > 0} wake={p.wait ? 0 : 1} />
           </group>
         );
@@ -354,8 +359,8 @@ const Park: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const x = CHAO_FA_PIER[0][0] + (CHAO_FA_PIER[1][0] - CHAO_FA_PIER[0][0]) * (0.15 + u * 0.7);
         const z = CHAO_FA_PIER[0][1] + (CHAO_FA_PIER[1][1] - CHAO_FA_PIER[0][1]) * (0.15 + u * 0.7) + (i < 5 ? -0.1 : 0.1);
         return (
-          <group key={i} position={[x, 0.37, z]} rotation-y={Math.PI / 2} scale={0.34 * fade}>
-            <Figure c={TOURIST[i % 5]} step={Math.sin(t + i) * 0.1} />
+          <group key={i} position={[x, 0.37, z]} rotation-y={Math.PI / 2} scale={0.3 * fade}>
+            <Figure c={CLOTHES[i % 5]} step={Math.sin(t + i) * 0.1} />
           </group>
         );
       })}
@@ -366,7 +371,7 @@ const Park: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 // ------------------------------------------------------------------ the riverfront: the black crab and the night market
 const Riverfront: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => {
   const ck = crabK(Y);
-  const lit = Math.max(night, smooth((Y - 2021) / 3));
+  const lit = smooth(night / 0.3);
   const crowd = smooth((Y - 2012.5) / 1.2);
   return (
     <group>
@@ -377,7 +382,7 @@ const Riverfront: React.FC<{t: number; Y: number; night: number}> = ({t, Y, nigh
       )}
       {crowd > 0.02 &&
         STALLS.map(([x, z], i) => (
-          <group key={i} position={[x, 0, z]} scale={0.8 * crowd}>
+          <group key={i} position={[x, 0, z]} scale={crowd}>
             <Stall i={i} lit={lit} />
           </group>
         ))}
@@ -385,11 +390,24 @@ const Riverfront: React.FC<{t: number; Y: number; night: number}> = ({t, Y, nigh
         Array.from({length: MARKET_PEOPLE}, (_, i) => {
           const p = strollerAt(i, t);
           return (
-            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.38 * crowd}>
-              <Figure c={TOURIST[i % 5]} step={t * 1.2 + i * 0.4} />
+            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.27 * crowd}>
+              <Figure c={CLOTHES[i % 5]} step={t * 1.2 + i * 0.4} hat={i % 4 === 0 ? '#c8b078' : undefined} />
             </group>
           );
         })}
+      {/* the lamps along the riverfront: posts from the tourist era, lit at dusk and through the night */}
+      {Y > 1995 &&
+        LAMPS.map(([x, z], i) => (
+          <group key={i} position={[x, 0, z]}>
+            <Box p={[0, 0.25, 0]} s={[0.03, 0.5, 0.03]} c="#4a4a4a" />
+            {lit > 0.02 && (
+              <mesh position={[0, 0.52, 0]}>
+                <sphereGeometry args={[0.07, 8, 6]} />
+                <meshBasicMaterial color="#ffd890" toneMapped={false} transparent opacity={lit} />
+              </mesh>
+            )}
+          </group>
+        ))}
       {/* moored longtails off the pier from the motor age on */}
       {Y > 1960 &&
         [[1.9, -1.6, 0.3], [2.0, -3.0, 0.1], [1.4, -4.4, -0.1]].map(([x, z, a], i) => (
@@ -405,7 +423,8 @@ const Riverfront: React.FC<{t: number; Y: number; night: number}> = ({t, Y, nigh
 const Payoff: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terrainH']; night: number}> = ({t, Y, terrainH, night}) => {
   const sk = swordsK(t);
   const g = terrainH(SWORDS_AT[0], SWORDS_AT[1]);
-  const glow = Math.max(night, smooth((Y - 2022) / 3));
+  // the swords and the boats' lamps glow with the night (soft: the blades stay matte)
+  const glow = smooth(night / 0.4);
   return (
     <group>
       {Y > 2020 &&

@@ -29,10 +29,10 @@ const MV_END: Key = [21.2, CHAO_FA[0] - 0.6, 0.6, CHAO_FA[1] + 1.2, 21, 40, 40, 
 // rubber: the groves on the high ground west of the town, tappers at dawn, sheets on the racks, seen from the south-west
 const RB_IN: Key = [22.9, RACKS[0] - 0.6, 0.8, RACKS[1] + 0.4, 18, -20, 41, 30];
 const RB_END: Key = [27.2, RACKS[0] - 1.6, 0.8, RACKS[1] - 0.2, 16, 30, 41, 30];
-// 2526: the national park: longtails leave the town pier down the estuary and across the bay toward พีพี and ไร่เลย์, seen
-// from the north-east
-const PK_IN: Key = [29.3, -4.0, 0.6, 10.0, 46, 140, 34, 30];
-const PK_END: Key = [33.0, -10.0, 0.6, 16.0, 52, 152, 34, 30];
+// 2526: the national park: longtails cross the bay toward พีพี and ไร่เลย์'s karst at the tile's south-west edge, seen from
+// the east over the bay
+const PK_IN: Key = [29.3, -16.0, 6.0, 24.0, 52, 112, 32, 30];
+const PK_END: Key = [33.0, -22.0, 6.0, 27.0, 50, 124, 32, 30];
 // the grow shot: the town fills the west bank, wide from the north over the estuary, swinging east toward เกาะกลาง
 const GR_IN: Key = [35.4, -2, 1, -6, 172, 172, 38, 30];
 const GR_END: Key = [40.9, -2, 1, -6, 196, 128, 38, 30];
@@ -43,9 +43,10 @@ const MK_END: Key = [46.9, CRAB[0] - 0.8, 0.6, CRAB[1] + 0.4, 14, 82, 37, 30];
 const KH_C: [number, number] = [(KKN_W[0] + KKN_E[0]) / 2, (KKN_W[1] + KKN_E[1]) / 2];
 const KH_IN: Key = [48.6, KH_C[0] - 0.6, 3.4, KH_C[1] - 2.2, 34, -14, 30, 30];
 const KH_END: Key = [53.6, KH_C[0] - 0.6, 3.4, KH_C[1] - 2.2, 32, 6, 30, 30];
-// the landing: the whole tile again at the cover's distance
-const END: Key = [56.4, CT[0] - 1, 6, CT[1] + 1, 262, COVER_AZ, COVER_EL, 30];
-
+// the landing at night: เขาขนาบน้ำ's two peaks over the river, the lit riverfront and longtails below, the crossed swords
+// glowing behind, เขาพนมเบญจา the dark mass at the back; the end card on the sky
+const END: Key = [56.4, KH_C[0] - 0.4, 3.6, KH_C[1] - 4.0, 50, -2, 30, 30];
+const END2: Key = [60, KH_C[0] - 0.4, 3.6, KH_C[1] - 4.0, 56, 4, 30, 30];
 export const STORY = buildStory({
   duration: 60,
   standard: 1,
@@ -60,9 +61,9 @@ export const STORY = buildStory({
     ...between(PK_END, GR_IN, 3, 0.1),
     ...between(GR_END, MK_IN, 4, 0.1),
     ...between(MK_END, KH_IN, 3, 0.1),
-    ...between(KH_END, END, 4),
+    ...between(KH_END, END, 3),
     END,
-    [60, CT[0] - 1, 6, CT[1] + 1, 272, COVER_AZ + 6, COVER_EL, 30],
+    END2,
   ],
   beats: [
     {
@@ -121,7 +122,7 @@ export const STORY = buildStory({
       kind: 'discover',
       t: [27.9, 33.8],
       year: {hold: 1983},
-      caption: {t0: 28.0, title: 'อุทยานแห่งชาติหมู่เกาะพีพี', sub: '6 ต.ค. 2526 หาดนพรัตน์ธารา-หมู่เกาะพีพี เรือพาไปเที่ยว'},
+      caption: {t0: 28.0, title: 'อุทยานแห่งชาติหมู่เกาะพีพี', sub: '6 ต.ค. 2526 หาดนพรัตน์ธารา-หมู่เกาะพีพี'},
       era: 'ปัจจุบัน',
       camera: [PK_IN, PK_END],
     },
@@ -150,7 +151,7 @@ export const STORY = buildStory({
       kind: 'celebrate',
       t: [47.5, 54.0],
       year: [2021, 2025.5],
-      caption: {t0: 47.6, t1: 53.6, title: 'เขาขนาบน้ำยามค่ำ', sub: 'สองภูเขาขนาบแม่น้ำ เรือหางยาวเข้าออกทุกค่ำ'},
+      caption: {t0: 47.6, t1: 53.6, title: 'เขาขนาบน้ำ', sub: 'สองภูเขาขนาบแม่น้ำ เรือหางยาวเข้าออกปากน้ำ'},
       callouts: [
         {label: 'เขาขนาบน้ำ', dx: -130, dy: -150, p: [KKN_W[0], 3.2, KKN_W[1]], t0: 49.0, t1: 51.6},
         {label: 'กระบี่คู่ ตำนานชื่อเมือง', dx: 120, dy: -140, p: [SWORDS_AT[0], 2.6, SWORDS_AT[1]], t0: 51.0, t1: 53.5},

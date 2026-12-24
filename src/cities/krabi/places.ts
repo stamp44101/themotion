@@ -34,8 +34,8 @@ export const RAILAY: P = [-37.4, 23.4];
  *  real bearing from ไร่เลย์, 194 deg, within the check's 30) */
 export const PHIPHI: P = [-37.2, 33.5];
 export const ISLANDS: Island[] = [
-  {id: 'railay', c: RAILAY, r: 1.6, h: 4.2, poly: ring(RAILAY, 2.0, 1.7, 10, 0.3)},
-  {id: 'phiphi', c: PHIPHI, r: 1.4, h: 3.8, poly: ring(PHIPHI, 2.2, 1.4, 10, 0.1)},
+  {id: 'railay', c: RAILAY, r: 1.6, h: 5.0, poly: ring(RAILAY, 2.0, 1.7, 10, 0.3)},
+  {id: 'phiphi', c: PHIPHI, r: 1.4, h: 5.2, poly: ring(PHIPHI, 2.2, 1.4, 10, 0.1)},
 ];
 
 /** point in polygon (even-odd) */
@@ -128,8 +128,11 @@ export const GROVE = {c: [-19.0, -24.0] as P, rx: 6.5, rz: 3.6};
 export const RACKS: P = [-14.2, -22.6];
 
 // ---- the cover: a giant ancient sword (กระบี่) pulled out of the earth on เกาะกลาง by hand, at legend scale
-export const HERO_AT: P = [10.0, 15.0];
-export const HERO_L = 62; // the blade and hilt, in units (legend scale: ~9 km)
+export const HERO_AT: P = [9.0, 12.0];
+export const HERO_L = 84; // the blade and hilt, in units (legend scale: ~13 km, most of the tile)
+/** the sword comes out leaning west over the estuary and the town (radians from upright): it spans the tile and stays under
+ *  the intro title */
+export const HERO_TILT = 0.72;
 
 // ---- the payoff's callback: the two ancient swords, crossed as on the provincial seal, rise on the west bank behind เขาขนาบน้ำ
 export const SWORDS_AT: P = [-1.2, -17.6];

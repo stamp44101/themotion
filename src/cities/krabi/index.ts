@@ -107,7 +107,7 @@ export const KRABI: CityConfig = {
     clearings: [
       ...SEA_CLEARINGS,
       // the cover's mound on เกาะกลาง
-      [HERO_AT[0], HERO_AT[1], 7.0, -1e9],
+      [HERO_AT[0] + 0.5, HERO_AT[1], 4.4, -1e9],
       // the dig, the old town, its landing and the procession's way, the hall at ปากน้ำ, the pier (all before the clip)
       [DIG[0], DIG[1], 3.4, 1700],
       // open slope south-east of the dig, between it and the camera
@@ -136,7 +136,7 @@ export const KRABI: CityConfig = {
       [KKN_W[0], KKN_W[1], KKN_R * 1.1],
       [KKN_E[0], KKN_E[1], KKN_R * 1.1],
       ...TOWERS.map(([x, z, , r]) => [x, z, r * 1.1] as [number, number, number]),
-      [HERO_AT[0], HERO_AT[1], 6.5],
+      [HERO_AT[0], HERO_AT[1], 4.0],
       [HALL[0], HALL[1], 0.7],
       [CRAB[0], CRAB[1], 0.5],
       [OLD_HALL[0], OLD_HALL[1], 0.9],
@@ -147,7 +147,7 @@ export const KRABI: CityConfig = {
     ],
     footprints: [
       ...OLD_HUTS.map(([x, z], j) => ({fp: {rect: [x, z, 0.56, 0.44] as [number, number, number, number]}, from: 1858, label: `old town hut ${j}`})),
-      ...STALLS.map(([x, z], j) => ({fp: {rect: [x, z, 0.44, 0.32] as [number, number, number, number]}, from: 2012, label: `night market stall ${j}`})),
+      ...STALLS.map(([x, z], j) => ({fp: {rect: [x, z, 0.54, 0.4] as [number, number, number, number]}, from: 2012, label: `night market stall ${j}`})),
     ],
     openGround: [
       // the hall's lawn, and the riverfront promenade with the crab and the night market
@@ -175,7 +175,6 @@ export const KRABI: CityConfig = {
         {x: -14, z: -10, r: 2.0, count: 3, from: 1700, to: 1975},
         {x: -22, z: -6, r: 2.0, count: 3, from: 1700, to: 1985},
       ],
-      people: [{x: MARKET[0], z: MARKET[1], r: 1.0, count: 12, from: 1990, to: 2027}],
     },
     cameraKeys: STORY.cameraKeys,
   },
