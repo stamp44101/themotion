@@ -60,6 +60,8 @@ export const CITY_HALL: P = [8.44, 0.01];
 export const LANDING: P = [5.0, 7.4];
 /** the first row of wooden shophouses on the bank south of the landing (town beat); ≥ 1.2 from the channel's centre */
 export const SHOPS: P[] = Array.from({length: 6}, (_, i) => [6.35 - i * 0.05, 8.3 + i * 0.5] as P);
+/** a second row of houses behind the shophouses (town beat) */
+export const HOUSES2: P[] = Array.from({length: 6}, (_, i) => [5.25 - i * 0.05, 8.45 + i * 0.5] as P);
 /** วัดพระนอนจักรสีห์วรวิหาร (OSM node 5046424423), right bank south of the town */
 export const PHRA_NON: P = [-3.76, 25.49];
 /** วัดพิกุลทอง (OSM relation 22333837) on the Noi at ท่าช้าง, the tile's south edge */
@@ -107,8 +109,8 @@ export const R3030: P[] = [[-1.4, 4.0], [-3.97, 6.16], [-9.2, 6.71], [-12.79, 5.
 export const R3032: P[] = [[-30.0, 7.9], [-31.6, 18.0], [-34.6, 30.0], [-37.4, 40.0], [-36.2, 43.6]];
 
 // ---- the cover: the heroes at legend scale over the camp's plain
-export const COVER_AT: P = [-44.0, 38.0];
-export const COVER_S = 17;
+export const COVER_AT: P = [-33.0, 25.0];
+export const COVER_S = 21;
 /** the callback: the bronze heroes on their base in the park (drawn ~6x life so they read on the tile) */
 export const HERO_S = 1.0;
 /** the commemoration fair's ground east of the monument */

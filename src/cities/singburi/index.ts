@@ -4,7 +4,7 @@ import {SingBuriLandmarks} from './Landmarks';
 import {ACTORS, KILN_AT, RACKS, STALLS} from './actors';
 import {
   CAMP, CAMP_R, CHAO, CHAO_W, FAIR, FOUNDRY, KILNS, LANDING, LOPBURI, LOPBURI_W, MAE_LA, MAE_LA_FISH, MAE_LA_VILLAGE, MAE_LA_W,
-  MONUMENT, NOI, NOI_W, OLD_HALL, SHOPS, PHIKUN, PHO_KAO_TON, PHRA_NON, R309, R311E, R311W, R32, R3030, R3032, TILE, TOWN, COVER_AT,
+  MONUMENT, NOI, NOI_W, OLD_HALL, SHOPS, HOUSES2, PHIKUN, PHO_KAO_TON, PHRA_NON, R309, R311E, R311W, R32, R3030, R3032, TILE, TOWN, COVER_AT,
   BURMA_FROM, BURMA_FROM_N,
 } from './places';
 import {STORY} from './timeline';
@@ -146,7 +146,7 @@ export const SINGBURI: CityConfig = {
       [MONUMENT[0], MONUMENT[1], 3.0],
       [FOUNDRY[0], FOUNDRY[1], 1.2],
       [KILNS[0], KILNS[1] + 0.6, 2.6],
-      [OLD_HALL[0] - 1.0, OLD_HALL[1] - 0.2, 1.1],
+      [OLD_HALL[0] - 1.0, OLD_HALL[1] - 0.2, 1.3],
       [FAIR[0] + 1.4, FAIR[1] - 0.9, 1.8],
     ],
     footprints: [
@@ -155,6 +155,7 @@ export const SINGBURI: CityConfig = {
       ...STALLS.map(([x, z], j) => ({fp: {disc: [x, z, 0.4] as [number, number, number]}, from: 1977, label: `fair stall ${j}`})),
       {fp: {disc: [6.15, LANDING[1], 0.6] as [number, number, number]}, from: 1896, label: 'landing'},
       ...SHOPS.map(([x, z], j) => ({fp: {disc: [x, z, 0.35] as [number, number, number]}, from: 1896, label: `shophouse ${j}`})),
+      ...HOUSES2.map(([x, z], j) => ({fp: {disc: [x, z, 0.33] as [number, number, number]}, from: 1896, label: `town house ${j}`})),
     ],
     openGround: [
       // the memorial park: the monument, the replica camp, the fair ground

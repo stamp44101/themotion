@@ -6,10 +6,10 @@ import {
   CARRIERS, CASTERS, COLUMN_MEN, DEFENDERS, FAIR_CROWD, FISH_BOATS, FORTS, GATHER, JAR_BOATS, KILN_AT, POSTS, POTTERS, RACKS,
   STALLS, STORMERS, TOWN_BOATS, baseK, beatK, breachK, buffaloAt, burmeseAt, cannonK, carrierAt, casterAt, crackK, defenderAt,
   fairCrowdAt, festK, fishBoatAt, fishK, fortAt, gatherAt, hash, heroPose, isGate, jarBoatAt, kilnsWorkK, monumentK, palisadeK,
-  postAt, potterAt, replicaK, smooth, stormerAt, townBoatAt, townHallK,
+  postAt, potterAt, replicaK, SALLY, sallyAt, smooth, stormerAt, townBoatAt, townBuildK, townHallK,
 } from './actors';
 import {BronzeGlow, HeroGroup, Monument} from './hero';
-import {SHOPS} from './places';
+import {HOUSES2, SHOPS} from './places';
 import {CAMP, CAMP_R, COVER_AT, COVER_S, FOUNDRY, KILNS, LANDING, MAE_LA_FISH, MONUMENT, OLD_HALL, PHO_KAO_TON, PHRA_NON} from './places';
 
 const GILT = '#c9a046';
@@ -68,7 +68,7 @@ const Hero: React.FC<{t: number}> = ({t}) => {
   return (
     // it shrinks into the plain over 2.5-3.5 s (a deep sink would show below the tile's slab)
     <group position={[COVER_AT[0], -(1 - h.k) * COVER_S * 0.4, COVER_AT[1]]} scale={COVER_S * h.k}>
-      <HeroGroup raise={h.raise} step={h.step} sway={h.sway} fig={1.35} />
+      <HeroGroup raise={h.raise} step={h.step} sway={h.sway} fig={1.5} />
     </group>
   );
 };
@@ -210,6 +210,12 @@ const Camp: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           if (hide > 0.98) return null;
           return <Person key={i} x={d.x} z={d.z} rot={d.rot + Math.PI} i={i} spear={i % 3 === 0} s={0.33 * (1 - hide)} />;
         })}
+      {t > 7 && t < 16 &&
+        Array.from({length: SALLY}, (_, i) => {
+          const p = sallyAt(i, t);
+          if (!p) return null;
+          return <Person key={`s${i}`} x={p.x} z={p.z} rot={p.rot} i={i + 5} step={t * 2.4 + i * 0.5} spear={i % 2 === 0} />;
+        })}
       {active &&
         Array.from({length: GATHER}, (_, i) => {
           const g = gatherAt(i, t);
@@ -227,7 +233,24 @@ const Columns: React.FC<{t: number}> = ({t}) => {
         Array.from({length: COLUMN_MEN}, (_, i) => {
           const p = burmeseAt(c, i, t);
           if (!p) return null;
-          return <Person key={`${c}${i}`} x={p.x} z={p.z} rot={p.rot} i={i} step={t * 2 + i * 0.37} spear />;
+          return (
+            <group key={`${c}${i}`}>
+              <Person x={p.x} z={p.z} rot={p.rot} i={i} step={t * 2 + i * 0.37} spear />
+              {/* every fourth man carries the column's banner (a tall pole, a red cloth that streams in the wind) */}
+              {i % 4 === 1 && (
+                <group position={[p.x, 0, p.z]} rotation-y={p.rot}>
+                  <mesh position={[0.1, 0.5, 0]}>
+                    <cylinderGeometry args={[0.012, 0.012, 1.0, 5]} />
+                    <meshStandardMaterial color="#5a3a22" />
+                  </mesh>
+                  <mesh position={[0.1, 0.88, -0.13]} rotation-y={Math.sin(t * 5 + i) * 0.25}>
+                    <boxGeometry args={[0.01, 0.2, 0.26]} />
+                    <meshStandardMaterial color={c ? '#b8322a' : '#c9a23a'} roughness={0.9} side={2} />
+                  </mesh>
+                </group>
+              )}
+            </group>
+          );
         }),
       )}
       {/* dust where the assault meets the palisade */}
@@ -406,16 +429,40 @@ const Town: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {/* the government's first buildings on the bank: the old provincial hall, a long wooden building, and the landing */}
       {hk > 0.02 && (
         <group position={[OLD_HALL[0] - 1.0, 0, OLD_HALL[1] - 0.2]} scale={[1, hk, 1]}>
-          <Box p={[0, 0.3, 0]} s={[1.6, 0.6, 0.7]} c="#efe7d4" />
-          <group position={[0, 0.6, 0]}>
-            <HipRoof w={1.75} l={0.85} h={0.4} color="#7a4a32" />
+          {/* the provincial office: a long two-storey timber building, white, on posts, its veranda to the river */}
+          <Box p={[0, 0.4, 0]} s={[2.0, 0.8, 0.8]} c="#f1eadb" />
+          <Box p={[0, 0.42, 0.46]} s={[2.0, 0.04, 0.14]} c="#c9b28a" />
+          <group position={[0, 0.8, 0]}>
+            <HipRoof w={2.2} l={1.0} h={0.45} color="#9b3a2a" />
           </group>
+          <mesh position={[1.3, 0.75, 0.6]}>
+            <cylinderGeometry args={[0.015, 0.015, 1.5, 5]} />
+            <meshStandardMaterial color="#e8e4dc" />
+          </mesh>
+          <Box p={[1.42, 1.38, 0.6]} s={[0.24, 0.15, 0.01]} c="#b8322a" />
         </group>
       )}
-      {hk > 0.02 && <Box p={[6.15, 0.06, LANDING[1]]} s={[1.1, 0.06, 0.45]} c="#8a6a44" />}
+      {townBuildK(t, Y, 0.0, 0.25) > 0.02 && (
+        <group scale={[townBuildK(t, Y, 0.0, 0.25), 1, 1]} position={[6.15, 0, LANDING[1]]}>
+          <Box p={[0, 0.06, 0]} s={[1.1, 0.06, 0.45]} c="#8a6a44" />
+        </group>
+      )}
+      {HOUSES2.map(([x, z], i) => {
+        const u = townBuildK(t, Y, 0.4 + i * 0.07, 0.22);
+        if (u < 0.02) return null;
+        return (
+          <group key={`h${i}`} position={[x, 0, z]} scale={[1, u, 1]}>
+            <Box p={[0, 0.2, 0]} s={[0.5, 0.26, 0.42]} c="#9a7552" />
+            <Box p={[0, 0.03, 0]} s={[0.54, 0.06, 0.46]} c="#6a5038" />
+            <group position={[0, 0.33, 0]}>
+              <HipRoof w={0.6} l={0.5} h={0.26} color={i % 2 ? '#5e4430' : '#7a5438'} />
+            </group>
+          </group>
+        );
+      })}
       {/* the first row of wooden shophouses on the bank above the landing, going up one after another */}
       {SHOPS.map(([x, z], i) => {
-        const u = smooth((hk - i * 0.07) / 0.35);
+        const u = townBuildK(t, Y, 0.22 + i * 0.07, 0.22);
         if (u < 0.02) return null;
         return (
           <group key={i} position={[x, 0, z]} scale={[1, u, 1]}>
@@ -480,31 +527,50 @@ const Park: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =>
   const base = baseK(t, Y);
   const rep = replicaK(t, Y);
   const fest = festK(t, Y);
+  const stay = festK(t, Y, true);
+  const n = Math.min(1, night);
   return (
     <group>
       <group position={[MONUMENT[0], 0, MONUMENT[1]]}>
-        <BronzeGlow value={0.55 * Math.min(1, night)}>
+        <BronzeGlow value={0.7 * n}>
           <Monument base={base} rise={rise} />
         </BronzeGlow>
-        {/* the soft lamps round the base at dusk (small, matte-backed: the bronze stays dark gold, never white) */}
+        {/* dusk: warm floodlights from the base onto the figures (front, the camera's side) and a cool rim from the sky behind;
+            both ramp with the engine's night, so the light never snaps */}
+        {rise > 0.98 && n > 0.01 && (
+          <>
+            <pointLight position={[-1.2, 0.5, 3.2]} color="#ffb36b" intensity={9 * n} distance={9} decay={1.6} />
+            <pointLight position={[1.4, 0.5, 3.0]} color="#ffb36b" intensity={7 * n} distance={9} decay={1.6} />
+            <pointLight position={[0, 5.5, -3.5]} color="#a9bcff" intensity={4 * n} distance={10} decay={1.6} />
+          </>
+        )}
+        {/* the park's lamp posts round the base */}
         {rise > 0.98 &&
-          night > 0.05 &&
-          Array.from({length: 6}, (_, i) => {
-            const a = (i / 6) * Math.PI * 2 + 0.3;
+          Array.from({length: 8}, (_, i) => {
+            const a = (i / 8) * Math.PI * 2 + 0.2;
             return (
-              <mesh key={i} position={[Math.cos(a) * 2.6, 0.12, Math.sin(a) * 2.6]}>
-                <sphereGeometry args={[0.07, 6, 5]} />
-                <meshBasicMaterial color="#ffd39a" toneMapped={false} transparent opacity={Math.min(1, night) * 0.8} />
-              </mesh>
+              <group key={i} position={[Math.cos(a) * 3.0, 0, Math.sin(a) * 3.0]}>
+                <mesh position={[0, 0.25, 0]}>
+                  <cylinderGeometry args={[0.015, 0.02, 0.5, 5]} />
+                  <meshStandardMaterial color="#3a3a3a" />
+                </mesh>
+                <mesh position={[0, 0.52, 0]}>
+                  <sphereGeometry args={[0.055, 8, 6]} />
+                  <meshBasicMaterial color={n > 0.05 ? '#ffd39a' : '#e8e2d2'} toneMapped={false} />
+                </mesh>
+              </group>
             );
           })}
       </group>
       {/* the replica stockade in front of the temple, built in the park */}
       <Palisade k={rep} lean={0} />
-      {fest > 0.02 &&
+      {stay > 0.02 &&
         Array.from({length: FAIR_CROWD}, (_, i) => {
+          // a few people stay at the base after the fair thins out (the end card's people scale)
+          const k = i % 3 === 0 ? stay : fest;
+          if (k < 0.02) return null;
           const [x, z] = fairCrowdAt(i, t);
-          return <Person key={i} x={x} z={z} rot={Math.atan2(MONUMENT[0] - x, MONUMENT[1] - z)} i={i} s={0.33 * fest} />;
+          return <Person key={i} x={x} z={z} rot={Math.atan2(MONUMENT[0] - x, MONUMENT[1] - z)} i={i} s={0.33 * k} />;
         })}
       {fest > 0.02 &&
         STALLS.map(([x, z], i) => (

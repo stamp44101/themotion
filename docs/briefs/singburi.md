@@ -118,3 +118,10 @@ approximate. Houses from 2439 (`houses.built` [1896.2, 80]); modern sprawl from 
 (`highRise` 1e9). Roads open on their decades: 309 1938, 311 1945/48, 3030 1952, 3032 1955, 32 1958. The rice plain is open
 from the start (a grid of `clearings` away from the rivers and villages). The counter reads "ราว" except on 2309, 2439, 2519
 and today (the Ang Thong `approxBefore` getter). Sound: `scripts/soundtrack_singburi.py`.
+
+## v2 (lead review of PR #117)
+- Siege (7.4–15.6 s, one beat "repel", so 11 s and 14 s share its caption on purpose): the camera is lower and closer (dist 20–22, el 30–32), and the stockade fills the lower half with Wat Pho Kao Ton inside. Every fourth Burmese man carries a banner. On each of the three assaults, 9 villagers sally out of the north gate to meet the column's head, then fall back as it turns. No gore.
+- Cannon: the camera is closer (dist 11–12).
+- Town (2439 hold): the provincial office (two storeys, flag), the landing, 6 shophouses and a second row of 6 houses rise one after another through the hold. The camera is at dist 20–22.
+- Cover: COVER_S 21 at [-33,25] (the largest spot where every foot stays off the water, found by search), figures ×1.5. It shrinks into the ground over 2.5–3.5 s.
+- Ending: warm uplights on the figures, a cool rim light from the sky (both ramp with `night`), 8 lamp posts, a third of the fair crowd stays at the base, camera dist 19–21. Luma across the dusk move: Δ 0.34 (f1640→1641) and 0.03 (f1700→1701).

@@ -131,13 +131,29 @@ export const burmeseAt = (c: number, i: number, t: number) => {
   if (k < 0.1 || k > 1.04) return null;
   const push = assault(k);
   const L = COL_L[c];
-  const head = L - 0.5 - (1 - push) * 5.5;
+  // the north column halts a man's length short of the gate, where the sally meets it
+  const head = L - (c === 1 ? 1.5 : 0.5) - (1 - push) * 5.5;
   const d = head - i * 0.42;
   if (d < 0) return null;
   const p = along(COLS[c], d);
   const back = k > 0.18 && ((clamp01((k - 0.18) / 0.8) * 3) % 1) >= 0.55;
   const s = (i % 2 ? 1 : -1) * 0.14;
   return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot + (back ? Math.PI : 0), push};
+};
+/** the villagers sally out of the north gate to meet each assault at its height, then fall back inside as the column turns */
+export const SALLY = 9;
+export const sallyAt = (i: number, t: number) => {
+  const k = beatK('repel', t);
+  const u = clamp01((k - 0.18) / 0.8) * 3;
+  if (k < 0.18 || u >= 3) return null;
+  const f = u % 1;
+  const d = f < 0.35 ? 0 : f < 0.6 ? smooth((f - 0.35) / 0.25) : 1 - smooth((f - 0.62) / 0.3);
+  if (d < 0.02) return null;
+  const gate: P = [CAMP[0], CAMP[1] - CAMP_R];
+  const side = (i - (SALLY - 1) / 2) * 0.16;
+  const out = 0.25 + d * (0.55 + (i % 3) * 0.12);
+  const back = f >= 0.62;
+  return {x: gate[0] + side * (0.4 + d), z: gate[1] - out, rot: back ? 0 : Math.PI, d};
 };
 /** the column's head, for the actor */
 export const columnHeadAt = (t: number) => {
@@ -204,7 +220,9 @@ export const townBoatAt = (i: number, t: number) => {
   return {...along(TOWN_LANE, smooth(Math.min(1, u)) * (TOWN_L - i * 0.8)), landed: u >= 1};
 };
 /** the first government houses go up on the bank round the landing in the town beat (the counter holds on 2439) */
-export const townHallK = (t: number, Y: number) => (Y < 1895.9 ? 0 : Y > 1897 ? 1 : smooth((beatK('town', t) - 0.45) / 0.4));
+export const townBuildK = (t: number, Y: number, start: number, len: number) =>
+  Y < 1895.9 ? 0 : Y > 1897 ? 1 : smooth((beatK('town', t) - start) / len);
+export const townHallK = (t: number, Y: number) => townBuildK(t, Y, 0.08, 0.4);
 export {LANDING};
 
 // ------------------------------------------------------------------ fish: the snakehead of Mae La
@@ -240,7 +258,8 @@ export const baseK = (t: number, Y: number) => (Y < 1975.9 ? 0 : Y > 1977 ? 1 : 
 export {MONUMENT};
 
 // ------------------------------------------------------------------ fair: the yearly fair at the park, the callback
-export const festK = (t: number, Y: number) => (Y < 1976.9 ? 0 : smooth((beatK('fair', t) + 0.04) / 0.18) * (1 - smooth((t - 54.6) / 1.2)));
+export const festK = (t: number, Y: number, stays = false) =>
+  Y < 1976.9 ? 0 : smooth((beatK('fair', t) + 0.04) / 0.18) * (stays ? 1 : 1 - smooth((t - 54.6) / 1.2));
 export const FAIR_CROWD = 40;
 export const fairCrowdAt = (i: number, t: number): P => {
   const a = (i / FAIR_CROWD) * Math.PI * 1.3 - Math.PI * 0.15;
@@ -257,7 +276,7 @@ export const ACTORS: Actor[] = [
     // a framing size, not its true span (the frame margin grows 12 px per unit of size)
     size: 16,
     tall: COVER_S * 2.2,
-    at: () => [COVER_AT[0], COVER_S * 1.4, COVER_AT[1]],
+    at: () => [COVER_AT[0], COVER_S * 1.6, COVER_AT[1]],
   },
   {
     id: 'jar-boats',

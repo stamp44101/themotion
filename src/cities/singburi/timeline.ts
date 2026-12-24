@@ -18,17 +18,17 @@ const C1: Key = [3.0, -22, 16, 21, 408, 7, 37, 30];
 const KI_IN: Key = [4.6, KILNS[0] + 1.2, 0.8, KILNS[1] - 0.4, 30, 8, 40, 30];
 const KI_END: Key = [7.4, KILNS[0] + 3.2, 0.8, KILNS[1] + 0.8, 28, 24, 40, 30];
 // repel: the Burmese columns come over the plain from the north-west and the north and break on the palisade; from the south-east
-const RE_IN: Key = [9.6, CAMP[0] - 2.6, 0.8, CAMP[1] - 2.6, 36, 30, 40, 30];
-const RE_END: Key = [15.4, CAMP[0] - 1.6, 0.8, CAMP[1] - 1.8, 32, 50, 38, 30];
+const RE_IN: Key = [9.6, CAMP[0] - 1.2, 0.6, CAMP[1] - 2.2, 22, 26, 32, 30];
+const RE_END: Key = [15.4, CAMP[0] - 1.0, 0.6, CAMP[1] - 2.4, 20, 42, 30, 30];
 // cannon: the villagers cast their cannon in the camp's yard; the barrel cracks; close, from the east
-const CA_IN: Key = [16.8, FOUNDRY[0], 0.6, FOUNDRY[1], 20, 70, 36, 30];
-const CA_END: Key = [20.2, FOUNDRY[0] + 0.2, 0.6, FOUNDRY[1] - 0.2, 18, 90, 34, 30];
+const CA_IN: Key = [16.8, FOUNDRY[0], 0.4, FOUNDRY[1], 12, 70, 32, 30];
+const CA_END: Key = [20.2, FOUNDRY[0] + 0.2, 0.4, FOUNDRY[1] - 0.1, 11, 88, 30, 30];
 // fall: the Burmese forts close in on the camp from every side, the eighth assault goes over the palisade; from the south
 const FA_IN: Key = [21.6, CAMP[0] - 1.2, 0.8, CAMP[1] - 1.4, 34, 20, 42, 30];
 const FA_END: Key = [25.6, CAMP[0] - 1.2, 0.8, CAMP[1] - 1.6, 40, 0, 42, 30];
 // town: the boats bring the new town to บางพุทรา on the Chao Phraya's right bank; from across the fields to the south-west
-const TO_IN: Key = [27.2, 4.4, 0.8, 3.2, 30, -24, 40, 30];
-const TO_END: Key = [30.6, 5.6, 0.8, 7.8, 29, -6, 40, 30];
+const TO_IN: Key = [27.2, 4.6, 0.6, 5.0, 22, -22, 38, 30];
+const TO_END: Key = [30.6, 5.4, 0.6, 7.6, 20, -6, 38, 30];
 // grow: the town spreads along the river and the roads, วัดพระนอน to the south; the wide shot, from the south-west
 const GR_IN: Key = [32.2, -6, 1, 10, 165, -20, 42, 30];
 const GR_END: Key = [38.4, -8, 1, 10, 190, -45, 40, 30];
@@ -42,7 +42,7 @@ const MO_END: Key = [48.2, MONUMENT[0], 2.8, MONUMENT[1], 27, 40, 28, 30];
 const FR_IN: Key = [49.8, FAIR[0] - 1.0, 2.6, FAIR[1] + 0.6, 38, 30, 34, 30];
 const FR_END: Key = [53.8, FAIR[0] - 1.4, 2.8, FAIR[1] + 0.4, 38, 10, 32, 30];
 // the landing: close on the bronze heroes at dusk, from the south, low enough that they tower; the end card sits in the sky
-const END: Key = [56.6, MONUMENT[0], 3.2, MONUMENT[1], 26, 16, 22, 30];
+const END: Key = [56.6, MONUMENT[0], 3.6, MONUMENT[1], 19, 14, 21, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -61,7 +61,7 @@ export const STORY = buildStory({
     ...between(MO_END, FR_IN, 4),
     ...between(FR_END, END, 5),
     END,
-    [60, MONUMENT[0], 3.4, MONUMENT[1], 29, 6, 22, 30],
+    [60, MONUMENT[0], 3.8, MONUMENT[1], 21, 6, 21, 30],
   ],
   beats: [
     {
