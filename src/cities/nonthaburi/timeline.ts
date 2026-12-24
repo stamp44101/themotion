@@ -62,9 +62,10 @@ const GR_END: Key = [47.4, -2, 1, -12, 132, -62, 42, 30];
 // purple (2559): the train crosses the Chao Phraya on its viaduct beside the Phra Nang Klao bridge; from downstream
 const PU_IN: Key = [49.4, PNK[0] + 0.4, 1.0, PNK[1] + 0.5, 16, 24, 28, 30];
 const PU_END: Key = [53.2, PNK[0] + 1.2, 1.0, PNK[1] + 0.8, 14, 22, 27, 30];
-// the landing: close on Ko Kret's leaning chedi at night from down the river, low over the water; the lit Rama IV bridge
-// and Pak Kret's lights behind it, jars with candles at its foot
-const END: Key = [56.6, CHEDI[0], 1.6, CHEDI[1], 15, -4, 20, 30];
+// the landing: close on Ko Kret's leaning chedi at night from upstream (north, az 164), low over the river, so its lean
+// toward the river reads in profile and the city down the river (Pak Kret, the bridges, the Purple Line) lies behind it
+// as small lights; the target sits near the spire so the chedi fills the lower half under the end card
+const END: Key = [56.6, CHEDI[0], 2.2, CHEDI[1], 15, 164, 13, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -83,7 +84,7 @@ export const STORY = buildStory({
     ...between(GR_END, PU_IN, 4),
     ...between(PU_END, END, 6, 0.6),
     END,
-    [60, CHEDI[0], 1.7, CHEDI[1], 17, 8, 20, 30],
+    [60, CHEDI[0], 2.3, CHEDI[1], 16.5, 170, 14, 30],
   ],
   beats: [
     {

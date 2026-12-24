@@ -123,3 +123,14 @@ v2 rules:
 - Every hand-placed point was audited against the water (with a scratch script, not committed): the
   houses, stalls, wall, fort and beds keep ≥ 0.25 from the water's edge, and the lanes stay in the channel.
 - The cover jar is gated on its shrink (k > 0.02) and shrinks over 1.0 s before the camera moves at 3.0 s.
+
+## v2 (lead review of PR #126)
+- **The chedi leans.** A world-space tilt of 0.16 rad (≈ 9°) toward the river: east, the Lat Kret side of the point. It eases in over 1886–1896 (ราว 2434, during the durian beat), so it never pops; it stands upright before then (the mon beat). The facade's turn sits inside the tilt, so the lean reads in profile from the finale camera.
+- **The finale is lit.**
+  - Camera: it moves to the north of the chedi (az 164, dist 15→16.5, el 13→14), so the chedi fills the lower half under the end card and the city down the river lies behind it.
+  - Lights: three warm point lights at the chedi's foot uplight it.
+  - Candles: 17 candle jars in two rings at the base and 28 more along the island's shore, as small sharp points.
+  - Far bank: lamps along both banks of the Chao Phraya from Ko Kret to the PNK bridge, with the lit towers of Pak Kret and the city behind.
+- **Ko Kret stays a village.** `openGround` now covers the whole island inside the river loop, so the post-1955 sprawl no longer puts towers on it.
+- **Luma across the dusk move** (stills every 15 frames, 53.3–56.7 s): the mean moves by at most 2.3 per frame.
+- Contact sheet: `nonthaburi_v2_contact.jpg`.

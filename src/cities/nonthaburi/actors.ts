@@ -348,10 +348,29 @@ export const platformAt = (i: number, t: number) => {
 // ------------------------------------------------------------------ the finale at the leaning chedi
 /** the candle jars at the chedi's foot come out before the last 4 s; lit at night */
 export const candleK = (t: number) => smooth((t - 53.6) / 1.2);
-export const CANDLE_JARS: P[] = Array.from({length: 9}, (_, i) => {
-  const a = -1.1 + (i / 8) * 2.6;
-  return [CHEDI[0] + Math.cos(a) * 0.95, CHEDI[1] + Math.sin(a) * 0.95] as P;
-}).filter((p) => dryBy(p) > -0.05);
+export const CANDLE_JARS: P[] = [
+  // two rings round the chedi's base
+  ...Array.from({length: 16}, (_, i) => {
+    const a = (i / 16) * Math.PI * 2;
+    return [CHEDI[0] + Math.cos(a) * 0.95, CHEDI[1] + Math.sin(a) * 0.95] as P;
+  }),
+  ...Array.from({length: 22}, (_, i) => {
+    const a = (i / 22) * Math.PI * 2 + 0.14;
+    return [CHEDI[0] + Math.cos(a) * 1.35, CHEDI[1] + Math.sin(a) * 1.35] as P;
+  }),
+].filter((p) => dryBy(p) > 0.12);
+/** and a line of them along the island's shore near the point: a strip 0.15-0.4 inland of the water, on Ko Kret's side */
+export const SHORE_JARS: P[] = (() => {
+  const out: P[] = [];
+  for (let z = CHEDI[1] - 3.2; z < CHEDI[1] + 3.5; z += 0.22)
+    for (let x = CHEDI[0] - 5; x < -0.9; x += 0.22) {
+      const d = dryBy([x, z]);
+      if (d > 0.15 && d < 0.37 && Math.hypot(x - CHEDI[0], z - CHEDI[1]) > 1.6 && hash(x * 7.1 + z * 3.3) > 0.35) out.push([x, z]);
+    }
+  return out;
+})();
+/** the chedi's lean: a few degrees toward the river (east, +x, the Lat Kret side), eased in over the 1880s-90s (ราว 2434) */
+export const LEAN_MAX = 0.16;
 
 export const ACTORS: Actor[] = [
   {

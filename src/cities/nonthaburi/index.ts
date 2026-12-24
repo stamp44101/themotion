@@ -188,6 +188,8 @@ export const NONTHABURI: CityConfig = {
       {x0: -0.6, x1: 1.7, z0: -1.0, z1: 1.3},
       // the chedi's point on Ko Kret
       {x0: -3.6, x1: -1.2, z0: -39.6, z1: -37.6},
+      // the whole of Ko Kret inside the river's loop: the island is still a Mon village of potters, never a block of towers
+      {x0: -13.4, x1: -0.6, z0: -41.8, z1: -32.6},
     ],
     urban: {from: 1955, rate: 0.9},
     // the city spreads over the orchards from the pier and the roads; Ko Kret stays a village (see openGround and sites)

@@ -3,10 +3,10 @@ import {HipRoof, SmallChedi, Viharn} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Walker} from '../nan/figures';
 import {
-  BEDS, CANDLE_JARS, CHEDI_H, COVER_R, CUT, CUT_L, DIGGERS, DURIAN_BOATS, JARS, JAR_BOATS, KILN_AT, KRET_L, MARKET_BOATS,
+  BEDS, CANDLE_JARS, SHORE_JARS, CHEDI_H, COVER_R, CUT, CUT_L, DIGGERS, DURIAN_BOATS, JARS, JAR_BOATS, KILN_AT, KRET_L, MARKET_BOATS,
   MON_HOUSES, NARAI_BOATS, NARAI_HOUSES, OFFICIALS, PLATFORM, PORTERS, PURPLE_L, SETTLERS, TK_HOUSES, TK_STALLS, TRAIN_L,
   VIADUCT_H, along, beatK, candleK, carAtD, chaloemK, chediK, cutK, diggerAt, dryBy, durianBoatAt, flagK, fortK, hallBoatAt,
-  hash, heroPose, jarBoatAt, kilnK, kretDiggerAt, kretK, leanK, marketBoatAt, monHouseK, naraiBoatAt, naraiHouseK, officialAt,
+  hash, heroPose, jarBoatAt, kilnK, kretDiggerAt, kretK, leanK, LEAN_MAX, marketBoatAt, monHouseK, naraiBoatAt, naraiHouseK, officialAt,
   orchardK, platformAt, porterAt, puffAt, schoolK, settlerAt, smooth, tkHouseK, trainAt, viaductK, wallK,
 } from './actors';
 import {GiantJar, Kiln, MonChedi, OldHall, PurpleCar, Wheel} from './hero';
@@ -316,8 +316,12 @@ const Mon: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => 
       {/* วัดปรมัยยิกาวาส: its viharn behind the chedi on the point, and the leaning chedi itself */}
       <Viharn pos={[CHEDI[0] - 1.3, 0, CHEDI[1] + 0.5]} k={ck} rot={0.2} scale={0.4} />
       {ck > 0.02 && (
-        <group position={[CHEDI[0], 0, CHEDI[1]]} rotation-y={-2.0} scale={CHEDI_H}>
-          <MonChedi lean={leanK(Y) * 0.16} glow={night} k={ck} />
+        // the lean is a world-space tilt about z, toward +x (the river on the island's east side), so it reads in profile
+        // from the finale's camera to the north; the facade's turn sits inside it
+        <group position={[CHEDI[0], 0, CHEDI[1]]} rotation-z={-leanK(Y) * LEAN_MAX} scale={CHEDI_H}>
+          <group rotation-y={-2.0}>
+            <MonChedi glow={night * 0.25} k={ck} />
+          </group>
         </group>
       )}
       {MON_HOUSES.map(([x, z], j) => {
@@ -627,6 +631,22 @@ const NewHall: React.FC<{Y: number}> = ({Y}) => {
 };
 
 // ------------------------------------------------------------------ the finale at the leaning chedi
+/** lamps on both banks of the Chao Phraya between Ko Kret and the Phra Nang Klao bridge, a step inland of the water */
+const FAR_LIGHTS: P[] = (() => {
+  const out: P[] = [];
+  for (let i = 1; i < CHAO.length - 1; i++) {
+    const [x, z] = CHAO[i];
+    if (z < -36 || z > -15) continue;
+    const dx = CHAO[i + 1][0] - CHAO[i - 1][0];
+    const dz = CHAO[i + 1][1] - CHAO[i - 1][1];
+    const l = Math.hypot(dx, dz) || 1;
+    for (const side of [-1, 1]) {
+      const o = CHAO_W / 2 + 0.5;
+      out.push([x + (-dz / l) * o * side, z + (dx / l) * o * side]);
+    }
+  }
+  return out;
+})();
 const Finale: React.FC<{t: number; night: number}> = ({t, night}) => {
   const k = candleK(t);
   if (k < 0.02) return null;
@@ -641,9 +661,21 @@ const Finale: React.FC<{t: number; night: number}> = ({t, night}) => {
               <meshStandardMaterial color="#a85a35" roughness={0.85} />
             </mesh>
           </group>
-          <Glow p={[0, 0.25 * k, 0]} r={0.035 + 0.008 * Math.sin(t * 11 + i)} c="#ffc060" o={night * k * 1.1} />
+          <Glow p={[0, 0.25 * k, 0]} r={0.065 + 0.006 * Math.sin(t * 11 + i)} c="#ffd27a" o={night * k * 1.4} />
         </group>
       ))}
+      {/* the candles along the island's shore: small sharp points */}
+      {SHORE_JARS.map(([x, z], i) => (
+        <Glow key={`s${i}`} p={[x, 0.12, z]} r={0.05 + 0.006 * Math.sin(t * 9 + i)} c="#ffcf70" o={night * k * 1.4} />
+      ))}
+      {/* the warm uplights: two lamps at the chedi's foot on the camera's side and one behind, lighting it from below */}
+      {night > 0.05 && (
+        <>
+          <pointLight position={[CHEDI[0] + 0.5, 0.35, CHEDI[1] - 1.3]} color="#ffb35a" intensity={night * k * 2.4} distance={6} decay={2} />
+          <pointLight position={[CHEDI[0] - 0.9, 0.35, CHEDI[1] - 0.9]} color="#ffc070" intensity={night * k * 1.6} distance={6} decay={2} />
+          <pointLight position={[CHEDI[0] + 0.4, 0.5, CHEDI[1] + 1.4]} color="#ff9a48" intensity={night * k * 1.0} distance={5} decay={2} />
+        </>
+      )}
       {/* the floodlight pool round the chedi */}
       {night > 0.05 && (
         <mesh position={[CHEDI[0], 0.04, CHEDI[1]]} rotation-x={-Math.PI / 2}>
@@ -651,6 +683,10 @@ const Finale: React.FC<{t: number; night: number}> = ({t, night}) => {
           <meshBasicMaterial color="#ffd27a" toneMapped={false} transparent opacity={night * 0.35 * k} />
         </mesh>
       )}
+      {/* the city down the river: lamps along both banks of the Chao Phraya from Pak Kret to the bridges */}
+      {FAR_LIGHTS.map((p, i) => (
+        <Glow key={`f${i}`} p={[p[0], 0.3, p[1]]} r={0.09} c={i % 3 ? '#ffd890' : '#fff1c8'} o={night * k} />
+      ))}
       {/* Pak Kret's riverside lights across the water */}
       {Array.from({length: 14}, (_, i) => (
         <Glow key={i} p={[PAK_KRET[0] - 1.6 + (i % 7) * 0.5, 0.35 + Math.floor(i / 7) * 0.25, PAK_KRET[1] + 1.2 + (i % 7) * 0.45]} r={0.05} c="#ffd890" o={night * k} />
