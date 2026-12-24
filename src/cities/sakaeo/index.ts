@@ -31,19 +31,27 @@ const PARK_C: P = [(PARK.x0 + PARK.x1) / 2, (PARK.z0 + PARK.z1) / 2];
 // the market's road: from Route 33 at the east edge down to Rong Kluea (opens with the market, 2537)
 const R_MARKET: P[] = [[41.0, 20.0], [40.6, 16.8]];
 
+/** the year the Overlay last asked yearAt for (see story.approxBefore) */
+let lastY = 0;
+
 export const SAKAEO: CityConfig = {
   id: 'sakaeo',
   look: 'shader',
   story: {
     captions: STORY.captions,
     eras: STORY.eras,
-    yearAt: STORY.yearAt,
+    // yearAt is STORY.yearAt; it also notes the year last asked for, so approxBefore below can tell the held
+    // railway year (exact) from the grow span after it (no sourced year: ราว) -- the Overlay asks yearAt(t) first
+    yearAt: (t: number) => (lastY = STORY.yearAt(t)),
     beat: STORY.beat,
     beats: STORY.beats,
     intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'สระแก้ว', sub: 'สระน้ำคู่ที่ทัพสยามแวะพัก'},
     finale: {kicker: 'ราว พ.ศ. 1595 – 2569', title: 'สระแก้ว', sub: 'ชายแดนบูรพา อารยธรรมโบราณ'},
-    // every span before the railway (held, 8 Nov 2469) reads ราว: the inscription year, the army and the กิ่งอำเภอ are not held
-    approxBefore: 1926,
+    // ราว on every span without a sourced exact year: all before the railway (held, 8 Nov 2469: the inscription year, the
+    // army and the กิ่งอำเภอ are not held) and the grow span after it (2470-2535) up to the province hold (1 Dec 2536)
+    get approxBefore() {
+      return lastY >= 1926 && lastY < 1927 ? 1926 : 1993;
+    },
     duration: STORY.duration,
   },
   layout: {
