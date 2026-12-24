@@ -16,17 +16,17 @@ export const COVER_EL = 36;
 const C0: Key = [0, -15, 10, 21, 330, COVER_AZ, COVER_EL, 30];
 const C1: Key = [2.8, -15, 10, 22, 305, COVER_AZ + 3, COVER_EL - 1, 30];
 // 2387: miners walk up the creek valley east of the town and dig and pan for tin, seen from the south-west
-const MN_IN: Key = [4.4, MINES_AT[0] - 0.4, 0.6, MINES_AT[1] + 0.4, 20, -30, 50, 30];
-const MN_END: Key = [9.0, MINES_AT[0] - 1.2, 0.6, MINES_AT[1] + 0.2, 16, -16, 50, 30];
+const MN_IN: Key = [4.4, MINES_AT[0] - 0.6, 0.6, MINES_AT[1] + 0.8, 30, -30, 48, 30];
+const MN_END: Key = [9.0, MINES_AT[0] - 1.6, 0.6, MINES_AT[1] + 0.6, 26, -14, 48, 30];
 // ราว 2397: the procession up ถนนเรืองราษฎร์ to the governor's residence, seen from the south-east
-const GV_IN: Key = [10.5, -2.0, 0.6, -1.0, 15, 28, 42, 30];
-const GV_END: Key = [15.2, RESIDENCE[0] + 0.1, 0.6, RESIDENCE[1] + 0.8, 12, 40, 41, 30];
+const GV_IN: Key = [10.5, -2.0, 0.6, -1.2, 24, 28, 44, 30];
+const GV_END: Key = [15.2, RESIDENCE[0] - 0.2, 0.6, RESIDENCE[1] + 1.4, 21, 40, 43, 30];
 // the tin town: shophouses go up along the street, coolies carry ingots down to the creek, seen from the south-west
-const TR_IN: Key = [16.7, -1.9, 0.6, -2.6, 15, -34, 40, 30];
-const TR_END: Key = [21.2, -2.0, 0.6, -0.6, 13, -20, 40, 30];
+const TR_IN: Key = [16.7, -1.9, 0.6, -2.0, 22, -34, 42, 30];
+const TR_END: Key = [21.2, -2.0, 0.6, -0.2, 20, -20, 42, 30];
 // 2433: Rama V's procession from the west road up to the pavilion on its hill, seen from the south
-const RY_IN: Key = [22.7, PALACE[0] - 1.6, 0.8, PALACE[1] + 1.4, 15, 8, 40, 30];
-const RY_END: Key = [27.4, PALACE[0] - 0.4, 1.0, PALACE[1] + 0.3, 12, 20, 38, 30];
+const RY_IN: Key = [22.7, PALACE[0] - 1.4, 0.8, PALACE[1] + 1.2, 19, 8, 41, 30];
+const RY_END: Key = [27.4, PALACE[0] - 0.4, 1.0, PALACE[1] + 0.3, 16, 20, 40, 30];
 // 2510: the hot spring, steam over the pools and bathers, seen from the south-west
 const SP_IN: Key = [28.9, HOTSPRING[0] - 0.2, 0.6, HOTSPRING[1] + 0.2, 14, -40, 38, 30];
 const SP_END: Key = [33.2, HOTSPRING[0] + 0.1, 0.6, HOTSPRING[1] + 0.1, 11, -26, 37, 30];

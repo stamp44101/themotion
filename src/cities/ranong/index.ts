@@ -125,7 +125,7 @@ export const RANONG: CityConfig = {
     clearings: [
       ...SEA_CLEARINGS,
       // the mines in the creek valley (opened in the mines beat), the hot spring's ground, the landmarks' hilltops
-      [MINES_AT[0], MINES_AT[1] + 0.3, 2.2, 1843],
+      [MINES_AT[0] + 0.2, MINES_AT[1] + 0.9, 2.8, 1843],
       // the miners' trail up the creek valley (a footpath long before the concession)
       ...MINE_TRAIL.map(([x, z]) => [x, z, 0.9, 1700] as [number, number, number, number]),
       [HOTSPRING[0], HOTSPRING[1] + 0.5, 1.1, 1700],

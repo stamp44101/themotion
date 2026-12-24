@@ -265,6 +265,17 @@ while t < mines[1]:
     t += rng.uniform(0.25, 0.45)
 add(sfx, slosh(at(mines, 1) - at(mines, 0.3), 0.6, 2.0), at(mines, 0.3), pan=-0.3)
 add(sfx, babble(2.0, 0.8), at(mines, 0.6), pan=0.1, gain=0.2)
+# the flume's running water and the wheel's creak at its head; the porters' steps back down the trail
+n = int((mines[1] - mines[0]) * SR)
+add(sfx, filt(noise(n), "band", (400, 1500)) * env_ar(n, 1.0, 0.8) * 0.05, mines[0] + 0.3, pan=0.3)
+t = at(mines, 0.1)
+while t < mines[1]:
+    add(sfx, filt(creak(0.5), "low", 1600), t, pan=0.4, gain=0.18)
+    t += 4.5 / 1.4  # one creak a turn of the wheel
+t = at(mines, 0.4)
+while t < mines[1]:
+    add(sfx, footstep(0.22), t, pan=-0.3)
+    t += 0.3
 # ราว 2397: the governor's procession: drums, steps, the parasol bearers, a gong as he reaches the residence
 t = at(governor, 0.05)
 while t < at(governor, 0.8):
@@ -273,6 +284,11 @@ while t < at(governor, 0.8):
     t += BEAT / 2
 add(sfx, crowd(governor[1] - at(governor, 0.3)), at(governor, 0.3), pan=0.1, gain=0.16)
 add(sfx, gong(74, 2.6, 0.24), at(governor, 0.82), pan=0.0)
+# the flag rope as the banner goes up the pole
+t = at(governor, 0.55)
+while t < at(governor, 0.85):
+    add(sfx, tick(0.5), t, pan=0.2)
+    t += rng.uniform(0.05, 0.09)
 # the tin town: a post knocked in for each shophouse as it goes up (on the year it appears), the coolies' poles creak, ingots
 # clink into the boats, the street's voices
 shops = 16

@@ -54,7 +54,7 @@ export const panAt = (t: number, at: P, s: number) => {
 };
 
 // ------------------------------------------------------------------ 2387: the miners come up the creek valley
-export const MINERS = 10;
+export const MINERS = 16;
 /** they walk in single file along the trail with poles and baskets; the first ones reach the pits and start digging */
 export const minerAt = (i: number, t: number) => {
   const k = beatK('mines', t);
@@ -64,10 +64,8 @@ export const minerAt = (i: number, t: number) => {
   if (d < 0) return null;
   if (d < L) return {...along(MINE_TRAIL, d), walking: true, dig: false};
   // at the end each takes a spot round the pits (a ring south of the creek)
-  const a = (i / MINERS) * Math.PI * 1.6 - 0.4;
   const e = MINE_TRAIL[MINE_TRAIL.length - 1];
-  const tx = MINES_AT[0] + Math.cos(a) * 0.75;
-  const tz = MINES_AT[1] + 0.35 + Math.sin(a) * 0.45;
+  const [tx, tz] = DIG_SPOTS[i % DIG_SPOTS.length];
   const u = smooth((d - L) / 0.5);
   return {x: lerp(e[0], tx, u), z: lerp(e[1], tz, u), rot: Math.atan2(MINES_AT[0] - tx, MINES_AT[1] - tz), walking: u < 0.98, dig: u >= 0.98};
 };
@@ -76,8 +74,37 @@ export const minerAt = (i: number, t: number) => {
 export const PITS: P[] = [[7.4, 2.15], [8.2, 2.3], [8.9, 2.05], [7.8, 2.7]];
 export const pitK = (j: number, t: number, Y: number) =>
   Y > 1849 ? 1 - smooth((Y - 1975) / 15) : smooth((beatK('mines', t) - 0.3 - j * 0.08) / 0.25);
-/** panners crouched at the creek's edge, swirling their pans */
-export const PANNERS: P[] = [[7.0, 1.52], [7.6, 1.42], [8.4, 1.34], [9.1, 1.2]];
+/** the creek's centreline z at x, between (10.5, 0.2) and (5.9, 1.3) */
+const creekZ = (x: number) => 0.2 + (10.5 - x) * (1.1 / 4.6);
+/** the open-pit terraces of red-ochre earth stepping down the slope south of the creek: [x, z, w, d, step] (the step is the
+ *  terrace's height below the ground, so they read as cut in) */
+export const TERRACES: [number, number, number, number, number][] = [
+  [6.9, 2.0, 0.7, 0.45, 0], [7.7, 1.95, 0.8, 0.45, 0], [8.6, 1.8, 0.8, 0.45, 0], [9.4, 1.65, 0.7, 0.4, 0],
+  [7.2, 2.55, 0.8, 0.5, 0.1], [8.1, 2.55, 0.9, 0.5, 0.1], [9.0, 2.4, 0.8, 0.5, 0.1],
+  [7.6, 3.1, 0.9, 0.45, 0.2], [8.5, 3.05, 0.9, 0.45, 0.2],
+];
+export const terraceK = (j: number, t: number, Y: number) =>
+  Y > 1849 ? 1 - smooth((Y - 1975) / 15) : smooth((beatK('mines', t) - 0.15 - j * 0.06) / 0.22);
+/** tailings heaps (washed gravel) beside the terraces */
+export const TAILINGS: P[] = [[6.4, 2.6], [6.6, 3.2], [9.8, 2.2], [9.9, 2.8], [7.1, 3.6], [8.9, 3.6]];
+/** where the miners dig: spots on the terraces */
+const DIG_SPOTS: P[] = TERRACES.flatMap(([x, z, w]) => [[x - w * 0.25, z], [x + w * 0.25, z + 0.05]] as P[]);
+/** the flume: a plank trough on trestles bringing water down from the hill to the terraces, ending at the creek bank;
+ *  a water wheel at its head lifts the water */
+export const FLUME: P[] = [[10.2, 3.4], [9.6, 2.95], [8.4, 2.75], [7.0, 2.3], [6.5, 1.75]];
+export const WHEEL_AT: P = [10.45, 3.55];
+/** panners crouched at the creek's edge, swirling their pans (on the south bank, clear of the water) */
+export const PANNERS: P[] = [6.8, 7.3, 7.8, 8.3, 8.8, 9.3, 9.8].map((x, i) => [x, creekZ(x) + 0.5 + (i % 2) * 0.12] as P);
+/** porters carrying baskets of ore back down the trail toward the town */
+export const PORTERS = 5;
+export const porterAt = (i: number, t: number) => {
+  const k = beatK('mines', t);
+  if (k < 0.35 || k > 1.2) return null;
+  const L = lengthOf(MINE_TRAIL);
+  const d = L - (((k - 0.35) * 2.2 * L + i * (L / PORTERS)) % L);
+  const p = along(MINE_TRAIL, d);
+  return {x: p.x - Math.sin(p.rot) * 0.15, z: p.z + Math.cos(p.rot) * 0.15, rot: p.rot + Math.PI};
+};
 
 // ------------------------------------------------------------------ ราว 2397: the procession to the governor's residence
 const PROC: P[] = [[-2.25, 1.2], [-2.0, -0.6], [-2.2, -2.2], [-1.95, -2.9], [RESIDENCE[0] + 0.05, RESIDENCE[1] + 0.55]];
@@ -93,7 +120,11 @@ export const marcherAt = (i: number, t: number) => {
   return {x: p.x + Math.cos(p.rot) * side, z: p.z - Math.sin(p.rot) * side, rot: p.rot, walking: d < PROC_L - 0.02};
 };
 /** the residence: a Chinese-style mansion; it stands from the governor beat on (rising as the procession starts) */
-export const residenceK = (t: number, Y: number) => (Y > 1860 ? 1 : smooth((beatK('governor', t) + 0.1) / 0.3));
+export const residenceK = (t: number, Y: number) => (Y > 1860 ? 1 : smooth((beatK('governor', t) + 0.25) / 0.3));
+/** the governor's flag goes up the pole in the residence's court as the procession arrives (and stays) */
+export const flagK = (t: number, Y: number) => (Y > 1860 ? 1 : smooth((beatK('governor', t) - 0.55) / 0.3));
+/** the jetty at the creek landing where the tin boats load, from the first years of the town */
+export const LANDING: [P, P] = [[-2.3, 1.55], [-2.25, 1.95]];
 
 // ------------------------------------------------------------------ the tin town: shophouses along ถนนเรืองราษฎร์
 export const SHOPS: {x: number; z: number; rot: number}[] = (() => {
@@ -111,11 +142,11 @@ export const SHOPS: {x: number; z: number; rot: number}[] = (() => {
   );
 })();
 /** shophouse j stands from its year (the counter runs 1860-1888 through the trade beat); they stay */
-export const shopK = (j: number, n: number, Y: number) => smooth((Y - (1858 + (j / n) * 24)) / 4);
+export const shopK = (j: number, n: number, Y: number) => smooth((Y - (1847 + (j / n) * 34)) / 4);
 /** coolies with ingots on carrying poles, down the street to the creek landing and back */
 const CARRY: P[] = [[-1.5, -4.3], [-1.65, -3.5], [-2.2, -2.2], [-2.0, -0.6], [-2.25, 1.2], [-2.2, 1.6]];
 const CARRY_L = lengthOf(CARRY);
-export const COOLIES = 8;
+export const COOLIES = 12;
 export const coolieAt = (i: number, t: number) => {
   const k = beatK('trade', t);
   if (k < -0.1 || k > 1.2) return null;

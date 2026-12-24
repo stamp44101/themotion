@@ -3,7 +3,7 @@ import React, {useMemo} from 'react';
 import type {LandmarkProps} from '../../engine/types';
 import {
   BATHERS, COOLIES, CROSSERS, GIANT_ROT, MANGROVES, MARCHERS, MINERS, MOORED, PANNERS, PITS, POOLS, ROAD_LINERS, ROYALS, SAILS, SHOPS,
-  TIN_BOATS, TRAWLERS, UMBRELLAS, VISITORS, callbackK, coolieAt, crossK, crosserAt, duskK, fadeAfter, fadeIn, heroK, mangroveBoatAt,
+  TIN_BOATS, TRAWLERS, UMBRELLAS, VISITORS, TERRACES, TAILINGS, FLUME, WHEEL_AT, PORTERS, LANDING, terraceK, porterAt, flagK, callbackK, coolieAt, crossK, crosserAt, duskK, fadeAfter, fadeIn, heroK, mangroveBoatAt,
   marcherAt, minerAt, nightTrawlerAt, panSwirl, pavilionK, pitK, residenceK, royalAt, shopK, smooth, steamK, trawlerAt, trawlerK,
   visitorAt,
 } from './actors';
@@ -62,8 +62,77 @@ const Sails: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 // ------------------------------------------------------------------ 2387: the miners in the creek valley
 const Mines: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) => {
   const k = fadeIn('mines', t, 1.0) * fadeAfter('mines', t);
+  const site = Y > 1849 ? 1 - smooth((Y - 1975) / 15) : smooth((t - 3.0) / 1.2);
   return (
     <group>
+      {/* the open-pit terraces of red-ochre earth, cut in steps down the slope */}
+      {TERRACES.map(([x, z, w, d, step], j) => {
+        const s = terraceK(j, t, Y);
+        if (s < 0.02) return null;
+        return (
+          <group key={`t${j}`} position={[x, terrainH(x, z) + 0.03 - step * 0.5, z]} scale={[s, 1, s]}>
+            <Box p={[0, 0, 0]} s={[w, 0.06, d]} c={j % 2 ? '#b0582c' : '#c06a34'} />
+            <Box p={[0, 0.05, -d / 2]} s={[w, 0.1, 0.06]} c="#8a4422" />
+          </group>
+        );
+      })}
+      {TAILINGS.map(([x, z], j) =>
+        site > 0.02 ? (
+          <mesh key={`h${j}`} position={[x, terrainH(x, z), z]} scale={[0.32 * site, 0.22 * site, 0.28 * site]}>
+            <coneGeometry args={[1, 1, 7]} />
+            <meshStandardMaterial color={j % 2 ? '#c8b48a' : '#b8a07a'} roughness={1} flatShading />
+          </mesh>
+        ) : null,
+      )}
+      {/* the flume on trestles, water running in it, and the wheel at its head */}
+      {site > 0.02 &&
+        FLUME.slice(1).map((b, j) => {
+          const a = FLUME[j];
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          const mx = (a[0] + b[0]) / 2;
+          const mz = (a[1] + b[1]) / 2;
+          const y = terrainH(mx, mz) + 0.34 - j * 0.05;
+          return (
+            <group key={`f${j}`} position={[mx, y, mz]} rotation-y={Math.atan2(b[0] - a[0], b[1] - a[1])} scale={[1, 1, site]}>
+              <Box p={[0, 0, 0]} s={[0.16, 0.06, L]} c="#7a5a34" />
+              <Box p={[0, 0.035, 0]} s={[0.1, 0.02, L]} c="#5fa8d0" />
+              {[-0.4, 0, 0.4].map((u) => (
+                <Box key={u} p={[0, -0.17, u * L]} s={[0.04, 0.3, 0.04]} c="#6a4a2a" />
+              ))}
+            </group>
+          );
+        })}
+      {site > 0.02 && (
+        <group position={[WHEEL_AT[0], terrainH(WHEEL_AT[0], WHEEL_AT[1]) + 0.4, WHEEL_AT[1]]} rotation-y={0.9} scale={site}>
+          <group rotation-x={t * 1.4}>
+            <mesh rotation-z={Math.PI / 2}>
+              <torusGeometry args={[0.32, 0.03, 6, 16]} />
+              <meshStandardMaterial color="#6a4a2a" roughness={0.9} />
+            </mesh>
+            {[0, 1, 2, 3].map((q) => (
+              <Box key={q} p={[0, 0, 0]} s={[0.04, 0.62, 0.05]} c="#7a5a34" r={0} />
+            )).map((el, q) => (
+              <group key={q} rotation-x={(q * Math.PI) / 4}>{el}</group>
+            ))}
+          </group>
+          <Box p={[0.12, -0.2, 0]} s={[0.04, 0.42, 0.04]} c="#5a3a22" />
+          <Box p={[-0.12, -0.2, 0]} s={[0.04, 0.42, 0.04]} c="#5a3a22" />
+        </group>
+      )}
+      {k > 0.02 &&
+        Array.from({length: PORTERS}, (_, i) => {
+          const p = porterAt(i, t);
+          if (!p) return null;
+          return (
+            <group key={`p${i}`} position={[p.x, terrainH(p.x, p.z), p.z]} rotation-y={p.rot} scale={0.28 * k}>
+              <Figure c={i % 2 ? UNDYED : INDIGO} hat="#d8b878" step={t * 1.7 + i} />
+              <group position={[0, 1.02, 0]} rotation-y={Math.PI / 2}>
+                <Box p={[0, 0, 0]} s={[0.7, 0.03, 0.03]} c="#8a6a3a" />
+                {[-0.33, 0.33].map((x) => <Box key={x} p={[x, -0.18, 0]} s={[0.18, 0.16, 0.18]} c="#6a6460" />)}
+              </group>
+            </group>
+          );
+        })}
       {PITS.map(([x, z], j) => {
         const s = pitK(j, t, Y);
         if (s < 0.02) return null;
@@ -128,6 +197,17 @@ const Town: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
           <Mansion />
         </group>
       )}
+      {/* the governor's flag in the residence's court: a red banner going up the pole */}
+      {rk > 0.02 && (
+        <group position={[RESIDENCE[0] + 0.75, terrainH(RESIDENCE[0], RESIDENCE[1]), RESIDENCE[1] + 0.55]} scale={rk}>
+          <Box p={[0, 0.7, 0]} s={[0.03, 1.4, 0.03]} c="#e8e0cc" />
+          <group position={[0.16, 0.35 + 0.95 * flagK(t, Y), 0]} rotation-y={Math.sin(t * 2.4) * 0.25}>
+            <Box p={[0, 0, 0]} s={[0.3, 0.18, 0.015]} c="#c8322a" />
+          </group>
+        </group>
+      )}
+      {/* the jetty at the creek landing, from the first years of the town */}
+      {Y > 1847 && <Deck a={LANDING[0]} b={LANDING[1]} w={0.3} k={smooth((Y - 1847) / 2)} />}
       {/* Khaw Soo Cheang's tomb on its hill (2426): a horseshoe Chinese grave, from his death on */}
       {Y > 1883 && (
         <group position={[TOMB[0], terrainH(TOMB[0], TOMB[1]), TOMB[1]]} scale={0.8 * smooth((Y - 1883) / 2)}>

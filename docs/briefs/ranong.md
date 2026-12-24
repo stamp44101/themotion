@@ -94,3 +94,19 @@ the etymology แร่นอง (a folk account); ทล.4 south of z 38.7 and 
 - **Sound:** `scripts/soundtrack_ranong.py`, -16 LUFS; score +2.8 LU over the effects, ambience -8.6 LU under the score.
   A plucked-zither line (the Hokkien colour) with ranat, khlui, pi and klong; every appearance has a sound (pan slosh, picks,
   procession drums, post knocks, ingot clinks, spring bubbles, longtails, crabs' clicks, rain drops, far thunder).
+
+## v2 (the lead's review of v1, PR #116)
+- **The tin rush reads now (4–9 s).** Nine open-pit terraces of red-ochre earth step down the slope south of the creek
+  (grown in turn on the beat), six tailings heaps, a plank flume on trestles with water in it running from a turning water
+  wheel at its head down to the creek bank, 16 miners walking the trail with poles and baskets and then digging on the
+  terraces, 7 panners on the bank, 5 porters carrying ore back down toward the town. The camera pulls out from 20→16 to
+  30→26 so the whole working shows.
+- **The governorship (9.5–15 s)** shows the residence compound rising at the beat's start, a red banner going up the pole in
+  its court as the procession arrives, and the first shophouses already standing along ถนนเรืองราษฎร์ (the row now starts in
+  2390 and fills to 2424). A jetty at the creek landing from 2390. Camera 15→12 became 24→21.
+- **Trade and royal** camera pulled out (22→20, 19→16); 12 coolies instead of 8.
+- **54 s (no caption):** the counter runs 2541→2568 linearly through the rain beat (~0.26 s a year), so 2567 shows for
+  about a quarter of a second before today; nothing is held there.
+- Sound: the flume's water, a creak per turn of the wheel, the porters' steps, the flag rope. Score +3.0 LU over the effects,
+  ambience −8.9 LU under, −16.0 LUFS.
+- Stills of the early half: `ranong_v2_early.jpg` (5.3, 8.3, 11.0, 14.0, 18.7, 23.3 s).
