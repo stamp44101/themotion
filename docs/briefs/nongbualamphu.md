@@ -124,3 +124,15 @@ battle is the column, the defenders drawing back and the banners changing.
 - For [local]: the full render and `check_render` (luma step, light snap). The cover lotus sinks over 3.0-4.3 s (1.3 s) before
   the camera comes down; the engine finale is `lanterns`. The old-town outline is cloud's trace (no ONEP outline in the
   container): replace it if ONEP has one.
+
+## v2 (lead's review of v1, 25 Dec)
+- Cover: the lotus is now legend scale, radius 34 (was 24) with its heart 16 up, which is most of the tile. Its petal tips stay below the
+  intro subtitle's last line, and it still sinks into the pond over 3.0-4.3 s (1.3 s) before the camera comes down.
+- Ending: the camera is close and low on the lit shrine (9.5-10.5 units, 14-15 deg), so the shrine fills the lower half. The
+  callback lotus floats lower on the pond behind it, glowing under the end card, with the town's lights small behind. Luma across the dusk move:
+  frames 1700/1701 at 85.3/86.8 and 1760/1761 at 74.3/73.6 (mean luma, a step of at most 1.5).
+- Tham Erawan stays at model (-42, -14.5), 4.5 units from the tile's west edge (x -46), on its real bearing from the shrine (289
+  deg; Na Wang is 47 km away). Its stair foot is at x -35.8. The only peaks on the tile are its two hills, so no hill stands
+  beside the town. Between it and the town (x -34 to -16) there is an open plain of fields (a cleared band) and forest, and
+  `villages` keeps village centres off that side.
+- Contact sheet v2: [nongbualamphu_v2_contact.jpg](nongbualamphu_v2_contact.jpg).

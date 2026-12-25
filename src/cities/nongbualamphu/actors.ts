@@ -200,7 +200,7 @@ export {POND_C, SHRINE};
 
 export const ACTORS: Actor[] = [
   // the flower is 30 units across and its petal tips stand ~20 above the pond
-  {id: 'lotus', role: 'hero', during: [0, 3.0], size: LOTUS_R, tall: LOTUS_Y + 12, at: () => [LOTUS_AT[0], LOTUS_Y, LOTUS_AT[1]]},
+  {id: 'lotus', role: 'hero', during: [0, 3.0], size: LOTUS_R, tall: LOTUS_Y + LOTUS_R * 0.5, at: () => [LOTUS_AT[0], LOTUS_Y, LOTUS_AT[1]]},
   {
     id: 'settlers',
     during: [3.6, 8.2],
@@ -272,8 +272,8 @@ export const ACTORS: Actor[] = [
       return pilgrimK(t) > 0.05 ? [p.x, pilgrimY([p.x, p.z], 0.3) + 0.3, p.z] : null;
     },
   },
-  // the flower's heart stands ~1.1 above the pond and its petal tips ~1.4 above that
-  {id: 'lotus-back', role: 'callback', during: [47.6, 54.0], size: CALLBACK_R, tall: CALLBACK_R, at: () => [POND_C[0], 1.1, POND_C[1]]},
+  // the flower's heart stands ~0.6 above the pond and its petal tips ~1.4 above that
+  {id: 'lotus-back', role: 'callback', during: [47.6, 54.0], size: CALLBACK_R, tall: CALLBACK_R, at: () => [POND_C[0], 0.6, POND_C[1]]},
   {
     id: 'fair',
     during: [47.2, 53.8],

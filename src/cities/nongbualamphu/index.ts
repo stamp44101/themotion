@@ -120,6 +120,8 @@ export const NONGBUALAMPHU: CityConfig = {
       // Tham Erawan's foot and stair
       [STAIR_FOOT[0], STAIR_FOOT[1], 1.6, -1e9],
       ...alongPath(PILGRIM_LANE, 0.6, 0.9, -1e9),
+      // the open plain of fields between the town and Tham Erawan (47 km in life, the tile's west edge here)
+      ...alongPath([[STAIR_FOOT[0] + 1.5, STAIR_FOOT[1]], [-26, -11.5], [-16, -9.5]], 1.4, 2.6, -1e9),
       // the government centre's ground
       [GOV[0], GOV[1], 4.2, 1980],
     ],

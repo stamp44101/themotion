@@ -13,8 +13,8 @@ import {BUDDHA, BUDDHA_Y, ERAWAN, GOV, POND_C, SHRINE} from './places';
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant lotus opening over the Nong Bua pond on the whole tile, from the south
-const C0: Key = [0, -3, 16, 0, 318, 8, 34, 30];
-const C1: Key = [2.8, -3, 16, 0, 304, 11, 35, 30];
+const C0: Key = [0, -3, 20, 0, 330, 8, 34, 30];
+const C1: Key = [2.8, -3, 20, 0, 316, 11, 35, 30];
 // found: the settlers from Vientiane come down from the north to the pond, huts going up, from the south-south-west
 const FD_IN: Key = [4.4, -2.0, 0.6, -5.0, 24, 8, 46, 30];
 const FD_END: Key = [8.0, 0.2, 0.6, -0.6, 24, 18, 48, 30];
@@ -43,7 +43,7 @@ const ER_END: Key = [46.0, BUDDHA[0] + 1, BUDDHA_Y, BUDDHA[1], 24, 80, 32, 30];
 const FE_IN: Key = [48.0, 2.2, 1.2, 2.0, 26, 210, 38, 30];
 const FE_END: Key = [53.6, 2.3, 1.4, 2.1, 22, 232, 34, 30];
 // the landing: close on the lit shrine and the glowing lotus on the pond at dusk, the end card above
-const END: Key = [56.4, 1.0, 1.9, 0.8, 15, 222, 21, 30];
+const END: Key = [56.4, 0.5, 1.35, 0.5, 9.5, 222, 15, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -62,7 +62,7 @@ export const STORY = buildStory({
     ...between(ER_END, FE_IN, 3, 0.3),
     ...between(FE_END, END, 4),
     END,
-    [60, 1.0, 2.0, 0.8, 16.5, 214, 20, 30],
+    [60, 0.5, 1.45, 0.5, 10.5, 216, 14, 30],
   ],
   beats: [
     {
@@ -159,7 +159,7 @@ export const STORY = buildStory({
       year: [2007, 2025.5],
       caption: {t0: 46.7, t1: 53.8, title: 'งานศาลสมเด็จพระนเรศวร', sub: 'งานประจำปี หน้าศาลริมหนองบัว'},
       callouts: [
-        {label: 'บัวหลวง ดอกไม้ประจำจังหวัด', dx: 120, dy: -160, p: [POND_C[0], 1.8, POND_C[1]], t0: 49.4, t1: 52.2},
+        {label: 'บัวหลวง ดอกไม้ประจำจังหวัด', dx: 120, dy: -160, p: [POND_C[0], 1.2, POND_C[1]], t0: 49.4, t1: 52.2},
         {label: 'ศาลสมเด็จพระนเรศวรฯ', dx: -120, dy: -150, p: [SHRINE[0], 1.6, SHRINE[1]], t0: 51.6, t1: 54.2},
       ],
       camera: [FE_IN, FE_END],

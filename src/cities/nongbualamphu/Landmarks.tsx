@@ -687,7 +687,7 @@ const Fest: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =>
         ))}
       {ck > 0.02 && (
         // the callback: the lotus opens on the pond again, lit from within at dusk
-        <group position={[POND_C[0], -0.4 + ck * (CALLBACK_R * 0.75 + 0.4), POND_C[1]]} scale={CALLBACK_R * ck}>
+        <group position={[POND_C[0], -0.4 + ck * (CALLBACK_R * 0.4 + 0.4), POND_C[1]]} scale={CALLBACK_R * ck}>
           <Lotus open={0.25 + 0.75 * smooth(callbackT(t) / 2.6)} turn={t * 0.12} glow={0.2 + night * 0.6} leaves={false} />
         </group>
       )}

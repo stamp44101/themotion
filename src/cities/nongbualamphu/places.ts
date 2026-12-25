@@ -66,8 +66,8 @@ export const GOV_ROAD: P[] = [[-17.6, -12.6], [-17.3, -19.4]];
 // ---- the cover: a giant lotus (บัวหลวง) blooming out of the Nong Bua pond
 export const LOTUS_AT: P = [POND_C[0], POND_C[1]];
 /** the flower's radius when open, and the height of its heart */
-export const LOTUS_R = 24;
-export const LOTUS_Y = 12;
+export const LOTUS_R = 34;
+export const LOTUS_Y = 16;
 
 // ---- lanes for the moving things
 /** ราว 2106: the settlers from Vientiane come down from the north to the pond */
