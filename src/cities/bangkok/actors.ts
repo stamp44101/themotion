@@ -266,7 +266,7 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 0.6, p.z] : null;
     },
   },
-  {id: 'prang', during: [18.4, 22.2], size: 1.6, tall: 2.8, at: () => [WAT_ARUN[0], 1.2, WAT_ARUN[1]]},
+  {id: 'prang', during: [18.4, 22.2], size: 2.2, tall: 3.4, at: () => [WAT_ARUN[0], 1.2, WAT_ARUN[1]]},
   {
     id: 'first-train',
     during: [23.6, 26.8],
@@ -287,7 +287,7 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 0.3, p.z] : null;
     },
   },
-  {id: 'throne-hall', during: [30.9, 31.6], size: 2.0, tall: 1.2, at: () => [ANANTA[0], 1.0, ANANTA[1]]},
+  {id: 'throne-hall', during: [30.9, 31.6], size: 3.4, tall: 2.3, at: () => [ANANTA[0], 1.0, ANANTA[1]]},
   {id: 'bascule', during: [33.0, 35.6], size: 1.6, tall: 1.4, at: () => [(MEMORIAL[0][0] + MEMORIAL[1][0]) / 2, 0.8, (MEMORIAL[0][1] + MEMORIAL[1][1]) / 2]},
   {id: 'skyline', during: [37.6, 43.6], size: 10, tall: 4, at: () => [34, 1, 14]},
   {
@@ -300,7 +300,9 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 1.1, p.z] : null;
     },
   },
-  {id: 'skyline-2569', during: [54.8, 56.2], size: 4.0, tall: 4.2, at: () => [MAHANAKHON[0], 0.5, MAHANAKHON[1]]},
+  {id: 'prang-finale', during: [58.5, 59.6], size: 2.2, tall: 3.5, at: () => [WAT_ARUN[0], 1.0, WAT_ARUN[1]]},
+  {id: 'mahanakhon-2569', during: [54.8, 56.2], size: 1.0, tall: 6.4, at: () => [MAHANAKHON[0], 0.5, MAHANAKHON[1]]},
+  {id: 'baiyoke-2569', during: [54.8, 56.2], size: 1.45, tall: 3.3, at: () => [BAIYOKE[0], 3.5, BAIYOKE[1]]},
   {
     id: 'suphannahong-callback',
     role: 'callback',

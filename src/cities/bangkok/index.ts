@@ -142,6 +142,11 @@ export const BANGKOK: CityConfig = {
       [-8.9, 0.0, 1.8, -1e9],
       [-8.9, 3.2, 1.8, -1e9],
       [-8.6, -3.0, 1.6, -1e9],
+      // the today shot's line of sight to MahaNakhon (Sathorn's low corner south-west of it) kept clear of blocks
+      [35.7, 34.6, 1.6, -1e9],
+      [38.9, 32.6, 1.3, -1e9],
+      [34.0, 37.5, 1.8, -1e9],
+      [32.3, 40.4, 2.0, -1e9],
       // the end shot's ground on the Thonburi bank south-west of Wat Arun
       [-8.6, 14.6, 2.2, -1e9],
       // Sampheng
@@ -164,12 +169,12 @@ export const BANGKOK: CityConfig = {
       [(PALACE.x0 + PALACE.x1) / 2, (PALACE.z0 + PALACE.z1) / 2, 2.9],
       [WAT_PHRA_KAEW[0], WAT_PHRA_KAEW[1], 1.0],
       [(WAT_PHO.x0 + WAT_PHO.x1) / 2, (WAT_PHO.z0 + WAT_PHO.z1) / 2, 1.5],
-      [WAT_ARUN[0], WAT_ARUN[1], 1.8],
+      [WAT_ARUN[0], WAT_ARUN[1], 2.0],
       [PHRA_SUMEN[0], PHRA_SUMEN[1], 0.8],
       [MAHAKAN[0], MAHAKAN[1], 0.6],
       [GOLDEN_MOUNT[0], GOLDEN_MOUNT[1], 1.1],
       [DEMOCRACY[0], DEMOCRACY[1], 0.55],
-      [ANANTA[0], ANANTA[1], 1.9],
+      [ANANTA[0], ANANTA[1], 2.1],
       [ROYAL_PLAZA[0], ROYAL_PLAZA[1], 0.8],
       [HUA_LAMPHONG[0], HUA_LAMPHONG[1], 1.0],
       [SAMPHENG[0], SAMPHENG[1], 1.6],

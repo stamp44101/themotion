@@ -28,14 +28,14 @@ const BU_MID2: Key = [11.8, 10.0, 0.4, 6.5, 22, 105, 40, 30];
 const TR_IN: Key = [14.2, 15.0, 0.4, 20.0, 31, 10, 33, 30];
 const TR_END: Key = [17.4, 14.0, 0.4, 18.4, 28, 8, 32, 30];
 // arun: the prang rises on the Thonburi bank; from the east across the river, low over the water
-const AR_IN: Key = [18.6, WAT_ARUN[0], 1.4, WAT_ARUN[1], 24, 104, 22, 30];
-const AR_END: Key = [22.2, WAT_ARUN[0], 1.8, WAT_ARUN[1], 19, 74, 20, 30];
+const AR_IN: Key = [18.6, WAT_ARUN[0], 1.9, WAT_ARUN[1], 28, 104, 20, 30];
+const AR_END: Key = [22.2, WAT_ARUN[0], 2.2, WAT_ARUN[1], 24, 74, 18, 30];
 // rail: the first train pulls out of Hua Lamphong and runs north; from the south-east
 const RA_IN: Key = [23.6, 26.0, 0.5, 6.5, 22, 50, 38, 30];
 const RA_END: Key = [26.6, 27.3, 0.5, -0.4, 23, 60, 38, 30];
 // rama5: down Ratchadamnoen Nok to the throne hall rising at its end; from behind the procession (south-south-west)
 const R5_IN: Key = [28.2, 14.6, 0.5, -8.2, 16, 14, 24, 30];
-const R5_END: Key = [31.6, 19.6, 1.2, -18.2, 18, -19, 22, 30];
+const R5_END: Key = [31.6, 19.8, 1.8, -18.6, 24, -19, 20, 30];
 // bridge: the bascule spans lift for the opening, the crowds on the decks; from the south-west across the river
 const BRIDGE_MID: [number, number] = [(MEMORIAL[0][0] + MEMORIAL[1][0]) / 2, (MEMORIAL[0][1] + MEMORIAL[1][1]) / 2];
 const BR_IN: Key = [33.3, BRIDGE_MID[0], 0.6, BRIDGE_MID[1], 21, -104, 24, 30];
@@ -50,11 +50,11 @@ const BT_END: Key = [47.2, SIAM[0] + 3.0, 1.4, SIAM[1] + 1.0, 24, 0, 28, 30];
 const PA_IN: Key = [49.9, -6.8, 0.5, -2.6, 25, -66, 22, 30];
 const PA_MID: Key = [51.2, -6.9, 0.5, 1.6, 25, -82, 22, 30];
 const PA_END: Key = [53.0, -6.0, 0.6, 5.6, 30, -95, 22, 30];
-// today: east over the lit city from the river: Iconsiam and MahaNakhon to the right, Baiyoke II to the left, Suvarnabhumi at the edge
-const TO: Key = [54.8, 30, 1.5, 24, 84, -98, 28, 30];
-const TO_END: Key = [56.0, 30, 1.5, 24, 78, -94, 28, 30];
+// today: north up Silom past MahaNakhon's pixel spiral close in front, Baiyoke II's mast behind, Iconsiam's towers on the left
+const TO: Key = [54.8, 42, 3.8, 24, 38, -33, 8, 30];
+const TO_END: Key = [56.0, 42, 3.8, 23, 35, -29, 8, 30];
 // the end: close and low from the Thonburi bank at night, Wat Arun's lit prang large in front, the lit palace spires behind it across the river
-const END: Key = [58.8, -5.4, 1.4, 6.6, 14, -21.5, 12, 30];
+const END: Key = [58.8, -5.6, 1.6, 6.8, 22, -21.5, 11, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -75,7 +75,7 @@ export const STORY = buildStory({
     ...between(PA_END, TO, 6),
     ...between(TO_END, END, 6),
     END,
-    [60, END[1], END[2], END[3], 13.4, -20, 12, 30],
+    [60, END[1], END[2], END[3], 21.2, -20, 11, 30],
   ],
   beats: [
     {
@@ -185,7 +185,7 @@ export const STORY = buildStory({
       callouts: [{label: 'เรือพระที่นั่งสุพรรณหงส์', dx: 120, dy: -150, p: [-6.9, 0.6, 1.3], t0: 50.4, t1: 52.0}],
       camera: [PA_IN, PA_MID, PA_END],
     },
-    {id: 'today', kind: 'today', t: [54.6, 56.4], year: [2025.6, 2026], callouts: [{label: 'สุวรรณภูมิ', dx: -120, dy: -150, p: [61.0, 0.8, 17.6], t0: 55.0, t1: 55.9}], camera: [TO, TO_END]},
+    {id: 'today', kind: 'today', t: [54.6, 56.4], year: [2025.6, 2026], callouts: [{label: 'ตึกมหานคร', dx: -160, dy: -120, p: [37.1, 6.6, 32.1], t0: 55.0, t1: 55.9}], camera: [TO, TO_END]},
   ],
 });
 

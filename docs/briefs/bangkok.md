@@ -88,7 +88,7 @@ landing. Every other moment reads "ราว พ.ศ." and keeps moving. `index.
 | grow | grow | 36.6–43.8 | ราว 2476→2541 | – | "มหานครริมเจ้าพระยา" / "เมืองขยายไปทางตะวันออก ตึกสูงขึ้นทั่วฟ้า" | wide shot ≥ 150: sprawl to the east, towers rise |
 | bts | arrive | 44.1–48.1 | **2542** | **≥ 1 s** | "รถไฟฟ้าบีทีเอสเปิดวิ่ง" / "5 ธ.ค. 2542 สายสุขุมวิทและสายสีลม" | the viaducts; two skytrains meet at Siam; callout สยาม |
 | payoff | procession | 48.4–54.4 | ราว 2543→2568 | – | "กระบวนเรือพระราชพิธี" / "เรือพระที่นั่งล่องผ่านวังหลวงและวัดอรุณฯ" | dusk to night: the barge procession, led by the Suphannahong (the callback), passes the lit palace and Wat Arun; callout เรือพระที่นั่งสุพรรณหงส์ |
-| today | today | 54.6–56.4 | 2569 | 2569 | finale "กรุงเทพมหานคร" / "เมืองฟ้าอมร ศูนย์กลางแห่งสยาม" | east over the city from the river: MahaNakhon and Iconsiam's towers, the BTS; callout สุวรรณภูมิ at the east edge |
+| today | today | 54.6–56.4 | 2569 | 2569 | finale "กรุงเทพมหานคร" / "เมืองฟ้าอมร ศูนย์กลางแห่งสยาม" | low over Sathorn: MahaNakhon's pixel spiral close in front, Baiyoke II's gold bands and mast behind on the left; callout ตึกมหานคร |
 
 **The ending (v2, lead's review):**
 - The camera is low on the Thonburi bank south-west of Wat Arun, at night.
@@ -115,12 +115,28 @@ landing. Every other moment reads "ราว พ.ศ." and keeps moving. `index.
 5. **The cover:** the Suphannahong is now ~7 km long on the tile (COVER_S 27): most of the tile, with the river as its stage.
    It sits below the subtitle and sinks over 1.1 s.
 6. **The towers:**
-   - Baiyoke Tower II (2540, 304 m): bronze with gold bands, a crown and a mast.
+   - Baiyoke Tower II (2540, 304 m): bronze with gold bands, a crown and a mast (enlarged in v3).
    - State Tower (2544, gold dome).
    - MahaNakhon (2559, 314 m): the pixel spiral.
    - Iconsiam's two towers and mall on the Thonburi bank (2561).
    MahaNakhon and Iconsiam are on the today shot, declared tall.
 7. The clip stays 60 s.
+
+## v3 (the lead's second review, 25 Dec 2569)
+1. **Wat Arun** is modelled silhouette-first:
+   - three steep stucco terraces with coloured parapet bands;
+   - a slender corncob tower (about 2.8:1 height to base) with porcelain tier rings and the vajra spire;
+   - four satellite prangs at the lowest terrace's corners and four mondops on the axes.
+   The prang is drawn at 3.4 (×1.35 legend scale). In the finale it is lit warm gold from floodlights at the terrace foot,
+   fills the lower frame, and is declared tall (`prang-finale`), with its top below the end card.
+2. **Ananta Samakhom** is a long two-storey marble hall with cross wings and a colonnaded portico, the great central dome
+   on its drum with a lantern, and six smaller domes. It is drawn ×2.6, so it holds the end of the avenue.
+3. **The today shot** is low over Sathorn, looking north-north-east:
+   - MahaNakhon is drawn at legend scale (6.4, about 2× the blocks around it), with its pixel ribbon of stepped-out cubes
+     spiralling twice round the shaft; a small open corner of Sathorn keeps its line of sight clear.
+   - Baiyoke II stands behind on the left, drawn ×1.7, with its gold bands, crown and mast.
+   - Both are declared tall and are ≥ 80 px; the counter is exact on พ.ศ. 2569.
+   - The Suvarnabhumi callout gives way to ตึกมหานคร.
 
 ## Liberties in the timing
 - **Charoen Krung (2404)** comes in during the arun run, which reaches 2409 on the counter.

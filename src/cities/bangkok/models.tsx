@@ -57,40 +57,100 @@ export const ThaiHall: React.FC<{w: number; l: number; h: number; c?: string; ti
 );
 
 // ------------------------------------------------------------------ Wat Arun: the Khmer-style prang over its terraces
-const ARUN_PRANG: [number, number][] = [
-  [0, 0], [1.0, 0], [1.0, 0.1], [0.82, 0.12], [0.8, 0.26], [0.64, 0.28], [0.62, 0.4], [0.48, 0.42], [0.46, 0.5],
-  [0.4, 0.52], [0.36, 0.7], [0.39, 0.72], [0.31, 0.75], [0.3, 0.82], [0.24, 0.85], [0.23, 0.9], [0.16, 0.93], [0.12, 0.98],
-  [0.06, 1.02], [0.02, 1.1], [0, 1.13],
+// The tower alone, in units of its base radius (r) and its height (y): a slender corncob that swells a little above its
+// base, then draws in tier by tier to the rounded top that carries the vajra spire.
+const PRANG_TOWER: [number, number][] = [
+  [0, 0], [1.0, 0], [1.0, 0.05], [1.06, 0.12], [1.04, 0.2], [0.98, 0.22], [1.0, 0.3], [0.94, 0.38], [0.88, 0.4], [0.88, 0.47],
+  [0.8, 0.54], [0.74, 0.56], [0.72, 0.63], [0.62, 0.7], [0.56, 0.72], [0.52, 0.79], [0.4, 0.86], [0.34, 0.88], [0.26, 0.94],
+  [0.12, 0.99], [0, 1.0],
 ];
-const arunGeo = lathe(ARUN_PRANG, 12);
-const minorGeo = lathe(ARUN_PRANG, 8);
-/** `k` grows it (0.22 = the old 16 m prang, 1 = Rama III's 82 m); `h` the full height */
+const towerGeo = lathe(PRANG_TOWER, 14);
+const satGeo = lathe(PRANG_TOWER, 10);
+const STUCCO = '#e4dccb';
+/** the tower (corncob, tier rings, vajra) at height `th` with base radius `tr` */
+const PrangTower: React.FC<{th: number; tr: number; geo: THREE.BufferGeometry; rings?: number; glow?: number}> = ({th, tr, geo, rings = 6, glow = 0}) => (
+  <group>
+    <mesh geometry={geo} scale={[tr, th, tr]} castShadow receiveShadow>
+      <meshStandardMaterial color={STUCCO} roughness={0.75} flatShading />
+    </mesh>
+    {/* the corncob tiers: porcelain rings in the stucco */}
+    {Array.from({length: rings}, (_, i) => {
+      const u = 0.1 + (i * 0.78) / rings;
+      const r = 1.04 - u * 0.78;
+      return (
+        <mesh key={i} position={[0, u * th, 0]} scale={[tr * r * 1.03, th * 0.018, tr * r * 1.03]}>
+          <cylinderGeometry args={[1, 1, 1, 14]} />
+          <meshStandardMaterial color={['#b8493a', '#3a7a8c', '#c9a23a'][i % 3]} roughness={0.7} />
+        </mesh>
+      );
+    })}
+    {/* the vajra spire */}
+    <mesh position={[0, th * 1.08, 0]} castShadow>
+      <cylinderGeometry args={[tr * 0.03, tr * 0.08, th * 0.18, 6]} />
+      <meshStandardMaterial color="#cdb56a" roughness={0.5} metalness={0.3} />
+    </mesh>
+    {glow > 0.02 && (
+      <mesh geometry={geo} scale={[tr * 1.03, th * 1.004, tr * 1.03]}>
+        <meshBasicMaterial color="#ffcf7a" toneMapped={false} transparent opacity={0.4 * glow} depthWrite={false} />
+      </mesh>
+    )}
+  </group>
+);
+/** a mondop on the terrace: a square shrine under a tiered spire */
+const Mondop: React.FC<{s: number}> = ({s}) => (
+  <group scale={s}>
+    <Block p={[0, 0.25, 0]} s={[0.4, 0.5, 0.4]} c={STUCCO} />
+    {[0, 1, 2].map((i) => (
+      <Block key={i} p={[0, 0.54 + i * 0.1, 0]} s={[0.42 - i * 0.1, 0.08, 0.42 - i * 0.1]} c={i % 2 ? '#3a7a8c' : '#b8493a'} />
+    ))}
+    <mesh position={[0, 1.0, 0]} castShadow>
+      <coneGeometry args={[0.11, 0.55, 8]} />
+      <meshStandardMaterial color={STUCCO} roughness={0.75} flatShading />
+    </mesh>
+  </group>
+);
+/** Wat Arun. `k` grows it (0.22 = the old 16 m prang, 1 = Rama III's 82 m); `h` the full height. The silhouette is the
+ * prang's: a slender corncob ~3:1 on three steep terraces, four satellite prangs at the terrace corners and four mondops
+ * on the axes. */
 export const ArunPrang: React.FC<{k: number; h: number; glow?: number}> = ({k, h, glow = 0}) => {
   const H = h * k;
-  const R = h * 0.42 * (0.45 + 0.55 * k);
+  const W = h * (0.18 + 0.52 * k); // the lowest terrace's side
+  const T = H * 0.27; // the three terraces' total height
+  const tr = h * 0.115 * (0.5 + 0.5 * k); // the tower's base radius
+  const th = H * 0.66; // the tower's height (to the spire's foot)
+  const full = k > 0.5;
   return (
     <group>
-      <mesh geometry={arunGeo} scale={[R, H / 1.13, R]} castShadow receiveShadow>
-        <meshStandardMaterial color="#ddd6c6" roughness={0.75} flatShading />
-      </mesh>
-      {/* the porcelain bands: coloured rings on the tiers */}
-      {[0.27, 0.41, 0.51].map((y, i) => (
-        <mesh key={i} position={[0, y * H, 0]} scale={[R * (0.82 - i * 0.18), H * 0.02, R * (0.82 - i * 0.18)]}>
-          <cylinderGeometry args={[1, 1, 1, 12]} />
-          <meshStandardMaterial color={['#b8493a', '#3a7a8c', '#c9a23a'][i]} roughness={0.7} />
-        </mesh>
+      {[0, 1, 2].map((i) => (
+        <group key={i}>
+          <Block p={[0, T * (i + 0.5) / 3, 0]} s={[W * (1 - i * 0.22), T / 3, W * (1 - i * 0.22)]} c={i === 1 ? '#ddd3c0' : STUCCO} />
+          {/* the parapet band on each terrace */}
+          <Block p={[0, T * (i + 1) / 3 + 0.02, 0]} s={[W * (1 - i * 0.22) * 1.01, 0.04, W * (1 - i * 0.22) * 1.01]} c={['#b8493a', '#3a7a8c', '#c9a23a'][i]} />
+        </group>
       ))}
-      {k > 0.5 &&
+      <group position={[0, T, 0]}>
+        <PrangTower th={th} tr={tr} geo={towerGeo} rings={7} glow={glow} />
+      </group>
+      {full &&
         [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sz], i) => (
-          <mesh key={i} geometry={minorGeo} position={[sx * R * 0.92, 0, sz * R * 0.92]} scale={[R * 0.22, (H * 0.42) / 1.13, R * 0.22]} castShadow>
-            <meshStandardMaterial color="#d8d0bf" roughness={0.75} flatShading />
+          <group key={i} position={[sx * W * 0.4, T / 3, sz * W * 0.4]}>
+            <PrangTower th={H * 0.3} tr={tr * 0.42} geo={satGeo} rings={3} glow={glow * 0.8} />
+          </group>
+        ))}
+      {full &&
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([sx, sz], i) => (
+          <group key={i} position={[sx * W * 0.43, T / 3, sz * W * 0.43]} rotation-y={Math.atan2(sx, sz)}>
+            <Mondop s={H * 0.1} />
+          </group>
+        ))}
+      {/* the floodlights at the terrace foot, warm gold, shining up */}
+      {glow > 0.02 &&
+        [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sz], i) => (
+          <mesh key={i} position={[sx * W * 0.55, 0.06, sz * W * 0.55]}>
+            <sphereGeometry args={[0.06, 6, 4]} />
+            <meshBasicMaterial color="#ffd890" toneMapped={false} transparent opacity={0.9 * glow} />
           </mesh>
         ))}
-      {glow > 0.02 && (
-        <mesh geometry={arunGeo} scale={[R * 1.02, (H * 1.005) / 1.13, R * 1.02]}>
-          <meshBasicMaterial color="#ffcf7a" toneMapped={false} transparent opacity={0.42 * glow} depthWrite={false} />
-        </mesh>
-      )}
     </group>
   );
 };
@@ -304,7 +364,7 @@ export const PillarShrine: React.FC<{k: number; pillar: number; h: number}> = ({
           </group>
         ))}
         <Block p={[0, h * 0.54, 0]} s={[h * 0.82, h * 0.08, h * 0.82]} c={LIME} />
-        <mesh geometry={minorGeo} position={[0, h * 0.58, 0]} scale={[h * 0.3, h * 0.6, h * 0.3]} castShadow>
+        <mesh geometry={satGeo} position={[0, h * 0.58, 0]} scale={[h * 0.2, h * 0.68, h * 0.2]} castShadow>
           <meshStandardMaterial color={WHITE} roughness={0.75} flatShading />
         </mesh>
         <mesh position={[0, h * 1.25, 0]} castShadow>
@@ -320,44 +380,74 @@ export const PillarShrine: React.FC<{k: number; pillar: number; h: number}> = ({
 /** พระที่นั่งอนันตสมาคม: Carrara marble, a central dome over a long hall and six smaller domes; `k` builds it up */
 export const ThroneHall: React.FC<{k: number; s: number; glow?: number}> = ({k, s, glow = 0}) => {
   if (k < 0.02) return null;
-  const MARBLE = '#ece8df';
-  const DOME = '#7d9a8e';
+  const MARBLE = '#f1ede4';
+  const DOME = '#86a497';
   const up = Math.min(1, k / 0.7);
   const dome = smooth01((k - 0.6) / 0.4);
   return (
     <group scale={s}>
-      <mesh position={[0, 0.16 * up, 0]} scale={[1, up, 1]} castShadow receiveShadow>
-        <boxGeometry args={[1.12, 0.32, 0.5]} />
+      {/* the long two-storey marble hall on its plinth, the cross wings, the colonnaded portico */}
+      <mesh position={[0, 0.03, 0]} receiveShadow>
+        <boxGeometry args={[1.5, 0.06, 0.66]} />
+        <Mat c="#d9d3c6" />
+      </mesh>
+      <mesh position={[0, 0.06 + 0.15 * up, 0]} scale={[1, up, 1]} castShadow receiveShadow>
+        <boxGeometry args={[1.36, 0.3, 0.46]} />
         <Mat c={MARBLE} />
       </mesh>
-      <mesh position={[0, 0.14 * up, 0.32]} scale={[1, up, 1]} castShadow>
-        <boxGeometry args={[0.46, 0.28, 0.24]} />
+      {[-0.56, 0.56].map((x) => (
+        <mesh key={x} position={[x, 0.06 + 0.15 * up, 0]} scale={[1, up, 1]} castShadow>
+          <boxGeometry args={[0.26, 0.3, 0.6]} />
+          <Mat c={MARBLE} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.06 + 0.14 * up, 0.3]} scale={[1, up, 1]} castShadow>
+        <boxGeometry args={[0.42, 0.28, 0.16]} />
         <Mat c={MARBLE} />
       </mesh>
+      {up > 0.9 &&
+        Array.from({length: 6}, (_, i) => (
+          <mesh key={i} position={[-0.18 + i * 0.072, 0.18, 0.39]} castShadow>
+            <cylinderGeometry args={[0.012, 0.012, 0.24, 6]} />
+            <Mat c="#fbf8f2" />
+          </mesh>
+        ))}
       {dome > 0.02 && (
         <>
-          <mesh position={[0, 0.32 + 0.08 * dome, 0]} castShadow>
-            <cylinderGeometry args={[0.16, 0.17, 0.16 * dome, 16]} />
+          {/* the great central dome on its drum, the lantern and the gilt finial */}
+          <mesh position={[0, 0.36 + 0.07 * dome, 0]} castShadow>
+            <cylinderGeometry args={[0.2, 0.21, 0.14 * dome, 20]} />
             <Mat c={MARBLE} />
           </mesh>
-          <mesh position={[0, 0.4 + 0.08 * dome, 0]} scale={[0.17, 0.2 * dome, 0.17]} castShadow>
-            <sphereGeometry args={[1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <Mat c={DOME} r={0.6} />
+          <mesh position={[0, 0.43 + 0.07 * dome, 0]} scale={[0.21, 0.27 * dome, 0.21]} castShadow>
+            <sphereGeometry args={[1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            <Mat c={DOME} r={0.55} />
           </mesh>
-          <mesh position={[0, 0.48 + 0.2 * dome, 0]} castShadow>
-            <coneGeometry args={[0.02, 0.1 * dome, 6]} />
+          <mesh position={[0, 0.5 + 0.3 * dome, 0]} castShadow>
+            <cylinderGeometry args={[0.035, 0.04, 0.07 * dome, 8]} />
+            <Mat c={MARBLE} />
+          </mesh>
+          <mesh position={[0, 0.52 + 0.38 * dome, 0]} castShadow>
+            <coneGeometry args={[0.02, 0.09 * dome, 6]} />
             <GoldMat />
           </mesh>
-          {[[-0.46, -0.16], [0.46, -0.16], [-0.46, 0.16], [0.46, 0.16], [-0.2, 0.36], [0.2, 0.36]].map(([x, z], i) => (
-            <mesh key={i} position={[x, 0.32, z]} scale={[0.08, 0.09 * dome, 0.08]} castShadow>
-              <sphereGeometry args={[1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
-              <Mat c={DOME} r={0.6} />
-            </mesh>
+          {/* the six smaller domes over the wings and the portico */}
+          {[[-0.56, -0.16], [-0.56, 0.16], [0.56, -0.16], [0.56, 0.16], [-0.3, 0], [0.3, 0]].map(([x, z], i) => (
+            <group key={i}>
+              <mesh position={[x, 0.39, z]} castShadow>
+                <cylinderGeometry args={[0.075, 0.08, 0.06, 12]} />
+                <Mat c={MARBLE} />
+              </mesh>
+              <mesh position={[x, 0.42, z]} scale={[0.08, 0.1 * dome, 0.08]} castShadow>
+                <sphereGeometry args={[1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                <Mat c={DOME} r={0.55} />
+              </mesh>
+            </group>
           ))}
         </>
       )}
       {glow > 0.02 && (
-        <mesh position={[0, 0.2, 0.26]} scale={[0.6, 0.22, 0.02]}>
+        <mesh position={[0, 0.2, 0.24]} scale={[1.2, 0.22, 0.02]}>
           <boxGeometry args={[1, 1, 1]} />
           <meshBasicMaterial color="#ffe3a8" toneMapped={false} transparent opacity={0.6 * glow} depthWrite={false} />
         </mesh>
@@ -434,17 +524,19 @@ export const Tower: React.FC<{w: number; d: number; h: number; c?: string; kind?
   return (
     <group>
       {kind === 'mahanakhon' ? (
-        Array.from({length: floors}, (_, i) => {
-          const a = (i / floors) * Math.PI * 1.5;
-          return (
-            <group key={i}>
-              <Block p={[0, ((i + 0.5) * h) / floors, 0]} s={[w, h / floors - 0.005, d]} c={c} />
-              {/* the pixelated ribbon spiralling up the glass (the 'unfinished' cut-outs) */}
-              <Block p={[Math.cos(a) * w * 0.4, ((i + 0.5) * h) / floors, Math.sin(a) * d * 0.4]} s={[w * 0.34, h / floors + 0.01, d * 0.34]} c="#f2efe8" />
-              <Block p={[Math.cos(a + 0.5) * w * 0.44, ((i + 0.5) * h) / floors, Math.sin(a + 0.5) * d * 0.44]} s={[w * 0.22, h / floors + 0.01, d * 0.22]} c="#dfe3e6" />
-            </group>
-          );
-        })
+        <group>
+          {/* MahaNakhon: a slender glass shaft with the pixelated ribbon of stepped-out cubes spiralling twice round it */}
+          <Block p={[0, h / 2, 0]} s={[w, h, d]} c={c} />
+          {Array.from({length: 24}, (_, i) => {
+            const a = (i / 24) * Math.PI * 4;
+            const [sx, sz] = [Math.cos(a), Math.sin(a)];
+            const m = Math.max(Math.abs(sx), Math.abs(sz));
+            const y = ((i + 0.5) * h) / 24;
+            return [0, 1].map((j) => (
+              <Block key={`${i}-${j}`} p={[(sx / m) * w * (0.46 + j * 0.1), y + j * 0.05, (sz / m) * d * (0.46 + j * 0.1)]} s={[w * (0.36 - j * 0.12), h / 24 + 0.02, d * (0.36 - j * 0.12)]} c={j ? '#dfe3e6' : '#f6f4ee'} />
+            ));
+          })}
+        </group>
       ) : kind === 'baiyoke' ? (
         <group>
           {/* Baiyoke Tower II (2540): a bronze shaft stepping in, gold bands, a crown and the mast */}
@@ -457,8 +549,8 @@ export const Tower: React.FC<{w: number; d: number; h: number; c?: string; kind?
             <cylinderGeometry args={[w * 0.22, w * 0.4, h * 0.1, 8]} />
             <Mat c="#d8b060" />
           </mesh>
-          <mesh position={[0, h * 1.12, 0]}>
-            <cylinderGeometry args={[0.02, 0.04, h * 0.25, 5]} />
+          <mesh position={[0, h * 1.15, 0]}>
+            <cylinderGeometry args={[0.04, 0.09, h * 0.3, 6]} />
             <Mat c="#c8c8c8" />
           </mesh>
         </group>

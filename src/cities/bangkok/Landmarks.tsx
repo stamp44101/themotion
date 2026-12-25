@@ -286,14 +286,14 @@ const Pillar: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 const WatArun: React.FC<{Y: number; glow: number}> = ({Y, glow}) => {
   const k = prangK(Y);
   const sc = scaffoldK(Y);
-  const H = 2.5;
+  const H = 3.4;
   return (
     <group position={[WAT_ARUN[0], 0, WAT_ARUN[1]]}>
-      <Block p={[0, 0.05, 0]} s={[2.4, 0.1, 2.4]} c="#d7cfbf" />
+      <Block p={[0, 0.03, 0]} s={[2.8, 0.06, 2.8]} c="#d7cfbf" />
       <ArunPrang k={k} h={H} glow={glow} />
       {/* the bamboo scaffold round the rising prang (ราว 2385-2394) */}
       {sc > 0.02 && (
-        <mesh position={[0, (H * k) / 2, 0]} scale={[H * 0.42 * (0.45 + 0.55 * k) * 1.05, H * k * 1.02, H * 0.42 * (0.45 + 0.55 * k) * 1.05]}>
+        <mesh position={[0, (H * k) / 2, 0]} scale={[H * (0.18 + 0.52 * k) * 0.55, H * k * 1.02, H * (0.18 + 0.52 * k) * 0.55]}>
           <cylinderGeometry args={[0.55, 1, 1, 10, 6, true]} />
           <meshStandardMaterial color="#a88a5a" roughness={0.9} wireframe transparent opacity={sc} />
         </mesh>
@@ -388,7 +388,7 @@ const RamaV: React.FC<{t: number; Y: number; glow: number}> = ({t, Y, glow}) => 
   return (
     <group>
       <group position={[ANANTA[0], 0, ANANTA[1]]} rotation-y={0.45}>
-        <ThroneHall k={anantaK(Y)} s={1.8} glow={glow} />
+        <ThroneHall k={anantaK(Y)} s={2.6} glow={glow} />
       </group>
       {/* the equestrian statue of Rama V on the Royal Plaza (2451) */}
       {Y > 1908 && (
@@ -488,9 +488,9 @@ const MemorialBridge: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 const SIGNATURE: {at: P; w: number; d: number; h: number; year: number; kind?: 'plain' | 'mahanakhon' | 'crown' | 'baiyoke'; c?: string}[] = [
   // Baiyoke Tower II (2540, 304 m), State Tower with its gold dome (2544), MahaNakhon (2559, 314 m), Iconsiam's two towers on the
   // Thonburi bank (2561, 317 m and 272 m); drawn x1.3 like the rest of the modern city
-  {at: BAIYOKE, w: 0.8, d: 0.8, h: 4.0, year: 1994.5, kind: 'baiyoke', c: '#9a7a52'},
+  {at: BAIYOKE, w: 1.4, d: 1.4, h: 5.2, year: 1994.5, kind: 'baiyoke', c: '#9a7a52'},
   {at: [25.9, 35.6], w: 0.8, d: 0.8, h: 3.2, year: 1999, kind: 'crown', c: '#d9d2c2'},
-  {at: MAHANAKHON, w: 0.66, d: 0.66, h: 4.2, year: 2012, kind: 'mahanakhon', c: '#4f6a80'},
+  {at: MAHANAKHON, w: 0.8, d: 0.8, h: 6.4, year: 2012, kind: 'mahanakhon', c: '#4f6a80'},
   {at: ICONSIAM, w: 0.7, d: 0.7, h: 4.2, year: 2014, c: '#6f8fa6'},
   {at: [ICONSIAM[0] - 1.1, ICONSIAM[1] + 0.5], w: 0.65, d: 0.65, h: 3.5, year: 2015, c: '#86a2b6'},
 ];
