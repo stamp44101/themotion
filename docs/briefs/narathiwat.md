@@ -94,3 +94,16 @@ Facts with nothing to show: ลองกอง, แร่ทอง (the slogan);
   the 2516 cars have a road; ทล.4136 up the coast in the grow beat. Engine bridges where they cross the Bang Nara.
 - The town's ground, houses and the inland paddies all come inside the fishing beat (the counter moving 2323–2448); the
   modern town and its blocks inside the grow beat (2518–2548); nothing grows on a counter jump.
+
+## v1 still pass (cloud)
+
+- Contact sheet: `docs/briefs/narathiwat_v1_contact.jpg` (12 stills, 1.0 s … 58.7 s).
+- Fixed on stills: the mosque beat wider and higher, with its clearing widened, so the hall stands clear of the forest; the
+  Buddha remodelled as a seated figure (lap, torso, shoulders, arms, the raised right hand, head with ushnisha and finial)
+  after a first pass read as a gold blob; the palace camera now from the south-east, so the cars come along the shore road
+  and up the drive; the grow callouts moved below their anchors, clear of the caption; the beach camera raised to 40°, so the
+  families read in front of the casuarinas; the kite string now runs from a child's hand to the wau.
+- Khao Kong's crown and the palace hill are cleared in 1880/1890 (inside the fishing beat), and the sprawl starts from
+  2000, so no tree falls on a year the counter jumps over.
+- Soundtrack: gambus plucks, serunai, rebana and gongs in D; −16.0 LUFS, −2.2 dBTP; score +2.3 LU over the effects,
+  ambience −11.4 LU under the score. `npm run check`: 0 errors.
