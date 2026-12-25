@@ -1,0 +1,156 @@
+# Nong Bua Lamphu (หนองบัวลำภู, นครเขื่อนขันธ์กาบแก้วบัวบาน): brief
+
+Research and map by cloud alone (no [gemini] / [local] pass), 25 Dec 2569, from free web search and pages read with the free
+fetch tool (sources at the end) and OpenStreetMap (Nominatim and Overpass). Built in parallel with ปทุมธานี and นราธิวาส
+(three cloud sessions, one city each).
+
+**The owner delegated every gate of this city** (style frames, storyline, contact-sheet picks) through the lead session: the
+cover pick, storyline v1 and the stills pass below are cloud's own calls, taken without stopping for approval.
+
+## Cover: A, cloud's pick under the owner's delegation (25 Dec)
+> **Superseded in v3 (see the end): the cover is now B, King Naresuan's war elephant; the giant lotus was dropped because Pathum Thani has the stronger claim to it.**
+- **A บัวหลวงยักษ์บนหนองบัว (picked).** A pink lotus (บัวหลวง) as wide as the town (radius 24 units = 2.4 km, its heart 1.2 km
+  up), rising on its stem out of the Nong Bua pond on the forest plain, three cupped leaves held up on their stalks round it.
+  At frame 0 it is a half-open bud; it opens and turns slowly to full bloom by 2.6 s (the petal tips travel well over 30 px a
+  second at the cover's distance), then sinks back into the pond over 3.0-4.3 s, before the camera comes down to the settlers.
+  Identity: the town is named after the pond (หนองบัว = lotus pond), the lotus is the provincial flower, and the provincial
+  seal shows the lotus pond behind the Naresuan shrine. It is the symbol "half-made that changes shape" (§19-20): a bud that
+  opens.
+- **B ช้างศึกพระนเรศวร.** King Naresuan's war elephant at legend scale. Strong and moving, but it spends the camp beat (8-14 s)
+  at frame 0, and a giant king on an elephant over a peaceful plain reads as war, which this town's story is not about.
+- Why A: BIG (most of the tile), IDENTITY (the name, the flower, the seal), MOVING (it opens and turns from frame 0),
+  SURPRISING (a flower 2 km wide). The open loop ("why a lotus?") closes in the payoff: the lotus opens on the pond again,
+  lit, beside the shrine at the fair (callback 47.6-54 s, callout "บัวหลวง ดอกไม้ประจำจังหวัด").
+
+## Ending: the Naresuan shrine and the lotus pond at dusk (cloud's pick)
+Two candidates: (1) the shrine by the lotus pond at dusk, lit, with the lotus back on the pond; (2) Tham Erawan's big Buddha
+glowing on its cliff. Picked (1): it is the town's own heart at true scale and place (the clip can end close on it), it is
+the cover's callback, and it is the first line of the provincial slogan. Tham Erawan is 47 km away (a far place at the tile
+edge) and its Buddha has no sourced year, so it gets its own beat (41.4-46.6 s) but not the ending.
+
+## Worksheet (storyline.md §5)
+```
+Hero (0-3 s): giant lotus opening over the Nong Bua pond   BIG x  IDENTITY x  MOVING x  SURPRISING x
+Hero sound: a soft water swell and a bell-like bloom chord on the opening petals
+Open loop: "why a lotus?" -> the lotus opens on the pond again at the fair (47.6 s), callout names it
+First event (3-9 s, people): the settlers from Vientiane walk down to the pond with ox carts; huts go up
+Spectacle (by 12 s): the Ayutthaya army with its elephants and the prince's white parasol camps by the pond (8.4-14 s)
+Middle beats, one verb each: stockade raised (build) / the town falls, the people leave (procession) /
+                             the Siamese column takes the Lao camp (fight) / the province's centre goes up (build) /
+                             pilgrims up Tham Erawan's stair (procession)
+Grow shot (28.2-36.2 s, 1828-1991): the town spreads along Highway 210, wide from the south (170 -> 204)
+Payoff (46.6-54.4 s, people + hero back): the fair at the Naresuan shrine; the lotus opens on the pond again
+Tagline: ศาลสมเด็จพระนเรศวร เด่นสกาวถ้ำเอราวัณ (from the provincial slogan)
+Facts with nothing to show (sub lines only): smallpox (camp sub), Phra Ta's death and Don Mot Daeng (fall sub),
+                                             amphoe of Udon Thani (grow sub), the legend of นางผมหอม (Erawan sub)
+```
+
+## Map in one paragraph
+The origin is the Naresuan shrine (OSM node 13245532262, 17.20509 N 102.44247 E) in สนามนเรศวร, the park at the old town's
+heart. The Nong Bua pond (OSM way 383757857, ~450 × 360 m, the old หนองซำซ้าง) lies just south-east of the park, so the pond
+is behind the shrine as on the seal. The old temples are north-west of it: Wat Mahachai with Ho Phra Bang 0.5 km WNW, the
+city pillar 0.7 km NW, Wat Si Khun Mueang 0.9 km N, Wat Pho Chai Som Sa-at 0.3 km W. Highway 210 (ถนนบุญยาหาร, Loei-Udon)
+crosses the town from the WNW to the NE; Highway 228 leaves south-west; the ring road (นภ.3037/3038) loops 2-3 km out. The
+provincial government centre is 2.8 km NW (OSM node 4368027699). No river crosses the tile (the streams are off it). All on one
+8.4 × 7.6 km tile at 100 m/unit, true scale and place. **One far place:** Tham Erawan (OSM cave entrance node 2483460698 /
+Wat Tham Erawan way 310315348, 17.345 N 102.019 E, 47 km at 289 deg) is pulled in to the tile's west edge on its bearing
+(model 289 deg), a limestone hill with the Buddha on its east face, forest and fields between it and the town (no village
+centre there, `openGround` at its foot). The old town's footprint (`OLD_TOWN`) is cloud's trace of the core round the temples
+and the park, kept off the pond; there is no ONEP outline yet ([local] can replace it). Vientiane is due north (12 deg), so the
+settlers and the 2314 army come from the north; Ayutthaya is south-west, so the 2117 army comes up from the south-west; Ubon
+(Don Mot Daeng) is 130 deg, so the people leave south-east; Korat is south, so the 2370 Siamese column comes up the south road.
+
+## Years for the screen
+| fact | status | use |
+|---|---|---|
+| An older (Khmer-era) town by the lake; the old city "at least 900 years old" | **ประมาณ / ตำนาน** (th.wikipedia, อำเภอเมือง page) | not on screen; the cover year runs ราว 2083 |
+| Chaiyachetthathirat moves people from Luang Prabang and Vientiane to the lakeside, names it เวียงจำปานครกาบแก้วบัวบาน, a frontier town of Vientiane | **ประมาณ** "ประมาณ พ.ศ. 2106" (th.wikipedia, province page) | counter runs ราว 2096-2112, no year named, never held |
+| Maha Thammaracha's army camps at Nong Bua with the young Naresuan; he falls ill with smallpox | year **2117** in the province page and en.wikipedia (1574); the campaign's purpose **ขัดแย้ง** (helping Burma against Vientiane / gathering troops against Toungoo); the smallpox only in the th page | counter runs ราว 2113-2124, no year named, never held; "ประชวรไข้ทรพิษ" in the sub |
+| Phra Wo and Phra Ta leave Vientiane and found นครเขื่อนขันธ์กาบแก้วบัวบาน | **ขัดแย้ง** 2310 (th.wikipedia กบฏเจ้าอนุวงศ์) / about 2302 (province page summary) | counter runs ราว 2300-2312, no year named |
+| Vientiane (Siribunsan, with Burmese help) takes the town; Phra Ta killed; Phra Wo to Don Mot Daeng | 2314 (th.wikipedia กบฏเจ้าอนุวงศ์); not cross-checked | counter runs ราว 2313-2322, no year named; no fighting on screen |
+| The Chao Anouvong war: the Siamese vanguard takes the Lao camp at Nong Bua Lamphu (Phraya Narin Songkhram) | **2370** (May 1827): th.wikipedia section "การรบที่หนองบัวลำภู", en.wikipedia 1827, Silpa-mag (ทุ่งส้มป่อย, 2370); the war as a whole 2369-2371 | **held 2370** (5.6 s), "พ.ศ. 2370" in the sub; no killing shown (the execution by elephant is left out) |
+| Nong Bua Lamphu an amphoe of Udon Thani | amphoe year not verified (a summary says 2450) | grow sub names it, no year |
+| The province split from Udon Thani | **ยืนยัน** "ตั้งแต่วันที่ 1 ธันวาคม พ.ศ. 2536" (th.wikipedia อำเภอเมือง page, citing พระราชบัญญัติตั้งจังหวัดหนองบัวลำภู พ.ศ. ๒๕๓๖); en.wikipedia 1993, five amphoe | **held 2536**, "1 ธันวาคม พ.ศ. 2536" in the sub |
+| The Naresuan shrine by the pond | built-year **not found** | goes up in the grow beat (ราว 2498-2512 on the counter), no year named |
+| Tham Erawan's big Buddha (พระพุทธชัยศรีมหามุนีตรีโลกนาถ), Na Wang | year **not found**; stair counts differ (360 / ~600 steps) | the Buddha appears in the grow beat (ราว 2515-2529); no year or step count on screen |
+| The yearly fair at the shrine | 18-27 Jan 2563 reported (trueid); yearly by its name, the month not cross-checked every year | "งานประจำปี" in the sub, no month |
+| Today | 2569 | the counter lands on **พ.ศ. 2569**, exact |
+
+The counter reads **ราว** everywhere except 2370, 2536 and the landing 2569: the engine has only `approxBefore`, so `index.ts`
+wraps `yearAt` to remember the last year it gave the overlay and makes `approxBefore` a getter (-1e9 on the held years and
+from 2025.5 on, 1e9 elsewhere), per the lead's rule. Every unheld year moves at under 1 s a year.
+
+Not used: the renaming to เมืองกมุทาสัย (a summary gives Rama V, 2417, with inconsistent dates; not verified); Phu Kao-Phu Phan
+Kham (318 km², south; a third far place would break §7 rule 3); Luang Pu Khao's temple (slogan); the Ubol Ratana reservoir.
+
+## Storyline v1 (cloud's call under the owner's delegation, 25 Dec)
+| s | id | verb | years (CE) | on screen | caption / sub |
+|---|---|---|---|---|---|
+| 0-3.0 | hero | legend | 1540 | the giant lotus opens over the pond; the forest plain | (intro: หนองบัวลำภู / เมืองริมหนองบัว ดอกบัวหลวงบาน) |
+| 3.0-8.4 | found | procession | 1553-1569 (ราว) | 18 settlers and 2 ox carts walk down from the north to the pond; the first huts | ตั้งเมืองริมหนองบัว / พระไชยเชษฐาธิราชย้ายผู้คนจากเวียงจันทน์ |
+| 8.4-14.0 | camp | arrive | 1570-1581 (ราว) | the army from the south-west, three elephants, the prince's white parasol; tents and the pavilion go up round the park | พระนเรศวรพักทัพที่นี่ / ตามเสด็จพระราชบิดา ประชวรไข้ทรพิษที่นี่ |
+| 14.0-18.4 | wota | build | 1757-1769 (ราว) | the stockade goes up round the town with its three gate towers, builders at its front | พระวอพระตาสร้างเมือง / นครเขื่อนขันธ์กาบแก้วบัวบาน |
+| 18.4-22.6 | fall | procession | 1770-1779 (ราว) | Vientiane's column at the north gate, smoke over the town, the people and carts leave by the south-east gate; half the houses empty | เวียงจันทน์ตีเมืองแตก / พระตาสิ้นในศึก พระวอพาผู้คนไปทางอุบลฯ |
+| 22.6-28.2 | anou | fight | **1827 held** | the Siamese column with two elephants up the south road; Lao defenders strung along the stockade draw back; the white banner down, the red one up | ศึกเจ้าอนุวงศ์ที่หนองบัว / ทัพสยามตีค่ายลาว พ.ศ. 2370 |
+| 28.2-36.2 | grow | grow | 1828-1991 | wide: the stockade rots away, Highway 210 and 228, sprawl, the shrine, the ring road | เมืองโตริมถนนอุดร-เลย / เป็นอำเภอหนึ่งของจังหวัดอุดรธานี |
+| 36.2-41.4 | prov | build | **1993 held** | the government centre's hall and offices rise, the flag goes up, the officials gather | แยกจากอุดรฯ เป็นจังหวัด / 1 ธันวาคม พ.ศ. 2536 |
+| 41.4-46.6 | erawan | procession | 1994-2006 (ราว) | the far place: pilgrims up the stair to the big Buddha on the hill's east face | พระใหญ่หน้าผาถ้ำเอราวัณ / อำเภอนาวัง ฉากในตำนานนางผมหอม |
+| 46.6-54.4 | fest | celebrate | 2007-2025.5 (ราว) | the fair round the shrine, stalls in the park, the lotus opens on the pond again | งานศาลสมเด็จพระนเรศวร / งานประจำปี หน้าศาลริมหนองบัว |
+| 54.6-56.4 | today | today | 2026 | the counter lands on 2569 | |
+| 56.4-60 | end | | | close on the lit shrine and the glowing lotus at dusk, the end card | นครเขื่อนขันธ์กาบแก้วบัวบาน / หนองบัวลำภู / ศาลสมเด็จพระนเรศวร เด่นสกาวถ้ำเอราวัณ |
+
+Respect: the armies are strung-out columns; no one is shown killed; the 2314 fall is smoke and people leaving; the 2370
+battle is the column, the defenders drawing back and the banners changing.
+
+## Sources
+- th.wikipedia: จังหวัดหนองบัวลำภู (Lan Xang, ประมาณ 2106, 2117, seal, slogan, flower); อำเภอเมืองหนองบัวลำภู (1 Dec 2536,
+  the act, the amphoe dates); กบฏเจ้าอนุวงศ์ (2310 / 2314 / 2320, the war 2369-2371, the battle at Nong Bua Lamphu 2370).
+- en.wikipedia: Nong Bua Lamphu province (1574 visit, 1827, 1993, symbols, Phu Kao-Phu Phan Kham 318 km²).
+- Silpa-mag: ศึกส้มป่อย / ทำไมเจ้าอนุวงศ์จึงต้องปราชัย (the decisive fighting at ทุ่งส้มป่อย, Nong Bua Lamphu, 2370).
+- Matichon / Dailynews / tripniceday: Tham Erawan (Na Wang, the stair, the Buddha's name, the legend of นางผมหอม).
+- trueid travel: the Naresuan shrine fair, 18-27 Jan 2563.
+- OpenStreetMap (ODbL): every pin and road above (node and way ids in `places.ts` and `geo.ts`).
+
+## v1 build and the stills pass (cloud, 25 Dec)
+- `npm run check`: 0 errors, 0 warnings for nongbualamphu; soundtrack -16.0 LUFS, -2.3 dBTP, the score +2.3 LU over the
+  effects, the ambience -11 LU under the score (khaen, phin, pong lang, klong and ching; a sound for every thing that moves).
+- Contact sheet: [nongbualamphu_v1_contact.jpg](nongbualamphu_v1_contact.jpg) (12 stills, 1.5-59 s).
+- Fixed on the stills: the processions were filmed from 36-50 units and read as dots; they now run their last 10-14 units of
+  road inside a 21-28 unit shot (the settlers' lane ends at the pond's west bank). The stockade is raised by four crews at once
+  (one in each quarter of the ring), so a crew is always in the shot. The fleers are filmed side-on from the south-west. The
+  Erawan Buddha was a bell shape; it is now a seated Buddha (crossed legs, hands in the lap, sash, long ears, usnisa, flame
+  finial) on a terrace against a limestone face. The payoff and ending are filmed from the north-west as on the provincial seal:
+  the shrine in front, the pond and the lotus (callback cut to radius 1.5) behind; the king's bronze and the pavilion are lit at
+  dusk. The modern blocks were laying their slabs over the pond: the pond and its banks are now `openGround`.
+- For [local]: the full render and `check_render` (luma step, light snap). The cover lotus sinks over 3.0-4.3 s (1.3 s) before
+  the camera comes down; the engine finale is `lanterns`. The old-town outline is cloud's trace (no ONEP outline in the
+  container): replace it if ONEP has one.
+
+## v2 (lead's review of v1, 25 Dec)
+- Cover: the lotus is now legend scale, radius 34 (was 24) with its heart 16 up, which is most of the tile. Its petal tips stay below the
+  intro subtitle's last line, and it still sinks into the pond over 3.0-4.3 s (1.3 s) before the camera comes down.
+- Ending: the camera is close and low on the lit shrine (9.5-10.5 units, 14-15 deg), so the shrine fills the lower half. The
+  callback lotus floats lower on the pond behind it, glowing under the end card, with the town's lights small behind. Luma across the dusk move:
+  frames 1700/1701 at 85.3/86.8 and 1760/1761 at 74.3/73.6 (mean luma, a step of at most 1.5).
+- Tham Erawan stays at model (-42, -14.5), 4.5 units from the tile's west edge (x -46), on its real bearing from the shrine (289
+  deg; Na Wang is 47 km away). Its stair foot is at x -35.8. The only peaks on the tile are its two hills, so no hill stands
+  beside the town. Between it and the town (x -34 to -16) there is an open plain of fields (a cleared band) and forest, and
+  `villages` keeps village centres off that side.
+- Contact sheet v2: [nongbualamphu_v2_contact.jpg](nongbualamphu_v2_contact.jpg).
+
+## v3: the cover is changed to King Naresuan's war elephant (lead, 25 Dec)
+**This replaces the lotus cover above.** Pathum Thani (#133, the same batch) opens on a giant lotus and has the stronger claim
+to it ("city of lotus"), so the lead moved this city's hero to King Naresuan's war elephant, the second candidate in the cover
+pick.
+- Cover: the king on his war elephant, a giant over most of the tile (scale 17, standing on the plain by the pond, side-on to
+  the camera). It walks in place, its ears flap, it raises its trunk to trumpet by 1.2 s and the king lifts his glaive with it.
+  The war cloth is red with a gilt hem, there is a gilt headdress, and a three-tier white parasol stands behind him. The top of
+  the parasol stays below the intro subtitle's last line. The elephant sinks into the plain over 2.9-4.0 s (1.1 s), and the luma
+  step across the sink is at most 3 per frame (frames 95/96 and 105/106). The intro subtitle now reads 'ช้างศึกพระนเรศวร ริมหนองบัว'.
+- The giant lotus is gone from the cover and the finale. The pond keeps ordinary lotus plants at figure scale: leaves and pink
+  flowers scattered on the water, the flowers glowing softly at dusk. The callout 'บัวหลวง ดอกไม้ประจำจังหวัด' points at them.
+- Callback: the king of the cover comes back as the shrine's statue, floodlit as the fair gathers (47.4-49 s) and lit by the
+  dusk lamps to the end. I did not add an elephant statue at the shrine, because no source here says the shrine has one.
+- Sound: the cover is the elephant's heavy footfalls on its stride, its trumpet, a gong and a rumble as it sinks. The callback is
+  a shimmer and a far trumpet. Still -16.0 LUFS, with the score +1.7 LU over the effects.
+- Contact sheet v3: [nongbualamphu_v3_contact.jpg](nongbualamphu_v3_contact.jpg).
