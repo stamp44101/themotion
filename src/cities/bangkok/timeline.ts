@@ -15,14 +15,15 @@ type Key = CameraKey;
 // the cover: the golden barge on the Chao Phraya off the palace, side-on from the west across Thonburi, the whole tile behind
 const C0: Key = [0, COVER_AT[0] + 14, 3, COVER_AT[1] - 2, 300, -84, 33, 30];
 const C1: Key = [2.8, COVER_AT[0] + 14, 3, COVER_AT[1] - 2, 288, -80, 34, 30];
-// found: the barges cross from the Thonburi bank to the palace landing; the pillar goes up; from the south-west over the river
-const FO_IN: Key = [4.4, -4.6, 0.6, 2.4, 30, -62, 30, 30];
-const FO_END: Key = [7.8, 0.6, 0.6, -0.6, 24, -10, 30, 30];
-// build: the moat runs round the island, the walls and forts go up, the palace rises; from the north-east, travelling south
-const BU_IN: Key = [8.8, 6.0, 0.3, -10.0, 32, 50, 44, 30];
-const BU_MID: Key = [9.9, 12.0, 0.3, -2.4, 32, 75, 44, 30];
-const BU_MID2: Key = [11.0, 9.4, 0.3, 9.0, 34, 95, 44, 30];
-const BU_END: Key = [12.8, 8.0, 0.5, -1.0, 52, 105, 46, 30];
+// found: the barges cross from the Thonburi bank to the landing; the pillar goes up; from the east, close, the river and Thonburi behind
+const FO_IN: Key = [4.6, -4.2, 0.4, 2.2, 24, 74, 28, 30];
+const FO_MID: Key = [6.0, -1.4, 0.6, 0.7, 14, 70, 26, 30];
+const FO_END: Key = [7.8, -0.6, 1.0, 0.3, 12, 66, 26, 30];
+// build: the moat runs round the island, then across to the palace and Wat Phra Kaew rising inside their white walls
+const BU_IN: Key = [8.6, -2.4, 1.2, 2.6, 16, 88, 30, 30];
+const BU_MID: Key = [9.8, -2.6, 1.1, 3.0, 18, 118, 32, 30];
+const BU_END: Key = [12.8, 7.6, 0.4, 12.4, 24, 110, 40, 30];
+const BU_MID2: Key = [11.8, 10.0, 0.4, 6.5, 22, 105, 40, 30];
 // trade: the junks off Sampheng, the Chinese quarter on the bank; from the south across the river
 const TR_IN: Key = [14.2, 15.0, 0.4, 20.0, 31, 10, 33, 30];
 const TR_END: Key = [17.4, 14.0, 0.4, 18.4, 28, 8, 32, 30];
@@ -33,8 +34,8 @@ const AR_END: Key = [22.2, WAT_ARUN[0], 1.8, WAT_ARUN[1], 19, 74, 20, 30];
 const RA_IN: Key = [23.6, 26.0, 0.5, 6.5, 22, 50, 38, 30];
 const RA_END: Key = [26.6, 27.3, 0.5, -0.4, 23, 60, 38, 30];
 // rama5: down Ratchadamnoen Nok to the throne hall rising at its end; from behind the procession (south-south-west)
-const R5_IN: Key = [28.2, 14.2, 0.6, -7.4, 27, 8, 30, 30];
-const R5_END: Key = [31.6, 20.0, 1.4, -19.6, 32, -14, 28, 30];
+const R5_IN: Key = [28.2, 14.6, 0.5, -8.2, 16, 14, 24, 30];
+const R5_END: Key = [31.6, 19.6, 1.2, -18.2, 18, -19, 22, 30];
 // bridge: the bascule spans lift for the opening, the crowds on the decks; from the south-west across the river
 const BRIDGE_MID: [number, number] = [(MEMORIAL[0][0] + MEMORIAL[1][0]) / 2, (MEMORIAL[0][1] + MEMORIAL[1][1]) / 2];
 const BR_IN: Key = [33.3, BRIDGE_MID[0], 0.6, BRIDGE_MID[1], 21, -104, 24, 30];
@@ -49,11 +50,11 @@ const BT_END: Key = [47.2, SIAM[0] + 3.0, 1.4, SIAM[1] + 1.0, 24, 0, 28, 30];
 const PA_IN: Key = [49.9, -6.8, 0.5, -2.6, 25, -66, 22, 30];
 const PA_MID: Key = [51.2, -6.9, 0.5, 1.6, 25, -82, 22, 30];
 const PA_END: Key = [53.0, -6.0, 0.6, 5.6, 30, -95, 22, 30];
-// today: the whole tile at night, Suvarnabhumi lit at the east edge
-const TO: Key = [54.8, 30, 2, 8, 240, -4, 42, 30];
-const TO_END: Key = [56.0, 30, 2, 8, 232, -10, 42, 30];
-// the end: close on Wat Arun and the palace across the river, lit at night (the callback to the cover's view from the west)
-const END: Key = [58.8, (WAT_ARUN[0] - 3.0) / 2, 1.6, (WAT_ARUN[1] + 4.0) / 2, 30, -66, 18, 30];
+// today: east over the lit city from the river: Iconsiam and MahaNakhon to the right, Baiyoke II to the left, Suvarnabhumi at the edge
+const TO: Key = [54.8, 30, 1.5, 24, 84, -98, 28, 30];
+const TO_END: Key = [56.0, 30, 1.5, 24, 78, -94, 28, 30];
+// the end: close and low from the Thonburi bank at night, Wat Arun's lit prang large in front, the lit palace spires behind it across the river
+const END: Key = [58.8, -5.4, 1.4, 6.6, 14, -21.5, 12, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -74,7 +75,7 @@ export const STORY = buildStory({
     ...between(PA_END, TO, 6),
     ...between(TO_END, END, 6),
     END,
-    [60, END[1] + 0.4, END[2], END[3] + 0.2, 28, -62, 18, 30],
+    [60, END[1], END[2], END[3], 13.4, -20, 12, 30],
   ],
   beats: [
     {
@@ -94,7 +95,7 @@ export const STORY = buildStory({
       caption: {t0: 3.1, title: 'ข้ามฟากมาตั้งกรุงใหม่', sub: 'ยกเสาหลักเมือง 21 เม.ย. 2325 เวลา 06.54 น.'},
       era: 'รัตนโกสินทร์',
       callouts: [{label: 'ศาลหลักเมือง', dx: 120, dy: -150, p: [PILLAR[0], 1.6, PILLAR[1]], t0: 6.2, t1: 7.8}],
-      camera: [FO_IN, FO_END],
+      camera: [FO_IN, FO_MID, FO_END],
     },
     {
       // the moat (คลองรอบกรุง, 2326), the walls and the fourteen forts, the palace and Wat Phra Kaew (ราว 2325-2328)
@@ -103,8 +104,8 @@ export const STORY = buildStory({
       t: [8.0, 13.0],
       year: [1782.46, 1790],
       caption: {t0: 8.1, title: 'ขุดคูเมือง สร้างกำแพง', sub: 'วังหลวง วัดพระแก้ว และป้อมรอบพระนคร'},
-      callouts: [{label: 'ป้อมมหากาฬ', dx: -150, dy: -140, p: [12.0, 0.8, -2.6], t0: 12.0, t1: 12.9}],
-      camera: [BU_IN, BU_MID, BU_MID2, BU_END],
+      callouts: [{label: 'พระบรมมหาราชวัง', dx: 130, dy: -150, p: [-3.9, 2.0, 4.75], t0: 8.6, t1: 10.0}],
+      camera: [BU_IN, BU_MID, ...between(BU_MID, BU_MID2, 8), BU_END],
     },
     {
       // Sampheng: the Chinese moved off the palace site in 2325; the junk trade of the early reigns
@@ -142,7 +143,7 @@ export const STORY = buildStory({
       t: [27.4, 31.8],
       year: [1897, 1917],
       caption: {t0: 27.5, title: 'ถนนราชดำเนิน', sub: 'ทางเสด็จสู่พระที่นั่งอนันตสมาคม'},
-      callouts: [{label: 'พระที่นั่งอนันตสมาคม', dx: -150, dy: -150, p: [ANANTA[0], 2.4, ANANTA[1]], t0: 29.8, t1: 31.6}],
+      callouts: [{label: 'พระที่นั่งอนันตสมาคม', dx: -150, dy: -150, p: [ANANTA[0], 2.4, ANANTA[1]], t0: 30.4, t1: 31.6}],
       camera: [R5_IN, R5_END],
     },
     {

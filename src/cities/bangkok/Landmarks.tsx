@@ -11,11 +11,11 @@ import {
 } from './actors';
 import {EscortBarge, SwanBarge} from './hero';
 import {
-  ArunPrang, BellChedi, Block, Chakri, Crenellated, DemocracyMonument, DusitPrasat, Fort, GoldMat, GoldenMount, PhraKaew,
+  ArunPrang, BellChedi, Block, EuroBlock, ThaiRoof, Chakri, Crenellated, DemocracyMonument, DusitPrasat, Fort, GoldMat, GoldenMount, PhraKaew,
   PillarShrine, Ribbon, StationHall, ThaiHall, ThroneHall, Tower, WHITE,
 } from './models';
 import {
-  AIRPORT, ANANTA, BAIYOKE, BAMRUNG_MUEANG, BTS_SIL, BTS_SUK, CHAKRI, CHAROEN_KRUNG, COVER_S, DEMOCRACY, DUSIT, GOLDEN_MOUNT,
+  AIRPORT, ANANTA, AVENUE_TREES, BAIYOKE, EURO_BLOCKS, BAMRUNG_MUEANG, BTS_SIL, BTS_SUK, CHAKRI, CHAROEN_KRUNG, COVER_S, DEMOCRACY, DUSIT, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, MAHAKAN, MAHANAKHON, MEMORIAL, PALACE, PHRA_SUMEN, PILLAR, RAIL, RD_KLANG, ROP_KRUNG, ROP_W,
   ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen,
 } from './places';
@@ -148,37 +148,75 @@ const Walls: React.FC<{Y: number}> = ({Y}) => {
 };
 
 // ------------------------------------------------------------------ the palace, Wat Phra Kaew, Wat Pho, the pillar
+// the compound at legend scale (landmark rule: silhouette first): halls x1.25-1.65 so their roofs and spires read from 20-40 out
+const KAEW_AT: P = [-1.75, 1.85];
+const CHAKRI_AT: P = [-3.0, 3.72];
+const DUSIT_AT: P = [-3.9, 4.75];
+const Halo: React.FC<{p: [number, number, number]; r: number; o: number; c?: string}> = ({p, r, o, c = '#ffd690'}) =>
+  o > 0.02 ? (
+    <mesh position={p} scale={r}>
+      <sphereGeometry args={[1, 10, 8]} />
+      <meshBasicMaterial color={c} toneMapped={false} transparent opacity={o} depthWrite={false} />
+    </mesh>
+  ) : null;
 const Palace: React.FC<{Y: number; glow: number}> = ({Y, glow}) => {
   const k = palaceK(Y);
   if (k < 0.02) return null;
   const {x0, x1, z0, z1} = PALACE;
   const ring: P[] = [[x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]];
+  const chakri = Y > 1896.1 ? smooth((Y - 1896.1) / 0.3) : 0;
+  const late = smooth((Y - 1854.5) / 2.5);
   return (
     <group>
-      <Crenellated pts={ring} h={0.3} k={k} t={0.14} />
-      {/* the inner court's halls */}
-      <group position={[DUSIT[0], 0, DUSIT[1]]} scale={[1, k, 1]}>
-        <DusitPrasat h={1.6} />
-      </group>
-      {Y > 1896.1 && (
-        <group position={[CHAKRI[0], 0, CHAKRI[1]]} scale={[1, smooth((Y - 1896.1) / 0.3), 1]}>
-          <Chakri h={1.3} />
-        </group>
-      )}
-      {[[-3.9, 1.4], [-2.2, 4.6], [-1.3, 4.4], [-4.0, 2.8]].map(([x, z], i) => (
-        <group key={i} position={[x, 0, z]} rotation-y={i % 2 ? Math.PI / 2 : 0} scale={[1, k, 1]}>
-          <ThaiHall w={0.34} l={0.7} h={0.5} tiers={2} />
+      {/* the white crenellated walls with their corner towers */}
+      <Crenellated pts={ring} h={0.42} k={k} t={0.16} />
+      {ring.slice(0, 4).map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]} scale={[1, k, 1]}>
+          <Block p={[0, 0.3, 0]} s={[0.34, 0.6, 0.34]} c={WHITE} />
+          <mesh position={[0, 0.78, 0]} castShadow>
+            <coneGeometry args={[0.13, 0.36, 8]} />
+            <meshStandardMaterial color={WHITE} roughness={0.75} flatShading />
+          </mesh>
         </group>
       ))}
-      <group position={[WAT_PHRA_KAEW[0], 0, WAT_PHRA_KAEW[1]]}>
-        <PhraKaew k={kaewK(Y)} h={1.5} glow={glow} />
+      {/* พระที่นั่งดุสิตมหาปราสาท (2332): the cross-plan hall under one tall gilt spire */}
+      <group position={[DUSIT_AT[0], 0, DUSIT_AT[1]]} scale={[1.25, 1.25 * k, 1.25]}>
+        <DusitPrasat h={1.7} />
       </group>
-      {glow > 0.02 && (
-        <mesh position={[(x0 + x1) / 2, 0.36, (z0 + z1) / 2]} scale={[(x1 - x0) * 0.5, 0.05, (z1 - z0) * 0.5]}>
-          <boxGeometry args={[2, 1, 2]} />
-          <meshBasicMaterial color="#ffd690" toneMapped={false} transparent opacity={0.35 * glow} depthWrite={false} />
-        </mesh>
+      {/* พระที่นั่งอมรินทรวินิจฉัย and the inner court's halls */}
+      <group position={[-3.75, 0, 1.75]} scale={[1, k, 1]}>
+        <ThaiHall w={0.5} l={1.3} h={0.8} tiers={3} />
+      </group>
+      {[[-2.0, 4.75], [-1.1, 4.6]].map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]} rotation-y={Math.PI / 2} scale={[1, k, 1]}>
+          <ThaiHall w={0.4} l={0.8} h={0.6} tiers={2} />
+        </group>
+      ))}
+      {/* พระที่นั่งจักรีมหาปราสาท (2425): the Western body under three Thai spires */}
+      {chakri > 0.02 && (
+        <group position={[CHAKRI_AT[0], 0, CHAKRI_AT[1]]} scale={[1.3, 1.3 * chakri, 1.3]}>
+          <Chakri h={1.5} />
+        </group>
       )}
+      <group position={[KAEW_AT[0], 0, KAEW_AT[1]]} scale={1.65}>
+        <PhraKaew k={kaewK(Y)} late={late} h={1.4} glow={glow} />
+      </group>
+      {/* floodlit at night: halos on the spires and a warm wash on the walls */}
+      <Halo p={[DUSIT_AT[0], 2.45, DUSIT_AT[1]]} r={0.06} o={0.95 * glow * k} c="#fff0c0" />
+      {[-0.55, 0, 0.55].map((dx) => (
+        <Halo key={dx} p={[CHAKRI_AT[0] + dx * 1.3, dx ? 2.05 : 2.35, CHAKRI_AT[1]]} r={0.055} o={0.95 * glow * chakri} c="#fff0c0" />
+      ))}
+      {glow > 0.02 &&
+        ring.slice(0, 4).map((a, i) => {
+          const b = ring[i + 1];
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          return (
+            <mesh key={i} position={[(a[0] + b[0]) / 2, 0.24, (a[1] + b[1]) / 2]} rotation-y={Math.atan2(b[0] - a[0], b[1] - a[1])}>
+              <boxGeometry args={[0.2, 0.46, L]} />
+              <meshBasicMaterial color="#ffe0a0" toneMapped={false} transparent opacity={0.4 * glow * k} depthWrite={false} />
+            </mesh>
+          );
+        })}
     </group>
   );
 };
@@ -205,12 +243,6 @@ const WatPho: React.FC<{Y: number; glow: number}> = ({Y, glow}) => {
           <BellChedi h={1.25 * Math.min(1, k + (i < 2 ? 0.2 : -0.15))} c={c} />
         </group>
       ))}
-      {glow > 0.02 && (
-        <mesh position={[cx + 0.4, 0.6, cz - 0.6]} scale={[0.55, 0.7, 0.4]}>
-          <sphereGeometry args={[1, 10, 8]} />
-          <meshBasicMaterial color="#ffd690" toneMapped={false} transparent opacity={0.16 * glow} depthWrite={false} />
-        </mesh>
-      )}
     </group>
   );
 };
@@ -223,16 +255,14 @@ const Pillar: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const court = k > -0.05 && k < 1.1 ? Array.from({length: 18}, (_, i) => courtAt(i, t)) : [];
   return (
     <group position={[PILLAR[0], 0, PILLAR[1]]}>
-      <PillarShrine k={shrine} pillar={raise} h={0.9} />
+      <PillarShrine k={shrine} pillar={raise} h={1.5} />
       {/* the sala over the pillar from 2325 until the shrine */}
       {raise > 0.98 && shrine < 0.5 && (
         <group>
-          {[[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]].map(([x, z], i) => (
-            <Block key={i} p={[x, 0.25, z]} s={[0.05, 0.5, 0.05]} c="#8a5a34" />
+          {[[-0.42, -0.42], [0.42, -0.42], [-0.42, 0.42], [0.42, 0.42]].map(([x, z], i) => (
+            <Block key={i} p={[x, 0.45, z]} s={[0.06, 0.9, 0.06]} c="#8a5a34" />
           ))}
-          <group position={[0, 0.5, 0]}>
-            <ThaiHall w={0.5} l={0.6} h={0.01} tiers={1} />
-          </group>
+          <ThaiRoof w={0.8} l={0.95} h={0.4} y={0.9} tiers={2} />
         </group>
       )}
       {/* the court and the Brahmins at the raising (white robes) */}
@@ -324,6 +354,30 @@ const Railway: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           </group>
         </group>
       )}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ Ratchadamnoen: the rows of trees and the European-style buildings
+const Avenue: React.FC<{Y: number}> = ({Y}) => {
+  const tk = smooth((Y - 1901.6) / 1.6);
+  return (
+    <group>
+      {tk > 0.02 &&
+        AVENUE_TREES.map(([x, z], i) => (
+          <group key={i} position={[x, 0, z]} scale={[1, tk, 1]}>
+            <Block p={[0, 0.14, 0]} s={[0.06, 0.28, 0.06]} c="#5b4330" />
+            <mesh position={[0, 0.42, 0]} castShadow>
+              <sphereGeometry args={[0.22, 7, 5]} />
+              <meshStandardMaterial color={i % 3 ? '#3f7a3a' : '#4d8a40'} roughness={0.85} flatShading />
+            </mesh>
+          </group>
+        ))}
+      {EURO_BLOCKS.map(([x, z, rot, year], i) => (
+        <group key={i} position={[x, 0, z]} rotation-y={rot - Math.PI / 2 + (i % 2 ? 0 : Math.PI)}>
+          <EuroBlock w={1.2} d={0.55} h={0.42} k={smooth((Y - year) / 1.4)} c={i % 3 === 1 ? '#e8d3a8' : '#efe2c4'} />
+        </group>
+      ))}
     </group>
   );
 };
@@ -431,15 +485,24 @@ const MemorialBridge: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 };
 
 // ------------------------------------------------------------------ the modern city: towers, the BTS, Suvarnabhumi
-const SIGNATURE: {at: P; w: number; d: number; h: number; year: number; kind?: 'plain' | 'mahanakhon' | 'crown'; c?: string}[] = [
-  {at: BAIYOKE, w: 0.7, d: 0.7, h: 3.9, year: 1995, c: '#8a9cb0'},
-  {at: [25.9, 35.6], w: 0.8, d: 0.8, h: 3.2, year: 1999, kind: 'crown', c: '#b9b2a2'},
-  {at: MAHANAKHON, w: 0.62, d: 0.62, h: 4.1, year: 2012, kind: 'mahanakhon', c: '#7f95a8'},
-  {at: ICONSIAM, w: 0.75, d: 0.75, h: 4.1, year: 2014, c: '#9db0be'},
-  {at: [ICONSIAM[0] - 1.2, ICONSIAM[1] + 0.4], w: 0.7, d: 0.7, h: 3.3, year: 2015, c: '#a8b8c4'},
+const SIGNATURE: {at: P; w: number; d: number; h: number; year: number; kind?: 'plain' | 'mahanakhon' | 'crown' | 'baiyoke'; c?: string}[] = [
+  // Baiyoke Tower II (2540, 304 m), State Tower with its gold dome (2544), MahaNakhon (2559, 314 m), Iconsiam's two towers on the
+  // Thonburi bank (2561, 317 m and 272 m); drawn x1.3 like the rest of the modern city
+  {at: BAIYOKE, w: 0.8, d: 0.8, h: 4.0, year: 1994.5, kind: 'baiyoke', c: '#9a7a52'},
+  {at: [25.9, 35.6], w: 0.8, d: 0.8, h: 3.2, year: 1999, kind: 'crown', c: '#d9d2c2'},
+  {at: MAHANAKHON, w: 0.66, d: 0.66, h: 4.2, year: 2012, kind: 'mahanakhon', c: '#4f6a80'},
+  {at: ICONSIAM, w: 0.7, d: 0.7, h: 4.2, year: 2014, c: '#6f8fa6'},
+  {at: [ICONSIAM[0] - 1.1, ICONSIAM[1] + 0.5], w: 0.65, d: 0.65, h: 3.5, year: 2015, c: '#86a2b6'},
 ];
 const Modern: React.FC<{t: number; Y: number; glow: number}> = ({t, Y, glow}) => (
   <group>
+    {/* Iconsiam's mall on the Thonburi bank under the towers (2561) */}
+    {Y > 2016 && (
+      <group position={[ICONSIAM[0] + 0.6, 0, ICONSIAM[1] + 0.4]} scale={[1, smooth((Y - 2016) / 1.5), 1]}>
+        <Block p={[0, 0.22, 0]} s={[1.3, 0.44, 2.0]} c="#b9cbd6" />
+        <Block p={[0.2, 0.5, 0]} s={[0.9, 0.14, 1.6]} c="#dfe7ec" />
+      </group>
+    )}
     {SIGNATURE.map((s, i) => {
       const k = smooth((Y - s.year) / 3.5);
       if (k < 0.02) return null;
@@ -451,7 +514,7 @@ const Modern: React.FC<{t: number; Y: number; glow: number}> = ({t, Y, glow}) =>
     })}
     {Y > 1938.6 && (
       <group position={[DEMOCRACY[0], 0, DEMOCRACY[1]]} scale={[1, smooth((Y - 1938.6) / 1.2), 1]}>
-        <DemocracyMonument h={0.7} />
+        <DemocracyMonument h={0.56} />
       </group>
     )}
     <BTS t={t} Y={Y} />
@@ -601,6 +664,42 @@ const ThroughBoats: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   );
 };
 
+
+/** boats with their lamps lit, drifting on the reach between Wat Arun and the palace at the end */
+const NIGHT_BOATS: [number, number, number, number][] = [
+  [-4.4, 8.4, -0.55, 0.05],
+  [-5.9, 4.6, -0.2, -0.04],
+  [-3.2, 10.6, -0.75, 0.06],
+  [-6.4, 1.2, -0.1, -0.05],
+];
+const NightBoats: React.FC<{t: number; night: number}> = ({t, night}) => {
+  if (t < 54.4 || night < 0.3) return null;
+  const k = smooth((t - 54.4) / 1.2);
+  return (
+    <group>
+      {NIGHT_BOATS.map(([x, z, rot, v], i) => {
+        const d = (t - 54.4) * v;
+        return (
+          <group key={i} position={[x + Math.sin(rot) * d * 8, 0.1, z + Math.cos(rot) * d * 8]} rotation-y={rot} scale={0.6}>
+            <Block p={[0, 0.06, 0]} s={[0.34, 0.12, 1.3]} c="#3a2a20" />
+            <Block p={[0, 0.2, -0.1]} s={[0.26, 0.16, 0.6]} c="#e8dcc0" />
+            <mesh position={[0, 0.22, -0.1]} scale={[0.28 * k, 0.12, 0.62]}>
+              <boxGeometry args={[1, 1, 1]} />
+              <meshBasicMaterial color="#ffd27a" toneMapped={false} transparent opacity={0.85} />
+            </mesh>
+            {[-0.5, 0.5].map((zz) => (
+              <mesh key={zz} position={[0, 0.34, zz]}>
+                <sphereGeometry args={[0.05, 6, 4]} />
+                <meshBasicMaterial color="#ffe6a8" toneMapped={false} />
+              </mesh>
+            ))}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
 /** the city's floodlights at night: a warm pool on the palace and Wat Arun (bloom only at night, basic material) */
 const nightGlow = (night: number, Y: number) => (night > 0.05 ? night * nightLightK(Y) : 0);
 
@@ -623,10 +722,12 @@ export const BangkokLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => {
       <Diggers t={t} Y={Y} />
       <Railway t={t} Y={Y} />
       <RamaV t={t} Y={Y} glow={glow} />
+      <Avenue Y={Y} />
       <MemorialBridge t={t} Y={Y} />
       <ThroughBoats t={t} Y={Y} />
       <Modern t={t} Y={Y} glow={glow} />
       <Procession t={t} glow={glow} />
+      <NightBoats t={t} night={night} />
     </group>
   );
 };

@@ -3,7 +3,7 @@ import type {CityConfig} from '../../engine/types';
 import {BangkokLandmarks} from './Landmarks';
 import {ACTORS} from './actors';
 import {
-  AIRPORT, ANANTA, ARUN_AMARIN, BAIYOKE, BAMRUNG_MUEANG, BKK_NOI, BKK_YAI, CANAL_W, CHAROEN_KRUNG, DEMOCRACY, GOLDEN_MOUNT,
+  AIRPORT, ANANTA, ARUN_AMARIN, AVENUE_TREES, EURO_BLOCKS, BAIYOKE, BAMRUNG_MUEANG, BKK_NOI, BKK_YAI, CANAL_W, CHAROEN_KRUNG, DEMOCRACY, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, ISLAND, KHU_DOEM, KHU_DOEM_W, KRUNG_KASEM, LUMPHINI, MAHAKAN, MAHANAKHON, PALACE, PHAYA_THAI,
   PHETCHABURI, PHLOEN_CHIT, PHRA_SUMEN, PILLAR, PINKLAO_ROAD, RAIL, RAMA1, RAMA4, RATCHADAMRI, RATCHADAMRI_S, RD_KLANG,
   RD_NAI, RD_NOK, RIVER, RIVER_W, ROYAL_PLAZA, SAMPHENG, SANAM_LUANG, SATHORN, SILOM, SUVARNABHUMI, TAKSIN_ROAD, TILE,
@@ -26,8 +26,8 @@ const ROADS = [
   // Rama V's city (2435-2446): inside the rama5 beat
   ...segs(YAOWARAT, 0.45, 1898.2),
   ...segs(RD_NAI, 0.6, 1899.4),
-  ...segs(RD_KLANG, 0.7, 1900.2, 0.05),
-  ...segs(RD_NOK, 0.7, 1901.4, 0.15),
+  ...segs(RD_KLANG, 1.0, 1900.2, 0.05),
+  ...segs(RD_NOK, 1.0, 1901.4, 0.15),
   ...segs(KRUNG_KASEM, 0.45, 1903),
   ...segs(RAMA4, 0.55, 1904, 0.2),
   ...segs(RAMA1, 0.5, 1905, 0.2),
@@ -80,7 +80,7 @@ const yearAt = (t: number) => {
   lastY = STORY.yearAt(t);
   return lastY;
 };
-const exact = (Y: number) => HOLDS.some((h) => Y >= h - 1e-6 && Y <= h + 0.46) || Y >= 2025.95;
+const exact = (Y: number) => HOLDS.some((h) => Y >= h - 1e-6 && Y <= h + 0.46) || Y >= 2025.55;
 
 export const BANGKOK: CityConfig = {
   id: 'bangkok',
@@ -121,7 +121,7 @@ export const BANGKOK: CityConfig = {
       built: [1783.4, 40],
       // engine work-around (Pattani): a house never abandoned gets gone = Infinity and its fade turns NaN
       abandon: {prob: 1, from: 1e8, spread: 1, rebuild: 1e9, rebuildSpread: 1},
-      modern: [1950, 40],
+      modern: [1e9, 1],
       keepOut: [],
     },
     villages: {
@@ -142,6 +142,8 @@ export const BANGKOK: CityConfig = {
       [-8.9, 0.0, 1.8, -1e9],
       [-8.9, 3.2, 1.8, -1e9],
       [-8.6, -3.0, 1.6, -1e9],
+      // the end shot's ground on the Thonburi bank south-west of Wat Arun
+      [-8.6, 14.6, 2.2, -1e9],
       // Sampheng
       [SAMPHENG[0], SAMPHENG[1], 2.6, 1782.8],
       // the line and Hua Lamphong (laid on the rail beat), Ratchadamnoen's plaza, the airport
@@ -149,6 +151,11 @@ export const BANGKOK: CityConfig = {
       [HUA_LAMPHONG[0], HUA_LAMPHONG[1], 1.4, 1895.95],
       [ANANTA[0], ANANTA[1], 2.6, 1907.5],
       [ROYAL_PLAZA[0], ROYAL_PLAZA[1], 1.4, 1907.5],
+      // Ratchadamnoen Nok runs through Dusit's new gardens, not forest
+      ...RD_NOK.map(([x, z]) => [x, z, 2.4, 1899.8] as [number, number, number, number]),
+      // open ground east of the pillar (สนามไชย), so the close founding shot looks across it to the river
+      [2.2, 1.0, 2.2, -1e9],
+      [1.4, -1.6, 1.6, -1e9],
       [SUVARNABHUMI[0], SUVARNABHUMI[1], 6, 2001.5],
     ],
     paddies: [1700, 1760],
@@ -161,7 +168,7 @@ export const BANGKOK: CityConfig = {
       [PHRA_SUMEN[0], PHRA_SUMEN[1], 0.8],
       [MAHAKAN[0], MAHAKAN[1], 0.6],
       [GOLDEN_MOUNT[0], GOLDEN_MOUNT[1], 1.1],
-      [DEMOCRACY[0], DEMOCRACY[1], 0.7],
+      [DEMOCRACY[0], DEMOCRACY[1], 0.55],
       [ANANTA[0], ANANTA[1], 1.9],
       [ROYAL_PLAZA[0], ROYAL_PLAZA[1], 0.8],
       [HUA_LAMPHONG[0], HUA_LAMPHONG[1], 1.0],
@@ -171,7 +178,10 @@ export const BANGKOK: CityConfig = {
       [ICONSIAM[0] - 0.6, ICONSIAM[1] + 0.2, 1.2],
       [25.9, 35.6, 0.6],
     ],
-    footprints: [],
+    footprints: [
+      ...EURO_BLOCKS.map(([x, z, , year], j) => ({fp: {disc: [x, z, 0.75] as [number, number, number]}, from: year, label: `Ratchadamnoen building ${j}`})),
+      ...AVENUE_TREES.map(([x, z], j) => ({fp: {disc: [x, z, 0.12] as [number, number, number]}, from: 1901.6, label: `avenue tree ${j}`})),
+    ],
     openGround: [
       SANAM_LUANG,
       LUMPHINI,

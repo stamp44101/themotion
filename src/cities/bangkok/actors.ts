@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  ANANTA, ANCHORAGE, BTS_SIL, BTS_SUK, COVER_AT, COVER_S, CROSS_LANE, HUA_LAMPHONG, MEMORIAL, PILLAR, PROCESSION_LANE, RAIL,
+  ANANTA, ANCHORAGE, BAIYOKE, MAHANAKHON, BTS_SIL, BTS_SUK, COVER_AT, COVER_S, CROSS_LANE, HUA_LAMPHONG, MEMORIAL, PILLAR, PROCESSION_LANE, RAIL,
   RD_NOK, RIVER, ROP_KRUNG, SIAM, WAT_ARUN,
 } from './places';
 import {STORY} from './timeline';
@@ -61,8 +61,9 @@ export const pillarK = (t: number, Y: number) => (Y < 1781.9 ? 0 : Y > 1783 ? 1 
 export const COURT = 18;
 export const courtAt = (i: number, t: number): P & {length: 2} => {
   const k = beatK('found', t);
-  const a = (i / COURT) * Math.PI * 2;
-  const r = 0.9 + (i % 3) * 0.22;
+  // strung out in an arc round the pillar, open on the camera's side (east-south-east) so nobody stands in front of it
+  const a = ((76 + (i / (COURT - 1)) * 260) * Math.PI) / 180;
+  const r = 1.25 + (i % 2) * 0.35;
   // they walk up from the landing to the pillar ground over the first half of the beat
   const u = smooth((k - 0.15 - (i % 6) * 0.03) / 0.35);
   const from: P = [-4.4, 1.0];
@@ -77,14 +78,14 @@ export const courtMoving = (i: number, t: number) => {
 // ------------------------------------------------------------------ build (ราว 2325-2328): the moat, the walls, the forts
 const ROP_L = lengthOf(ROP_KRUNG);
 /** the moat is dug from the river at Bang Lamphu round to the south mouth (2326) */
-export const moatK = (Y: number) => clamp01((Y - 1782.7) / 5.0);
+export const moatK = (Y: number) => clamp01((Y - 1784.4) / 5.2);
 export const moatHead = (Y: number) => along(ROP_KRUNG, moatK(Y) * ROP_L);
 export const wallK = (Y: number) => smooth((Y - 1785.4) / 2.2);
 export const fortK = (Y: number) => smooth((Y - 1786.0) / 2.0);
 /** the walls come down under Rama V (the forts Phra Sumen and Mahakan and short reaches by them stay) */
 export const wallGone = (Y: number) => smooth((Y - 1899) / 12);
-export const palaceK = (Y: number) => smooth((Y - 1782.7) / 3.4);
-export const kaewK = (Y: number) => smooth((Y - 1783.6) / 3.2);
+export const palaceK = (Y: number) => smooth((Y - 1782.6) / 3.0);
+export const kaewK = (Y: number) => smooth((Y - 1783.1) / 2.8);
 export const phoK = (Y: number) => 0.45 + 0.55 * smooth((Y - 1787.5) / 2.5);
 export const DIGGERS = 16;
 /** the diggers stand in a string along the bank just behind the moat's head */
@@ -153,7 +154,7 @@ export const carriageAt = (i: number, t: number) => {
   const s = i === 0 ? 0 : i % 2 ? 0.16 : -0.16;
   return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot};
 };
-export const anantaK = (Y: number) => smooth((Y - 1908.2) / 6.6);
+export const anantaK = (Y: number) => smooth((Y - 1907.6) / 5.0);
 export const ratchadamnoenK = (Y: number) => smooth((Y - 1899) / 2);
 export {ANANTA};
 
@@ -235,7 +236,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'crossing-barges',
-    during: [4.4, 6.6],
+    during: [4.4, 5.6],
     size: 0.9,
     minInFrame: 0.7,
     at: (t) => {
@@ -243,10 +244,10 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 0.3, p.z] : null;
     },
   },
-  {id: 'city-pillar', during: [6.0, 7.8], size: 0.7, tall: 1.0, at: () => [PILLAR[0], 0.7, PILLAR[1]]},
+  {id: 'city-pillar', during: [6.0, 7.8], size: 1.0, tall: 1.25, at: () => [PILLAR[0], 0.6, PILLAR[1]]},
   {
     id: 'moat-diggers',
-    during: [8.6, 11.2],
+    during: [11.7, 12.8],
     size: 1.4,
     minInFrame: 0.7,
     at: (t) => {
@@ -254,7 +255,7 @@ export const ACTORS: Actor[] = [
       return [h.x, 0.3, h.z];
     },
   },
-  {id: 'walls-forts', during: [11.9, 12.8], size: 2.0, at: () => [12.0, 0.4, -2.6]},
+  {id: 'grand-palace', during: [8.4, 9.9], size: 3.0, tall: 2.4, at: () => [-2.6, 0.6, 3.0]},
   {
     id: 'junks',
     during: [14.4, 17.2],
@@ -286,7 +287,7 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 0.3, p.z] : null;
     },
   },
-  {id: 'throne-hall', during: [30.0, 31.6], size: 2.0, tall: 1.3, at: () => [ANANTA[0], 1.0, ANANTA[1]]},
+  {id: 'throne-hall', during: [30.9, 31.6], size: 2.0, tall: 1.2, at: () => [ANANTA[0], 1.0, ANANTA[1]]},
   {id: 'bascule', during: [33.0, 35.6], size: 1.6, tall: 1.4, at: () => [(MEMORIAL[0][0] + MEMORIAL[1][0]) / 2, 0.8, (MEMORIAL[0][1] + MEMORIAL[1][1]) / 2]},
   {id: 'skyline', during: [37.6, 43.6], size: 10, tall: 4, at: () => [34, 1, 14]},
   {
@@ -299,6 +300,7 @@ export const ACTORS: Actor[] = [
       return p ? [p.x, 1.1, p.z] : null;
     },
   },
+  {id: 'skyline-2569', during: [54.8, 56.2], size: 4.0, tall: 4.2, at: () => [MAHANAKHON[0], 0.5, MAHANAKHON[1]]},
   {
     id: 'suphannahong-callback',
     role: 'callback',

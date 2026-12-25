@@ -149,37 +149,70 @@ export const DusitPrasat: React.FC<{h: number}> = ({h}) => (
   </group>
 );
 /** Wat Phra Kaew's terrace: the golden chedi, the mondop, the royal pantheon (ปราสาทพระเทพบิดร), the ubosot */
-export const PhraKaew: React.FC<{k: number; h: number; glow?: number}> = ({k, h, glow = 0}) => {
+export const PhraKaew: React.FC<{k: number; late: number; h: number; glow?: number}> = ({k, late, h, glow = 0}) => {
   if (k < 0.02) return null;
   const s = h * k;
+  const L = h * late;
   return (
     <group>
-      {/* the ubosot of the Emerald Buddha: a long hall, ridge east-west */}
-      <group position={[0.25, 0, 0.6]} rotation-y={Math.PI / 2}>
-        <ThaiHall w={0.32} l={0.72} h={s * 0.42} tiers={3} />
+      {/* the gallery (พระระเบียง): a low white cloister with an orange roof round the temple */}
+      {[[-1, 0], [1, 0]].map(([sx], i) => (
+        <Block key={`gx${i}`} p={[sx * 0.62, s * 0.06, 0.1]} s={[0.06, s * 0.12, 1.5]} c={WHITE} />
+      ))}
+      {[-1, 1].map((sz) => (
+        <Block key={`gz${sz}`} p={[0, s * 0.06, 0.1 + sz * 0.75]} s={[1.3, s * 0.12, 0.06]} c={WHITE} />
+      ))}
+      {/* the ubosot of the Emerald Buddha (2325-2327): a long hall on a raised base, ridge east-west, three-tier orange and green roof */}
+      <group position={[0.12, 0, 0.45]} rotation-y={Math.PI / 2}>
+        <Block p={[0, s * 0.05, 0]} s={[0.46, s * 0.1, 0.98]} c={LIME} />
+        <group position={[0, s * 0.1, 0]}>
+          <ThaiHall w={0.36} l={0.84} h={s * 0.5} tiers={3} />
+        </group>
       </group>
       {/* the upper terrace, north of it */}
-      <Block p={[-0.2, s * 0.04, -0.3]} s={[1.1, s * 0.08, 0.42]} c={LIME} />
-      <group position={[-0.62, s * 0.08, -0.3]}>
-        <BellChedi h={s * 0.92} gold />
+      <Block p={[-0.1, s * 0.05, -0.38]} s={[1.1, s * 0.1, 0.4]} c={LIME} />
+      {/* the mondop (Rama I): a square hall under a tall gilt spire */}
+      <group position={[-0.05, s * 0.1, -0.38]}>
+        <Block p={[0, s * 0.11, 0]} s={[0.24, s * 0.22, 0.24]} c={ROOF_GREEN} />
+        <Spire w={0.22} h={s * 0.62} y0={s * 0.22} />
       </group>
-      <group position={[-0.18, s * 0.08, -0.3]}>
-        <Block p={[0, s * 0.12, 0]} s={[0.22, s * 0.24, 0.22]} c={ROOF_GREEN} />
-        <Spire w={0.2} h={s * 0.55} y0={s * 0.24} />
-      </group>
-      <group position={[0.32, s * 0.08, -0.3]}>
-        <ThaiHall w={0.24} l={0.3} h={s * 0.32} tiers={2} />
-        <mesh position={[0, s * 0.5, 0]} castShadow>
-          <cylinderGeometry args={[0.03, 0.09, s * 0.32, 4]} />
-          <GoldMat />
-        </mesh>
-      </group>
-      {glow > 0.02 && (
-        <mesh position={[-0.62, s * 0.5, -0.3]} scale={[0.5, s * 0.6, 0.5]}>
-          <sphereGeometry args={[1, 10, 8]} />
-          <meshBasicMaterial color="#ffd27a" toneMapped={false} transparent opacity={0.22 * glow} depthWrite={false} />
+      {/* the golden chedi, พระศรีรัตนเจดีย์ (2398, Rama IV), at the terrace's west end */}
+      {L > 0.02 && (
+        <group position={[-0.48, s * 0.1, -0.38]} scale={[1, late, 1]}>
+          <BellChedi h={h * 0.95} gold />
+        </group>
+      )}
+      {/* the royal pantheon, ปราสาทพระเทพบิดร (2398), at the east end: a cross-plan hall under a prang */}
+      {L > 0.02 && (
+        <group position={[0.38, s * 0.1, -0.38]} scale={[1, late, 1]}>
+          <ThaiHall w={0.22} l={0.3} h={h * 0.32} tiers={2} />
+          <mesh position={[0, h * 0.52, 0]} castShadow>
+            <cylinderGeometry args={[0.025, 0.08, h * 0.34, 6]} />
+            <GoldMat />
+          </mesh>
+        </group>
+      )}
+      {/* floodlight points on the chedi's and the mondop's tips at night */}
+      {glow > 0.02 && L > 0.02 && (
+        <mesh position={[-0.48, s * 0.1 + h * 0.97, -0.38]}>
+          <sphereGeometry args={[0.04, 6, 4]} />
+          <meshBasicMaterial color="#fff0c0" toneMapped={false} transparent opacity={0.95 * glow} />
         </mesh>
       )}
+    </group>
+  );
+};
+
+/** a European-style (Rama V) building: two storeys, cream, a colonnade and a red hip roof; ridge along x */
+export const EuroBlock: React.FC<{w: number; d: number; h: number; k: number; c?: string}> = ({w, d, h, k, c = '#ecdcb6'}) => {
+  if (k < 0.02) return null;
+  return (
+    <group scale={[1, k, 1]}>
+      <Block p={[0, h * 0.5, 0]} s={[w, h, d]} c={c} />
+      {Array.from({length: Math.max(3, Math.round(w / 0.16))}, (_, i) => i).map((i, _j, arr) => (
+        <Block key={i} p={[-w / 2 + ((i + 0.5) * w) / arr.length, h * 0.42, d / 2 + 0.02]} s={[0.035, h * 0.84, 0.04]} c={WHITE} />
+      ))}
+      <HipRoof w={w} l={d} h={h * 0.36} y={h} color="#a8452e" overhang={1.08} />
     </group>
   );
 };
@@ -396,8 +429,8 @@ export const StationHall: React.FC<{k: number}> = ({k}) => {
 };
 
 /** a modern tower: a box shaft with window bands; `kind` 'mahanakhon' is cut away in pixels round a spiral */
-export const Tower: React.FC<{w: number; d: number; h: number; c?: string; kind?: 'plain' | 'mahanakhon' | 'crown'; glow?: number}> = ({w, d, h, c = '#8fa3b5', kind = 'plain', glow = 0}) => {
-  const floors = 10;
+export const Tower: React.FC<{w: number; d: number; h: number; c?: string; kind?: 'plain' | 'mahanakhon' | 'crown' | 'baiyoke'; glow?: number}> = ({w, d, h, c = '#8fa3b5', kind = 'plain', glow = 0}) => {
+  const floors = 14;
   return (
     <group>
       {kind === 'mahanakhon' ? (
@@ -405,11 +438,30 @@ export const Tower: React.FC<{w: number; d: number; h: number; c?: string; kind?
           const a = (i / floors) * Math.PI * 1.5;
           return (
             <group key={i}>
-              <Block p={[0, ((i + 0.5) * h) / floors, 0]} s={[w, h / floors - 0.01, d]} c={c} />
-              <Block p={[Math.cos(a) * w * 0.42, ((i + 0.5) * h) / floors, Math.sin(a) * d * 0.42]} s={[w * 0.3, h / floors + 0.01, d * 0.3]} c="#c9d3db" />
+              <Block p={[0, ((i + 0.5) * h) / floors, 0]} s={[w, h / floors - 0.005, d]} c={c} />
+              {/* the pixelated ribbon spiralling up the glass (the 'unfinished' cut-outs) */}
+              <Block p={[Math.cos(a) * w * 0.4, ((i + 0.5) * h) / floors, Math.sin(a) * d * 0.4]} s={[w * 0.34, h / floors + 0.01, d * 0.34]} c="#f2efe8" />
+              <Block p={[Math.cos(a + 0.5) * w * 0.44, ((i + 0.5) * h) / floors, Math.sin(a + 0.5) * d * 0.44]} s={[w * 0.22, h / floors + 0.01, d * 0.22]} c="#dfe3e6" />
             </group>
           );
         })
+      ) : kind === 'baiyoke' ? (
+        <group>
+          {/* Baiyoke Tower II (2540): a bronze shaft stepping in, gold bands, a crown and the mast */}
+          <Block p={[0, h * 0.35, 0]} s={[w, h * 0.7, d]} c={c} />
+          <Block p={[0, h * 0.8, 0]} s={[w * 0.82, h * 0.2, d * 0.82]} c={c} />
+          {[0.22, 0.44, 0.66, 0.88].map((f) => (
+            <Block key={f} p={[0, h * f, 0]} s={[w * (f > 0.7 ? 0.84 : 1.02), h * 0.02, d * (f > 0.7 ? 0.84 : 1.02)]} c="#d8b060" />
+          ))}
+          <mesh position={[0, h * 0.95, 0]} castShadow>
+            <cylinderGeometry args={[w * 0.22, w * 0.4, h * 0.1, 8]} />
+            <Mat c="#d8b060" />
+          </mesh>
+          <mesh position={[0, h * 1.12, 0]}>
+            <cylinderGeometry args={[0.02, 0.04, h * 0.25, 5]} />
+            <Mat c="#c8c8c8" />
+          </mesh>
+        </group>
       ) : (
         <Block p={[0, h / 2, 0]} s={[w, h, d]} c={c} />
       )}

@@ -186,7 +186,7 @@ export const BTS_SIL: P[] = [
 
 // ---- the cover: the Suphannahong barge at legend scale on the Chao Phraya off the palace, bow north, rowing upstream
 export const COVER_AT: P = [-6.75, 0.6];
-export const COVER_S = 21;
+export const COVER_S = 27;
 
 // ---- the founding procession (2325): barges cross from the Thonburi bank to the palace landing
 export const CROSS_FROM: P = [-9.4, 6.8];
@@ -194,3 +194,36 @@ export const CROSS_LANE: P[] = [[-9.0, 7.0], [-7.6, 5.2], [-6.6, 3.2], [-5.9, 1.
 
 // ---- the royal barge procession (the payoff): down the river from Bangkok Noi past the palace to Wat Arun
 export const PROCESSION_LANE: P[] = RIVER.slice(6, 15);
+
+// ------------------------------------------------------------------ Ratchadamnoen (2442-2446): the tree-lined avenue and its European-style buildings
+/** points every `step` along a polyline, with the travel heading */
+export const stations = (pts: P[], step: number, from = 0.3): {p: P; rot: number}[] => {
+  const out: {p: P; rot: number}[] = [];
+  let carry = from;
+  for (let i = 1; i < pts.length; i++) {
+    const [a, b] = [pts[i - 1], pts[i]];
+    const L = segLen(a, b);
+    const rot = Math.atan2(b[0] - a[0], b[1] - a[1]);
+    for (let d = carry; d < L; d += step) out.push({p: [a[0] + ((b[0] - a[0]) * d) / L, a[1] + ((b[1] - a[1]) * d) / L], rot});
+    carry = ((carry - L) % step + step) % step;
+  }
+  return out;
+};
+const ALL_ROADS: P[][] = [CHAROEN_KRUNG, BAMRUNG_MUEANG, YAOWARAT, RD_NAI, RD_KLANG, RD_NOK, KRUNG_KASEM, RAMA4, RAMA1, SILOM, SATHORN, PHAYA_THAI, RATCHADAMRI, RATCHADAMRI_S, PHLOEN_CHIT, PHETCHABURI, ARUN_AMARIN, PINKLAO_ROAD, TAKSIN_ROAD];
+const segDist = (p: P, a: P, b: P) => {
+  const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dz);
+};
+/** the distance from a point to the nearest road centreline */
+export const roadDist = (p: P) => Math.min(...ALL_ROADS.flatMap((r) => r.slice(1).map((b, i) => segDist(p, r[i], b))));
+/** the rows of trees either side of Ratchadamnoen Nok and Klang, 0.8 off the centreline (the road is 1.0 wide) */
+export const AVENUE_TREES: P[] = [RD_NOK, RD_KLANG.slice(0, 3)].flatMap((line) =>
+  [-0.8, 0.8].flatMap((d) => stations(offsetPath(line, d), 0.55).map((s) => s.p)),
+).filter((p) => roadDist(p) > 0.76);
+/** European-style buildings of the Rama V city set back from Ratchadamnoen Nok, alternating sides; [x, z, rot, year] */
+export const EURO_BLOCKS: [number, number, number, number][] = stations(RD_NOK, 1.9, 0.9).map((s, i) => {
+  const side = i % 2 ? 1 : -1;
+  const [dx, dz] = [Math.cos(s.rot) * side * 1.55, -Math.sin(s.rot) * side * 1.55];
+  return [s.p[0] + dx, s.p[1] + dz, s.rot, 1902.5 + i * 0.9] as [number, number, number, number];
+}).filter(([x, z]) => roadDist([x, z]) > 1.3);

@@ -78,20 +78,49 @@ landing. Every other moment reads "ราว พ.ศ." and keeps moving. `index.
 | id | kind | t (s) | counter | held | caption / sub | on screen |
 |---|---|---|---|---|---|---|
 | hero | legend | 0–3.0 | ราว 2323 | – | title กรุงเทพมหานคร / "กรุงรัตนโกสินทร์ริมแม่น้ำเจ้าพระยา" | the giant swan barge rows up the river, then sinks |
-| found | procession | 3.0–8.0 | **2325** | **≥ 1 s** | "ข้ามฟากมาตั้งกรุงใหม่" / "ยกเสาหลักเมือง 21 เม.ย. 2325 เวลา 06.54 น." | barges cross from Thonburi at dawn; the court walks up; the pillar is hauled upright; callout ศาลหลักเมือง |
-| build | build | 8.0–13.0 | ราว 2325→2333 | – | "ขุดคูเมือง สร้างกำแพง" / "วังหลวง วัดพระแก้ว และป้อมรอบพระนคร" | diggers carry the moat round the island; the wall and forts rise; the palace and Wat Phra Kaew go up; callout ป้อมมหากาฬ |
+| found | procession | 3.0–8.0 | **2325** | **≥ 1 s** | "ข้ามฟากมาตั้งกรุงใหม่" / "ยกเสาหลักเมือง 21 เม.ย. 2325 เวลา 06.54 น." | close from the east, the river and Thonburi behind: barges cross at dawn; the court walks up and stands strung out in an arc; the pillar is hauled upright under its sala; callout ศาลหลักเมือง |
+| build | build | 8.0–13.0 | ราว 2325→2333 | – | "ขุดคูเมือง สร้างกำแพง" / "วังหลวง วัดพระแก้ว และป้อมรอบพระนคร" | close on the palace: its white crenellated walls, Dusit Maha Prasat's spire, the halls and Wat Phra Kaew's ubosot and mondop rise (callout พระบรมมหาราชวัง); then east to the diggers carrying the moat round the island and the walls and forts going up |
 | trade | trade | 13.0–17.6 | ราว 2333→2363 | – | "สำเภาจีนเต็มลำน้ำ" / "ย่านสำเพ็ง ท่าค้าของพระนคร" | junks sail up and anchor off Sampheng; shophouses fill the bank |
 | arun | build | 17.6–22.4 | ราว 2363→2409 | – | "พระปรางค์วัดอรุณฯ" / "ก่อขึ้นสูงที่สุดริมฝั่งธนบุรี" | the prang rises inside its scaffold; callout วัดอรุณราชวราราม |
 | rail | arrive | 22.9–27.0 | **2439** | **≥ 1 s** | "รถไฟหลวงสายแรก" / "26 มี.ค. 2439 กรุงเทพ – อยุธยา" | the track runs out north of Hua Lamphong; a steam train leaves |
-| rama5 | procession | 27.4–31.8 | ราว 2440→2460 | – | "ถนนราชดำเนิน" / "ทางเสด็จสู่พระที่นั่งอนันตสมาคม" | the royal carriage and escort drive up Ratchadamnoen; the throne hall's dome rises; callout พระที่นั่งอนันตสมาคม |
+| rama5 | procession | 27.4–31.8 | ราว 2440→2460 | – | "ถนนราชดำเนิน" / "ทางเสด็จสู่พระที่นั่งอนันตสมาคม" | low behind the royal carriage up the broad avenue between rows of trees and European-style buildings; the throne hall's dome rises at its end (2451–2458, finishing just past the caption); callout พระที่นั่งอนันตสมาคม |
 | bridge | celebrate | 32.2–36.3 | **2475** | **≥ 1 s** | "เปิดสะพานพระพุทธยอดฟ้า" / "6 เม.ย. 2475 ฉลองพระนคร 150 ปี" | crowds and flags on the deck; the bascule lifts and two launches pass under |
 | grow | grow | 36.6–43.8 | ราว 2476→2541 | – | "มหานครริมเจ้าพระยา" / "เมืองขยายไปทางตะวันออก ตึกสูงขึ้นทั่วฟ้า" | wide shot ≥ 150: sprawl to the east, towers rise |
 | bts | arrive | 44.1–48.1 | **2542** | **≥ 1 s** | "รถไฟฟ้าบีทีเอสเปิดวิ่ง" / "5 ธ.ค. 2542 สายสุขุมวิทและสายสีลม" | the viaducts; two skytrains meet at Siam; callout สยาม |
 | payoff | procession | 48.4–54.4 | ราว 2543→2568 | – | "กระบวนเรือพระราชพิธี" / "เรือพระที่นั่งล่องผ่านวังหลวงและวัดอรุณฯ" | dusk to night: the barge procession, led by the Suphannahong (the callback), passes the lit palace and Wat Arun; callout เรือพระที่นั่งสุพรรณหงส์ |
-| today | today | 54.6–56.4 | 2569 | 2569 | finale "กรุงเทพมหานคร" / "เมืองฟ้าอมร ศูนย์กลางแห่งสยาม" | the whole lit city; callout สุวรรณภูมิ at the east edge; the camera then closes on Wat Arun and the palace across the river |
+| today | today | 54.6–56.4 | 2569 | 2569 | finale "กรุงเทพมหานคร" / "เมืองฟ้าอมร ศูนย์กลางแห่งสยาม" | east over the city from the river: MahaNakhon and Iconsiam's towers, the BTS; callout สุวรรณภูมิ at the east edge |
 
-**The ending:** close on Rattanakosin at night, from the cover's side (the west). Wat Arun's prang and the palace are lit.
-Bloom is matte, and the engine finale is off in the city data (no fireworks, no lanterns).
+**The ending (v2, lead's review):**
+- The camera is low on the Thonburi bank south-west of Wat Arun, at night.
+- Wat Arun's lit prang stands large in front. Across the river behind it, the palace's floodlit white walls and its spires
+  (Dusit Maha Prasat, the three spires of Chakri Maha Prasat) catch floodlight points.
+- The lit city sits small behind, and boats with their lamps lit drift on the reach.
+- Bloom is matte, and the engine finale is off in the city data (no fireworks, no lanterns).
+
+## v2 (the lead's review, 25 Dec 2569)
+1. **The palace and Wat Phra Kaew** are modelled silhouette-first at legend scale (halls ×1.25–1.65):
+   - the white crenellated walls with corner towers;
+   - Dusit Maha Prasat's tall gilt spire, the Amarin hall and the inner halls;
+   - Wat Phra Kaew's gallery, its orange-and-green ubosot and the mondop.
+   They rise over ราว 2325–2328, close, at the start of the build beat. The gold chedi (พระศรีรัตนเจดีย์) and the royal pantheon
+   are **2398 (Rama IV)**, so they rise in the arun run. Chakri Maha Prasat is **2425** and appears at the rail hold. Neither
+   stands before it was built. The island's old houses never rebuild as modern blocks, so the palace stays the heart of
+   every wide shot.
+2. **The founding** is close: the pillar is drawn 1.5× under its sala, the court stands strung out in an arc open to the
+   camera, and the river and Thonburi are behind.
+3. **Ratchadamnoen** is a 1.0-wide avenue between two rows of trees, with European-style Rama V buildings set back along
+   Ratchadamnoen Nok (2445–2452). It runs through Dusit's new gardens rather than forest, and the throne hall's dome rises at
+   its end.
+4. **The ending** is as described above.
+5. **The cover:** the Suphannahong is now ~7 km long on the tile (COVER_S 27): most of the tile, with the river as its stage.
+   It sits below the subtitle and sinks over 1.1 s.
+6. **The towers:**
+   - Baiyoke Tower II (2540, 304 m): bronze with gold bands, a crown and a mast.
+   - State Tower (2544, gold dome).
+   - MahaNakhon (2559, 314 m): the pixel spiral.
+   - Iconsiam's two towers and mall on the Thonburi bank (2561).
+   MahaNakhon and Iconsiam are on the today shot, declared tall.
+7. The clip stays 60 s.
 
 ## Liberties in the timing
 - **Charoen Krung (2404)** comes in during the arun run, which reaches 2409 on the counter.
