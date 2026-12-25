@@ -39,6 +39,7 @@ import {SAMUTPRAKAN} from './cities/samutprakan';
 import {TRANG} from './cities/trang';
 import {PATTANI} from './cities/pattani';
 import {PRACHUAP} from './cities/prachuap';
+import {CHUMPHON} from './cities/chumphon';
 import {RAYONG} from './cities/rayong';
 import {SISAKET} from './cities/sisaket';
 import {PHANGNGA} from './cities/phangnga';
@@ -134,6 +135,7 @@ const SamutPrakan: React.FC = () => <DioramaComposition city={SAMUTPRAKAN} />;
 const Trang: React.FC = () => <DioramaComposition city={TRANG} />;
 const Pattani: React.FC = () => <DioramaComposition city={PATTANI} />;
 const Prachuap: React.FC = () => <DioramaComposition city={PRACHUAP} />;
+const Chumphon: React.FC = () => <DioramaComposition city={CHUMPHON} />;
 const Rayong: React.FC = () => <DioramaComposition city={RAYONG} />;
 const Sisaket: React.FC = () => <DioramaComposition city={SISAKET} />;
 const Phangnga: React.FC = () => <DioramaComposition city={PHANGNGA} />;
@@ -401,6 +403,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Trang" component={Trang} durationInFrames={(TRANG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Pattani" component={Pattani} durationInFrames={(PATTANI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Prachuap" component={Prachuap} durationInFrames={(PRACHUAP.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="Chumphon" component={Chumphon} durationInFrames={(CHUMPHON.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Rayong" component={Rayong} durationInFrames={(RAYONG.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Sisaket" component={Sisaket} durationInFrames={(SISAKET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Phangnga" component={Phangnga} durationInFrames={(PHANGNGA.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
