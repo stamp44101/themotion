@@ -1,0 +1,399 @@
+// Pure position math for Pathum Thani's moving things (src/engine/actors.ts); Landmarks.tsx draws from the same functions.
+import type {Actor} from '../../engine/actors';
+import {lerp} from '../../lib';
+import {
+  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KILNS, LATERALS, MOUNDS, POND, R346, RAIL_X, RED_STATION, SK_LANDING, STATION, TIWANON, TOWN_LANDING,
+  TU, TU_C, VIADUCT_X,
+} from './places';
+import {STORY} from './timeline';
+
+type P = [number, number];
+export const smooth = (x: number) => {
+  const c = Math.max(0, Math.min(1, x));
+  return c * c * (3 - 2 * c);
+};
+export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+export const beatK = (id: string, t: number) => {
+  const [a, b] = STORY.at(id);
+  return (t - a) / (b - a);
+};
+/** 0 -> 1 -> 0: fades in over `fi` seconds from a, out over `fo` seconds to b */
+export const fadeWin = (t: number, a: number, b: number, fi = 1, fo = 1) => smooth((t - a) / fi) * (1 - smooth((t - (b - fo)) / fo));
+export const along = (pts: P[], d: number) => {
+  let r = Math.max(0, d);
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, az] = pts[i - 1];
+    const [bx, bz] = pts[i];
+    const len = Math.hypot(bx - ax, bz - az);
+    if (r <= len) return {x: lerp(ax, bx, r / len), z: lerp(az, bz, r / len), rot: Math.atan2(bx - ax, bz - az)};
+    r -= len;
+  }
+  const [ax, az] = pts[pts.length - 2];
+  const [bx, bz] = pts[pts.length - 1];
+  return {x: bx, z: bz, rot: Math.atan2(bx - ax, bz - az)};
+};
+export const lengthOf = (pts: P[]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+/** distance along a polyline of the point on it nearest p */
+export const atAlong = (pts: P[], p: P) => {
+  let best = 0;
+  let bd = Infinity;
+  let acc = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, az] = pts[i - 1];
+    const [bx, bz] = pts[i];
+    const len = Math.hypot(bx - ax, bz - az);
+    const u = clamp01(((p[0] - ax) * (bx - ax) + (p[1] - az) * (bz - az)) / (len * len));
+    const d = Math.hypot(ax + (bx - ax) * u - p[0], az + (bz - az) * u - p[1]);
+    if (d < bd) {
+      bd = d;
+      best = acc + u * len;
+    }
+    acc += len;
+  }
+  return best;
+};
+const hash = (n: number) => {
+  const j = Math.sin(n * 12.9898) * 43758.5453;
+  return j - Math.floor(j);
+};
+
+export const segDist = (pts: P[], x: number, z: number) => {
+  let best = Infinity;
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, az] = pts[i - 1];
+    const [bx, bz] = pts[i];
+    const dx = bx - ax;
+    const dz = bz - az;
+    const u = clamp01(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz));
+    best = Math.min(best, Math.hypot(ax + dx * u - x, az + dz * u - z));
+  }
+  return best;
+};
+
+// ------------------------------------------------------------------ the cover: the giant lotus opening at the river's edge
+/** the lotus stands through the cover, then sinks into its pond over 3.1-4.3 s, before the camera closes in */
+export const heroK = (t: number) => 1 - smooth((t - 3.1) / 1.2);
+/** the bud opens: half open at frame 0, full by 2.8 s */
+export const openK = (t: number) => 0.25 + 0.75 * smooth(t / 2.8);
+export {COVER_AT, COVER_H, CALLBACK_H};
+
+// ------------------------------------------------------------------ mon: the Mon boats down the Chao Phraya to Sam Khok
+/** down the river from the north edge, in the channel on the Sam Khok side, to a stop off the landing */
+export const BOAT_LANE: P[] = [[0.2, -50.2], [4.0, -47.4], [8.6, -43.8], [11.37, -41.18]];
+const BOAT_L = lengthOf(BOAT_LANE);
+export const BOATS = 4;
+const boatD = (t: number) => (0.1 + 0.9 * smooth((t - 0.6) / 6.6)) * BOAT_L;
+export const boatAt = (i: number, t: number) => (t > 10.6 ? null : along(BOAT_LANE, Math.max(0, boatD(t) - i * 1.7)));
+/** the boats fade once they are tied up, before the jars beat's camera turns away */
+export const boatK = (t: number) => 1 - smooth((t - 9.2) / 1.2);
+/** the families walk up from the landing onto the three mounds */
+export const PARTY = 15;
+export const partyAt = (i: number, t: number) => {
+  const k = beatK('mon', t);
+  const up = smooth((k - 0.55) / 0.42);
+  const m = MOUNDS[i % 3];
+  const a = (i / PARTY) * Math.PI * 4.1;
+  const from: P = [SK_LANDING[0] - 0.3 - (i % 3) * 0.32, SK_LANDING[1] + (Math.floor(i / 3) - 2) * 0.36];
+  const to: P = [m[0] + Math.cos(a) * m[2] * 0.75, m[1] + Math.sin(a) * m[2] * 0.75];
+  return {x: lerp(from[0], to[0], up), z: lerp(from[1], to[1], up), rot: Math.atan2(to[0] - from[0], to[1] - from[1]), moving: up > 0.01 && up < 0.99};
+};
+export const partyK = (t: number) => fadeWin(t, 5.8, 12.6, 1.0, 1.2);
+/** the Mon houses on and around the mounds, built through the mon beat (1645-1662) and the jars beat */
+export const MON_HOUSES: {x: number; z: number; r: number; built: number}[] = (() => {
+  const out: {x: number; z: number; r: number; built: number}[] = [];
+  MOUNDS.forEach(([mx, mz, mr], m) => {
+    for (let j = 0; j < 6; j++) {
+      const a = (j / 6) * Math.PI * 2 + m;
+      const r = mr * (j % 2 ? 0.55 : 1.15);
+      out.push({x: mx + Math.cos(a) * r, z: mz + Math.sin(a) * r, r: a, built: 1646 + ((m * 6 + j) * 7) % 40});
+    }
+  });
+  return out;
+})();
+export const houseK = (Y: number, b: number) => smooth((Y - b) / 5);
+
+// ------------------------------------------------------------------ jars: the kilns, the jars, the jar boat
+export const kilnK = (Y: number) => smooth((Y - 1662) / 5);
+/** smoke from the kilns while they fire (the jars beat), thinning after */
+export const smokeK = (t: number) => fadeWin(t, 8.4, 14.6, 1.0, 1.2);
+/** the jars set out to cool by the kilns, one after another through the beat; each grows in over 0.6 s */
+export const JARS = 27;
+export const jarPos = (i: number): P => {
+  const kz = KILNS[i % 3];
+  const row = Math.floor(i / 3);
+  return [kz[0] + 1.0 + (row % 3) * 0.42, kz[1] - 0.6 + Math.floor(row / 3) * 0.42];
+};
+export const jarK = (i: number, t: number, Y: number) => (Y > 1765 && t > 14 ? 1 : smooth((beatK('jars', t) * 1.25 - i / JARS) / 0.12));
+/** the potters carry jars from the kilns down to the jar boat at the landing */
+export const POTTERS = 8;
+export const potterAt = (i: number, t: number) => {
+  const kz = KILNS[i % 3];
+  const ph = (t * 0.22 + i * 0.37) % 1;
+  const u = ph < 0.5 ? smooth(ph * 2) : 1 - smooth((ph - 0.5) * 2);
+  const to: P = [SK_LANDING[0] - 0.4, SK_LANDING[1] + (i % 3) * 0.35 - 0.3];
+  return {x: lerp(kz[0] + 0.7, to[0], u), z: lerp(kz[1], to[1], u), rot: ph < 0.5 ? Math.atan2(to[0] - kz[0], to[1] - kz[1]) : Math.atan2(kz[0] - to[0], kz[1] - to[1]), load: ph < 0.5};
+};
+export const potterK = (t: number) => fadeWin(t, 8.6, 13.8, 0.9, 1.0);
+/** the jar boat leaves the landing loaded and goes off downstream, in the channel */
+export const JAR_LANE: P[] = [[11.37, -41.18], [14.6, -38.6], [18.0, -36.0], [20.4, -33.4]];
+const JAR_L = lengthOf(JAR_LANE);
+export const jarBoatAt = (t: number) => along(JAR_LANE, smooth((beatK('jars', t) - 0.3) / 0.7) * JAR_L);
+export const jarBoatK = (t: number) => fadeWin(t, 8.8, 14.4, 1.0, 1.0);
+
+// ------------------------------------------------------------------ wave: the Thonburi Mon wave down the west bank
+export const WAVE_LANE: P[] = [[3.4, -33.2], [3.0, -27], [5.0, -21], [2.6, -15], [-2.4, -11.4], [-4.0, -9.8]];
+const WAVE_L = lengthOf(WAVE_LANE);
+export const SETTLERS = 18;
+/** the families strung out down the bank path, the head reaching the town's north edge by the end of the beat */
+export const settlerAt = (i: number, t: number) => {
+  const d = smooth((beatK('wave', t) + 0.05) / 0.95) * (WAVE_L - 1) - i * 0.85;
+  if (d < 0) return null;
+  const p = along(WAVE_LANE, d);
+  const side = i % 2 ? 0.22 : -0.22;
+  return {x: p.x + Math.cos(p.rot) * side, z: p.z - Math.sin(p.rot) * side, rot: p.rot};
+};
+export const settlerK = (t: number) => fadeWin(t, 13.4, 19.2, 0.9, 1.1);
+/** the houses that go up along the bank path as they pass (1768-1810) */
+export const WAVE_HOUSES: {x: number; z: number; r: number; built: number}[] = (() => {
+  const out: {x: number; z: number; r: number; built: number}[] = [];
+  for (let d = 1.5, j = 0; d < WAVE_L - 2; d += 1.5, j++) {
+    const p = along(WAVE_LANE, d);
+    const s = j % 2 ? 1.1 : -1.1;
+    const x = p.x + Math.cos(p.rot) * s;
+    const z = p.z - Math.sin(p.rot) * s;
+    // none on the line Tiwanon's bridge later takes across the river
+    if (segDist(TIWANON, x, z) < 1.0) continue;
+    out.push({x, z, r: p.rot, built: 1768 + (d / WAVE_L) * 40});
+  }
+  return out;
+})();
+
+// ------------------------------------------------------------------ rename: Rama II's barge up the river to Sam Khok
+export const ROYAL_LANE: P[] = [[19.4, -20.8], [21.6, -24.6], [21.9, -28.2], [21.4, -31.4], [19.4, -34.6], [15.4, -37.6], [12.2, -40.2]];
+const ROYAL_L = lengthOf(ROYAL_LANE);
+export const royalAt = (t: number) => along(ROYAL_LANE, (0.25 + 0.75 * smooth((beatK('rename', t) + 0.1) / 0.62)) * ROYAL_L);
+export const royalK = (t: number) => fadeWin(t, 18.0, 24.8, 1.0, 1.2);
+/** the villagers' small boats come out round the barge with their lotuses */
+export const OFFER_BOATS = 6;
+export const offerAt = (i: number, t: number) => {
+  const k = smooth((beatK('rename', t) - 0.45) / 0.45);
+  const b = royalAt(t);
+  const a = -0.9 + (i / (OFFER_BOATS - 1)) * 1.8;
+  // they set out strung along the channel off the Sam Khok landing, and fan in behind the barge (staying in the channel)
+  const from: P = [12.2 + (i - 2.5) * 0.45 * 0.784, -40.2 + (i - 2.5) * 0.45 * 0.62];
+  const to: P = [b.x - Math.sin(b.rot + a * 0.55) * 1.2, b.z - Math.cos(b.rot + a * 0.55) * 1.2];
+  return {x: lerp(from[0], to[0], k), z: lerp(from[1], to[1], k), rot: b.rot};
+};
+export const offerK = (t: number) => fadeWin(t, 20.6, 24.6, 1.0, 1.0);
+/** the people on the bank at the landing, holding up lotuses */
+export const BANK_CROWD = 14;
+export const bankAt = (i: number): P => [SK_LANDING[0] - 0.5 - (i % 3) * 0.36, SK_LANDING[1] - 1.6 + Math.floor(i / 3) * 0.6 + (i % 2) * 0.12];
+export const bankK = (t: number) => fadeWin(t, 18.6, 24.8, 1.0, 1.2);
+
+// ------------------------------------------------------------------ canal: Khlong Rangsit dug east from the river
+export const KHLONG_L = lengthOf(KHLONG);
+/** how much of the canal is dug (units from the river), driven by the canal and grow beats' seconds */
+export const canalD = (t: number) => {
+  if (t < STORY.at('canal')[0]) return 0;
+  const kc = clamp01(beatK('canal', t));
+  const kg = clamp01(beatK('grow', t));
+  return (0.06 + 0.32 * smooth(kc / 0.95)) * KHLONG_L + 0.62 * KHLONG_L * smooth(kg / 0.45);
+};
+export const canalHead = (t: number) => along(KHLONG, Math.max(0.5, canalD(t)));
+export const DIGGERS = 16;
+/** the diggers at the head of the cut, on both banks, swinging hoes and carrying earth out in baskets */
+export const diggerAt = (i: number, t: number) => {
+  const h = canalD(t);
+  const back = 0.4 + (i >> 1) * 0.55;
+  const p = along(KHLONG, Math.max(0.2, h - back));
+  const side = (i % 2 ? 1 : -1) * (0.55 + hash(i) * 0.5);
+  return {rot: p.rot, side, px: p.x + Math.cos(p.rot) * side, pz: p.z - Math.sin(p.rot) * side};
+};
+export const diggerK = (t: number) => fadeWin(t, 24.4, 33.2, 0.9, 1.2);
+/** the lateral canals, each dug north and south off the main canal in turn through the grow beat */
+export const lateralK = (i: number, t: number) => smooth((beatK('grow', t) - 0.12 - i * 0.07) / 0.18);
+export const LATERAL_AT = LATERALS.map((d) => along(KHLONG, d));
+/** the laterals run 6 north (short of the Rangsit road) and 12 south (to the tile edge) */
+export const LATERAL_N = 6;
+export const LATERAL_S = 12;
+/** the rice barges going down the canal to the river through the grow beat */
+export const BARGES = 3;
+export const bargeAt = (i: number, t: number) => {
+  const k = beatK('grow', t);
+  const d = KHLONG_L * (0.62 - 0.5 * smooth((k - 0.1) / 0.9)) - i * 3.2;
+  const p = along(KHLONG, Math.max(1.6, d));
+  return {x: p.x, z: p.z, rot: p.rot + Math.PI};
+};
+export const bargeK = (t: number) => fadeWin(t, 31.0, 39.0, 1.0, 1.2);
+
+/** the kilns' ground, kept clear of generated houses */
+export const KILN_SITES: [number, number, number][] = KILNS.map(([x, z]) => [x + 0.5, z, 1.0]);
+/** the Rangsit end (the market by the canal and the station): shophouse blocks built 1946-1978 through the grow beat, kept
+ *  off the track, the viaduct, the station yards, the canal, the Rangsit road and the last lateral */
+export const RANGSIT_BLOCKS: {x: number; z: number; w: number; d: number; h: number; built: number}[] = (() => {
+  const out: {x: number; z: number; w: number; d: number; h: number; built: number}[] = [];
+  let n = 0;
+  for (let z = 26.4; z <= 50; z += 1.7)
+    for (let x = 64.2; x <= 83; x += 1.7) {
+      n++;
+      const bx = x + (hash(n) - 0.5) * 0.3;
+      const bz = z + (hash(n + 50) - 0.5) * 0.3;
+      if (Math.abs(bx - RAIL_X) < 1.4 || Math.abs(bx - VIADUCT_X) < 1.0) continue;
+      if (Math.hypot(bx - STATION[0], bz - STATION[1]) < 2.0 || Math.hypot(bx - RED_STATION[0], bz - RED_STATION[1]) < 2.0) continue;
+      if (segDist(KHLONG, bx, bz) < 1.3 || segDist(R346, bx, bz) < 1.2) continue;
+      const lat = LATERAL_AT[LATERAL_AT.length - 1];
+      if (Math.abs(bx - lat.x) < 1.2 && bz > lat.z - LATERAL_N - 0.5 && bz < lat.z + LATERAL_S + 0.5) continue;
+      const far = Math.hypot(bx - 76.5, bz - 38) / 14;
+      if (hash(n + 99) < far * 0.9 - 0.15) continue;
+      out.push({x: bx, z: bz, w: 1.0 + hash(n + 7) * 0.4, d: 1.0 + hash(n + 9) * 0.4, h: 0.6 + hash(n + 3) * 0.9, built: 1946 + Math.min(32, far * 26 + hash(n + 5) * 8)});
+    }
+  return out;
+})();
+
+// ------------------------------------------------------------------ tu: Thammasat Rangsit's buildings and students
+export const tuK = (t: number, Y: number) => (Y < 1984 ? 0 : t > STORY.at('tu')[1] ? 1 : smooth((beatK('tu', t) + 0.12) / 0.6));
+export const TU_BLOCKS: {x: number; z: number; w: number; d: number; h: number; k0: number}[] = [
+  {x: TU.x0 + 1.4, z: TU.z0 + 1.6, w: 1.8, d: 1.0, h: 1.3, k0: 0},
+  {x: TU.x0 + 3.6, z: TU.z0 + 1.6, w: 1.8, d: 1.0, h: 1.6, k0: 0.1},
+  {x: TU.x0 + 5.8, z: TU.z0 + 1.8, w: 1.4, d: 1.4, h: 1.1, k0: 0.2},
+  {x: TU.x0 + 1.4, z: TU.z0 + 4.4, w: 1.2, d: 2.0, h: 1.0, k0: 0.15},
+  {x: TU.x0 + 5.8, z: TU.z0 + 4.6, w: 1.6, d: 1.6, h: 2.2, k0: 0.3},
+  {x: TU.x0 + 1.6, z: TU.z0 + 7.4, w: 2.0, d: 1.0, h: 1.4, k0: 0.25},
+  {x: TU.x0 + 4.6, z: TU.z0 + 7.6, w: 2.4, d: 1.2, h: 1.2, k0: 0.35},
+];
+export const STUDENTS = 16;
+/** the first students walk up the campus's middle path to the dome at its centre */
+export const studentAt = (i: number, t: number) => {
+  const k = beatK('tu', t);
+  const u = smooth((k - 0.2 - (i % 8) * 0.03) / 0.7);
+  const lane = (i % 2 ? 1 : -1) * 0.25;
+  const z0 = TU.z1 + 0.4 + Math.floor(i / 2) * 0.5;
+  return {x: TU_C[0] - 0.3 + lane, z: lerp(z0, TU_C[1] + 1.6 + Math.floor(i / 2) * 0.32, u), rot: Math.PI, moving: u > 0.01 && u < 0.99};
+};
+export const studentK = (t: number) => fadeWin(t, 38.6, 44.0, 0.9, 1.0);
+
+// ------------------------------------------------------------------ redline: the viaduct and the red train into Rangsit
+/** the viaduct is already up when the beat opens (built 2556-2563): it rises in the jump from 2528, between the beats */
+export const viaductK = (t: number) => smooth((t - 42.6) / 1.4);
+export const RED_CARS = 4;
+const RED_Z0 = 72;
+const RED_STOP = RED_STATION[1] + 1.6;
+/** the train runs north up the viaduct and slows into Rangsit's platform */
+export const redAt = (t: number, car = 0) => {
+  const k = beatK('redline', t);
+  const z = lerp(RED_Z0, RED_STOP, 1 - (1 - smooth((k + 0.05) / 0.9)) ** 1.6) + car * 1.05;
+  return {x: VIADUCT_X, z, rot: Math.PI};
+};
+export const redK = (t: number) => fadeWin(t, 43.6, 49.4, 0.8, 1.2);
+export const DECK_Y = 1.25;
+
+// ------------------------------------------------------------------ fest: the lotus offering by boat at the town's riverside
+/** the monks' boats come down the river past the town's landing */
+export const MONK_LANE: P[] = [[3.9, -6.0], [2.6, -2.6], [2.6, 2.6], [3.3, 8.0], [4.3, 12.4]];
+const MONK_L = lengthOf(MONK_LANE);
+export const MONK_BOATS = 6;
+export const monkAt = (i: number, t: number) => along(MONK_LANE, clamp01(0.08 + 0.55 * smooth((beatK('fest', t) + 0.1) / 1.0)) * MONK_L + (MONK_BOATS - 1 - i) * 1.25);
+export const monkK = (t: number) => fadeWin(t, 48.4, 55.4, 1.0, 1.2);
+/** the people in Mon dress along the riverside strip, strung out, offering lotuses into the bowls */
+export const FEST_CROWD = 22;
+export const festAt = (i: number): P => [-0.35 + (i % 2) * 0.3, -1.6 + i * 0.5];
+export const festK = (t: number) => fadeWin(t, 48.4, 56.0, 1.0, 1.2);
+/** the giant lotus rises again at its pond and opens (the open loop closes), and stays lit into the night */
+export const callbackK = (t: number) => smooth((t - 50.8) / 1.6);
+export const callbackOpen = (t: number) => 0.2 + 0.8 * smooth((t - 51.2) / 2.6);
+
+// ------------------------------------------------------------------ actors
+export const ACTORS: Actor[] = [
+  {id: 'lotus', role: 'hero', during: [0, 3.0], size: 12, tall: COVER_H * 0.14, at: () => [COVER_AT[0], COVER_H * COVER_STEM, COVER_AT[1]]},
+  ...Array.from({length: 2}, (_, i): Actor => ({
+    id: `monboat${i}`,
+    during: [4.8, 8.4],
+    size: 0.9,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = boatAt(i, t);
+      return p && boatK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
+    },
+  })),
+  {
+    id: 'potters',
+    during: [9.2, 13.4],
+    size: 1.0,
+    at: (t) => {
+      const p = potterAt(1, t);
+      return potterK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
+    },
+  },
+  {
+    id: 'jarboat',
+    during: [11.0, 13.4],
+    size: 1.0,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = jarBoatAt(t);
+      return jarBoatK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
+    },
+  },
+  {
+    id: 'settlers',
+    during: [14.4, 18.0],
+    size: 2.0,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = settlerAt(4, t);
+      return p && settlerK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
+    },
+  },
+  {
+    id: 'barge',
+    during: [19.2, 23.2],
+    size: 1.4,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = royalAt(t);
+      return royalK(t) > 0.05 ? [p.x, 0.5, p.z] : null;
+    },
+  },
+  {
+    id: 'diggers',
+    during: [26.2, 30.8],
+    size: 1.4,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = diggerAt(0, t);
+      return diggerK(t) > 0.05 ? [p.px, 0.4, p.pz] : null;
+    },
+  },
+  {id: 'field', during: [31.8, 38.4], size: 12, at: () => [40, 0.5, 46]},
+  {
+    id: 'students',
+    during: [39.4, 42.8],
+    size: 1.2,
+    at: (t) => {
+      const p = studentAt(4, t);
+      return studentK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
+    },
+  },
+  {
+    id: 'redtrain',
+    during: [44.6, 48.0],
+    size: 1.6,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = redAt(t, 1);
+      return redK(t) > 0.05 ? [p.x, DECK_Y + 0.5, p.z] : null;
+    },
+  },
+  {
+    id: 'monks',
+    during: [49.8, 54.2],
+    size: 1.2,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = monkAt(2, t);
+      return monkK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
+    },
+  },
+  {id: 'lotus-back', role: 'callback', during: [51.8, 54.2], size: CALLBACK_H * 0.2, tall: CALLBACK_H * 0.2, at: () => [POND[0], CALLBACK_H * CALLBACK_STEM, POND[1]]},
+];
+export {TOWN_LANDING};

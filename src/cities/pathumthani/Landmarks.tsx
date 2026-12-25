@@ -1,0 +1,636 @@
+// Pathum Thani's hand-built things: the giant lotus (cover + payoff), Sam Khok's mounds, Mon houses, kilns and jars, the
+// boats on the Chao Phraya, Khlong Rangsit and its laterals, Rangsit, Thammasat, the Red Line and the lotus festival.
+// Every moving thing takes its position from actors.ts, so check_story sees what is drawn.
+import React from 'react';
+import * as THREE from 'three';
+import type {LandmarkProps} from '../../engine/types';
+import {HipRoof, SmallChedi, Viharn, lathe} from '../../engine/parts';
+import {Walker} from '../nan/figures';
+import {Smoke} from '../kanchanaburi/figures';
+import {Monk} from '../saraburi/figures';
+import {
+  BANK_CROWD, BARGES, DECK_Y, DIGGERS, FEST_CROWD, JARS, KHLONG_L, LATERAL_AT, LATERAL_N, LATERAL_S, MONK_BOATS, MON_HOUSES,
+  OFFER_BOATS, PARTY, POTTERS, RANGSIT_BLOCKS, RED_CARS, SETTLERS, STUDENTS, TU_BLOCKS, WAVE_HOUSES, BOATS, atAlong, bankAt, bankK,
+  bargeAt, bargeK, beatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
+  jarBoatK, jarK, jarPos, kilnK, lateralK, monkAt, monkK, offerAt, offerK, openK, partyAt, partyK, potterAt, potterK, redAt, redK,
+  royalAt, royalK, settlerAt, settlerK, smokeK, smooth, studentAt, studentK, tuK, viaductK,
+} from './actors';
+import {
+  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KHLONG_W, KILNS, MOUNDS, POND, POND_R, RAIL_BRIDGE, RAIL_X, RED_STATION, TILE,
+  TIWANON_BRIDGE, TU, TU_C, VIADUCT_X, WAT_SINGH,
+} from './places';
+
+type P = [number, number];
+type V3 = [number, number, number];
+const WATER = '#4a8fb0';
+const EARTH = '#8d6a44';
+const PINK = '#ee8fae';
+const PINK_LT = '#f9d3de';
+const LEAF = '#4f8a3c';
+const TEAK = '#7a5637';
+const ROOF = '#5b4130';
+const JAR = '#7a3f22';
+/** boats float with their hulls above the engine's water surface (y 0.1) */
+const BOAT_Y = 0.12;
+
+const Box: React.FC<{p: V3; s: V3; c: string; r?: number}> = ({p, s, c, r = 0}) => (
+  <mesh position={p} rotation-y={r} castShadow receiveShadow>
+    <boxGeometry args={s} />
+    <meshStandardMaterial color={c} roughness={0.85} />
+  </mesh>
+);
+/** a flat strip from a to b, `w` wide, `h` thick, centred at height y */
+const Strip: React.FC<{a: P; b: P; w: number; h: number; y: number; c: string}> = ({a, b, w, h, y, c}) => {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (len < 0.02) return null;
+  return (
+    <mesh position={[(a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2]} rotation-y={Math.atan2(b[0] - a[0], b[1] - a[1])} receiveShadow>
+      <boxGeometry args={[w, h, len]} />
+      <meshStandardMaterial color={c} roughness={0.6} />
+    </mesh>
+  );
+};
+/** the pieces of a polyline from distance 0 to d, as [a, b] strips */
+const pieces = (pts: P[], d: number): [P, P][] => {
+  const out: [P, P][] = [];
+  let acc = 0;
+  for (let i = 1; i < pts.length && acc < d; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const u = Math.min(1, (d - acc) / len);
+    out.push([a, [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]]);
+    acc += len;
+  }
+  return out;
+};
+
+// ------------------------------------------------------------------ the lotus (unit height, base at the water)
+const PETAL = new THREE.SphereGeometry(1, 14, 10);
+PETAL.translate(0, 1, 0);
+const POD = lathe([[0, 0], [0.032, 0], [0.046, 0.018], [0.05, 0.032], [0, 0.034]], 16);
+/** a pink sacred lotus (บัวหลวง): a stem `stem` tall from the pond, three rings of petals cupped round the seed pod that open
+ *  with `open`, broad leaves on the water; `glow` lights it from inside at night */
+const RINGS = [
+  {n: 8, len: 0.115, t0: 0.3, t1: 0.75, c: PINK, off: 0},
+  {n: 8, len: 0.1, t0: 0.18, t1: 0.5, c: '#f3a9c1', off: Math.PI / 8},
+  {n: 6, len: 0.075, t0: 0.08, t1: 0.26, c: PINK_LT, off: 0.3},
+];
+const Lotus: React.FC<{open: number; glow: number; stem: number; leaves?: boolean}> = ({open, glow, stem, leaves = true}) => (
+  <group>
+    <mesh position={[0, stem / 2, 0]} castShadow>
+      <cylinderGeometry args={[0.012, 0.018, stem, 8]} />
+      <meshStandardMaterial color={LEAF} roughness={0.8} />
+    </mesh>
+    <group position={[0, stem, 0]}>
+      <mesh position={[0, -0.006, 0]} scale={[0.034, 0.026, 0.034]}>
+        <sphereGeometry args={[1, 12, 8]} />
+        <meshStandardMaterial color={LEAF} roughness={0.8} />
+      </mesh>
+      {RINGS.map((r, ring) =>
+        Array.from({length: r.n}, (_, i) => (
+          <group key={`${ring}${i}`} rotation-y={(i / r.n) * Math.PI * 2 + r.off}>
+            <group rotation-x={r.t0 + open * r.t1}>
+              <mesh geometry={PETAL} scale={[r.len * 0.45, r.len, r.len * 0.16]} castShadow>
+                <meshStandardMaterial color={r.c} roughness={0.6} emissive={PINK} emissiveIntensity={glow * 0.35} />
+              </mesh>
+            </group>
+          </group>
+        )),
+      )}
+      <mesh geometry={POD} position={[0, 0.01, 0]}>
+        <meshStandardMaterial color="#d8c85a" roughness={0.7} />
+      </mesh>
+      {glow > 0.02 && (
+        <mesh position={[0, 0.07, 0]}>
+          <sphereGeometry args={[0.04, 12, 10]} />
+          <meshBasicMaterial color="#ffe6a8" toneMapped={false} transparent opacity={0.85 * glow} />
+        </mesh>
+      )}
+    </group>
+    {leaves &&
+      [0, 1, 2, 3].map((i) => {
+        const a = i * 1.7 + 0.4;
+        const r = 0.16 + (i % 2) * 0.06;
+        return (
+          <group key={i} position={[Math.cos(a) * r, 0.002 + i * 0.001, Math.sin(a) * r]}>
+            <mesh rotation-x={-Math.PI / 2}>
+              <circleGeometry args={[0.11 - (i % 2) * 0.03, 20, 0.35, Math.PI * 2 - 0.35]} />
+              <meshStandardMaterial color={i % 2 ? '#5b9a46' : LEAF} roughness={0.75} side={2} />
+            </mesh>
+          </group>
+        );
+      })}
+  </group>
+);
+/** the pond the lotus stands in, on the west bank south of the town */
+const Pond: React.FC = () => (
+  <group position={[POND[0], 0, POND[1]]}>
+    <mesh position={[0, 0.04, 0]} receiveShadow>
+      <cylinderGeometry args={[POND_R + 0.25, POND_R + 0.25, 0.06, 32]} />
+      <meshStandardMaterial color={EARTH} roughness={0.9} />
+    </mesh>
+    <mesh position={[0, 0.08, 0]} receiveShadow>
+      <cylinderGeometry args={[POND_R, POND_R, 0.04, 32]} />
+      <meshStandardMaterial color={WATER} roughness={0.55} />
+    </mesh>
+    {Array.from({length: 9}, (_, i) => {
+      const a = i * 2.39;
+      const r = 0.6 + (i % 3) * 0.5;
+      return (
+        <mesh key={i} position={[Math.cos(a) * r, 0.11, Math.sin(a) * r]} rotation-x={-Math.PI / 2}>
+          <circleGeometry args={[0.22, 14, 0.3, Math.PI * 2 - 0.3]} />
+          <meshStandardMaterial color={LEAF} roughness={0.75} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+const Hero: React.FC<{t: number}> = ({t}) => {
+  const k = heroK(t);
+  if (k < 0.02) return null;
+  const drop = -(1 - k) * COVER_H * (COVER_STEM + 0.25);
+  return (
+    <group position={[COVER_AT[0], 0.1 + drop, COVER_AT[1]]} scale={COVER_H}>
+      <Lotus open={openK(t)} glow={0} stem={COVER_STEM} />
+    </group>
+  );
+};
+const Callback: React.FC<{t: number; night: number}> = ({t, night}) => {
+  const k = callbackK(t);
+  if (k < 0.02) return null;
+  return (
+    <group position={[POND[0], 0.1, POND[1]]} scale={[CALLBACK_H, CALLBACK_H * k, CALLBACK_H]}>
+      <Lotus open={callbackOpen(t)} glow={smooth(night * 1.4)} stem={CALLBACK_STEM} leaves={false} />
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ boats
+const Boat: React.FC<{len: number; beam: number; c: string; rowers?: number; t: number}> = ({len, beam, c, rowers = 0, t}) => (
+  <group>
+    <mesh position={[0, 0.1, 0]} scale={[beam, 0.12, len / 2]} castShadow>
+      <sphereGeometry args={[1, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+      <meshStandardMaterial color={c} roughness={0.75} side={2} />
+    </mesh>
+    {Array.from({length: rowers}, (_, i) => (
+      <group key={i} position={[0, 0.06, -len * 0.3 + (i * len * 0.6) / Math.max(1, rowers - 1)]} scale={0.2}>
+        <Walker step={0} i={i + 1} still />
+        <mesh position={[0.5, 0.9, 0]} rotation-z={0.6 + Math.sin(t * 5 + i) * 0.3}>
+          <boxGeometry args={[0.06, 1.4, 0.08]} />
+          <meshStandardMaterial color="#c9a46a" roughness={0.8} />
+        </mesh>
+      </group>
+    ))}
+  </group>
+);
+const JAR_GEO = lathe([[0, 0], [0.5, 0], [0.85, 0.35], [0.9, 0.6], [0.7, 0.95], [0.42, 1.05], [0.45, 1.15], [0.0, 1.15]], 10);
+/** a ตุ่มสามโคก: a squat red-brown earthenware jar */
+const JarShape: React.FC<{s: number}> = ({s}) => (
+  <mesh geometry={JAR_GEO} scale={s} castShadow>
+    <meshStandardMaterial color={JAR} roughness={0.6} />
+  </mesh>
+);
+
+// ------------------------------------------------------------------ Sam Khok: the three mounds, Wat Singh, the Mon village
+const MoundGeo = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+const SamKhok: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const wk = smooth((Y - 1664) / 6);
+  return (
+    <group>
+      {MOUNDS.map(([x, z, r], i) => (
+        <mesh key={i} geometry={MoundGeo} position={[x, 0, z]} scale={[r * 1.35, 0.42, r * 1.35]} receiveShadow>
+          <meshStandardMaterial color={i === 1 ? '#7f8c4a' : '#86924f'} roughness={0.95} />
+        </mesh>
+      ))}
+      <SmallChedi pos={[WAT_SINGH[0] - 0.5, 0, WAT_SINGH[1] - 0.2]} scale={0.34} k={wk} color="#ece4d2" />
+      <Viharn pos={[WAT_SINGH[0] + 0.5, 0, WAT_SINGH[1] + 0.2]} k={wk} rot={0.9} scale={0.24} />
+      {[...MON_HOUSES, ...WAVE_HOUSES].map((h, i) => {
+        const k = houseK(Y, h.built);
+        if (k < 0.02) return null;
+        const onMound = i < MON_HOUSES.length;
+        const y = onMound ? 0.3 : 0;
+        return (
+          <group key={i} position={[h.x, y, h.z]} rotation-y={h.r} scale={[1, k, 1]}>
+            {/* a Mon teak house raised on posts, a steep thatch-and-tile roof */}
+            {[-1, 1].map((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * 0.18, 0.13, sz * 0.15]} s={[0.04, 0.26, 0.04]} c={TEAK} />))}
+            <Box p={[0, 0.38, 0]} s={[0.46, 0.24, 0.38]} c={i % 3 ? TEAK : '#8a6644'} />
+            <HipRoof w={0.54} l={0.46} h={0.26} y={0.5} color={ROOF} />
+          </group>
+        );
+      })}
+      <Kilns t={t} Y={Y} />
+    </group>
+  );
+};
+const KilnGeo = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+const Kilns: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const k = kilnK(Y);
+  const sk = smokeK(t);
+  return (
+    <group>
+      {k > 0.02 &&
+        KILNS.map(([x, z], i) => (
+          <group key={i} position={[x, 0, z]} scale={[1, k, 1]}>
+            {/* a long brick-and-earth climbing kiln, its chimney at the up end */}
+            <mesh geometry={KilnGeo} scale={[0.4, 0.42, 0.8]} castShadow>
+              <meshStandardMaterial color="#a0603e" roughness={0.9} />
+            </mesh>
+            <Box p={[0, 0.5, -0.75]} s={[0.18, 0.55, 0.18]} c="#8a4e34" />
+            {sk > 0.02 && (
+              <group position={[0, 0.85, -0.75]} scale={3.2 * sk}>
+                <Smoke t={t + i * 0.3} speed={0} count={6} />
+              </group>
+            )}
+          </group>
+        ))}
+      {Array.from({length: JARS}, (_, i) => {
+        const jk = jarK(i, t, Y);
+        if (jk < 0.02 || k < 0.5) return null;
+        const [x, z] = jarPos(i);
+        return (
+          <group key={i} position={[x, 0, z]}>
+            <JarShape s={0.17 * jk} />
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+const MonArrival: React.FC<{t: number}> = ({t}) => {
+  const bk = boatK(t);
+  const pk = partyK(t);
+  return (
+    <group>
+      {bk > 0.02 &&
+        Array.from({length: BOATS}, (_, i) => {
+          const p = boatAt(i, t);
+          return p ? (
+            <group key={i} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={bk}>
+              <Boat len={1.5} beam={0.2} c="#5f4129" t={t} rowers={3} />
+              {/* the families' bundles under a rattan hood */}
+              <mesh position={[0, 0.22, 0.1]} rotation-x={Math.PI / 2} rotation-z={Math.PI / 2} scale={[0.17, 0.4, 0.17]}>
+                <cylinderGeometry args={[1, 1, 1, 10, 1, true, 0, Math.PI]} />
+                <meshStandardMaterial color="#b89a64" roughness={0.9} side={2} />
+              </mesh>
+            </group>
+          ) : null;
+        })}
+      {pk > 0.02 &&
+        Array.from({length: PARTY}, (_, i) => {
+          const p = partyAt(i, t);
+          return (
+            <group key={i} position={[p.x, 0.05, p.z]} rotation-y={p.rot} scale={0.26 * pk}>
+              <Walker step={t * 1.3 + i * 0.29} i={i} still={!p.moving} load={i % 4 === 0} />
+            </group>
+          );
+        })}
+    </group>
+  );
+};
+const JarTrade: React.FC<{t: number}> = ({t}) => {
+  const pk = potterK(t);
+  const jk = jarBoatK(t);
+  const b = jarBoatAt(t);
+  return (
+    <group>
+      {pk > 0.02 &&
+        Array.from({length: POTTERS}, (_, i) => {
+          const p = potterAt(i, t);
+          return (
+            <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.26 * pk}>
+              <Walker step={t * 1.5 + i * 0.4} i={i} load={p.load} />
+              {p.load && (
+                <group position={[0, 1.75, 0]}>
+                  <JarShape s={0.5} />
+                </group>
+              )}
+            </group>
+          );
+        })}
+      {jk > 0.02 && (
+        <group position={[b.x, BOAT_Y, b.z]} rotation-y={b.rot} scale={jk}>
+          <Boat len={2.0} beam={0.32} c="#4e3522" t={t} rowers={2} />
+          {Array.from({length: 8}, (_, i) => (
+            <group key={i} position={[(i % 2 ? 0.1 : -0.1), 0.12, -0.45 + Math.floor(i / 2) * 0.28]}>
+              <JarShape s={0.12} />
+            </group>
+          ))}
+        </group>
+      )}
+    </group>
+  );
+};
+const Wave: React.FC<{t: number}> = ({t}) => {
+  const k = settlerK(t);
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {Array.from({length: SETTLERS}, (_, i) => {
+        const p = settlerAt(i, t);
+        return p ? (
+          <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={0.26 * k}>
+            <Walker step={t * 1.4 + i * 0.31} i={i} load={i % 3 === 0} />
+          </group>
+        ) : null;
+      })}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ the rename: Rama II's barge, the lotus offering
+const Rename: React.FC<{t: number}> = ({t}) => {
+  const rk = royalK(t);
+  const ok = offerK(t);
+  const bk = bankK(t);
+  const b = royalAt(t);
+  return (
+    <group>
+      {rk > 0.02 && (
+        <group position={[b.x, BOAT_Y, b.z]} rotation-y={b.rot} scale={rk}>
+          <Boat len={3.0} beam={0.26} c="#8e1f22" t={t} rowers={8} />
+          {/* the gilt prow and the royal pavilion (บุษบก) amidships */}
+          <mesh position={[0, 0.38, 1.4]} rotation-x={-0.35}>
+            <coneGeometry args={[0.07, 0.6, 8]} />
+            <meshStandardMaterial color="#d4a63a" roughness={0.5} />
+          </mesh>
+          <group position={[0, 0.16, -0.1]}>
+            {[-1, 1].map((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * 0.12, 0.22, sz * 0.16]} s={[0.03, 0.44, 0.03]} c="#d4a63a" />))}
+            <Box p={[0, 0.06, 0]} s={[0.3, 0.08, 0.38]} c="#b8302c" />
+            <HipRoof w={0.34} l={0.42} h={0.36} y={0.44} color="#d4a63a" />
+          </group>
+        </group>
+      )}
+      {ok > 0.02 &&
+        Array.from({length: OFFER_BOATS}, (_, i) => {
+          const p = offerAt(i, t);
+          return (
+            <group key={i} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={ok}>
+              <Boat len={0.9} beam={0.13} c="#5f4129" t={t} rowers={1} />
+              <mesh position={[0, 0.34, 0.2]}>
+                <sphereGeometry args={[0.07, 10, 8]} />
+                <meshStandardMaterial color={PINK} roughness={0.6} />
+              </mesh>
+            </group>
+          );
+        })}
+      {bk > 0.02 &&
+        Array.from({length: BANK_CROWD}, (_, i) => {
+          const [x, z] = bankAt(i);
+          return (
+            <group key={i} position={[x, 0.02, z]} rotation-y={Math.atan2(b.x - x, b.z - z)} scale={0.26 * bk}>
+              <Walker step={0} i={i} still />
+              <mesh position={[0.05, 2.0, 0.2]}>
+                <sphereGeometry args={[0.16, 10, 8]} />
+                <meshStandardMaterial color={PINK} roughness={0.6} />
+              </mesh>
+            </group>
+          );
+        })}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ Khlong Rangsit, its laterals, the diggers and the rice barges
+const D_TIWANON = atAlong(KHLONG, TIWANON_BRIDGE);
+const D_RAIL = atAlong(KHLONG, RAIL_BRIDGE);
+const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const d = canalD(t);
+  const dk = diggerK(t);
+  const bk = bargeK(t);
+  if (d < 0.05) return null;
+  return (
+    <group>
+      {pieces(KHLONG, d).map(([a, b], i) => (
+        <group key={i}>
+          <Strip a={a} b={b} w={KHLONG_W + 0.5} h={0.05} y={0.03} c={EARTH} />
+          <Strip a={a} b={b} w={KHLONG_W} h={0.05} y={0.06} c={WATER} />
+        </group>
+      ))}
+      {LATERAL_AT.map((p, i) => {
+        const k = lateralK(i, t);
+        if (k < 0.02 || d < KHLONG_L * 0.4 + i) return null;
+        return (
+          <group key={i}>
+            <Strip a={[p.x, p.z]} b={[p.x, p.z - LATERAL_N * k]} w={0.36} h={0.04} y={0.03} c={EARTH} />
+            <Strip a={[p.x, p.z]} b={[p.x, p.z - LATERAL_N * k]} w={0.2} h={0.04} y={0.055} c={WATER} />
+            <Strip a={[p.x, p.z]} b={[p.x, Math.min(TILE.z1 - 0.5, p.z + LATERAL_S * k)]} w={0.36} h={0.04} y={0.03} c={EARTH} />
+            <Strip a={[p.x, p.z]} b={[p.x, Math.min(TILE.z1 - 0.5, p.z + LATERAL_S * k)]} w={0.2} h={0.04} y={0.055} c={WATER} />
+          </group>
+        );
+      })}
+      {/* the Northern Line's bridge over the canal (2439) and Tiwanon's (2505) */}
+      {d > D_RAIL + 0.6 && Y >= 1895 && <Box p={[RAIL_X, 0.16, RAIL_BRIDGE[1]]} s={[0.7, 0.12, 1.3]} c="#5e5a55" />}
+      {d > D_TIWANON + 0.6 && Y >= 1962 && (
+        <group position={[TIWANON_BRIDGE[0], 0, TIWANON_BRIDGE[1]]}>
+          <Box p={[0, 0.17, 0]} s={[0.62, 0.1, 1.3]} c="#b9b4aa" />
+          {[-1, 1].map((s) => (
+            <Box key={s} p={[s * 0.3, 0.26, 0]} s={[0.04, 0.08, 1.3]} c="#e2ddd2" />
+          ))}
+        </group>
+      )}
+      {dk > 0.02 &&
+        Array.from({length: DIGGERS}, (_, i) => {
+          const p = diggerAt(i, t);
+          const swing = Math.sin(t * 6 + i * 1.3);
+          return (
+            <group key={i} position={[p.px, 0.03, p.pz]} rotation-y={p.rot + (p.side > 0 ? -Math.PI / 2 : Math.PI / 2)} scale={0.26 * dk}>
+              <Walker step={0} i={i} still load={i % 4 === 3} />
+              {i % 4 !== 3 && (
+                <group position={[0, 1.3, 0.25]} rotation-x={0.4 + swing * 0.6}>
+                  <mesh position={[0, 0, 0.5]} rotation-x={Math.PI / 2}>
+                    <cylinderGeometry args={[0.03, 0.03, 1.1, 5]} />
+                    <meshStandardMaterial color="#6b4a2a" roughness={0.8} />
+                  </mesh>
+                  <Box p={[0, -0.12, 1.05]} s={[0.24, 0.26, 0.04]} c="#77736c" />
+                </group>
+              )}
+            </group>
+          );
+        })}
+      {bk > 0.02 &&
+        Array.from({length: BARGES}, (_, i) => {
+          const p = bargeAt(i, t);
+          return (
+            <group key={i} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={[0.75 * bk, bk, bk]}>
+              <Boat len={1.4} beam={0.2} c="#4e3522" t={t} rowers={1} />
+              {/* rice sacks under the barge's curved roof */}
+              <mesh position={[0, 0.2, -0.1]} rotation-x={Math.PI / 2} rotation-z={Math.PI / 2} scale={[0.16, 0.55, 0.16]}>
+                <cylinderGeometry args={[1, 1, 1, 10, 1, true, 0, Math.PI]} />
+                <meshStandardMaterial color="#6e5233" roughness={0.9} side={2} />
+              </mesh>
+              <Box p={[0, 0.15, -0.1]} s={[0.22, 0.1, 0.5]} c="#e2d6b0" />
+            </group>
+          );
+        })}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ Rangsit: the market town at the canal and the station
+const Rangsit: React.FC<{Y: number}> = ({Y}) => (
+  <group>
+    {RANGSIT_BLOCKS.map((b, i) => {
+      const k = smooth((Y - b.built) / 4);
+      if (k < 0.02) return null;
+      const h = b.h * (Y > 1990 ? 1.3 : 1);
+      return (
+        <group key={i} position={[b.x, 0, b.z]} scale={[1, k, 1]}>
+          <Box p={[0, h / 2, 0]} s={[b.w, h, b.d]} c={i % 4 ? '#e4ddcf' : '#cfc3ad'} />
+          <Box p={[0, h + 0.03, 0]} s={[b.w + 0.06, 0.06, b.d + 0.06]} c={i % 3 ? '#8f8a84' : '#a4553a'} />
+        </group>
+      );
+    })}
+  </group>
+);
+
+// ------------------------------------------------------------------ Thammasat, Rangsit campus
+const Thammasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const k = tuK(t, Y);
+  const sk = studentK(t);
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {smooth(k * 1.5) > 0.02 && (
+        <mesh position={[(TU.x0 + TU.x1) / 2, 0.03, (TU.z0 + TU.z1) / 2]} scale={[smooth(k * 1.5), 1, smooth(k * 1.5)]} receiveShadow>
+          <boxGeometry args={[TU.x1 - TU.x0, 0.04, TU.z1 - TU.z0]} />
+          <meshStandardMaterial color="#8fa86a" roughness={0.95} />
+        </mesh>
+      )}
+      {TU_BLOCKS.map((b, i) => {
+        const bk = smooth((k - b.k0) / 0.45);
+        if (bk < 0.02) return null;
+        return (
+          <group key={i} position={[b.x, 0, b.z]} scale={[1, bk, 1]}>
+            <Box p={[0, b.h / 2, 0]} s={[b.w, b.h, b.d]} c="#f0ebe0" />
+            <Box p={[0, b.h + 0.04, 0]} s={[b.w + 0.08, 0.08, b.d + 0.08]} c="#b8302c" />
+          </group>
+        );
+      })}
+      {/* the dome at the campus's heart, its yellow-red */}
+      {(() => {
+        const dk = smooth((k - 0.4) / 0.45);
+        if (dk < 0.02) return null;
+        return (
+          <group position={[TU_C[0], 0, TU_C[1]]} scale={[1, dk, 1]}>
+            <Box p={[0, 0.5, 0]} s={[1.6, 1.0, 1.6]} c="#f3eee2" />
+            <mesh position={[0, 1.0, 0]} castShadow>
+              <sphereGeometry args={[0.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+              <meshStandardMaterial color="#d8a83a" roughness={0.6} />
+            </mesh>
+          </group>
+        );
+      })()}
+      {sk > 0.02 &&
+        Array.from({length: STUDENTS}, (_, i) => {
+          const p = studentAt(i, t);
+          return (
+            <group key={i} position={[p.x, 0.05, p.z]} rotation-y={p.rot} scale={0.26 * sk}>
+              <Walker step={t * 1.5 + i * 0.33} i={i % 2 ? 0 : 1} still={!p.moving} />
+            </group>
+          );
+        })}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ the Red Line: the viaduct, Rangsit station, the train
+const V_Z0 = TILE.z1;
+const V_Z1 = RED_STATION[1] - 3.2;
+const RedLine: React.FC<{t: number}> = ({t}) => {
+  const k = viaductK(t);
+  const tk = redK(t);
+  if (k < 0.02) return null;
+  const zEnd = V_Z0 + (V_Z1 - V_Z0) * k;
+  const cols = [];
+  for (let z = V_Z0 - 1; z > V_Z1; z -= 2.2) {
+    const ck = smooth((V_Z0 - z) / (V_Z0 - V_Z1) < k ? (k - (V_Z0 - z) / (V_Z0 - V_Z1)) * 6 : 0);
+    if (ck > 0.02) cols.push(<Box key={z} p={[VIADUCT_X, (DECK_Y * ck) / 2, z]} s={[0.22, DECK_Y * ck, 0.22]} c="#c9c5bd" />);
+  }
+  return (
+    <group>
+      {cols}
+      <Box p={[VIADUCT_X, DECK_Y + 0.06, (V_Z0 + zEnd) / 2]} s={[0.9, 0.14, Math.max(0.05, V_Z0 - zEnd)]} c="#d6d2ca" />
+      {smooth((k - 0.8) / 0.2) > 0.02 && (
+        <group position={[RED_STATION[0], DECK_Y, RED_STATION[1]]} scale={[1, smooth((k - 0.8) / 0.2), 1]}>
+          <Box p={[0, 0.12, 0]} s={[2.0, 0.1, 4.6]} c="#d9d4cb" />
+          <mesh position={[0, 0.85, 0]} castShadow>
+            <cylinderGeometry args={[1.25, 1.25, 4.8, 16, 1, true, -Math.PI / 2, Math.PI]} />
+            <meshStandardMaterial color="#e9e5dc" roughness={0.6} side={2} />
+          </mesh>
+          {[-1, 1].map((s) => (
+            <Box key={s} p={[s * 1.15, -DECK_Y / 2, 0]} s={[0.3, DECK_Y, 3.8]} c="#c9c5bd" />
+          ))}
+        </group>
+      )}
+      {tk > 0.02 &&
+        Array.from({length: RED_CARS}, (_, c) => {
+          const p = redAt(t, c);
+          if (p.z < V_Z1 || p.z > V_Z0) return null;
+          return (
+            <group key={c} position={[p.x, DECK_Y + 0.14, p.z]} scale={tk}>
+              <Box p={[0, 0.28, 0]} s={[0.5, 0.5, 0.98]} c="#f2f0ea" />
+              <Box p={[0, 0.2, 0]} s={[0.52, 0.1, 0.99]} c="#c8202a" />
+              <Box p={[0, 0.38, 0]} s={[0.52, 0.12, 0.9]} c="#3a4452" />
+            </group>
+          );
+        })}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ the festival: the lotus offering by boat
+const Fest: React.FC<{t: number; night: number}> = ({t, night}) => {
+  const mk = monkK(t);
+  const fk = festK(t);
+  return (
+    <group>
+      {mk > 0.02 &&
+        Array.from({length: MONK_BOATS}, (_, i) => {
+          const p = monkAt(i, t);
+          return (
+            <group key={i} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={mk}>
+              <Boat len={1.05} beam={0.2} c="#5f4129" t={t} rowers={0} />
+              <group position={[0, 0.08, 0.15]} rotation-y={Math.PI / 2} scale={0.32}>
+                <Monk step={0} />
+              </group>
+              <group position={[0, 0.06, -0.3]} scale={0.2}>
+                <Walker step={0} i={i} still />
+              </group>
+            </group>
+          );
+        })}
+      {fk > 0.02 &&
+        Array.from({length: FEST_CROWD}, (_, i) => {
+          const [x, z] = festAt(i);
+          return (
+            <group key={i} position={[x, 0.02, z]} rotation-y={Math.PI / 2} scale={0.26 * fk}>
+              <Walker step={t + i} i={i % 2 ? 5 : 4} still />
+              <mesh position={[0.25, 1.5, 0.35]}>
+                <sphereGeometry args={[0.16, 10, 8]} />
+                <meshStandardMaterial color={PINK} roughness={0.6} emissive={PINK} emissiveIntensity={night * 0.3} />
+              </mesh>
+            </group>
+          );
+        })}
+    </group>
+  );
+};
+
+export const PathumThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => (
+  <group>
+    <Pond />
+    <Hero t={t} />
+    <SamKhok t={t} Y={Y} />
+    <MonArrival t={t} />
+    <JarTrade t={t} />
+    <Wave t={t} />
+    <Rename t={t} />
+    <Canal t={t} Y={Y} />
+    <Rangsit Y={Y} />
+    <Thammasat t={t} Y={Y} />
+    <RedLine t={t} />
+    <Fest t={t} night={night} />
+    <Callback t={t} night={night} />
+  </group>
+);

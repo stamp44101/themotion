@@ -46,6 +46,7 @@ import {TRAT} from './cities/trat';
 import {KAMPHAENGPHET} from './cities/kamphaengphet';
 import {TAK} from './cities/tak';
 import {LAMPHUN} from './cities/lamphun';
+import {PATHUMTHANI} from './cities/pathumthani';
 import {NONGKHAI} from './cities/nongkhai';
 import {PHRAE} from './cities/phrae';
 import {ROIET} from './cities/roiet';
@@ -141,6 +142,7 @@ const Trat: React.FC = () => <DioramaComposition city={TRAT} />;
 const KamphaengPhet: React.FC = () => <DioramaComposition city={KAMPHAENGPHET} />;
 const Tak: React.FC = () => <DioramaComposition city={TAK} />;
 const Lamphun: React.FC = () => <DioramaComposition city={LAMPHUN} />;
+const PathumThani: React.FC = () => <DioramaComposition city={PATHUMTHANI} />;
 const NongKhai: React.FC = () => <DioramaComposition city={NONGKHAI} />;
 const Phrae: React.FC = () => <DioramaComposition city={PHRAE} />;
 const Roiet: React.FC = () => <DioramaComposition city={ROIET} />;
@@ -408,6 +410,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="KamphaengPhet" component={KamphaengPhet} durationInFrames={(KAMPHAENGPHET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Tak" component={Tak} durationInFrames={(TAK.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Lamphun" component={Lamphun} durationInFrames={(LAMPHUN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="PathumThani" component={PathumThani} durationInFrames={(PATHUMTHANI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhai" component={NongKhai} durationInFrames={(NONGKHAI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Phrae" component={Phrae} durationInFrames={(PHRAE.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Roiet" component={Roiet} durationInFrames={(ROIET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
