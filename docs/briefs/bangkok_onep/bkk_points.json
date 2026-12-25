@@ -1,0 +1,2176 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-25T03:05:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 88122604,
+  "lat": 13.7525602,
+  "lon": 100.4882707,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang N9",
+    "name:fr": "Tha Chang",
+    "name:th": "ท่าช้าง",
+    "operator": "CPX-G,CPX-OCPX-T",
+    "public_transport": "stop_position",
+    "ref": "N9"
+  }
+},
+{
+  "type": "node",
+  "id": 257067085,
+  "lat": 13.7187781,
+  "lon": 100.5142128,
+  "tags": {
+    "addr:province": "กรุงเทพมหานคร",
+    "name": "สะพานตากสิน",
+    "name:de": "Saphan Taksin",
+    "name:en": "Saphan Taksin",
+    "name:fr": "Saphan Taksin",
+    "name:ja": "サパーンタークシン",
+    "name:th": "สะพานตากสิน",
+    "name:zh": "鄭皇橋",
+    "name:zh-Hans": "郑皇桥",
+    "name:zh-Hant": "鄭皇橋",
+    "operator": "ระบบขนส่งมวลชนกรุงเทพ",
+    "province": "Bangkok",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "S6",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wikidata": "Q1021944"
+  }
+},
+{
+  "type": "node",
+  "id": 373097475,
+  "lat": 13.7456566,
+  "lon": 100.5334091,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "colour": "blue",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "สยามสแควร์",
+    "name:en": "Siam Square",
+    "name:th": "สยามสแควร์",
+    "public_transport": "platform",
+    "ref": "24",
+    "route_ref": "15;16;21;25;40;48;54;73;141;204;501;508",
+    "shelter": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1692209237,
+  "lat": 13.7456236,
+  "lon": 100.5342199,
+  "tags": {
+    "addr:district": "ปทุมวัน",
+    "addr:district:en": "Pathumwan",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:province:en": "Bangkok",
+    "addr:street": "ถนนพระรามที่ 1",
+    "addr:street:en": "Rama I Road",
+    "addr:subdistrict": "ปทุมวัน",
+    "name": "สยาม",
+    "name:en": "Siam",
+    "name:ja": "サイアム",
+    "name:ko": "싸얌역",
+    "name:nod": "ᩈᩡᩉ᩠ᨿᩣ᩠ᨾ",
+    "name:th": "สยาม",
+    "network": "BTS",
+    "operator": "ระบบขนส่งมวลชนกรุงเทพ",
+    "operator:en": "Bangkok Mass Transit System;BTSC",
+    "province": "กรุงเทพมหานคร",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "CEN",
+    "station": "subway",
+    "subway": "yes",
+    "toilets:wheelchair": "no",
+    "website": "https://www.bts.co.th/library/system-structuer.html",
+    "wheelchair": "yes",
+    "wikidata": "Q1016037",
+    "wikipedia": "th:สถานีสยาม"
+  }
+},
+{
+  "type": "node",
+  "id": 1697004538,
+  "lat": 13.7456968,
+  "lon": 100.5342336,
+  "tags": {
+    "local_ref": "1",
+    "name": "สยาม",
+    "name:en": "Siam",
+    "name:ja": "サイアム",
+    "name:ko": "싸얌역",
+    "name:nod": "ᩈᩡᩉ᩠ᨿᩣ᩠ᨾ",
+    "name:th": "สยาม",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1697004542,
+  "lat": 13.7455463,
+  "lon": 100.5342054,
+  "tags": {
+    "local_ref": "4",
+    "name": "สยาม",
+    "name:en": "Siam",
+    "name:ja": "サイアム",
+    "name:ko": "싸얌역",
+    "name:nod": "ᩈᩡᩉ᩠ᨿᩣ᩠ᨾ",
+    "name:th": "สยาม",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1697004544,
+  "lat": 13.7455583,
+  "lon": 100.5342076,
+  "tags": {
+    "local_ref": "3",
+    "name": "สยาม",
+    "name:en": "Siam",
+    "name:ja": "サイアム",
+    "name:ko": "싸얌역",
+    "name:nod": "ᩈᩡᩉ᩠ᨿᩣ᩠ᨾ",
+    "name:th": "สยาม",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1697004551,
+  "lat": 13.7456840,
+  "lon": 100.5342312,
+  "tags": {
+    "local_ref": "2",
+    "name": "สยาม",
+    "name:en": "Siam",
+    "name:ja": "サイアム",
+    "name:ko": "싸얌역",
+    "name:nod": "ᩈᩡᩉ᩠ᨿᩣ᩠ᨾ",
+    "name:th": "สยาม",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1700318700,
+  "lat": 13.7458988,
+  "lon": 100.5330435,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "colour": "blue",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "สยามเซ็นเตอร์",
+    "name:en": "Siam Center",
+    "name:th": "สยามเซ็นเตอร์",
+    "public_transport": "platform",
+    "ref": "23",
+    "route_ref": "15;40;48;54;73;73ก;79;93;204;501;2-2;2-34R;2-46;",
+    "shelter": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2203963656,
+  "lat": 13.7457820,
+  "lon": 100.5330851,
+  "tags": {
+    "name": "สยาม",
+    "name:en": "Siam",
+    "name:nod": "ᩈᩡᩉ᩠ᨿᩣ᩠ᨾ",
+    "name:th": "สยาม",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2313566460,
+  "lat": 13.7518891,
+  "lon": 100.5012654,
+  "tags": {
+    "admin_level": "8",
+    "alt_name:en": "Giant Swing",
+    "name": "เสาชิงช้า",
+    "name:en": "Sao Chingcha",
+    "name:th": "เสาชิงช้า",
+    "official_name": "แขวงเสาชิงช้า",
+    "official_name:en": "Sao Chingcha Subdistrict",
+    "official_name:th": "แขวงเสาชิงช้า",
+    "place": "quarter",
+    "population": "1838",
+    "population:date": "2024",
+    "source:population": "wikipedia",
+    "wikidata": "Q15733315",
+    "wikipedia": "th:แขวงเสาชิงช้า"
+  }
+},
+{
+  "type": "node",
+  "id": 2313566466,
+  "lat": 13.7523769,
+  "lon": 100.4890064,
+  "tags": {
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2367434259,
+  "lat": 13.7406467,
+  "lon": 100.4980403,
+  "tags": {
+    "artwork_type": "statue",
+    "historic": "monument",
+    "name": "ปฐมบรมราชานุสรณ์",
+    "name:en": "King Rama I (Phra Buddha Yodfa) Statue",
+    "name:th": "ปฐมบรมราชานุสรณ์",
+    "tourism": "artwork",
+    "wikidata": "Q108821678",
+    "wikipedia": "th:ปฐมบรมราชานุสรณ์"
+  }
+},
+{
+  "type": "node",
+  "id": 2687337676,
+  "lat": 13.7518624,
+  "lon": 100.4892937,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang",
+    "name:th": "ท่าช้าง",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3309041468,
+  "lat": 13.7531549,
+  "lon": 100.4883181,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang",
+    "name:fr": "Tha Chang",
+    "name:th": "ท่าช้าง",
+    "public_transport": "stop_position",
+    "ref": "N9"
+  }
+},
+{
+  "type": "node",
+  "id": 3309041474,
+  "lat": 13.7532018,
+  "lon": 100.4883207,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang",
+    "name:fr": "Tha Chang",
+    "name:th": "ท่าช้าง",
+    "public_transport": "stop_position",
+    "ref": "N9"
+  }
+},
+{
+  "type": "node",
+  "id": 4825056443,
+  "lat": 13.7527209,
+  "lon": 100.5011104,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "เสาชิงช้า",
+    "name:en": "Giant Swing",
+    "name:th": "เสาชิงช้า",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 6167718985,
+  "lat": 13.7641078,
+  "lon": 100.4963148,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "bench": "no",
+    "bin": "no",
+    "ferry": "yes",
+    "name": "ป้อมพระสุเมรุ",
+    "name:en": "Phra Sumen Fort",
+    "name:th": "ป้อมพระสุเมรุ",
+    "public_transport": "station",
+    "ref": "7"
+  }
+},
+{
+  "type": "node",
+  "id": 6315288885,
+  "lat": 13.7545279,
+  "lon": 100.4938507,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "colour": "blue",
+    "highway": "bus_stop",
+    "name": "สนามหลวง (ตรงข้ามฎีกา)",
+    "name:en": "Sanam Luang (Opposite Supreme Court)",
+    "name:th": "สนามหลวง (ตรงข้ามฎีกา)",
+    "public_transport": "platform",
+    "ref": "10",
+    "route_ref": "2;3;6;9;30;33;44;47;59;60;65;70;80;91;123;124;203;503;507",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6371902497,
+  "lat": 13.7537199,
+  "lon": 100.4939627,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "colour": "blue",
+    "highway": "bus_stop",
+    "name": "ศาลหลักเมือง",
+    "name:en": "City Pillar Shrine",
+    "name:th": "ศาลหลักเมือง",
+    "public_transport": "platform",
+    "ref": "11",
+    "route_ref": "6;9;32;44;47;60;82;203;503",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6463773574,
+  "lat": 13.7438761,
+  "lon": 100.4899411,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "วัดอรุณราชวราราม",
+    "name:en": "Wat Arun Ratchawararam",
+    "name:th": "วัดอรุณราชวราราม",
+    "province": "Bangkok",
+    "public_transport": "stop_position",
+    "ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 6463773575,
+  "lat": 13.7440526,
+  "lon": 100.4898380,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "วัดอรุณราชวราราม",
+    "name:en": "Wat Arun Ratchawararam",
+    "name:th": "วัดอรุณราชวราราม",
+    "province": "กรุงเทพมหานคร",
+    "public_transport": "stop_position",
+    "ref": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 7332045441,
+  "lat": 13.7539479,
+  "lon": 100.5061647,
+  "tags": {
+    "image": "https://images.mapillary.com/9IYQeCvdVf9Rj77Hg_CJgA/thumb-2048.jpg",
+    "information": "map",
+    "mapillary": "985575628851125",
+    "name": "ภูเขาทอง",
+    "name:en": "The Golden Mount",
+    "name:th": "ภูเขาทอง",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7856869161,
+  "lat": 13.7499943,
+  "lon": 100.4917502,
+  "tags": {
+    "admin_level": "8",
+    "name": "พระบรมมหาราชวัง",
+    "name:en": "Phra Borom Maha Ratchawang",
+    "name:ja": "プラボーロムマハーラーチャワン",
+    "name:th": "พระบรมมหาราชวัง",
+    "name:vi": "Phra Borom Maha Ratchawang",
+    "name:zh": "大皇宫",
+    "official_name": "แขวงพระบรมมหาราชวัง",
+    "official_name:en": "Phra Borom Maha Ratchawang Subdistrict",
+    "official_name:th": "แขวงพระบรมมหาราชวัง",
+    "place": "quarter",
+    "population": "2884",
+    "population:date": "2024",
+    "source:population": "wikipedia",
+    "wikidata": "Q15735512",
+    "wikipedia": "th:แขวงพระบรมมหาราชวัง"
+  }
+},
+{
+  "type": "node",
+  "id": 9622825431,
+  "lat": 13.7527005,
+  "lon": 100.4882740,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang",
+    "name:fr": "Tha Chang",
+    "name:th": "ท่าช้าง",
+    "public_transport": "stop_position",
+    "ref": "N9"
+  }
+},
+{
+  "type": "node",
+  "id": 9732527067,
+  "lat": 13.7537186,
+  "lon": 100.5049666,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "ป้อมมหากาฬ",
+    "name:en": "Mahakan Fort",
+    "name:th": "ป้อมมหากาฬ",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 10998234682,
+  "lat": 13.7398459,
+  "lon": 100.5162847,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "local_ref": "รับ",
+    "name": "สถานีกรุงเทพ (หัวลำโพง)",
+    "name:en": "Bangkok Station (Hua Lamphong)",
+    "name:th": "ท่ารถหัวลำโพง",
+    "note": "29 lines/routes",
+    "public_transport": "station",
+    "route_ref": "49;277"
+  }
+},
+{
+  "type": "node",
+  "id": 11047824232,
+  "lat": 13.7272154,
+  "lon": 100.5261420,
+  "tags": {
+    "addr:housenumber": "88/1",
+    "addr:street": "ซอยนราธิวาสราชนครินทร์ 2",
+    "name": "สยามเฟล็กซ์แพ็ค",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 12179844078,
+  "lat": 13.7429112,
+  "lon": 100.5049264,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "236",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเยาวราช",
+    "addr:subdistrict": "จักรวรรดิ",
+    "name": "สยามคราวน์",
+    "name:en": "Siam Crown -Thai Costumes Rental",
+    "name:th": "สยามคราวน์",
+    "opening_hours": "Mo-Su 08:00-18:00",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 12620720586,
+  "lat": 13.7574784,
+  "lon": 100.5042082,
+  "tags": {
+    "construction": "station",
+    "fixme": "update to subway stopping location when opened",
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:en": "Democracy Monument",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "railway": "construction",
+    "ref": "PP22"
+  }
+},
+{
+  "type": "node",
+  "id": 13414999955,
+  "lat": 13.7029875,
+  "lon": 100.4918480,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "สยามเจริญนคร",
+    "name:en": "Siam Charoennakhon",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 13971907544,
+  "lat": 13.7566773,
+  "lon": 100.5042404,
+  "tags": {
+    "construction:railway": "station",
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:en": "Democracy Monument",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "note": "อย่าเพิ่มแท็ก railway=station และ/หรือ public_transport=station ก่อนที่จะเปิดให้บริการ | Do not add railway=station and/or public_transport=station tags before operational service",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "station",
+    "ref": "PP22;OR05",
+    "station": "subway",
+    "status": "inactive",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13971907545,
+  "lat": 13.7569326,
+  "lon": 100.5045131,
+  "tags": {
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:en": "Democracy Monument",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13971907546,
+  "lat": 13.7570098,
+  "lon": 100.5046459,
+  "tags": {
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:en": "Democracy Monument",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13971907547,
+  "lat": 13.7566108,
+  "lon": 100.5033869,
+  "tags": {
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:en": "Democracy Monument",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13971907548,
+  "lat": 13.7565150,
+  "lon": 100.5033677,
+  "tags": {
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:en": "Democracy Monument",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13980424271,
+  "lat": 13.7592510,
+  "lon": 100.4927997,
+  "tags": {
+    "construction:railway": "station",
+    "name": "สนามหลวง",
+    "name:en": "Sanam Luang",
+    "name:th": "สนามหลวง",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "note": "อย่าเพิ่มแท็ก railway=station และ/หรือ public_transport=station ก่อนที่จะเปิดให้บริการ | Do not add railway=station and/or public_transport=station tags before operational service",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "station",
+    "station": "subway",
+    "status": "inactive",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13980424272,
+  "lat": 13.7592164,
+  "lon": 100.4927593,
+  "tags": {
+    "name": "สนามหลวง",
+    "name:en": "Sanam Luang",
+    "name:th": "สนามหลวง",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13980424273,
+  "lat": 13.7592901,
+  "lon": 100.4928495,
+  "tags": {
+    "name": "สนามหลวง",
+    "name:en": "Sanam Luang",
+    "name:th": "สนามหลวง",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14352068319,
+  "lat": 13.7188128,
+  "lon": 100.5142230,
+  "tags": {
+    "name": "สะพานตากสิน",
+    "name:de": "Saphan Taksin",
+    "name:en": "Saphan Taksin",
+    "name:fr": "Saphan Taksin",
+    "name:th": "สะพานตากสิน",
+    "operator": "ระบบขนส่งมวลชนกรุงเทพ",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 23482754,
+  "center": {
+    "lat": 13.7495708,
+    "lon": 100.4917924
+  },
+  "tags": {
+    "alt_name:en": "Grand Royal Palace;The Grand Palace & Wat Phra Kaew",
+    "barrier": "city_wall",
+    "castle_type": "palace",
+    "email": "ticket@palaces.mail.go.th",
+    "fee": "yes",
+    "historic": "castle",
+    "image": "https://photos.app.goo.gl/ExPw1koPgsE2wo2UA",
+    "mapillary": "https://www.mapillary.com/map/im/_U0NFzApfUtjloIjLzDgYQ",
+    "name": "พระบรมมหาราชวัง",
+    "name:de": "Großer Palast",
+    "name:en": "Grand Palace",
+    "name:es": "Gran Palacio",
+    "name:it": "Grande palazzo reale",
+    "name:ja": "グランドパレス",
+    "name:ko": "방콕 왕궁",
+    "name:pt": "Grande Palácio",
+    "name:ru": "Королевский дворец",
+    "name:th": "พระบรมมหาราชวัง",
+    "name:tr": "Büyük Saray",
+    "name:zh": "曼谷大王宫",
+    "opening_hours": "Mo-Su 08:30-15:30",
+    "tourism": "attraction",
+    "website": "https://www.royalgrandpalace.th/en/home",
+    "wheelchair": "yes",
+    "wikidata": "Q873769",
+    "wikipedia": "th:พระบรมมหาราชวัง"
+  }
+},
+{
+  "type": "way",
+  "id": 23630232,
+  "center": {
+    "lat": 13.7551616,
+    "lon": 100.4930693
+  },
+  "tags": {
+    "alt_name": "ท้องสนามหลวง",
+    "alt_name:th": "ท้องสนามหลวง",
+    "designation": "Sanam Luang",
+    "leisure": "park",
+    "name": "สนามหลวง",
+    "name:en": "Sanam Luang",
+    "name:ja": "サナーム・ルアン",
+    "name:th": "สนามหลวง",
+    "name:tr": "Sanam Luang Parkı",
+    "old_name": "ทุ่งพระเมรุ",
+    "old_name:en": "Thung Phra Meru",
+    "old_name:th": "ทุ่งพระเมรุ",
+    "source": "Bing",
+    "wikidata": "Q767544",
+    "wikimedia_commons": "Category:Sanam Luang",
+    "wikipedia": "th:ท้องสนามหลวง"
+  }
+},
+{
+  "type": "way",
+  "id": 25745751,
+  "center": {
+    "lat": 13.7444900,
+    "lon": 100.5330593
+  },
+  "tags": {
+    "highway": "pedestrian",
+    "motor_vehicle": "customers",
+    "motor_vehicle:conditional": "no @ (Mo-Th 15:00-23:00; Fr-Su 11:00-23:00)",
+    "name": "สยามสแควร์ซอย 7",
+    "name:en": "Siam Square Soi 7",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 7",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27135476,
+  "center": {
+    "lat": 13.7452167,
+    "lon": 100.5328848
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "service",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 3",
+    "name:en": "Siam Square Soi 3",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 3",
+    "oneway": "no",
+    "sidewalk": "both",
+    "sidewalk:both": "separate"
+  }
+},
+{
+  "type": "way",
+  "id": 27135538,
+  "center": {
+    "lat": 13.7453823,
+    "lon": 100.5315933
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "unclassified",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 1",
+    "name:en": "Siam Square Soi 1",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 1",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 27135540,
+  "center": {
+    "lat": 13.7452983,
+    "lon": 100.5320785
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "service",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 2",
+    "name:en": "Siam Square Soi 2",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 2",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 31972872,
+  "center": {
+    "lat": 13.7447473,
+    "lon": 100.5331241
+  },
+  "tags": {
+    "landuse": "retail",
+    "name": "สยามสแควร์",
+    "name:en": "Siam Square",
+    "name:ja": "サイアムスクエア",
+    "name:pt": "Praça Siam",
+    "name:th": "สยามสแควร์",
+    "name:vi": "Quảng trường Siam",
+    "name:zh": "暹羅廣場",
+    "wikidata": "Q1856401",
+    "wikipedia": "th:สยามสแควร์"
+  }
+},
+{
+  "type": "way",
+  "id": 31973452,
+  "center": {
+    "lat": 13.7440060,
+    "lon": 100.5342918
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "unclassified",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 8",
+    "name:en": "Siam Square Soi 8",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 8",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31973453,
+  "center": {
+    "lat": 13.7441527,
+    "lon": 100.5334299
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "service",
+    "name": "สยามสแควร์ซอย 9",
+    "name:en": "Siam Square Soi 9",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 9",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31973455,
+  "center": {
+    "lat": 13.7442762,
+    "lon": 100.5327008
+  },
+  "tags": {
+    "highway": "service",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 10",
+    "name:en": "Siam Square Soi 10",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 10",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31973457,
+  "center": {
+    "lat": 13.7444407,
+    "lon": 100.5317368
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "unclassified",
+    "name": "สยามสแควร์ซอย 11",
+    "name:en": "Siam Square Soi 11",
+    "name:th": "สยามสแควร์ซอย 11",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31987148,
+  "center": {
+    "lat": 13.7717072,
+    "lon": 100.5131023
+  },
+  "tags": {
+    "access": "private",
+    "building": "yes",
+    "castle_type": "palace",
+    "historic": "castle",
+    "layer": "1",
+    "name": "พระที่นั่งอนันตสมาคม",
+    "name:de": "Ananta-Samakhom-Thronhalle",
+    "name:en": "Ananta Samakhom Throne Hall",
+    "name:it": "Sala del trono Ananta Samakhom",
+    "name:ja": "アナンタサマーコム宮殿",
+    "name:km": "ព្រះទីនាំងអណាន្តសមាគមន៍",
+    "name:pt": "Salão do Trono Ananda Samakhom",
+    "name:ru": "Тронный зал Ананда-Самакхом",
+    "name:th": "พระที่นั่งอนันตสมาคม",
+    "name:th-Latn": "Phra Thinang Anantasamakhom",
+    "name:ur": "انانتا ساماکھوم تخت ہال",
+    "name:vi": "Đại cung Ananta Samakhom",
+    "name:zh": "阿南达沙玛空皇家御会馆",
+    "start_date": "1915",
+    "wikidata": "Q485954",
+    "wikimedia_commons": "Category:Ananta Samakhom Throne Hall",
+    "wikipedia": "th:พระที่นั่งอนันตสมาคม"
+  }
+},
+{
+  "type": "way",
+  "id": 32011053,
+  "center": {
+    "lat": 13.7501169,
+    "lon": 100.5009642
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "fee": "20 THB",
+    "name": "วัดสุทัศนเทพวรารามราชวรมหาวิหาร",
+    "name:en": "Wat Suthat Thep Wararam Ratchaworamahawihan",
+    "name:th": "วัดสุทัศนเทพวรารามราชวรมหาวิหาร",
+    "name:tr": "Suthat Thep Wararam Tapınağı",
+    "opening_hours": "Mo-Su 08:30-21:00",
+    "religion": "buddhist",
+    "short_name": "วัดสุทัศนเทพวราราม",
+    "tourism": "attraction",
+    "wikidata": "Q2166761",
+    "wikimedia_commons": "Category:Wat Suthat",
+    "wikipedia": "th:วัดสุทัศนเทพวรารามราชวรมหาวิหาร"
+  }
+},
+{
+  "type": "way",
+  "id": 103022352,
+  "center": {
+    "lat": 13.7556215,
+    "lon": 100.5055217
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "บวรนิเวศ",
+    "building": "yes",
+    "historic": "fort",
+    "name": "ป้อมมหากาฬ",
+    "name:en": "Mahakan Fort",
+    "name:th": "ป้อมมหากาฬ",
+    "source": "bing;sign",
+    "wikidata": "Q13017020",
+    "wikimedia_commons": "Category:Fort Mahakan"
+  }
+},
+{
+  "type": "way",
+  "id": 107936513,
+  "center": {
+    "lat": 13.7639992,
+    "lon": 100.4957529
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนพระอาทิตย์",
+    "addr:subdistrict": "ชนะสงคราม",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "32",
+    "historic": "fort",
+    "layer": "-1",
+    "location": "surface",
+    "name": "ป้อมพระสุเมรุ",
+    "name:en": "Phra Sumen Fort",
+    "name:ru": "Форт Пра Сумен",
+    "name:th": "ป้อมพระสุเมรุ",
+    "name:tr": "Phra Sumen Kalesi",
+    "opening_hours": "Mo-Su 08:00-23:00",
+    "start_date": "1783",
+    "tourism": "attraction",
+    "wikidata": "Q13017018",
+    "wikimedia_commons": "Category:Fort Phra Sumen",
+    "wikipedia": "th:ป้อมพระสุเมรุ"
+  }
+},
+{
+  "type": "way",
+  "id": 127290889,
+  "center": {
+    "lat": 13.7525630,
+    "lon": 100.4940313
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "พระบรมมหาราชวัง",
+    "alt_name:en": "Bangkok City Pillar Shrine",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-2-05",
+    "name": "ศาลหลักเมืองกรุงเทพมหานคร",
+    "name:en": "Bangkok City Pillar Shrine",
+    "name:th": "ศาลหลักเมืองกรุงเทพมหานคร",
+    "name:tr": "Bangkok Şehir Sütunu",
+    "name:zh": "曼谷国柱神庙",
+    "religion": "tai_folk",
+    "wikipedia": "th:ศาลหลักเมืองกรุงเทพมหานคร"
+  }
+},
+{
+  "type": "way",
+  "id": 178329973,
+  "center": {
+    "lat": 13.7566864,
+    "lon": 100.5018398
+  },
+  "tags": {
+    "historic": "monument",
+    "name": "อนุสาวรีย์ประชาธิปไตย",
+    "name:de": "Demokratiedenkmal",
+    "name:en": "Democracy Monument",
+    "name:es": "Monumento a la Democracia",
+    "name:ko": "민주기념탑",
+    "name:th": "อนุสาวรีย์ประชาธิปไตย",
+    "name:tr": "Demokrasi Anıtı",
+    "wikidata": "Q1186076",
+    "wikimedia_commons": "Category:Democracy Monument (Bangkok)",
+    "wikipedia": "th:อนุสาวรีย์ประชาธิปไตย"
+  }
+},
+{
+  "type": "way",
+  "id": 178353988,
+  "center": {
+    "lat": 13.7518086,
+    "lon": 100.5012782
+  },
+  "tags": {
+    "alt_name:en": "Sao Ching Sa",
+    "area": "yes",
+    "man_made": "ceremonial_gate",
+    "name": "เสาชิงช้า",
+    "name:en": "Giant Swing",
+    "name:es": "Columpio Gigante",
+    "name:ko": "사오칭차",
+    "name:ru": "Гигантские качели",
+    "name:th": "เสาชิงช้า",
+    "name:tr": "Dev Salıncak",
+    "tourism": "attraction",
+    "wikidata": "Q1279344",
+    "wikipedia": "th:เสาชิงช้า"
+  }
+},
+{
+  "type": "way",
+  "id": 202235947,
+  "center": {
+    "lat": 13.7619746,
+    "lon": 100.4845676
+  },
+  "tags": {
+    "building": "yes",
+    "image": "https://images.mapillary.com/M_yi4UQ6XOMBb6U2IgDA6g/thumb-2048.jpg",
+    "mapillary": "2570086683296617",
+    "name": "พิพิธภัณฑสถานแห่งชาติ เรือพระราชพิธี",
+    "name:en": "National Museum of Royal Barges",
+    "name:ru": "Национальный музей королевских лодок",
+    "tourism": "museum",
+    "wikidata": "Q4924562",
+    "wikimedia_commons": "Category:National Museum of Royal Barges",
+    "wikipedia": "th:พิพิธภัณฑสถานแห่งชาติ เรือพระราชพิธี"
+  }
+},
+{
+  "type": "way",
+  "id": 230010054,
+  "center": {
+    "lat": 13.7515102,
+    "lon": 100.4926905
+  },
+  "tags": {
+    "addr:postcode": "10200",
+    "addr:street": "Na Phra Lan Road",
+    "alt_name:de": "Tempel des Smaragd-Buddha",
+    "alt_name:en": "Temple of the Emerald Buddha",
+    "amenity": "place_of_worship",
+    "historic": "yes",
+    "image": "https://photos.app.goo.gl/XqMb2kuGpEWrCZD19;https://photos.app.goo.gl/BUzMeVvJE6V2tu8M9",
+    "loc_name": "วัดพระแก้ว",
+    "name": "วัดพระศรีรัตนศาสดาราม",
+    "name:de": "Wat Phra Kaeo",
+    "name:en": "Wat Phra Kaew",
+    "name:es": "Templo del Buda de Esmeralda",
+    "name:he": "מקדש בודהה האמרלד",
+    "name:ja": "ワット・プラケオ;エメラルド寺院",
+    "name:ko": "왓 프라깨우&왕궁",
+    "name:pl": "Świątynia Szmaragdowego Buddy",
+    "name:ru": "Храм Изумрудного Будды",
+    "name:th": "วัดพระศรีรัตนศาสดาราม",
+    "name:tr": "Phra Kaew Tapınağı",
+    "name:zh": "玉佛寺",
+    "opening_hours": "08:30-15:30; Mo-Su 08:30-16:30",
+    "phone": "026235500",
+    "religion": "buddhist",
+    "tourism": "attraction",
+    "url": "https://youtu.be/xSq_GYAmWdY",
+    "website": "https://www.palaces.thai.net/",
+    "wheelchair": "no",
+    "wikidata": "Q1045876",
+    "wikipedia": "th:วัดพระศรีรัตนศาสดาราม"
+  }
+},
+{
+  "type": "way",
+  "id": 337834626,
+  "center": {
+    "lat": 13.7115551,
+    "lon": 100.5006682
+  },
+  "tags": {
+    "amenity": "fuel",
+    "building": "yes",
+    "name": "สยามแก๊ส"
+  }
+},
+{
+  "type": "way",
+  "id": 351091877,
+  "center": {
+    "lat": 13.7528089,
+    "lon": 100.4885460
+  },
+  "tags": {
+    "area": "yes",
+    "embankment": "yes",
+    "highway": "pedestrian",
+    "man_made": "pier",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang Pier",
+    "name:etymology:wikidata": "Q7378",
+    "name:th": "ท่าช้าง"
+  }
+},
+{
+  "type": "way",
+  "id": 365999406,
+  "center": {
+    "lat": 13.7449598,
+    "lon": 100.5337607
+  },
+  "tags": {
+    "addr:district": "ปทุมวัน",
+    "addr:postcode": "10330",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ปทุมวัน",
+    "building": "yes",
+    "description": "สยามสแควร์วัน “Urban Shopping Center” ที่เป็นพื้นที่ทางธุรกิจและวัฒนธรรมร่วมสมัยบนทำเลทองที่ดีที่สุดในแหล่งช้อปปิ้งใจกลางสยามสแควร์ บนพื้นที่ 8 ไร่ เป็นศูนย์รวมและจุดนัดพบที่ได้ออกแบบให้ตอบสนองความต้องการไว้อย่างครบถ้วน ทั้งนวัตกรรม ศิลปะ แฟชั่น อาหาร และ",
+    "name": "สยามสแควร์วัน",
+    "name:en": "Siam Square One",
+    "name:ko": "쌰암스퀘어",
+    "name:th": "สยามสแควร์วัน",
+    "name:zh": "暹罗广场一号",
+    "operator": "สํานักงานจัดการทรัพย์สินจุฬาลงกรณ์มหาวิทยาลัย",
+    "shop": "mall",
+    "website": "https://pmcu.co.th/?page_id=9435"
+  }
+},
+{
+  "type": "way",
+  "id": 452053538,
+  "center": {
+    "lat": 13.7449144,
+    "lon": 100.5343017
+  },
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "สยามสแควร์ซอย 5",
+    "name:en": "Siam Square Soi 5",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 5",
+    "oneway": "no",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 452212783,
+  "center": {
+    "lat": 13.7448042,
+    "lon": 100.5350540
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "unclassified",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 6",
+    "name:en": "Siam Square Soi 6",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 6",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 534768993,
+  "center": {
+    "lat": 13.7485432,
+    "lon": 100.5352679
+  },
+  "tags": {
+    "addr:district": "ปทุมวัน",
+    "addr:postcode": "10330",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ปทุมวัน",
+    "brand": "Kempinski",
+    "brand:wikidata": "Q671990",
+    "building": "hotel",
+    "layer": "1",
+    "name": "สยามเคมปินสกี้",
+    "name:en": "Siam Kempinski",
+    "name:th": "สยามเคมปินสกี้",
+    "tourism": "hotel",
+    "website": "https://www.kempinski.com/en/bangkok/siam-hotel/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 621044306,
+  "center": {
+    "lat": 13.7620388,
+    "lon": 100.4979190
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "193",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ชนะสงคราม",
+    "building": "retail",
+    "building:colour": "navy",
+    "building:levels": "6",
+    "name": "สยามการแว่น",
+    "name:th": "สยามการแว่น",
+    "shop": "optician"
+  }
+},
+{
+  "type": "way",
+  "id": 655137689,
+  "center": {
+    "lat": 13.7445240,
+    "lon": 100.5312061
+  },
+  "tags": {
+    "addr:district": "ปทุมวัน",
+    "addr:postcode": "10330",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ปทุมวัน",
+    "building": "yes",
+    "name": "สยามสเคป",
+    "name:en": "SIAMSCAPE",
+    "name:th": "สยามสเคป",
+    "operator": "สํานักงานจัดการทรัพย์สินจุฬาลงกรณ์มหาวิทยาลัย"
+  }
+},
+{
+  "type": "way",
+  "id": 680890155,
+  "center": {
+    "lat": 13.7449510,
+    "lon": 100.5333878
+  },
+  "tags": {
+    "fixme": "This path is not completely surveyed on the south side.",
+    "highway": "pedestrian",
+    "name": "สยามสแควร์ซอย 4",
+    "name:en": "Siam Square Soi 4",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 4"
+  }
+},
+{
+  "type": "way",
+  "id": 684359995,
+  "center": {
+    "lat": 13.7456195,
+    "lon": 100.5336257
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "name": "สยามสแควร์ซอย 4",
+    "name:en": "Siam Square Soi 4",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 4"
+  }
+},
+{
+  "type": "way",
+  "id": 686092687,
+  "center": {
+    "lat": 13.7453398,
+    "lon": 100.5318388
+  },
+  "tags": {
+    "description": "Street food and street art",
+    "highway": "footway",
+    "name": "สยาม บี.",
+    "name:en": "Siam B.",
+    "name:th": "สยาม บี.",
+    "surface": "paving_stones",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 686092690,
+  "center": {
+    "lat": 13.7451622,
+    "lon": 100.5317768
+  },
+  "tags": {
+    "highway": "footway",
+    "name": "สยาม บี.",
+    "name:en": "Siam B.",
+    "name:th": "สยาม บี.",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1046390565,
+  "center": {
+    "lat": 13.7527364,
+    "lon": 100.4885891
+  },
+  "tags": {
+    "highway": "footway",
+    "incline": "yes",
+    "lit": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang Pier",
+    "name:etymology:wikidata": "Q7378",
+    "name:th": "ท่าช้าง",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1046390568,
+  "center": {
+    "lat": 13.7523347,
+    "lon": 100.4885796
+  },
+  "tags": {
+    "highway": "steps",
+    "lit": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang Pier",
+    "name:etymology:wikidata": "Q7378",
+    "name:th": "ท่าช้าง"
+  }
+},
+{
+  "type": "way",
+  "id": 1046390570,
+  "center": {
+    "lat": 13.7523396,
+    "lon": 100.4886309
+  },
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "name": "ท่าช้าง",
+    "name:en": "Tha Chang Pier",
+    "name:etymology:wikidata": "Q7378",
+    "name:th": "ท่าช้าง",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1115939739,
+  "center": {
+    "lat": 13.7450371,
+    "lon": 100.5344764
+  },
+  "tags": {
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "สยามสแควร์ซอย 5/1",
+    "name:en": "Siam Square Soi 5/1",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 5/1",
+    "oneway": "no",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1169249440,
+  "center": {
+    "lat": 13.7445273,
+    "lon": 100.5325040
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 7",
+    "name:en": "Siam Square Soi 7",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 7",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1182436091,
+  "center": {
+    "lat": 13.7399291,
+    "lon": 100.5152678
+  },
+  "tags": {
+    "amenity": "fuel",
+    "fuel:lpg": "yes",
+    "landuse": "commercial",
+    "name": "สยามแก๊ส",
+    "name:en": "Siam Gas",
+    "name:th": "สยามแก๊ส",
+    "opening_hours": "24/7",
+    "self_service": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1211819171,
+  "center": {
+    "lat": 13.7247992,
+    "lon": 100.5229451
+  },
+  "tags": {
+    "addr:district": "บางรัก",
+    "addr:postcode": "10500",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สุริยวงศ์",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "สยามเฮ้าส์",
+    "name:en": "Siam House",
+    "name:th": "สยามเฮ้าส์",
+    "opening_hours": "Mo-Sa 08:00-22:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1223384940,
+  "center": {
+    "lat": 13.7101895,
+    "lon": 100.5421835
+  },
+  "tags": {
+    "addr:district": "ยานนาวา",
+    "addr:postcode": "10120",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ช่องนนทรี",
+    "building": "yes",
+    "name": "สยามเฮดเดอร์",
+    "name:en": "Siam Header",
+    "name:th": "สยามเฮดเดอร์",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "way",
+  "id": 1290387704,
+  "center": {
+    "lat": 13.7447927,
+    "lon": 100.5311943
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "unclassified",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 7",
+    "name:en": "Siam Square Soi 7",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 7",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1292979515,
+  "center": {
+    "lat": 13.7444544,
+    "lon": 100.5336189
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 7",
+    "name:en": "Siam Square Soi 7",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 7",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1292979521,
+  "center": {
+    "lat": 13.7452432,
+    "lon": 100.5321373
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 2",
+    "name:en": "Siam Square Soi 2",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 2",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1292979522,
+  "center": {
+    "lat": 13.7452659,
+    "lon": 100.5320039
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 2",
+    "name:en": "Siam Square Soi 2",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 2",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1292979523,
+  "center": {
+    "lat": 13.7451257,
+    "lon": 100.5328116
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 3",
+    "name:en": "Siam Square Soi 3",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 3",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1292979524,
+  "center": {
+    "lat": 13.7450997,
+    "lon": 100.5329414
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 3",
+    "name:en": "Siam Square Soi 3",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 3",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1304276825,
+  "center": {
+    "lat": 13.7352588,
+    "lon": 100.5527925
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "สยามคอร์ด",
+    "name:en": "Siam Court",
+    "name:th": "สยามคอร์ด",
+    "residential": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1343979921,
+  "center": {
+    "lat": 13.7441686,
+    "lon": 100.5349432
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "unclassified",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 7",
+    "name:en": "Siam Square Soi 7",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 7",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1347945761,
+  "center": {
+    "lat": 13.7446750,
+    "lon": 100.4705939
+  },
+  "tags": {
+    "amenity": "fuel",
+    "name": "สยามแก๊ส"
+  }
+},
+{
+  "type": "way",
+  "id": 1372647967,
+  "center": {
+    "lat": 13.7893190,
+    "lon": 100.5210733
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "สยามนคร",
+    "name:th": "สยามนคร"
+  }
+},
+{
+  "type": "way",
+  "id": 1416337934,
+  "center": {
+    "lat": 13.7576922,
+    "lon": 100.4902359
+  },
+  "tags": {
+    "amenity": "fast_food",
+    "building": "yes",
+    "cuisine": "burger;sandwich",
+    "name": "สยามสเต็ก",
+    "name:en": "Siam Steak",
+    "name:th": "สยามสเต็ก"
+  }
+},
+{
+  "type": "way",
+  "id": 1453904443,
+  "center": {
+    "lat": 13.7518781,
+    "lon": 100.5004865
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "145-147",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนบำรุงเมือง",
+    "addr:subdistrict": "เสาชิงช้า",
+    "amenity": "pharmacy",
+    "building": "commercial",
+    "building:levels": "3",
+    "healthcare": "pharmacy",
+    "name": "เสาชิงช้าโอสถ",
+    "name:th": "เสาชิงช้าโอสถ"
+  }
+},
+{
+  "type": "way",
+  "id": 1466730999,
+  "center": {
+    "lat": 13.7531019,
+    "lon": 100.5027128
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "32/3",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสำราญราษฎร์",
+    "addr:subdistrict": "สำราญราษฎร์",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "สยามโซอิ้งแมชีน",
+    "name:en": "Siam Sewing Machine",
+    "name:th": "สยามโซอิ้งแมชีน",
+    "operator": "บริษัท สยามโซอิ้งแมชีน จำกัด",
+    "shop": "sewing"
+  }
+},
+{
+  "type": "way",
+  "id": 1491781340,
+  "center": {
+    "lat": 13.7445695,
+    "lon": 100.5327716
+  },
+  "tags": {
+    "access": "customers",
+    "foot": "yes",
+    "highway": "service",
+    "maxspeed": "20",
+    "name": "สยามสแควร์ซอย 3",
+    "name:en": "Siam Square Soi 3",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 3",
+    "oneway": "no",
+    "sidewalk": "both",
+    "sidewalk:both": "separate"
+  }
+},
+{
+  "type": "way",
+  "id": 1491781341,
+  "center": {
+    "lat": 13.7447084,
+    "lon": 100.5321689
+  },
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "name": "สยามสแควร์ซอย 7",
+    "name:en": "Siam Square Soi 7",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 7",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1525444511,
+  "center": {
+    "lat": 13.7454599,
+    "lon": 100.5335970
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "name": "สยามสแควร์ซอย 4",
+    "name:en": "Siam Square Soi 4",
+    "name:etymology:wikidata": "Q1856401",
+    "name:th": "สยามสแควร์ซอย 4"
+  }
+},
+{
+  "type": "way",
+  "id": 1547409650,
+  "center": {
+    "lat": 13.7540325,
+    "lon": 100.4960779
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "22/1",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนอัษฎางค์",
+    "addr:subdistrict": "ศาลเจ้าพ่อเสือ",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "สยามภัทร 2",
+    "name:en": "SiamPatra 2",
+    "name:th": "สยามภัทร 2",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "way",
+  "id": 1547414693,
+  "center": {
+    "lat": 13.7539971,
+    "lon": 100.4960851
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "22/2",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนอัษฎางค์",
+    "addr:subdistrict": "ศาลเจ้าพ่อเสือ",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "สยามภัทร",
+    "name:en": "SiamPatra",
+    "name:th": "สยามภัทร",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "way",
+  "id": 1562718312,
+  "center": {
+    "lat": 13.7547581,
+    "lon": 100.4974449
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "99/1",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนบุญศิริ",
+    "addr:subdistrict": "ศาลเจ้าพ่อเสือ",
+    "building": "commercial",
+    "building:levels": "3",
+    "house": "terraced",
+    "name": "เสาชิงช้าแบตเตอรี่",
+    "name:en": "Sao Chingcha Battery",
+    "name:th": "เสาชิงช้าแบตเตอรี่",
+    "phone": "+66 2-224-2127",
+    "shop": "car_parts"
+  }
+},
+{
+  "type": "way",
+  "id": 1565777151,
+  "center": {
+    "lat": 13.7529881,
+    "lon": 100.4890551
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "166",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมหาราช",
+    "addr:subdistrict": "พระบรมมหาราชวัง",
+    "building": "yes",
+    "building:levels": "3",
+    "email": "info@thaachang.com",
+    "name": "ท่าช้าง วังหลวง",
+    "name:en": "Thaachang Wangluang",
+    "name:th": "ท่าช้าง วังหลวง",
+    "phone": "+66 81-424-2898",
+    "shop": "mall",
+    "website": "https://www.thaachang.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1567928055,
+  "center": {
+    "lat": 13.7544707,
+    "lon": 100.4959525
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:housenumber": "10/2-3",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนอัษฎางค์",
+    "addr:subdistrict": "ศาลเจ้าพ่อเสือ",
+    "building": "commercial",
+    "building:levels": "4",
+    "fax": "+66 2-226-3881",
+    "name": "สยามภัณฑ์กรุงเทพ",
+    "name:th": "สยามภัณฑ์กรุงเทพ",
+    "operator": "บริษัท สยามภัณฑ์กรุงเทพ จำกัด",
+    "phone": "+66 2-223-1767-8",
+    "shop": "electronics"
+  }
+},
+{
+  "type": "relation",
+  "id": 2105894,
+  "center": {
+    "lat": 13.7456424,
+    "lon": 100.5342166
+  },
+  "tags": {
+    "name": "สยาม",
+    "name:en": "Siam (Layer 3)",
+    "network": "BTS",
+    "public_transport": "stop_area",
+    "ref": "CEN",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 2110191,
+  "center": {
+    "lat": 13.7188061,
+    "lon": 100.5141467
+  },
+  "tags": {
+    "name": "สะพานตากสิน",
+    "name:en": "Saphan Taksin",
+    "name:th": "สะพานตากสิน",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 6641648,
+  "center": {
+    "lat": 13.6816744,
+    "lon": 100.7523198
+  },
+  "tags": {
+    "aerodrome": "international",
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "สนามบินหนองงูเห่า",
+    "alt_name:en": "Bangkok International Airport",
+    "alt_name:fr": "Aéroport International de Bangkok",
+    "alt_name:th": "สนามบินหนองงูเห่า",
+    "ele": "2",
+    "iata": "BKK",
+    "icao": "VTBS",
+    "international_flights": "yes",
+    "is_in:iso_3166_2": "TH-11",
+    "name": "ท่าอากาศยานสุวรรณภูมิ",
+    "name:de": "Flughafen Bangkok-Suvarnabhumi",
+    "name:en": "Suvarnabhumi Airport",
+    "name:fr": "Aéroport Suvarnabhumi de Bangkok",
+    "name:hi": "सुवर्णभूमि अन्तर्राष्ट्रीय विमानक्षेत्र",
+    "name:ja": "スワンナプーム空港",
+    "name:ml": "സുവർണ്ണഭൂമി വിമാനത്താവളം",
+    "name:ru": "Международный аэропорт Суварнабхуми (BKK)",
+    "name:th": "ท่าอากาศยานสุวรรณภูมิ",
+    "name:zh": "素万那普国际机场",
+    "operator": "ท่าอากาศยานไทย (AOT)",
+    "operator:facebook": "https://www.facebook.com/AOTofficial",
+    "operator:instagram": "https://www.instagram.com/aot_official_th/",
+    "operator:twitter": "https://twitter.com/AOTthailand",
+    "rank_aci:2016": "20",
+    "start_date": "2006",
+    "type": "multipolygon",
+    "website": "https://suvarnabhumi.airportthai.co.th/",
+    "wikidata": "Q194316",
+    "wikipedia": "en:Suvarnabhumi Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 7692798,
+  "center": {
+    "lat": 13.7455600,
+    "lon": 100.5344041
+  },
+  "tags": {
+    "name": "สยาม",
+    "name:en": "Siam (Layer 2)",
+    "network": "BTS",
+    "public_transport": "stop_area",
+    "ref": "CEN",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 11169995,
+  "center": {
+    "lat": 13.7459076,
+    "lon": 100.4927621
+  },
+  "tags": {
+    "addr:city": "กรุงเทพมหานคร",
+    "addr:country": "TH",
+    "alt_name:de": "Tempel des liegenden Buddha",
+    "alt_name:en": "Temple of the Reclining Buddha",
+    "alt_name:ja": "ワット・ポー",
+    "alt_name:ru": "Храм лежащего Будды",
+    "alt_name:zh": "臥佛寺",
+    "alt_name_1:ja": "涅槃寺",
+    "amenity": "place_of_worship",
+    "barrier": "wall",
+    "denomination": "thai_mahanikaya",
+    "email": "watpho.th@gmail.com",
+    "is_in:city": "Bangkok",
+    "is_in:country": "Thailand",
+    "is_in:iso_3166_2": "TH-10",
+    "loc_name": "วัดโพธิ์",
+    "loc_name:en": "Wat Pho",
+    "loc_name:es": "Wat Pho",
+    "loc_name:fr": "Wat Pho",
+    "name": "วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร",
+    "name:en": "Wat Phra Chettuphon Wimon Mangkhalaram Ratchaworamahawihan",
+    "name:es": "Wat Phra Chettuphon Wimon Mangkhalaram Ratchaworamahawihan",
+    "name:fr": "Wat Phra Chettuphon Wimon Mangkhalaram Ratchaworamahawihan",
+    "name:ja": "ワット・プラチェートゥポンウィモンマンカラーラーム",
+    "name:ko": "왓 포",
+    "name:pl": "Świątynia Leżącego Buddy",
+    "name:ru": "Ват По",
+    "name:th": "วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร",
+    "name:tr": "Pho Tapınağı",
+    "name:vi": "Wat Pho",
+    "name:zh": "帕徹獨彭大寺院",
+    "opening_hours": "08:00-18:30",
+    "religion": "buddhist",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "website": "https://www.watpho.com",
+    "wheelchair": "limited",
+    "wikidata": "Q1059910",
+    "wikipedia": "th:วัดพระเชตุพนวิมลมังคลารามราชวรมหาวิหาร",
+    "wikipedia:en": "Wat Pho"
+  }
+},
+{
+  "type": "relation",
+  "id": 18593471,
+  "center": {
+    "lat": 13.7500317,
+    "lon": 100.4912781
+  },
+  "tags": {
+    "addr:district": "พระนคร",
+    "addr:postcode": "10200",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "พระบรมมหาราชวัง",
+    "building": "yes",
+    "castle_type": "palace",
+    "description": "https://photos.app.goo.gl/PinGerfAWkiRhCps5",
+    "email": "ticket@palaces.mail.go.th",
+    "historic": "castle",
+    "image": "https://images.mapillary.com/_U0NFzApfUtjloIjLzDgYQ/thumb-2048.jpg",
+    "mapillary": "https://www.mapillary.com/map/im/_U0NFzApfUtjloIjLzDgYQ",
+    "name": "พระที่นั่งจักรีมหาปราสาท",
+    "name:en": "Chakri Maha Prasat Hall",
+    "name:th": "พระที่นั่งจักรีมหาปราสาท",
+    "name:zh": "节基殿",
+    "type": "multipolygon",
+    "website": "https://www.royalgrandpalace.th/en/home",
+    "wikidata": "Q16304974",
+    "wikimedia_commons": "Category:Phra Thinang Chakri Maha Prasat",
+    "wikipedia": "th:พระที่นั่งจักรีมหาปราสาท"
+  }
+},
+{
+  "type": "relation",
+  "id": 19754603,
+  "center": {
+    "lat": 13.7435928,
+    "lon": 100.5170687
+  },
+  "tags": {
+    "name": "สถานีกรุงเทพ",
+    "name:en": "Bangkok Station",
+    "name:th": "สถานีกรุงเทพ",
+    "operator": "การรถไฟแห่งประเทศไทย",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "ref": "กท.",
+    "type": "public_transport",
+    "wikidata": "Q125929",
+    "wikipedia": "th:สถานีกรุงเทพ (หัวลำโพง)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21051958,
+  "center": {
+    "lat": 13.7592533,
+    "lon": 100.4928044
+  },
+  "tags": {
+    "colour": "#FF6610",
+    "name": "สนามหลวง",
+    "name:en": "Sanam Luang",
+    "name:th": "สนามหลวง",
+    "network": "Metropolitan Rapid Transit",
+    "network:short": "MRT",
+    "network:wikidata": "Q806485",
+    "operator": "ทางด่วนและรถไฟฟ้ากรุงเทพ",
+    "public_transport": "stop_area",
+    "ref": "OR04",
+    "type": "public_transport"
+  }
+}
+
+  ]
+}
