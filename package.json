@@ -63,6 +63,8 @@
     "render:tak": "node scripts/check_story.mjs tak && remotion render Tak out/tak_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:lamphun": "node scripts/export_timeline.mjs src/cities/lamphun/timeline.ts out/timeline_lamphun.json && python3 scripts/soundtrack_lamphun.py",
     "render:lamphun": "node scripts/check_story.mjs lamphun && remotion render Lamphun out/lamphun_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
+    "audio:pathumthani": "node scripts/export_timeline.mjs src/cities/pathumthani/timeline.ts out/timeline_pathumthani.json && python3 scripts/soundtrack_pathumthani.py",
+    "render:pathumthani": "node scripts/check_story.mjs pathumthani && remotion render PathumThani out/pathumthani_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "audio:roiet": "node scripts/export_timeline.mjs src/cities/roiet/timeline.ts out/timeline_roiet.json && python3 scripts/soundtrack_roiet.py",
     "render:roiet": "node scripts/check_story.mjs roiet && remotion render Roiet out/roiet_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
     "render:loei": "node scripts/check_story.mjs loei && remotion render Loei out/loei_look.mp4 --gl=angle --audio-codec=aac --audio-bitrate=256k",
