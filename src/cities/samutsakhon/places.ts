@@ -99,13 +99,14 @@ export const SALT_EAST = {x0: 8, x1: 50, z0: 11, z1: 28};
 export const SALT_WEST = {x0: -40, x1: -9, z0: 20, z1: 40};
 /** the cover: the giant salt mound on the east pans by the mouth (radius MOUND_R, kept off the river and the sea) and its
  *  giant raker east of it, facing west, his rake on the mound's flank */
-export const HERO_AT: P = [13, 11];
-export const MOUND_R = 12;
-export const RAKER_AT: P = [27.5, 11];
-export const HERO_S = 38; // the raker (~1.07 units tall with his hat at scale 1) at x38: ~40 units tall; the mound 24 across
+export const HERO_AT: P = [22, 11];
+export const MOUND_R = 12; // north-south radius; the mound is 40 across east-west (MOUND_RX), clear of the river, canal and sea
+export const MOUND_RX = 19;
+export const RAKER_AT: P = [36, 23]; // south-east of the mound, facing it (west-north-west), low in the frame below the titles
+export const HERO_S = 46; // the raker (~1.07 units tall with his hat at scale 1) at x46: ~49 units tall; with his mound ~half the tile
 
 /** the payoff's salt mounds and their raker on the pans east of the mouth (the cover's callback) */
-export const DUSK_AT: P = [6.8, 18.0];
+export const DUSK_AT: P = [11.0, 18.4];
 
 // ---- the mouth and the bay
 export const MOUTH: P = [2.6, 21.8];

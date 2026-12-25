@@ -4,7 +4,7 @@ import type {LandmarkProps} from '../../engine/types';
 import {HipRoof} from '../../engine/parts';
 import {
   BOUGH, CARS, DIGGERS, DUSK_MOUNDS, DUSK_RAKER, ESCORTS, FISH_PORTERS, GODOWN, HEAPS, HERO_ROT, JETTY, MOORED, MOUND_R, OUTBOUND,
-  PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk,
+  PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk, secondJunk, STOCKADE, STOCKADE_R, STOCKADE_POSTS, postK, hallK,
   bargeAt, carAt, crustK, digFront, digK, diggerAt, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
   moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, trainAt, trawlerAt, waterTo,
 } from './actors';
@@ -12,7 +12,7 @@ import {
   Box, CLOTHES, Coach, Deck, FlatWater, Figure, INDIGO, Junk, Loco, LongTail, PlankBoat, Raker, RoyalBarge, SALT, SEA_C, SaltMound, Shed,
   Shophouse, Trawler, UNDYED, WHITE, Windmill, hash, shapeOf,
 } from './models';
-import {CUT, FORT, HERO_AT, HERO_S, MARKET, RAIL, SEA, STATION, type P} from './places';
+import {CUT, FORT, HERO_AT, HERO_S, MARKET, MOUND_RX, RAIL, SEA, STATION, type P} from './places';
 
 type TH = LandmarkProps['terrainH'];
 const SEA_SHAPE = shapeOf(SEA);
@@ -36,7 +36,7 @@ const Giant: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
   return (
     <group>
       {/* the mound spreads flat into the pans as it sinks (never gone in one frame) */}
-      <group position={[HERO_AT[0], my - sink * MOUND_R * 0.6, HERO_AT[1]]} scale={[MOUND_R * (1 + 0.2 * sink), MOUND_R * 1.5 * m * k, MOUND_R * (1 + 0.2 * sink)]}>
+      <group position={[HERO_AT[0], my - sink * MOUND_R * 0.6, HERO_AT[1]]} scale={[MOUND_RX * (1 + 0.2 * sink), MOUND_R * 1.7 * m * k, MOUND_R * (1 + 0.2 * sink)]}>
         <SaltMound />
       </group>
       <group position={[RAKER_AT[0], ry - sink * HERO_S * 1.1, RAKER_AT[1]]} rotation-y={HERO_ROT} scale={HERO_S * (0.7 + 0.3 * k)}>
@@ -66,9 +66,28 @@ const Port: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
   const k = fadeIn('port', t, 1.0) * fadeAfter('port', t);
   const jetty = smooth((Y - 1541) / 2);
   const j = arrivingJunk(t);
+  const j2 = secondJunk(t);
   const gy = terrainH(GODOWN[0], GODOWN[1]);
+  const hall = hallK(Y);
+  const sy = terrainH(STOCKADE[0], STOCKADE[1]);
   return (
     <group>
+      {/* สาครบุรี raised: the stockade's posts go up in turn round the governor's hall */}
+      {Array.from({length: STOCKADE_POSTS}, (_, i) => {
+        const h = postK(i, Y);
+        if (h < 0.02) return null;
+        const a = (i / STOCKADE_POSTS) * Math.PI * 2;
+        if (Math.abs(a - Math.PI * 0.5) < 0.2) return null; // the gate faces the landing (south)
+        const x = STOCKADE[0] + Math.cos(a) * STOCKADE_R;
+        const z = STOCKADE[1] + Math.sin(a) * STOCKADE_R;
+        return <Box key={i} p={[x, sy + 0.15 * h, z]} s={[0.05, 0.3 * h, 0.05]} c="#7a5a38" />;
+      })}
+      {hall > 0.02 && (
+        <group position={[STOCKADE[0], sy, STOCKADE[1]]} rotation-y={0.3} scale={hall}>
+          <Box p={[0, 0.1, 0]} s={[0.46, 0.2, 0.3]} c="#9a7650" />
+          <HipRoof w={0.56} l={0.38} h={0.22} y={0.2} color="#5a3a26" />
+        </group>
+      )}
       {jetty > 0.02 && <Deck a={JETTY[0]} b={JETTY[1]} w={0.3} k={jetty} />}
       {k > 0.02 && (
         <group>
@@ -79,6 +98,9 @@ const Port: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
           ))}
           <group position={[j.x, 0.12, j.z]} rotation-y={j.rot} scale={0.5 * k}>
             <Junk sail={j.sail} />
+          </group>
+          <group position={[j2.x, 0.12, j2.z]} rotation-y={j2.rot} scale={0.5 * k}>
+            <Junk sail={j2.sail} sailC="#a84a2a" />
           </group>
           <group position={[GODOWN[0], gy, GODOWN[1]]} rotation-y={0.5} scale={[k, k, k]}>
             <Box p={[0, 0.2, 0]} s={[0.9, 0.4, 0.55]} c="#8a6a48" />
@@ -213,9 +235,11 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
 
 // ------------------------------------------------------------------ the salt pans, windmills, rakers, salt boats
 const BRINE = '#5f9aa6';
-const DUSK_PAN = '#f0a080';
-const Salt: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) => {
+const DUSK_PAN = '#ff9e6e';
+const Salt: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t, Y, night, terrainH}) => {
   const d = duskK(t);
+  // the pans hold the last light: a warm glow that grows as the scene darkens (self-lit, so the finale is not black)
+  const glow = d * (0.22 + 0.5 * night);
   const sk = saltK(t);
   const mills = smooth((Y - 1792) / 6);
   return (
@@ -228,7 +252,7 @@ const Salt: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
         return (
           <mesh key={i} position={[p.x, y + 0.025, p.z]} scale={[p.w * (0.4 + 0.6 * k), 1, p.d * (0.4 + 0.6 * k)]}>
             <boxGeometry args={[1, 0.03, 1]} />
-            <meshStandardMaterial color={c} roughness={0.7} />
+            <meshStandardMaterial color={c} roughness={0.7} emissive={DUSK_PAN} emissiveIntensity={glow} />
           </mesh>
         );
       })}
@@ -243,7 +267,7 @@ const Salt: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
         if (k < 0.02) return null;
         return (
           <group key={j} position={[x, terrainH(x, z), z]} scale={[0.32 * k, 0.4 * k, 0.32 * k]}>
-            <SaltMound c={mix(SALT, '#f8d8c0', d * 0.6)} />
+            <SaltMound c={mix(SALT, '#f8d8c0', d * 0.6)} glow={glow * 0.8} />
           </group>
         );
       })}
@@ -436,10 +460,10 @@ const Dusk: React.FC<{t: number; night: number; terrainH: TH}> = ({t, night, ter
     <group>
       {DUSK_MOUNDS.map(([x, z], j) => (
         <group key={j} position={[x, terrainH(x, z), z]} scale={[0.6 * k, 0.7 * k, 0.6 * k]}>
-          <SaltMound c={mix(SALT, '#f8cdb0', lit * 0.7)} />
+          <SaltMound c={mix(SALT, '#f8cdb0', lit * 0.7)} glow={duskK(t) * (0.12 + 0.4 * night)} />
         </group>
       ))}
-      <group position={[DUSK_RAKER[0], terrainH(DUSK_RAKER[0], DUSK_RAKER[1]), DUSK_RAKER[1]]} rotation-y={HERO_ROT - 0.6} scale={0.34 * k}>
+      <group position={[DUSK_RAKER[0], terrainH(DUSK_RAKER[0], DUSK_RAKER[1]), DUSK_RAKER[1]]} rotation-y={2.6} scale={0.42 * k}>
         <Raker rake={rakeK(t)} />
       </group>
       {Array.from({length: OUTBOUND}, (_, i) => {
@@ -481,7 +505,7 @@ export const SamutSakhonLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terr
       <Port t={t} Y={Y} terrainH={terrainH} />
       <Barge t={t} terrainH={terrainH} />
       <Canal t={t} terrainH={terrainH} />
-      <Salt t={t} Y={Y} terrainH={terrainH} />
+      <Salt t={t} Y={Y} night={night} terrainH={terrainH} />
       <Fort Y={Y} terrainH={terrainH} />
       <Rail t={t} Y={Y} terrainH={terrainH} />
       <Row Y={Y} terrainH={terrainH} />

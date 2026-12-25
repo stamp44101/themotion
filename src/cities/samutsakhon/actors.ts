@@ -71,7 +71,7 @@ export const rakeK = (t: number) => Math.sin(t * 4.4);
 export const moundK = (t: number) => 0.82 + 0.18 * smooth(t / 2.6);
 /** both sink into the pans over 1.3 s as the camera leaves for บ้านท่าจีน (the luma rule: never a cut) */
 export const heroK = (t: number) => 1 - smooth((t - 2.5) / 1.3);
-export const HERO_ROT = -Math.PI / 2; // he faces west, toward his mound
+export const HERO_ROT = -1.95; // he faces west-north-west, toward his mound
 
 // ------------------------------------------------------------------ ราว 2091: บ้านท่าจีน, the junks' landing
 const D_MC = projD(THACHIN, PIER_MC);
@@ -95,6 +95,20 @@ export const arrivingJunk = (t: number) => {
   const p = beside(THACHIN, D_MC + 0.05 + (1 - u) * 7.0, 0.22);
   return {x: p.x, z: p.z, rot: p.rot + Math.PI, sail: 1 - 0.7 * smooth((k - 0.4) / 0.2)};
 };
+/** a second junk comes in later in the beat and moors downstream of the others (the trade growing as the town is raised) */
+export const secondJunk = (t: number) => {
+  const k = beatK('port', t);
+  const u = smooth((k - 0.3) / 0.6);
+  const p = beside(THACHIN, D_MC + 2.3 + (1 - u) * 6.0, 0.25);
+  return {x: p.x, z: p.z, rot: p.rot + Math.PI, sail: 1 - 0.7 * smooth((k - 0.82) / 0.15)};
+};
+/** ราว 2091 the village is raised as the town of สาครบุรี: a timber stockade goes up round the governor's hall behind the
+ *  landing (posts in turn, then the hall), gone long before the railway era */
+export const STOCKADE: P = [0.35, -0.75];
+export const STOCKADE_R = 0.45;
+export const STOCKADE_POSTS = 24;
+export const postK = (j: number, Y: number) => smooth((Y - (1546.4 + (j / STOCKADE_POSTS) * 2.6)) / 0.5) * (1 - smooth((Y - 1790) / 20));
+export const hallK = (Y: number) => smooth((Y - 1548.6) / 1.4) * (1 - smooth((Y - 1790) / 20));
 /** the godown the porters carry the cargo to (a timber store behind the landing, gone with its era) */
 export const GODOWN: P = [1.55, -0.95];
 const PORT_PATH: P[] = [JETTY[0], [0.9, 0.1], GODOWN];
@@ -312,8 +326,8 @@ export const DUSK_RAKER: P = [DUSK_AT[0] + 0.5, DUSK_AT[1] + 0.55];
 /** the trawlers head out of the mouth at dusk, lit */
 export const OUTBOUND = 4;
 export const outboundAt = (i: number, t: number) => {
-  const k = beatK('dusk', t);
-  const d = MOUTH_D - 3.4 + (k + 0.3) * 2.6 + i * 0.95;
+  // strung out down the river, the lead boat reaching the mouth as the clip ends (moving steadily to the last frame)
+  const d = MOUTH_D + 0.6 - (OUTBOUND - 1 - i) * 1.15 - (60 - t) * 0.42;
   if (d < MOUTH_D) {
     const p = beside(THACHIN, d, i % 2 ? 0.22 : -0.2);
     return {x: p.x, z: p.z, rot: p.rot};
@@ -332,9 +346,9 @@ export const ACTORS: Actor[] = [
     id: 'giant-raker',
     role: 'hero',
     during: [0, 3.0],
-    size: HERO_S * 0.45,
+    size: HERO_S * 0.3,
     tall: HERO_S * 0.55,
-    at: () => [(HERO_AT[0] + RAKER_AT[0]) / 2 + 2, HERO_S * 0.45, HERO_AT[1]],
+    at: () => [RAKER_AT[0] - 3, HERO_S * 0.5, RAKER_AT[1] - 2],
   },
   {
     id: 'junks-porters',

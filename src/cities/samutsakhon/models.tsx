@@ -311,15 +311,15 @@ export const Raker: React.FC<{rake?: number; c?: string; step?: number; reach?: 
 };
 
 /** a heap of salt (กองเกลือ), radius 1 and ~0.7 tall at scale 1; matte so it never glints */
-export const SaltMound: React.FC<{c?: string}> = ({c = SALT}) => (
+export const SaltMound: React.FC<{c?: string; glow?: number}> = ({c = SALT, glow = 0}) => (
   <group>
     <mesh position={[0, 0.3, 0]} castShadow receiveShadow>
       <coneGeometry args={[1, 0.62, 18]} />
-      <meshStandardMaterial color={c} roughness={0.95} />
+      <meshStandardMaterial color={c} roughness={0.95} emissive="#f4a878" emissiveIntensity={glow} />
     </mesh>
     <mesh position={[0, 0.0, 0]} scale={[1, 0.08, 1]}>
       <sphereGeometry args={[1.02, 18, 6]} />
-      <meshStandardMaterial color={c} roughness={0.95} />
+      <meshStandardMaterial color={c} roughness={0.95} emissive="#f4a878" emissiveIntensity={glow} />
     </mesh>
   </group>
 );

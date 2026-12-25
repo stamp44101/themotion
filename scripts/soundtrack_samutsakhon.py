@@ -274,7 +274,18 @@ while t < port[1] - 0.3:
     add(sfx, footstep(0.22), t, pan=rng.uniform(-0.3, 0.4))
     t += 0.32
 add(sfx, babble(port[1] - port[0] - 0.6, 1.1), port[0] + 0.4, pan=0.1, gain=0.28)
-add(sfx, gong(74, 2.2, 0.18), at(port, 0.9), pan=0.0)
+# สาครบุรี raised: a post knocked in for each stockade post as it goes up, the hall's roof beams, a gong for the new town;
+# the second junk's halyards as it strikes its sail
+for j in range(24):
+    ty = tl.t_of(1546.4 + (j / 24) * 2.6 + 0.25)
+    if port[0] < ty < port[1]:
+        add(sfx, thud(0.32, rng.uniform(120, 160)), ty, pan=rng.uniform(-0.3, 0.3))
+        add(sfx, tick(0.4), ty + 0.05, pan=rng.uniform(-0.3, 0.3))
+for k in range(3):
+    add(sfx, thud(0.3, 100), tl.t_of(1549.2) + 0.25 * k, pan=0.1)
+add(sfx, gong(74, 2.2, 0.22), tl.t_of(1550.2), pan=0.0)
+for k in range(2):
+    add(sfx, rope(0.7, 0.6), at(port, 0.84) + 0.2 * k, pan=0.4)
 # ราว 2247: the rowing drum and the oars in time, the crack of the prow on the bough, the splash, a hush, a low gong
 t = barge[0] + 0.1
 while t < at(barge, 0.6):
@@ -353,11 +364,11 @@ n = int((grow[1] - grow[0]) * SR)
 add(sfx, filt(pink(n), "low", 160) * (0.7 + 0.3 * np.sin(2 * np.pi * 8 * np.arange(n) / SR)) * env_ar(n, 1.0, 1.0) * 0.18, grow[0], pan=-0.3)
 # the mouth at dusk: the raker's strokes (the cover's callback), salt running, the fleet heading out, insects, a bell
 t = dusk[0] + 0.3
-while t < today[1]:
+while t < DUR - 0.6:
     add(sfx, scrape(0.5, 0.7), t, pan=0.25)
     add(sfx, pour(0.5, 0.5), t + 0.3, pan=0.2)
     t += STROKE
-add(sfx, engine(today[1] - dusk[0], 42, 0.7, 5.0), dusk[0] + 0.2, pan=-0.4)
+add(sfx, engine(DUR - dusk[0] - 0.2, 42, 0.7, 5.0), dusk[0] + 0.2, pan=-0.4)
 add(sfx, horn(1.4, 110, 0.6), at(dusk, 0.5), pan=-0.4)
 add(sfx, insects(DUR - at(dusk, 0.3), 1.0), at(dusk, 0.3), pan=0.0)
 add(sfx, filt(bell(523, 2.6, decay=1.6), "low", 2300), at(dusk, 0.3), pan=0.0, gain=0.12)

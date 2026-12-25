@@ -8,8 +8,8 @@ Overpass mirror only; no paid tools, no generated audio.
 own recommendation at each one and records it here; nothing was asked of the owner.
 
 ## Cover: a giant salt raker and his mound of salt (cloud's pick, delegated)
-A salt farmer at legend scale (×38: ~40 units tall with his wide straw hat, indigo shirt) stands on the mudflat east of the
-Tha Chin's mouth and rakes up a white mound of salt 24 units across with a long-poled salt rake; the mound grows a little with
+A salt farmer at legend scale (×46: ~49 units tall with his wide straw hat, indigo shirt; v2) stands on the mudflat east of the
+Tha Chin's mouth and rakes up a white mound of salt 38 units across (with him, about half the tile) with a long-poled salt rake; the mound grows a little with
 every stroke (~1.4 a second). At 2.5–3.8 s both sink into the ground and the mound spreads flat into the pans as the camera
 leaves for บ้านท่าจีน (sunk over 1.3 s, never cut).
 - **Why salt.** The province's picture of itself is the salt pans along อ่าวมหาชัย and their windmills (นาเกลือ ต.นาโคก /
@@ -78,7 +78,7 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
 | id | kind | t (s) | counter | held | caption / sub | on screen |
 |---|---|---|---|---|---|---|
 | hero | legend | 0–3.0 | 2079–2081 | – | (title card) | the giant raker and his mound; both sink at 2.5–3.8 s |
-| port | trade | 3.0–9.0 | 2085–2095 | – | บ้านท่าจีน ท่าเรือสำเภา / ราว พ.ศ. 2091 ยกขึ้นเป็นเมืองสาครบุรี | a junk sails up and strikes its sail; two moored; 9 porters with shoulder poles to the godown |
+| port | trade | 3.0–9.0 | 2085–2095 | – | บ้านท่าจีน ท่าเรือสำเภา / ราว พ.ศ. 2091 ยกขึ้นเป็นเมืองสาครบุรี | a junk sails up and strikes its sail; two moored; 9 porters with shoulder poles to the godown; then the town is raised: a stockade's posts go up in turn round the governor's hall and a second junk comes in (v2) |
 | barge | procession | 9.3–15.3 | 2241–2247.3 | – | ตำนานพันท้ายนรสิงห์ / ราว พ.ศ. 2247 หัวเรือพระที่นั่งหักที่โคกขาม | the royal barge and escorts down the old loop; the prow strikes the bough and falls (~12.8 s); callout โคกขาม |
 | canal | build | 15.6–21.4 | 2247.4–2255 | – | ขุดคลองมหาชัย / ราว พ.ศ. 2248 เกณฑ์คนสามหมื่น ขุดคลองลัดตรง | 16 diggers along the front, spoil banks, the water running in behind; the camera runs west with the front |
 | salt | trade | 21.7–26.7 | 2333–2423 | – | นาเกลือริมทะเล / กังหันลมวิดน้ำทะเลเข้านา ตากแดดจนเป็นเกลือ | pans fill out from the mouth; windmills turn; 7 rakers; heaps grow; salt boats on the river |
@@ -87,7 +87,7 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
 | road | arrive | 37.6–42.4 | 2516 | **2516** | ถนนพระรามที่ 2 เปิดใช้ / 1 เม.ย. 2516 ถนนสายใต้ข้ามแม่น้ำท่าจีน | the road and its bridge appear; the first cars and a bus cross; callout แม่น้ำท่าจีน |
 | grow | grow | 42.6–49.5 | 2517–2555 | – | เมืองมหาชัยขยายตัว / โรงงานอาหารทะเล บ้านเรือนตามถนนพระราม 2 | wide from the north: the town and the factory belt fill the north of the tile |
 | dusk | celebrate | 49.8–54.4 | 2556–2568.5 | – | ปากอ่าวมหาชัยยามเย็น / เรือประมงจุดไฟ กองเกลือเรียงริมนา | the pans pink-gold, the raker heaping salt (callback), four lit trawlers heading out; callout กองเกลือ |
-| today | today | 54.6–56.8 | 2568.6–2569 | – | (end card) เมืองประมง ดงโรงงาน ลานเกษตร | close over the lit landing, the fleet lit at its berths, the town lit |
+| today | today | 54.6–56.8 | 2568.6–2569 | – | (end card) เมืองประมง ดงโรงงาน ลานเกษตร | (v2) close and low over the pans east of the mouth, looking west: the pans glowing pink-gold, the salt heaps and the raker in the lower half, the lit fleet strung out down the river to the sea |
 
 ## v1 build notes
 - Code: `src/cities/samutsakhon/` (places, timeline, actors, models, Landmarks, index, geo), `scripts/soundtrack_samutsakhon.py`
@@ -110,4 +110,22 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   largest) max step **3.8** a frame, at ~55.5 s as night comes in; the darkest frame before the finale stays above 35. Limit 8.
 - The canal shot looks down at 54–56° so the trees beside the cut do not hide the diggers; the land along the cut's route is
   open farmland from before the clip.
-- Contact sheet: `samutsakhon_v1_contact.jpg` (frames 0, 150, 270, 390, 560, 720, 915, 1050, 1200, 1380, 1560, 1700).
+- Contact sheets: `samutsakhon_v1_contact.jpg`, and v2 `samutsakhon_v2_contact.jpg` (frames 0, 150, 250, 390, 560, 720, 915, 1050, 1200, 1380, 1560, 1700).
+
+## v2 (the lead's review of v1, PR #135)
+1. **Ending:** the clip now ends at dusk on the river mouth, not on the dark landing. The camera comes down and in over the
+   pans east of the mouth (dist 19 → 12, el 26 → 16) looking west: the pans glow pink-gold (self-lit, a warm emissive that
+   grows as the engine's finale darkens the scene), the conical heaps and the raker (scale 0.42) heap salt in the lower half,
+   and the four lit trawlers run strung out down the river to the mouth, moving to the last frame. The end card reads over
+   the dark trees beyond the river.
+2. **Cover:** the giant is ×46 (~49 tall) and his mound 38 × 24 across, about half the tile together, kept off the river,
+   the canal and the sea; he stands south-east of the mound so his hat stays below the subtitle; both sink over 1.3 s.
+3. **Port:** the second half of the beat has its own verb, the town raised as สาครบุรี: a timber stockade's 24 posts go up
+   in turn round the governor's hall (2089.4–2092), the hall is roofed, a second junk comes in and strikes its sail; the
+   camera moves north from the landing to the stockade. The stockade is gone by the salt era (faded 2333–2353, off camera).
+4. **Dusk light:** the sky, the ground and the fill light warm and dim across the dusk beat's first two seconds
+   (2556 → 2561): sky bottom #ffb27a, top #6a6aa8, ground #b08a6a, fill −0.3; the engine's own dusk peaks at ~52 s.
+- Sound: post knocks for the stockade, a gong for the new town, the second junk's halyards; the dusk rake strokes and the
+  fleet's engines run to the end. -16.0 LUFS, score +1.8 LU over the effects, ambience 10.8 LU under.
+- Light, v2, measured from consecutive stills: the cover sink (frames 70–120, every frame) max **1.9** a frame; the dusk move
+  and the finale (1488–1797 every third frame, then 1660–1670 every frame) max **1.9** a frame; darkest finale frame 89.7.

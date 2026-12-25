@@ -1,6 +1,6 @@
 import type {CityConfig} from '../../engine/types';
 import {ROW_SITES, SamutSakhonLandmarks} from './Landmarks';
-import {ACTORS, BERTHS, DUSK_MOUNDS, GODOWN, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
+import {ACTORS, BERTHS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
 import {
   BAN_LAEM, CANAL_W, CUT, FORT, HERO_AT, KHOKKHAM, KHOKKHAM_OLD, MAHACHAI_CANAL, MARKET, MOUND_R, OLD_W, PIER_MC, RAIL, RAKER_AT, RD35,
   RD_TOWN, SALT_EAST, SALT_WEST, SEA_CLEARINGS, STATION, TALAY_THAI, THACHALOM, THACHIN, THACHIN_W, TILE, TOWN, inSea,
@@ -129,8 +129,10 @@ export const SAMUTSAKHON: CityConfig = {
     clearings: [
       ...SEA_CLEARINGS,
       // the cover's mound and raker stand on open mudflat by the mouth
+      [HERO_AT[0] - 10, HERO_AT[1], MOUND_R - 1, -1e9],
       [HERO_AT[0], HERO_AT[1], MOUND_R + 1, -1e9],
-      [RAKER_AT[0], RAKER_AT[1], 4, -1e9],
+      [HERO_AT[0] + 10, HERO_AT[1], MOUND_R - 1, -1e9],
+      [RAKER_AT[0], RAKER_AT[1], 6, -1e9],
       // บ้านท่าจีน's landing on both banks was open ground before the clip (the junks' port)
       [0.6, 0.2, 2.0, 1530],
       [-0.6, 2.6, 2.3, 1530],
@@ -167,6 +169,7 @@ export const SAMUTSAKHON: CityConfig = {
       ...strip(RAIL, 0.3, () => 0, 0.6).filter(([x, z]) => RD35.slice(1).every((b, k) => segDist(x, z, RD35[k], b) > 0.9)).map(([x, z, r]) => [x, z, r] as [number, number, number]),
       disc(STATION, 0.8),
       disc(GODOWN, 0.5),
+      disc(STOCKADE, STOCKADE_R + 0.1),
       disc(FORT, 0.55),
       disc(JETTY[0], 0.3),
       ...SHEDS.map((s) => disc(s, 0.75)),
@@ -212,24 +215,30 @@ export const SAMUTSAKHON: CityConfig = {
   // every light and colour change runs inside a beat whose counter moves slowly; the payoff warms toward golden hour inside its
   // own beat (2013-2025.5)
   sky: {
+    // the payoff is evening: the sky and the ground warm across the dusk beat's first two seconds (2013 -> 2018)
     top: [
       [1530, '#5f9fcf'],
       [2013, '#5f9fcf'],
-      [2025.5, '#5f7cb8'],
+      [2018, '#6a6aa8'],
+      [2025.5, '#5a5a9a'],
     ],
     bottom: [
       [1530, '#e4e8d0'],
       [2013, '#e4e8d0'],
-      [2025.5, '#f6c896'],
+      [2018, '#ffb27a'],
+      [2025.5, '#ff9a62'],
     ],
     ground: [
       [1530, '#a2a866'],
       [1974, '#a2a866'],
       [2012, '#949a7a'],
+      [2013, '#949a7a'],
+      [2018, '#b08a6a'],
     ],
   },
   // a forest-and-sea opening reads dark: extra sky fill, eased out across the port beat
-  ambient: (Y) => 0.3 * (1 - Math.min(1, Math.max(0, (Y - 1542) / 10))),
+  // and the evening dims a little across the same two seconds (the pans and the fleet are self-lit)
+  ambient: (Y) => 0.3 * (1 - Math.min(1, Math.max(0, (Y - 1542) / 10))) - 0.3 * Math.min(1, Math.max(0, (Y - 2013) / 5)),
   gloom: () => 0,
 };
 void PIER_MC;

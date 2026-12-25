@@ -19,7 +19,7 @@ const C0: Key = [0, 12, 8, 4, 300, COVER_AZ, COVER_EL, 30];
 const C1: Key = [2.8, 11, 8, 5, 282, COVER_AZ + 3, COVER_EL - 1, 30];
 // ราว 2091: junks moored at บ้านท่าจีน, porters carrying their loads up the bank; seen from the south-west across the river
 const PT_IN: Key = [4.6, PIER_MC[0] - 0.4, 0.5, PIER_MC[1] + 0.4, 22, -32, 40, 30];
-const PT_END: Key = [8.6, PIER_MC[0] - 0.9, 0.5, PIER_MC[1] + 0.2, 18, -14, 40, 30];
+const PT_END: Key = [8.6, PIER_MC[0] - 0.3, 0.5, PIER_MC[1] - 0.7, 16, -4, 42, 30];
 // ราว 2247: the royal barge on the winding canal at โคกขาม, seen from the south-east
 const BG_IN: Key = [10.9, KHOKKHAM[0] + 4.4, 0.5, KHOKKHAM[1] + 2.0, 20, 26, 42, 30];
 const BG_END: Key = [14.9, KHOKKHAM[0] + 3.4, 0.5, KHOKKHAM[1] + 1.8, 16, 46, 41, 30];
@@ -42,11 +42,11 @@ const RD_END: Key = [42.0, -10.5, 0.5, 0.2, 24, 214, 40, 30];
 // the grow shot: the town spreading along Rama II and the river, wide from the north
 const GR_IN: Key = [43.8, 4, 1, -6, 170, 192, 46, 30];
 const GR_END: Key = [48.8, 5, 1, -2, 166, 172, 45, 30];
-// the payoff: the mouth at dusk, the fleet lit, the salt pans pink-gold with their mounds, seen from the bay in the south
-const DK_IN: Key = [51.4, DUSK_AT[0] - 1.6, 0.4, DUSK_AT[1] + 0.4, 22, -30, 34, 30];
-const DK_END: Key = [54.0, DUSK_AT[0] - 2.0, 0.4, DUSK_AT[1] + 0.6, 18, -12, 33, 30];
-// the finale: close over the lit landing, the fleet at its berths and old Mahachai lit behind it
-const END: Key = [56.8, 1.2, 0.5, 1.8, 30, -24, 32, 30];
+// the payoff and the finale: the mouth at dusk from the pans to its east, looking west down the river to the sea: the pans
+// pink-gold in the foreground with the raker heaping salt (the cover's callback), the lit fleet strung out heading to sea
+const DK_IN: Key = [51.4, DUSK_AT[0] - 3.0, 0.3, DUSK_AT[1] + 1.0, 19, 112, 26, 30];
+const DK_END: Key = [54.0, DUSK_AT[0] - 3.3, 0.3, DUSK_AT[1] + 1.2, 15.5, 106, 21, 30];
+const END: Key = [56.8, DUSK_AT[0] - 3.6, 0.3, DUSK_AT[1] + 1.3, 13, 101, 17, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -65,7 +65,7 @@ export const STORY = buildStory({
     ...between(GR_END, DK_IN, 4),
     ...between(DK_END, END, 4),
     END,
-    [60, 1.2, 0.5, 1.8, 27, -30, 32, 30],
+    [60, DUSK_AT[0] - 3.8, 0.3, DUSK_AT[1] + 1.4, 12.2, 98, 16, 30],
   ],
   beats: [
     {
