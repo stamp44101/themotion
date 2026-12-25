@@ -27,7 +27,7 @@ export const KHLONG: P[] = [[3.3, 61.9], [4.58, 61.37], [10.55, 59.64], [23.25, 
 export const KHLONG_W = 0.42;
 /** the lateral canals (คลองซอย) of the Rangsit field: drawn off the main canal north and south every ~1.6 km east of the
  *  river (the company's pattern; the numbered คลอง 1-14 lie east of the tile) */
-export const LATERALS: number[] = [26, 34, 42, 50, 58, 66];
+export const LATERALS: number[] = [18, 26, 34, 42, 50, 58, 66];
 
 // ---- the town (Bang Prok, today's เทศบาลเมืองปทุมธานี) on the west bank: the engine's `city` (no wall, no moat), kept a
 // riverside strip back from the bank for the festival crowd
@@ -49,15 +49,15 @@ export const SK_LANDING: P = [10.1, -39.6];
 
 // ---- the lotus: the cover's giant rises from a lotus pond (บึงบัว) on the west bank just south of the town; it comes back
 // there in the payoff and is the clip's last close shot, lit at night
-export const POND: P = [-4.6, 11.8];
-export const POND_R = 2.3;
+export const POND: P = [-1.2, 12.2];
+export const POND_R = 3.0;
 export const COVER_AT: P = POND;
 /** the lotus's scale (its petals open to ~0.4 of it across) and its stem as a fraction of it */
-export const COVER_H = 140;
-export const COVER_STEM = 0.3;
+export const COVER_H = 210;
+export const COVER_STEM = 0.22;
 /** the payoff lotus: the same flower at a size the close camera can hold */
-export const CALLBACK_H = 16;
-export const CALLBACK_STEM = 0.5;
+export const CALLBACK_H = 24;
+export const CALLBACK_STEM = 0.16;
 
 // ---- the railway (the Northern Line, 2439) and Rangsit station; the SRT Red Line on its viaduct beside it (2564)
 export const RAIL_X = 73.5;

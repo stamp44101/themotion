@@ -346,6 +346,15 @@ for a_, b_ in zip(order, order[1:]):
     bridge_gap(a_[1] - 0.9, b_[0] + 0.05)
     add(sfx, gong(74, 2.6, 0.2), b_[0], pan=0.05)
 # the lit lotus and the lanterns at the end: soft chimes, a last gong
+# the lantern boats drifting in to moor off the pond (53.4-55 s): soft water laps and a creak each
+for i in range(6):
+    add(sfx, splash() * 0.06, 53.5 + i * 0.25 + rng.uniform(0, 0.1), pan=rng.uniform(-0.5, 0.5))
+    add(sfx, knock(0.25), 53.6 + i * 0.25, pan=rng.uniform(-0.4, 0.4), gain=0.5)
+# the company boats following the cut in (25-32 s): a slow oar stroke
+t = canal[0] + 0.8
+while t < canal[1]:
+    add(sfx, splash() * 0.05, t, pan=0.2)
+    t += 1.3
 for i in range(8):
     add(sfx, filt(bell(mtof(rng.choice(PENTA[3:])), 1.6, decay=2.4), "low", 2200), DUR - 4.6 + i * 0.45 + rng.uniform(0, 0.15), pan=rng.uniform(-0.6, 0.6), gain=0.12)
 for i in range(4):

@@ -120,3 +120,25 @@ Found and fixed before handing over:
 Open, by design: the open ทุ่งหลวง east of the river reads as bare light-green ground at the cover (it was open grassland,
 not forest, before the canal); the grandeur warning (the old town is 1% of the tile) is the real size of Bang Prok next to the
 Rangsit field.
+
+## v2 (lead review of PR #133)
+`pathumthani_v2_contact.jpg` (same 12 times; 28.7 s in place of 28.0 s).
+1. **Canal (28 s, held 2433) shows the verb.** The camera now runs low beside the head of the cut (24-28 out, three keys
+   that follow it east). 22 diggers stand in pairs along the last ~10 units: hoes at the head, basket carriers behind.
+   Brown spoil banks line both sides of the cut. Three company boats follow the cut in with tools and rice. The first
+   cross-canals (คลองซอย) branch off at right angles as the head passes them, half dug, with a crew at each head. The 35 s
+   grid finishes them. A new lateral at 18 units is in frame during the beat.
+2. **Cover at legend scale.** The lotus is scale 210 (was 140) on a 0.22 stem. The flower is ~84 units across, most of
+   the 118-unit tile. The camera aims so its top stays under the subtitle's last line. The sink is unchanged (3.1-4.3 s).
+3. **Ending on the river.** The pond moved to the bank ([-1.2, 12.2], radius 3). The payoff lotus is lower and larger
+   (scale 24, stem 0.16). New for the last seconds:
+   - riverside lamps along the town's walk;
+   - six lantern boats moored in the channel off the pond, fading in from 53.4 s (before the last 4 s) and lit at
+     night (meshBasic).
+   The end camera sits east over the river at 16°, so the bloom fills the lower half above the lit water. The end card
+   stays readable.
+4. **50 s and 53 s share a caption** because they are one beat (`fest`, 48.6-54.2 s): the lotus offering opens close
+   on the boats, then pulls back as the lotus rises at its pond.
+
+Sound: lantern-boat laps and creaks at 53.5 s, and an oar stroke for the company boats. Master -16.0 LUFS, score +1.7 LU
+over the effects. `npm run check` reports 0 errors.

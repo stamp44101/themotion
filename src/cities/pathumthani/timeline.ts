@@ -13,8 +13,8 @@ import {COVER_AT, POND, RED_STATION, SK_LANDING, TU_C, WAT_SINGH} from './places
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant lotus opening at the river's edge on the whole tile, from the south
-const C0: Key = [0, 12, 44, 2, 340, 4, 34, 32];
-const C1: Key = [2.8, 12, 44, 2, 326, 7, 35, 32];
+const C0: Key = [0, 5, 64, 2, 340, 4, 34, 32];
+const C1: Key = [2.8, 5, 64, 2, 326, 7, 35, 32];
 // mon: the Mon boats come down the Chao Phraya to Sam Khok's three mounds, from the east across the river
 const MN_IN: Key = [4.8, 6.0, 0.6, -45.0, 34, -30, 42, 30];
 const MN_END: Key = [8.0, 8.4, 0.6, -40.4, 30, -14, 44, 30];
@@ -28,8 +28,9 @@ const WV_END: Key = [17.6, 0.0, 1, -14, 46, 16, 44, 30];
 const RN_IN: Key = [19.2, 17.0, 0.6, -33.0, 36, 24, 42, 30];
 const RN_END: Key = [23.2, 11.6, 0.6, -39.0, 26, 40, 44, 30];
 // canal: Khlong Rangsit dug east from the Chao Phraya at Ban Mai, from the south
-const KL_IN: Key = [26.0, 12, 0.6, 59.3, 36, -70, 44, 30];
-const KL_END: Key = [30.0, 28, 0.6, 55.0, 36, -60, 44, 30];
+const KL_IN: Key = [26.0, 9.0, 0.6, 60.0, 24, -64, 42, 30];
+const KL_END: Key = [30.0, 35.0, 0.6, 53.4, 28, -56, 42, 30];
+const KL_MID: Key = [28.0, 25.0, 0.6, 56.4, 26, -60, 42, 30];
 // grow: the Rangsit field: the laterals, the paddies, the rail, the towns spreading; wide from the south-south-west
 const GR_IN: Key = [31.8, 44, 1, 30, 176, 18, 42, 30];
 const GR_END: Key = [37.4, 46, 1, 26, 204, 30, 42, 30];
@@ -44,7 +45,7 @@ const FE_IN: Key = [49.6, 2.6, 0.6, 1.0, 22, 64, 38, 30];
 const FE_MID: Key = [51.2, 0.0, 6, 7.0, 46, 84, 30, 30];
 const FE_END: Key = [54.0, -1.2, 8, 9.0, 52, 96, 28, 30];
 // the landing: close on the lotus lit at night beside the river, the end card above it (the clip ends on something big)
-const END: Key = [56.4, POND[0] + 1.6, 8.4, POND[1] - 0.4, 42, 92, 18, 30];
+const END: Key = [56.4, POND[0] + 2.8, 5.0, POND[1], 36, 94, 16, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -63,7 +64,7 @@ export const STORY = buildStory({
     ...between(RL_END, FE_IN, 4, 0.2),
     ...between(FE_END, END, 4),
     END,
-    [60, POND[0] + 1.6, 8.4, POND[1] - 0.4, 46, 86, 17, 30],
+    [60, POND[0] + 2.8, 5.0, POND[1], 39, 88, 15, 30],
   ],
   beats: [
     {
@@ -122,7 +123,7 @@ export const STORY = buildStory({
       t: [24.4, 31.0],
       year: {hold: 1890},
       caption: {t0: 24.5, title: 'ขุดคลองรังสิต เปิดทุ่งนา', sub: 'บริษัทขุดคลองแลคูนาสยาม เริ่มขุด พ.ศ. 2433'},
-      camera: [KL_IN, KL_END],
+      camera: [KL_IN, KL_MID, KL_END],
     },
     {
       // the grow shot: the laterals, the Rangsit field turning to rice, the Northern Line (2439), the towns spreading

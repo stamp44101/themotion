@@ -11,12 +11,12 @@ import {Monk} from '../saraburi/figures';
 import {
   BANK_CROWD, BARGES, DECK_Y, DIGGERS, FEST_CROWD, JARS, KHLONG_L, LATERAL_AT, LATERAL_N, LATERAL_S, MONK_BOATS, MON_HOUSES,
   OFFER_BOATS, PARTY, POTTERS, RANGSIT_BLOCKS, RED_CARS, SETTLERS, STUDENTS, TU_BLOCKS, WAVE_HOUSES, BOATS, atAlong, bankAt, bankK,
-  bargeAt, bargeK, beatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
+  bargeAt, bargeK, beatK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
   jarBoatK, jarK, jarPos, kilnK, lateralK, monkAt, monkK, offerAt, offerK, openK, partyAt, partyK, potterAt, potterK, redAt, redK,
   royalAt, royalK, settlerAt, settlerK, smokeK, smooth, studentAt, studentK, tuK, viaductK,
 } from './actors';
 import {
-  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KHLONG_W, KILNS, MOUNDS, POND, POND_R, RAIL_BRIDGE, RAIL_X, RED_STATION, TILE,
+  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KHLONG_W, KILNS, LATERALS, MOUNDS, POND, POND_R, RAIL_BRIDGE, RAIL_X, RED_STATION, TILE,
   TIWANON_BRIDGE, TU, TU_C, VIADUCT_X, WAT_SINGH,
 } from './places';
 
@@ -134,9 +134,9 @@ const Pond: React.FC = () => (
       <cylinderGeometry args={[POND_R, POND_R, 0.04, 32]} />
       <meshStandardMaterial color={WATER} roughness={0.55} />
     </mesh>
-    {Array.from({length: 9}, (_, i) => {
+    {Array.from({length: 16}, (_, i) => {
       const a = i * 2.39;
-      const r = 0.6 + (i % 3) * 0.5;
+      const r = 0.9 + (i % 4) * 0.5;
       return (
         <mesh key={i} position={[Math.cos(a) * r, 0.11, Math.sin(a) * r]} rotation-x={-Math.PI / 2}>
           <circleGeometry args={[0.22, 14, 0.3, Math.PI * 2 - 0.3]} />
@@ -407,9 +407,18 @@ const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           <Strip a={a} b={b} w={KHLONG_W} h={0.05} y={0.06} c={WATER} />
         </group>
       ))}
+      {/* the spoil banks: the dug earth heaped along both sides of the cut (they became the canal's dykes) */}
+      {pieces(KHLONG, d).map(([a, b], i) => {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        const nx = -(b[1] - a[1]) / L;
+        const nz = (b[0] - a[0]) / L;
+        return [-1, 1].map((s) => (
+          <Strip key={`${i}${s}`} a={[a[0] + nx * s * 0.62, a[1] + nz * s * 0.62]} b={[b[0] + nx * s * 0.62, b[1] + nz * s * 0.62]} w={0.32} h={0.14} y={0.07} c="#8a6a45" />
+        ));
+      })}
       {LATERAL_AT.map((p, i) => {
         const k = lateralK(i, t);
-        if (k < 0.02 || d < KHLONG_L * 0.4 + i) return null;
+        if (k < 0.02 || d < LATERALS[i] + 0.6) return null;
         return (
           <group key={i}>
             <Strip a={[p.x, p.z]} b={[p.x, p.z - LATERAL_N * k]} w={0.36} h={0.04} y={0.03} c={EARTH} />
@@ -432,9 +441,10 @@ const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       {dk > 0.02 &&
         Array.from({length: DIGGERS}, (_, i) => {
           const p = diggerAt(i, t);
+          if (!p.on) return null;
           const swing = Math.sin(t * 6 + i * 1.3);
           return (
-            <group key={i} position={[p.px, 0.03, p.pz]} rotation-y={p.rot + (p.side > 0 ? -Math.PI / 2 : Math.PI / 2)} scale={0.26 * dk}>
+            <group key={i} position={[p.px, 0.03, p.pz]} rotation-y={p.rot + (p.side > 0 ? -Math.PI / 2 : Math.PI / 2)} scale={0.32 * dk}>
               <Walker step={0} i={i} still load={i % 4 === 3} />
               {i % 4 !== 3 && (
                 <group position={[0, 1.3, 0.25]} rotation-x={0.4 + swing * 0.6}>
@@ -445,6 +455,18 @@ const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
                   <Box p={[0, -0.12, 1.05]} s={[0.24, 0.26, 0.04]} c="#77736c" />
                 </group>
               )}
+            </group>
+          );
+        })}
+      {canalBoatK(t) > 0.02 &&
+        Array.from({length: CANAL_BOATS}, (_, i) => {
+          const p = canalBoatAt(i, t);
+          if (!p) return null;
+          const k = canalBoatK(t);
+          return (
+            <group key={`cb${i}`} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={[0.75 * k, k, k]}>
+              <Boat len={1.2} beam={0.18} c="#5b3d24" t={t} rowers={1} />
+              <Box p={[0, 0.16, 0.25]} s={[0.16, 0.1, 0.3]} c="#d8c9a0" />
             </group>
           );
         })}
@@ -617,6 +639,40 @@ const Fest: React.FC<{t: number; night: number}> = ({t, night}) => {
   );
 };
 
+// ------------------------------------------------------------------ the riverside at night: lamps on the walk, lantern boats
+const Riverside: React.FC<{t: number; night: number}> = ({t, night}) => {
+  const k = lightBoatK(t);
+  if (k < 0.02) return null;
+  const lit = smooth(night * 1.6) * k;
+  return (
+    <group>
+      {LAMPS.map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]} scale={[1, k, 1]}>
+          <Box p={[0, 0.3, 0]} s={[0.05, 0.6, 0.05]} c="#3c3a38" />
+          {lit > 0.02 && (
+            <mesh position={[0, 0.64, 0]}>
+              <sphereGeometry args={[0.09, 8, 6]} />
+              <meshBasicMaterial color="#ffd89a" toneMapped={false} transparent opacity={lit} />
+            </mesh>
+          )}
+        </group>
+      ))}
+      {LIGHT_BOATS.map((b, i) => (
+        <group key={`b${i}`} position={[b.x, BOAT_Y, b.z]} rotation-y={b.rot} scale={k}>
+          <Boat len={1.3} beam={0.2} c="#5a3c25" t={t} rowers={0} />
+          <Box p={[0, 0.3, 0]} s={[0.24, 0.16, 0.5]} c="#7a2f22" />
+          {lit > 0.02 && (
+            <mesh position={[0, 0.5, 0.3]}>
+              <sphereGeometry args={[0.07, 8, 6]} />
+              <meshBasicMaterial color="#ffb860" toneMapped={false} transparent opacity={lit} />
+            </mesh>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+};
+
 export const PathumThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => (
   <group>
     <Pond />
@@ -632,5 +688,6 @@ export const PathumThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => 
     <RedLine t={t} />
     <Fest t={t} night={night} />
     <Callback t={t} night={night} />
+    <Riverside t={t} night={night} />
   </group>
 );

@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KILNS, LATERALS, MOUNDS, POND, R346, RAIL_X, RED_STATION, SK_LANDING, STATION, TIWANON, TOWN_LANDING,
+  CALLBACK_H, CALLBACK_STEM, CHAO, CHAO_W, COVER_AT, COVER_H, COVER_STEM, KHLONG, KILNS, LATERALS, MOUNDS, POND, R346, RAIL_X, RED_STATION, SK_LANDING, STATION, TIWANON, TOWN_LANDING,
   TU, TU_C, VIADUCT_X,
 } from './places';
 import {STORY} from './timeline';
@@ -197,22 +197,44 @@ export const canalD = (t: number) => {
   if (t < STORY.at('canal')[0]) return 0;
   const kc = clamp01(beatK('canal', t));
   const kg = clamp01(beatK('grow', t));
-  return (0.06 + 0.32 * smooth(kc / 0.95)) * KHLONG_L + 0.62 * KHLONG_L * smooth(kg / 0.45);
+  return (0.06 + 0.39 * smooth(kc / 0.95)) * KHLONG_L + 0.55 * KHLONG_L * smooth(kg / 0.45);
 };
 export const canalHead = (t: number) => along(KHLONG, Math.max(0.5, canalD(t)));
-export const DIGGERS = 16;
-/** the diggers at the head of the cut, on both banks, swinging hoes and carrying earth out in baskets */
+/** the crews: 22 strung out in pairs along the last ~10 units of the cut (hoes at the head, basket carriers to the spoil
+ *  banks behind), and 6 at the heads of the first three cross-canals */
+export const DIGGERS = 28;
+const MAIN_CREW = 22;
 export const diggerAt = (i: number, t: number) => {
+  if (i >= MAIN_CREW) {
+    const j = (i - MAIN_CREW) >> 1;
+    const k = lateralK(j, t);
+    const q = LATERAL_AT[j];
+    const north = (i - MAIN_CREW) % 2 === 0;
+    const hz = q.z + (north ? -LATERAL_N : LATERAL_S) * k;
+    return {rot: 0, side: 0.32, px: q.x + 0.32, pz: hz + (north ? 0.3 : -0.3), on: k > 0.03 && k < 0.97, lat: true};
+  }
   const h = canalD(t);
-  const back = 0.4 + (i >> 1) * 0.55;
+  const back = 0.4 + (i >> 1) * 0.95 + hash(i + 3) * 0.3;
+  const on = h - back > 0.3;
   const p = along(KHLONG, Math.max(0.2, h - back));
-  const side = (i % 2 ? 1 : -1) * (0.55 + hash(i) * 0.5);
-  return {rot: p.rot, side, px: p.x + Math.cos(p.rot) * side, pz: p.z - Math.sin(p.rot) * side};
+  const side = (i % 2 ? 1 : -1) * (0.5 + hash(i) * 0.45);
+  return {rot: p.rot, side, px: p.x + Math.cos(p.rot) * side, pz: p.z - Math.sin(p.rot) * side, on, lat: false};
 };
 export const diggerK = (t: number) => fadeWin(t, 24.4, 33.2, 0.9, 1.2);
-/** the lateral canals, each dug north and south off the main canal in turn through the grow beat */
-export const lateralK = (i: number, t: number) => smooth((beatK('grow', t) - 0.12 - i * 0.07) / 0.18);
+/** the cross-canals (คลองซอย) branch off at right angles as the head passes them in the canal beat (half dug), and the rest
+ *  are dug north and south in turn through the grow beat */
+export const lateralK = (i: number, t: number) =>
+  Math.max(0.5 * smooth((canalD(t) - LATERALS[i] - 1.0) / 9), smooth((beatK('grow', t) - 0.12 - i * 0.07) / 0.18));
 export const LATERAL_AT = LATERALS.map((d) => along(KHLONG, d));
+/** the company's boats follow the cut in, bringing tools and rice to the crews */
+export const CANAL_BOATS = 3;
+export const canalBoatAt = (i: number, t: number) => {
+  const d = canalD(t) - 2.6 - i * 2.2;
+  if (d < 1.0) return null;
+  const p = along(KHLONG, d);
+  return {x: p.x, z: p.z, rot: p.rot};
+};
+export const canalBoatK = (t: number) => fadeWin(t, 25.0, 32.0, 1.0, 1.2);
 /** the laterals run 6 north (short of the Rangsit road) and 12 south (to the tile edge) */
 export const LATERAL_N = 6;
 export const LATERAL_S = 12;
@@ -302,9 +324,28 @@ export const festK = (t: number) => fadeWin(t, 48.4, 56.0, 1.0, 1.2);
 export const callbackK = (t: number) => smooth((t - 50.8) / 1.6);
 export const callbackOpen = (t: number) => 0.2 + 0.8 * smooth((t - 51.2) / 2.6);
 
+/** the riverside walk's lamps along the town's bank, lit at dusk */
+const D_POND = atAlong(CHAO, POND);
+export const LAMPS: P[] = (() => {
+  const out: P[] = [];
+  for (let d = D_POND - 16; d <= D_POND + 3.5; d += 1.4) {
+    const p = along(CHAO, d);
+    const off = CHAO_W / 2 + 0.55;
+    out.push([p.x - Math.cos(p.rot) * off, p.z + Math.sin(p.rot) * off]);
+  }
+  return out;
+})();
+/** the boats moored in the channel off the pond for the night, lanterns lit, there before the last 4 s */
+export const LIGHT_BOATS = Array.from({length: 6}, (_, i) => {
+  const p = along(CHAO, D_POND - 5 + i * 1.9);
+  const off = (i % 2 ? 0.45 : -0.2) - 0.1;
+  return {x: p.x + Math.cos(p.rot) * off, z: p.z - Math.sin(p.rot) * off, rot: p.rot + (i % 2 ? 0.15 : -0.1)};
+});
+export const lightBoatK = (t: number) => smooth((t - 53.4) / 1.4);
+
 // ------------------------------------------------------------------ actors
 export const ACTORS: Actor[] = [
-  {id: 'lotus', role: 'hero', during: [0, 3.0], size: 12, tall: COVER_H * 0.14, at: () => [COVER_AT[0], COVER_H * COVER_STEM, COVER_AT[1]]},
+  {id: 'lotus', role: 'hero', during: [0, 3.0], size: 12, tall: COVER_H * 0.16, at: () => [COVER_AT[0], COVER_H * COVER_STEM, COVER_AT[1]]},
   ...Array.from({length: 2}, (_, i): Actor => ({
     id: `monboat${i}`,
     during: [4.8, 8.4],
@@ -394,6 +435,6 @@ export const ACTORS: Actor[] = [
       return monkK(t) > 0.05 ? [p.x, 0.4, p.z] : null;
     },
   },
-  {id: 'lotus-back', role: 'callback', during: [51.8, 54.2], size: CALLBACK_H * 0.2, tall: CALLBACK_H * 0.2, at: () => [POND[0], CALLBACK_H * CALLBACK_STEM, POND[1]]},
+  {id: 'lotus-back', role: 'callback', during: [51.8, 54.2], size: CALLBACK_H * 0.2, tall: CALLBACK_H * 0.16, at: () => [POND[0], CALLBACK_H * CALLBACK_STEM, POND[1]]},
 ];
 export {TOWN_LANDING};
