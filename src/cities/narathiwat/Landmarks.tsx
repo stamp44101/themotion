@@ -7,6 +7,7 @@ import {
   PILGRIMS, PINES, RACKS, SAILS, TOWN_LAMPS, VILLAGERS, VILLAGE_HOUSES, buddhaK, callbackK, carAt, carrierAt, duskK, fadeAfter, fadeIn,
   familyStep, flagK, giantAt, hallK, hash, heroK, inboundAt, kiteRunnerAt, launchAt, marcherAt, mosqueK, outboundAt, palaceK,
   pilgrimAt, smooth, villageK,
+  LAMP_BOATS,
 } from './actors';
 import {Box, Car, Casuarina, Flag, FlatWater, GoldenBuddha, Hall, Kolek, Launch, Palace, Parasol, Person, Rack, StiltHouse, TelokManok, Wau, shapeOf, type Who} from './models';
 import {FLAG, HALL, HERO_S, KHAO_KONG, MOSQUE, PALACE, SEA} from './places';
@@ -317,7 +318,7 @@ const Payoff: React.FC<{t: number; night: number; terrainH: TH}> = ({t, night, t
   return (
     <group>
       {ck > 0.02 && (
-        <group position={[CALLBACK_AT[0], 0.04 + Math.sin(t * 1.1) * 0.015, CALLBACK_AT[1]]} rotation-y={-0.5}>
+        <group position={[CALLBACK_AT[0], 0.04 + Math.sin(t * 1.1) * 0.015, CALLBACK_AT[1]]} rotation-y={0.8}>
           <group rotation-z={Math.sin(t * 0.9) * 0.03} scale={CALLBACK_S * ck}>
             <Kolek paint={0} sail={0.9} crew={2} lamps={lamps} t={t} />
           </group>
@@ -329,13 +330,37 @@ const Payoff: React.FC<{t: number; night: number; terrainH: TH}> = ({t, night, t
             <Person who={MIX[i % MIX.length]} i={i} arm={i % 3 === 0 ? 0.5 + 0.4 * Math.sin(t * 5 + i) : undefined} />
           </group>
         ))}
+      {lamps > 0.02 && (
+        <>
+          {/* the lamplight on the festival kolek: a warm pool over it that lights its painted hull and sail */}
+          <pointLight position={[CALLBACK_AT[0] + 0.9, 0.55, CALLBACK_AT[1] - 0.7]} color="#ffc070" intensity={1.6 * lamps} distance={4} decay={2} />
+          <pointLight position={[CALLBACK_AT[0] - 1.6, 0.8, CALLBACK_AT[1] + 2.4]} color="#ffb060" intensity={3 * lamps} distance={6} decay={2} />
+          {/* a pale moon rim on the water round the boat, and a cool fill from the sea */}
+          <mesh position={[CALLBACK_AT[0] + 0.6, 0.025, CALLBACK_AT[1] - 0.9]} rotation-x={-Math.PI / 2} rotation-z={0.9} scale={[1.2, 3.6, 1]}>
+            <circleGeometry args={[1, 32]} />
+            <meshBasicMaterial color="#cfd8f0" transparent opacity={0.16 * lamps} depthWrite={false} toneMapped={false} />
+          </mesh>
+          <directionalLight position={[CALLBACK_AT[0] + 8, 6, CALLBACK_AT[1] - 6]} color="#9fb4ff" intensity={0.6 * lamps} />
+        </>
+      )}
+      {lamps > 0.02 &&
+        LAMP_BOATS.map((b, i) => (
+          <group key={`lb${i}`} position={[b.x, 0.04 + Math.sin(t * 1.2 + i) * 0.01, b.z]} rotation-y={b.rot} scale={0.62 * lamps}>
+            <Kolek paint={i + 1} crew={1} lamps={lamps} t={t} />
+          </group>
+        ))}
       {lamps > 0.02 &&
         TOWN_LAMPS.map(([x, z], j) => (
           <group key={j} position={[x, terrainH(x, z), z]}>
             <Box p={[0, 0.25, 0]} s={[0.02, 0.5, 0.02]} c="#3a3a3a" />
-            <mesh position={[0, 0.52, 0]} scale={0.05 * (0.4 + 0.6 * lamps)}>
+            <mesh position={[0, 0.52, 0]} scale={0.075 * (0.4 + 0.6 * lamps)}>
               <sphereGeometry args={[1, 8, 6]} />
               <meshBasicMaterial color="#ffd890" toneMapped={false} />
+            </mesh>
+            {/* lit windows of the house the lamp stands by */}
+            <mesh position={[0.22, 0.2, 0.1]} scale={[0.18, 0.09, 0.02]}>
+              <boxGeometry />
+              <meshBasicMaterial color="#ffcf80" toneMapped={false} transparent opacity={0.85 * lamps} />
             </mesh>
           </group>
         ))}

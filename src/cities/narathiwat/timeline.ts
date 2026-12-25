@@ -44,11 +44,12 @@ const GR_END: Key = [42.0, 10, 1, 28, 205, 152, 42, 30];
 // หาดนราทัศน์: families under the casuarinas on the spit, kites, seen from the sea in the east
 const NT_IN: Key = [44.2, 0.6, 0.4, -11.6, 15, 124, 42, 30];
 const NT_END: Key = [47.8, 1.6, 0.4, -10.4, 12, 106, 40, 30];
-// the payoff: the river mouth at dusk, the kolek fleet coming home lit, the village and the town lights, from the sea
-const PY_IN: Key = [49.6, CALLBACK_AT[0] - 0.4, 0.6, CALLBACK_AT[1] + 0.3, 16, 168, 28, 30];
-const PY_END: Key = [54.2, CALLBACK_AT[0] - 0.1, 0.8, CALLBACK_AT[1] + 0.1, 12, 198, 25, 30];
-// the finale: in close on the lit callback kolek in the river mouth, the town lit behind
-const END: Key = [56.8, CALLBACK_AT[0], 1.0, CALLBACK_AT[1], 10, 214, 22, 30];
+// the payoff: the river mouth at dusk from the sea in the north-east, looking south-west up the river: the kolek fleet coming
+// home lit, the moored boats strung along the mouth, the village and the town lights on the bank behind
+const PY_IN: Key = [49.6, CALLBACK_AT[0] - 0.4, 0.6, CALLBACK_AT[1] + 0.6, 16, 100, 28, 30];
+const PY_END: Key = [54.2, CALLBACK_AT[0] - 0.3, 0.7, CALLBACK_AT[1] + 0.5, 11, 116, 24, 30];
+// the finale: in close on the lit callback kolek, so it fills the lower half, the town lit behind it
+const END: Key = [56.8, CALLBACK_AT[0] - 0.2, 0.8, CALLBACK_AT[1] + 0.4, 8.6, 126, 20, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -66,7 +67,7 @@ export const STORY = buildStory({
     ...between(NT_END, PY_IN, 4),
     ...between(PY_END, END, 4),
     END,
-    [60, CALLBACK_AT[0], 1.0, CALLBACK_AT[1], 9.4, 222, 21, 30],
+    [60, CALLBACK_AT[0] - 0.2, 0.8, CALLBACK_AT[1] + 0.4, 8.2, 130, 20, 30],
   ],
   beats: [
     {

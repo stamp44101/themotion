@@ -254,6 +254,13 @@ export const callbackK = (t: number) => smooth((t - STORY.at('payoff')[0] + 0.6)
 /** the town's lights come on with dusk (and in the finale) */
 export const TOWN_LAMPS: P[] = Array.from({length: 22}, (_, i) => [0.5 + (i % 6) * 1.0 + (hash(i) - 0.5) * 0.4, -3.2 + Math.floor(i / 6) * 1.6 + (hash(i + 7) - 0.5) * 0.4] as P).filter(([x, z]) => onLand(x, z, 0.3));
 
+/** more kolek moored along the mouth for the evening, each strung with lamps (only where the river is water) */
+export const LAMP_BOATS: {x: number; z: number; rot: number}[] = (
+  [[9.55, -5.9, 0.3], [8.35, -5.0, -0.2], [9.3, -4.4, -0.5], [7.75, -3.2, 0.1], [8.95, -2.6, -0.3], [7.6, -1.9, 0.2], [8.6, -1.0, -0.1]] as [number, number, number][]
+)
+  .filter(([x, z]) => inWater(x, z) && Math.hypot(x - CALLBACK_AT[0], z - CALLBACK_AT[1]) > 1.1)
+  .map(([x, z, rot]) => ({x, z, rot}));
+
 /** sails in the gulf before the motor age, so the sea is not empty in the cover and the early beats */
 export const SAILS: P[] = ([[14, -24], [26, -30], [4, -22], [30, -12], [34, -4], [20, -32]] as P[]).filter(([x, z]) => inSea(x, z));
 

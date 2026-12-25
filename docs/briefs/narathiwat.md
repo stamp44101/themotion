@@ -107,3 +107,9 @@ Facts with nothing to show: ลองกอง, แร่ทอง (the slogan);
   2000, so no tree falls on a year the counter jumps over.
 - Soundtrack: gambus plucks, serunai, rebana and gongs in D; −16.0 LUFS, −2.2 dBTP; score +2.3 LU over the effects,
   ambience −11.4 LU under the score. `npm run check`: 0 errors.
+- Lead review (finale too dim): the payoff and finale now look from the sea in the north-east up the river mouth, so the
+  village and the town lights stand behind the boat; the callback kolek is broadside, close (dist 8.6→8.2), filling the
+  lower half; its painted hull catches warm lamplight (matte emissive + a low warm point light on the camera side; the sail
+  kept low so bloom does not blow it out); seven more lit kolek moored along the mouth; bigger bank lamps with lit windows;
+  a pale moon rim on the water and a cool fill from the sea. Luma over 56.7–59.7 s: 78.3 → 76.8, no step. The town's
+  mosque is not modelled (its riverside site not verified), so its lights are not shown separately.

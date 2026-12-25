@@ -71,13 +71,13 @@ export const Kolek: React.FC<{paint?: number; sail?: number; crew?: number; lamp
       {/* the hull: one crescent side profile (keel low amidships, bow and stern sweeping up) extruded across the beam; a
           painted band and a stripe along the sheer, each its own thinner, wider profile */}
       <mesh geometry={geo.hull} position={[-W / 2, 0, 0]} castShadow>
-        <meshStandardMaterial color={hull} roughness={0.7} flatShading />
+        <meshStandardMaterial color={hull} roughness={0.7} flatShading emissive={hull} emissiveIntensity={0.45 * lamps} />
       </mesh>
       <mesh geometry={geo.band} position={[-W / 2 - 0.004, 0, 0]}>
-        <meshStandardMaterial color={band} roughness={0.7} flatShading />
+        <meshStandardMaterial color={band} roughness={0.7} flatShading emissive={band} emissiveIntensity={0.45 * lamps} />
       </mesh>
       <mesh geometry={geo.stripe} position={[-W / 2 - 0.008, 0, 0]}>
-        <meshStandardMaterial color={stripe} roughness={0.7} flatShading />
+        <meshStandardMaterial color={stripe} roughness={0.7} flatShading emissive={stripe} emissiveIntensity={0.45 * lamps} />
       </mesh>
       {/* the deck inside the gunwales */}
       <Box p={[0, 0.11, 0]} s={[W * 0.86, 0.02, 0.7]} c="#b89a6a" />
@@ -99,7 +99,7 @@ export const Kolek: React.FC<{paint?: number; sail?: number; crew?: number; lamp
           <group position={[0, 0.48, -0.02]} scale={[1, sail, 1]}>
             <mesh rotation-y={Math.PI / 2} rotation-z={0.12}>
               <planeGeometry args={[0.5, 0.62]} />
-              <meshStandardMaterial color={sailC ?? (paint % 2 ? '#d8c8a0' : '#c8502e')} side={THREE.DoubleSide} roughness={0.9} />
+              <meshStandardMaterial color={sailC ?? (paint % 2 ? '#d8c8a0' : '#c8502e')} side={THREE.DoubleSide} roughness={0.9} emissive={sailC ?? (paint % 2 ? '#d8c8a0' : '#c8502e')} emissiveIntensity={0.12 * lamps} />
             </mesh>
           </group>
         </group>
@@ -112,8 +112,8 @@ export const Kolek: React.FC<{paint?: number; sail?: number; crew?: number; lamp
       ))}
       {/* lamps strung bow to stern at dusk */}
       {lamps > 0.02 &&
-        [-0.5, -0.25, 0, 0.25, 0.5].map((z, i) => (
-          <mesh key={z} position={[0, 0.34 + (Math.abs(z) > 0.4 ? 0.1 : 0) + 0.01 * Math.sin(t * 3 + i), z]} scale={0.03 * lamps}>
+        [-0.5, -0.375, -0.25, -0.125, 0, 0.125, 0.25, 0.375, 0.5].map((z, i) => (
+          <mesh key={z} position={[0, 0.34 + (Math.abs(z) > 0.4 ? 0.1 : 0) + 0.01 * Math.sin(t * 3 + i), z]} scale={0.026 * lamps}>
             <sphereGeometry args={[1, 6, 5]} />
             <meshBasicMaterial color={i % 2 ? '#ffd27a' : '#ffb860'} toneMapped={false} />
           </mesh>
