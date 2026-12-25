@@ -2,7 +2,7 @@ import React from 'react';
 import type {LandmarkProps} from '../../engine/types';
 import {Elephant} from '../../engine/parts';
 import {
-  BANK_N, BURMESE, CADETS, DOCKED, ELEPHANTS, JAPANESE, MOORINGS, MUSTER_E, MUSTER_N, PARTY, RAIL_BRIDGE, SEAT, SIAMESE,
+  BANK_N, BURMA_ELEPHANTS, BURMESE, CADETS, TOWN_HOUSES, TOWN_LANDING, landingK, townHouseK, DOCKED, ELEPHANTS, JAPANESE, MOORINGS, MUSTER_E, MUSTER_N, PARTY, RAIL_BRIDGE, SEAT, SIAMESE,
   SQUID, STATION_D, TENTS, TOWN_BOATS, TRAIN_CARS, TRAWLERS, VISITORS, WAR_BOATS, WHITE_FLAG, atAlong, burmaElephantAt,
   burmeseAt, cadetAt, campK, carAt, crackerK, crowdK, elephantAt, ferryAt, firstTrainAt, flagHalf, growTrainAt, heroAt,
   heroK, japaneseAt, launchAt, lengthOf, monumentK, musterAt, partyAt, railLaid, seatK, shipK, siameseAt, stationK, tentK,
@@ -13,6 +13,7 @@ import {
   RailCar, Shrine, SquidBoat, Station, Tent, TorpedoBoat, BeachHouse, WHITE, INDIGO, Deck, shapeOf,
 } from './models';
 import {HERO_L, HOUSE, ISLANDS, MONUMENT, RAIL, SEA, SHIP, SHIP_L, SHIP_ROT, SHRINE, STATION} from './places';
+import {STORY} from './timeline';
 
 type P = [number, number];
 const SEA_SHAPE = shapeOf(
@@ -99,7 +100,7 @@ const War: React.FC<{t: number}> = ({t}) => (
         </group>
       );
     })}
-    {[0, 1].map((i) => {
+    {Array.from({length: BURMA_ELEPHANTS}, (_, i) => {
       const p = burmaElephantAt(i, t);
       if (!p) return null;
       return (
@@ -152,10 +153,36 @@ const OxCart: React.FC<{step: number}> = ({step}) => (
     </group>
   </group>
 );
+/** the landing's deck, from the bank out over the water's edge */
+const LANDING_A: [number, number] = [-1.1, 0.55];
+const LANDING_B: [number, number] = [TOWN_LANDING[0] + 0.15, TOWN_LANDING[1]];
 const Town: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const sk = seatK(t, Y);
+  const lk = landingK(t, Y);
+  const [ta, tb] = [STORY.at('town')[0], STORY.at('town')[1]];
   return (
     <group>
+      {/* the landing on the east bank: a plank deck on posts, the boats tie up along it */}
+      {lk > 0.02 && Y < 1990 && <Deck a={LANDING_A} b={LANDING_B} w={0.42} k={lk} c="#8a6a48" />}
+      {/* the houses raised in turn; two men at each while it goes up */}
+      {TOWN_HOUSES.map(([x, z, r], j) => {
+        const k = townHouseK(j, t, Y);
+        if (k < 0.02) return null;
+        const working = t > ta && t < tb && k < 0.98;
+        return (
+          <group key={j} position={[x, 0, z]} rotation-y={r}>
+            <group scale={[0.8, 0.8 * k, 0.8]}>
+              <BeachHouse />
+            </group>
+            {working &&
+              [[-0.75, 0.2], [0.7, -0.3]].map(([dx, dz], w) => (
+                <group key={w} position={[dx, 0, dz]} rotation-y={dx < 0 ? Math.PI / 2 : -Math.PI / 2} scale={0.42}>
+                  <Figure c={CLOTHES[(j + w) % 5]} arm={Math.sin(t * 9 + w * 2) * 0.8} />
+                </group>
+              ))}
+          </group>
+        );
+      })}
       {Array.from({length: SETTLERS}, (_, i) => {
         const p = settlerAt(i, t);
         if (!p) return null;
@@ -359,6 +386,82 @@ const Sairi: React.FC<{t: number; Y: number; night: number; terrainH: LandmarkPr
   );
 };
 
+/** the finale's lights at the shrine: a warm uplight on the shrine and its flags, the beached ship's deck and outline
+ *  softly lit, a small sharp candle in each worshipper's hands. All gated on the night (bloom only at night), so they come
+ *  up with the engine's dusk and never snap. */
+const SHIP_LAMPS: [number, number][] = Array.from({length: 9}, (_, i) => [((i % 2) * 2 - 1) * 0.055, -0.36 + i * 0.09]);
+const WARM = '#ffc27a';
+const SairiNight: React.FC<{t: number; Y: number; night: number; terrainH: LandmarkProps['terrainH']}> = ({t, Y, night, terrainH}) => {
+  if (night < 0.02 || Y < 2015) return null;
+  const hy = terrainH(SHRINE[0], SHRINE[1]);
+  const sy = terrainH(SHIP[0], SHIP[1]) + 0.12;
+  const ck = crowdK(t, Y);
+  return (
+    <group>
+      {/* the uplight: lamps at the foot of the terrace, thrown up the white columns, the roof's underside and the flags */}
+      <pointLight position={[SHRINE[0] + 1.6, hy + 0.35, SHRINE[1] + 0.2]} color={WARM} intensity={7 * night} distance={5.5} decay={2} />
+      <pointLight position={[SHRINE[0] - 1.4, hy + 0.35, SHRINE[1] + 0.5]} color={WARM} intensity={4 * night} distance={4.5} decay={2} />
+      <pointLight position={[SHIP[0] + 0.4, sy + 1.2, SHIP[1]]} color="#ffe6c0" intensity={3 * night} distance={6} decay={2} />
+      {/* a pool of lamplight on the terrace */}
+      <mesh position={[SHRINE[0] - 0.2, hy + 0.02, SHRINE[1] + 0.3]} rotation-x={-Math.PI / 2} scale={[1.3, 1.1, 1]}>
+        <circleGeometry args={[1, 24]} />
+        <meshBasicMaterial color={WARM} transparent opacity={0.1 * night} toneMapped={false} depthWrite={false} />
+      </mesh>
+      {/* lamps on the flagpoles' feet and tops */}
+      {[-0.6, 0.6].map((z) => {
+        const [cx, cz] = [Math.cos(0.15), Math.sin(0.15)];
+        const [x, zz] = [SHRINE[0] + 1.2 * cx + z * cz, SHRINE[1] - 1.2 * cz + z * cx];
+        return (
+          <group key={z}>
+            <mesh position={[x, hy + 1.22, zz]} scale={0.035 * night}>
+              <sphereGeometry args={[1, 6, 5]} />
+              <meshBasicMaterial color="#fff0d0" toneMapped={false} />
+            </mesh>
+            <mesh position={[x, hy + 0.08, zz]} scale={0.05 * night}>
+              <sphereGeometry args={[1, 6, 5]} />
+              <meshBasicMaterial color={WARM} toneMapped={false} />
+            </mesh>
+          </group>
+        );
+      })}
+      {/* the ship's deck lights and her outline: a dressing of small lamps along both rails */}
+      <group position={[SHIP[0], sy, SHIP[1]]} rotation-y={SHIP_ROT}>
+        {SHIP_LAMPS.map(([x, z], i) => (
+          <mesh key={i} position={[x * SHIP_L, 0.06 * SHIP_L, z * SHIP_L]} scale={0.03 * night}>
+            <sphereGeometry args={[1, 6, 5]} />
+            <meshBasicMaterial color="#fff2d8" toneMapped={false} />
+          </mesh>
+        ))}
+        {/* the dressing line from the stem over the mast to the stern */}
+        {Array.from({length: 11}, (_, i) => {
+          const u = i / 10;
+          const z = (-0.42 + u * 0.92) * SHIP_L;
+          const y = (0.07 + 0.14 * Math.sin(Math.PI * u)) * SHIP_L;
+          return (
+            <mesh key={'d' + i} position={[0, y, z]} scale={0.025 * night}>
+              <sphereGeometry args={[1, 6, 5]} />
+              <meshBasicMaterial color={i % 2 ? '#ffd890' : '#fff2d8'} toneMapped={false} />
+            </mesh>
+          );
+        })}
+      </group>
+      {/* a candle in each worshipper's hands */}
+      {ck > 0.02 &&
+        Array.from({length: VISITORS}, (_, i) => {
+          const [x, z] = visitorAt(i, t);
+          const a = Math.atan2(SHRINE[0] - x, SHRINE[1] - z);
+          const flick = 0.85 + 0.15 * Math.sin(t * 13 + i * 2.7);
+          return (
+            <mesh key={i} position={[x + Math.sin(a) * 0.12, terrainH(x, z) + 0.36, z + Math.cos(a) * 0.12]} scale={0.022 * night * ck * flick}>
+              <sphereGeometry args={[1, 6, 5]} />
+              <meshBasicMaterial color="#ffd27a" toneMapped={false} />
+            </mesh>
+          );
+        })}
+    </group>
+  );
+};
+
 // ------------------------------------------------------------------ สะพานท่านางสังข์ (2484) and the monument
 const Bridge2484: React.FC<{t: number}> = ({t}) => {
   const wk = whiteFlagK(t);
@@ -444,6 +547,12 @@ const PakNam: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) 
 const GulfLights: React.FC<{night: number; t: number}> = ({night, t}) =>
   night < 0.02 ? null : (
     <group>
+      {/* the fleet strung along the horizon, a boat every two and a half units down the tile's sea edge */}
+      {Array.from({length: 13}, (_, i) => (
+        <group key={'h' + i} position={[82.2 - (i % 2) * 0.8, 0.04, 44 + i * 2.5 + Math.sin(t * 0.1 + i) * 0.3]} rotation-y={i * 0.7} scale={1.2}>
+          <SquidBoat lamps={night} />
+        </group>
+      ))}
       {SQUID.map(([x, z], i) => (
         <group key={i} position={[x + Math.sin(t * 0.1 + i) * 0.3, 0.04, z]} rotation-y={i * 1.3} scale={1.3}>
           <SquidBoat lamps={night} />
@@ -461,6 +570,7 @@ export const ChumphonLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrain
     <Town t={t} Y={Y} />
     <Railway t={t} Y={Y} />
     <Sairi t={t} Y={Y} night={night} terrainH={terrainH} />
+    <SairiNight t={t} Y={Y} night={night} terrainH={terrainH} />
     <Bridge2484 t={t} />
     <Monument Y={Y} />
     <PakNam t={t} Y={Y} night={night} />

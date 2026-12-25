@@ -106,3 +106,17 @@ is close on the lit shrine and ship (the lead's checklist: the clip ends close o
 - Soundtrack: a southern palette (pi, klong thap, ching, mong) over code effects; score +1.4 LU over effects, ambience
   -9.9 LU under the score, master -16.0 LUFS / -1.9 dBTP.
 - Contact sheet v1: docs/briefs/chumphon_v1_contact.jpg (12 stills). `npm run check` 0 errors.
+- 25 Dec, v2 (lead review of v1):
+  - Cover: HERO_L 60 at (68.2, 13), lying across the bay (about two thirds of the tile), still under the subtitle; fades over 1.2 s.
+  - 2328: two strung-out Burmese columns of 14 with four elephants come in by land from the west (the Kra side); six Wang Na
+    war boats come up the river from the gulf and land 20 men in two ranks. Burmese "by sea" at Chumphon is not sourced
+    (their navy struck Thalang on the Andaman side), so the sea arrival here is the Wang Na's.
+  - 2404: five houses raised in turn with two men at each, a plank landing on the east bank, three boats come in and tie
+    up along it; the town camera framed to include the landing.
+  - 49.4-60 s: one eased swing (glide, 12 keys) from the sea side (az 104) round by the south to the land side (az -79),
+    down to 16 units at 16 degrees over a cleared lawn west of the shrine; the shrine and the beached ship fill the lower half.
+  - Ending lights (gated on night): warm uplight on the shrine and its flags, flagpole lamps, the ship's rail lamps and a
+    dressing line over her mast, a candle in each worshipper's hands, 13 squid boats strung along the horizon.
+    Luma per frame across the dusk ramp, from consecutive stills: max 2.2 (frames 1662-1663).
+  - Sound: hull knocks and ropes at the landing, hammers at the houses. Still -16.0 LUFS; `npm run check` 0 errors.
+  - Contact sheet v2: docs/briefs/chumphon_v2_contact.jpg.

@@ -1,7 +1,7 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {ChumphonLandmarks} from './Landmarks';
-import {ACTORS, BANK_N, MOORINGS, RAIL_BRIDGE, SEAT, SETTLE_CLEAR, TENTS, along, atAlong, lengthOf} from './actors';
+import {TOWN_HOUSES, ACTORS, BANK_N, MOORINGS, RAIL_BRIDGE, SEAT, SETTLE_CLEAR, TENTS, along, atAlong, lengthOf} from './actors';
 import {
   CAMP, ISLANDS, MONUMENT, NIGHT_MARKET, OLD_TOWN, PAKNAM, PILLAR, RAIL, RIVER_LOW, RIVER_MID, RIVER_UP, ROAD_NORTH,
   ROAD_PAKNAM, ROAD_SAIRI, ROAD_SOUTH, SEA_CLEARINGS, SHIP, SHRINE, STATION, TILE, KHLONG, riverBetween, W_LOW, W_MID, W_UP, inSea,
@@ -136,6 +136,9 @@ export const CHUMPHON: CityConfig = {
       [-26.0, -7.4, 2.4, -1e9],
       // the Burmese road in from the west, and the river through the town (so its boats are not behind the trees)
       ...strip([[-30.5, -7.6], [-22, -7.0], [-16.4, -6.2], [-12.4, -6.0]], 1.6, -1e9),
+      ...strip([[-30.5, -3.2], [-22, -4.0], [-16.4, -4.6], [-13.6, -3.8]], 1.6, -1e9),
+      // the payoff's last, low look east across the beach park to the shrine and the ship (no trees in the lens)
+      ...strip([[SHRINE[0] - 1.5, SHRINE[1] + 1.2], [SHRINE[0] - 15, SHRINE[1] + 4.0]], 2.6, -1e9),
       ...strip(riverBetween([-6.5, -15.3], [2.2, 5.9]), 1.1, -1e9),
       ...strip(SETTLE_CLEAR, 1.2, -1e9),
       // the river landing and the walk up from it
@@ -167,6 +170,9 @@ export const CHUMPHON: CityConfig = {
       [CAMP[0] + 1.0, CAMP[1], 2.6],
     ],
     footprints: [
+      // the new town's houses of the town beat (Landmarks), and the land end of its landing
+      ...TOWN_HOUSES.map(([x, z]) => ({fp: {rect: [x, z, 1.0, 0.9] as [number, number, number, number]}, from: 1800, label: 'town house'})),
+      {fp: {band: [[-0.9, 0.55], [-1.5, 0.52], 0.5] as [[number, number], [number, number], number]}, from: 1800, label: 'town landing'},
       // the railway's corridor, kept free of houses from the town's start; it leaves a gap where it bridges the Tha Taphao
       ...RAIL_BANDS.map(([a, b], i) => ({fp: {band: [a, b, 0.9] as [[number, number], [number, number], number]}, from: 1800, label: `railway ${i}`})),
       {fp: {rect: [STATION[0] - 0.2, STATION[1], 0.9, 1.6] as [number, number, number, number]}, from: 1916, label: 'station'},
@@ -180,6 +186,8 @@ export const CHUMPHON: CityConfig = {
     openGround: [
       // the beach and the shrine's grounds at หาดทรายรี
       {x0: SHRINE[0] - 3.0, x1: SHRINE[0] + 2.0, z0: SHRINE[1] - 2.0, z1: SHIP[1] + 2.2},
+      // the lawn west of the shrine, the finale's foreground
+      {x0: SHRINE[0] - 15, x1: SHRINE[0] - 3.0, z0: SHRINE[1] - 1.2, z1: SHRINE[1] + 6.0},
       // the field below the town where the armies met (today a park and the river front)
       {x0: -9.6, x1: -6.4, z0: -8.6, z1: -3.6},
     ],

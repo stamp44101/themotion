@@ -24,8 +24,8 @@ const WA_IN: Key = [9.6, -2.8, 0.6, 0.8, 28, 10, 40, 30];
 const WA_MID: Key = [12.2, -11.0, 0.6, -5.6, 34, -8, 40, 30];
 const WA_END: Key = [14.0, -11.2, 0.6, -5.9, 32, -16, 40, 30];
 // town: the town filling between the river and where the railway will run, medium-wide from the south
-const TO_IN: Key = [15.0, -0.6, 0.6, -8.0, 34, 4, 40, 30];
-const TO_END: Key = [19.0, 0.6, 0.6, -5.0, 31, 20, 40, 30];
+const TO_IN: Key = [15.0, -0.8, 0.6, -6.0, 34, 4, 40, 30];
+const TO_END: Key = [19.0, -0.4, 0.6, -2.8, 31, 20, 40, 30];
 // rail: the line laid in across the frame from the south-east, the station in the middle
 const RA_IN: Key = [20.6, STATION[0] + 1.0, 0.6, STATION[1] + 0.8, 50, 40, 40, 30];
 const RA_END: Key = [24.4, STATION[0] + 0.4, 0.6, STATION[1] + 0.4, 36, 48, 40, 30];
@@ -42,10 +42,11 @@ const GR_END: Key = [43.0, 10, 0.6, 2, 196, 40, 38, 30];
 const TR_IN: Key = [45.0, PAKNAM[0] + 0.2, 0.6, PAKNAM[1] - 1.4, 28, 8, 38, 30];
 const TR_END: Key = [47.4, PAKNAM[0] - 0.2, 0.6, PAKNAM[1] - 1.2, 26, 22, 38, 30];
 // the payoff: the shrine, the crowd and the ship on the sand, from the land (west) with the gulf behind
-const PA_IN: Key = [49.4, SHIP[0] + 0.2, 0.8, SHIP[1] - 1.2, 26, -62, 34, 30];
-const PA_END: Key = [53.8, SHIP[0] + 0.2, 0.8, SHIP[1] - 1.0, 22, -78, 32, 30];
-// the landing and the finale: close on the lit shrine and the ship at dusk, the fishing lights out on the gulf
-const END: Key = [56.4, SHIP[0] + 0.4, 0.9, SHIP[1] - 1.0, 21, -92, 30, 30];
+// the payoff opens from the sea side (the camera over the gulf, east), then swings round the shrine by the south to the
+// land side as dusk falls, and comes down close and low: the shrine and the beached ship fill the lower half, the squid
+// boats' lights strung along the horizon behind them (lead review v1)
+const PA_IN: Key = [49.4, SHIP[0] + 0.4, 0.8, SHIP[1] - 1.4, 27, 104, 34, 30];
+const END: Key = [57.6, SHIP[0] + 0.7, 1.6, SHIP[1] - 1.5, 17, -74, 16, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -62,9 +63,7 @@ export const STORY = buildStory({
     ...between(LA_END, GR_IN, 6, 0.1),
     ...between(GR_END, TR_IN, 6),
     ...between(TR_END, PA_IN, 6, 0.3),
-    ...between(PA_END, END, 6),
-    END,
-    [60, SHIP[0] + 0.4, 0.9, SHIP[1] - 1.0, 20, -96, 30, 30],
+    [60, SHIP[0] + 0.7, 1.6, SHIP[1] - 1.5, 16.2, -79, 16, 30],
   ],
   beats: [
     {
@@ -165,7 +164,7 @@ export const STORY = buildStory({
       year: [2020, 2025.5],
       caption: {t0: 48.1, t1: 53.6, title: 'ศาลเสด็จเตี่ย หาดทรายรี', sub: 'ร.ล.ชุมพร ขึ้นฝั่งเป็นอนุสรณ์'},
       callouts: [{label: 'ร.ล.ชุมพร', dx: 130, dy: -160, p: [SHIP[0], 0.6, SHIP[1]], t0: 50.0, t1: 53.8}],
-      camera: [PA_IN, PA_END],
+      camera: [PA_IN, ...glide(PA_IN, END, 12)],
     },
     {id: 'today', kind: 'today', t: [54.2, 56.4], year: [2025.6, 2026]},
   ],

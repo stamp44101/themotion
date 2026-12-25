@@ -115,9 +115,9 @@ export const HOUSE: P = SHRINE;
 export const SAIRI_BEACH: P = [62.2, 60.0];
 
 // ---- the cover: the giant ship, steaming south down the gulf east of หาดทรายรี
-export const HERO_X = 71.4;
-export const HERO_L = 50; // 4.4 km: legend scale (the real ship is 68 m), across the bay
-export const HERO_Z: [number, number] = [19, 17];
+export const HERO_X = 68.2;
+export const HERO_L = 60; // 4.4 km: legend scale (the real ship is 68 m), across the bay
+export const HERO_Z: [number, number] = [13, 11];
 /** the cover ship lies across the frame (bow to the north-west, the camera at azimuth 62) */
 export const HERO_ROT = -0.49 + Math.PI;
 

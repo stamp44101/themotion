@@ -107,42 +107,55 @@ export const elephantAt = (i: number, t: number) => {
 // ------------------------------------------------------------------ 2328: the Nine Armies' War
 /** the Burmese come in along the plain from the west edge to the far bank of the Tha Taphao, and turn back */
 const BURMA_PATH: P[] = [[-30.5, -7.6], [-22, -7.0], [-16.4, -6.2], [-13.0, -6.0]];
+/** a second column down the old road from the Kra side, a little south of the first */
+const BURMA_PATH_2: P[] = [[-30.5, -3.2], [-22, -4.0], [-16.4, -4.6], [-13.6, -3.8]];
+export const BURMA_PATHS = [BURMA_PATH, BURMA_PATH_2];
 const BURMA_L = lengthOf(BURMA_PATH);
-export const BURMESE = 14;
+const BURMA_L2 = lengthOf(BURMA_PATH_2);
+/** two strung-out columns of 14, one man a pace and a half behind the next */
+export const BURMESE = 28;
 export const burmeseAt = (i: number, t: number) => {
   const k = beatK('war', t);
   if (k < -0.05 || k > 1.25) return null;
+  const col = i % 2;
+  const j = Math.floor(i / 2);
+  const path = col ? BURMA_PATH_2 : BURMA_PATH;
+  const L = col ? BURMA_L2 : BURMA_L;
   // in over the first half, halted at the river, back west over the last third
-  const front = smooth((k + 0.05) / 0.65) * BURMA_L - smooth((k - 0.76) / 0.3) * 4.5;
-  const d = front - i * 0.55;
+  const front = smooth((k + 0.05 - col * 0.06) / 0.65) * L - smooth((k - 0.76) / 0.3) * 4.5;
+  const d = front - j * 0.6;
   if (d < 0) return null;
-  const p = along(BURMA_PATH, d);
+  const p = along(path, d);
   const back = k > 0.76;
-  return {x: p.x, z: p.z + (i % 2 ? 0.18 : -0.18), rot: back ? p.rot + Math.PI : p.rot, step: (back ? -1 : 1) * d * 1.6 + t * (back ? 1.6 : 0)};
+  return {x: p.x, z: p.z + (j % 2 ? 0.14 : -0.14), rot: back ? p.rot + Math.PI : p.rot, step: (back ? -1 : 1) * d * 1.6 + t * (back ? 1.6 : 0)};
 };
+/** four war elephants, two in each column, walking beside a man of the column */
+export const BURMA_ELEPHANTS = 4;
 export const burmaElephantAt = (i: number, t: number) => {
-  const p = burmeseAt(3 + i * 6, t);
-  return p ? {...p, z: p.z + (i ? 0.7 : -0.7)} : null;
+  const p = burmeseAt(6 + i * 9, t);
+  return p ? {...p, z: p.z + (i % 2 ? 0.7 : -0.7)} : null;
 };
 /** the Wang Na's boats come up the Tha Taphao from below the town to the landing */
 const BOAT_PATH: P[] = riverBetween([-3.0, 12.5], [-2.3, -0.1]);
 const BOAT_END = atAlong(BOAT_PATH, [-2.02, 0.8]);
-export const WAR_BOATS = 3;
+/** the Wang Na's war boats, strung out a boat and a half apart up the river from the gulf */
+export const WAR_BOATS = 6;
 export const warBoatAt = (i: number, t: number) => {
   const k = beatK('war', t);
   if (k < -0.1 || t > STORY.at('war')[1] + 1.2) return null;
-  const d = smooth((k + 0.1) / 0.45) * (BOAT_END - i * 1.4);
+  const d = smooth((k + 0.1) / 0.45) * (BOAT_END - i * 1.6);
   return along(BOAT_PATH, Math.max(0, d));
 };
 /** the Wang Na's men come ashore on the town side and form a line on the near bank, facing the Burmese */
 const SHORE_PATH: P[] = [[-1.3, 0.6], [-2.2, -0.9], [-4.2, -2.4], [-6.4, -4.4]];
 const SHORE_L = lengthOf(SHORE_PATH);
-export const SIAMESE = 12;
-const lineSlot = (i: number): P => [-8.2 + (i % 2) * 0.35, -8.0 + (i / (SIAMESE - 1)) * 4.0];
+/** the men off the boats: two ranks of 10 on the near bank */
+export const SIAMESE = 20;
+const lineSlot = (i: number): P => [-8.2 + (i % 2) * 0.5, -8.0 + (Math.floor(i / 2) / 9) * 4.0];
 export const siameseAt = (i: number, t: number) => {
   const k = beatK('war', t);
   if (k < 0.3 || campK(t) < 0.02) return null;
-  const d = smooth((k - 0.3) / 0.4) * (SHORE_L + SIAMESE * 0.45) - i * 0.45;
+  const d = smooth((k - 0.28) / 0.45) * (SHORE_L + SIAMESE * 0.42) - i * 0.42;
   if (d < 0) return null;
   if (d <= SHORE_L) return walker(SHORE_PATH, d);
   const end = along(SHORE_PATH, SHORE_L);
@@ -156,14 +169,25 @@ export const siameseAt = (i: number, t: number) => {
 const TOWN_RIVER: P[] = riverBetween([-5.9, -11.5], [0.0, 8.2]);
 const TOWN_RIVER_L = lengthOf(TOWN_RIVER);
 export const TOWN_BOATS = 3;
+/** the town's landing on the east bank, and where each boat ties up along it (a boat and a bit apart) */
+export const TOWN_LANDING: P = [-2.05, 0.5];
+const LAND_D = atAlong(TOWN_RIVER, TOWN_LANDING);
+const MOOR_D = [LAND_D - 1.3, LAND_D, LAND_D + 1.3];
+/** two boats come down the river and one up it, and they tie up at the landing (the town beat's boats) */
 export const townBoatAt = (i: number, t: number) => {
   const [a, b] = STORY.at('town');
   if (t < a - 0.6 || t > b + 0.6) return null;
-  const u = ((t - a + 0.6) * 0.9 + i * 4.2) / TOWN_RIVER_L;
-  const d = (i % 2 ? 1 - (u % 1) : u % 1) * TOWN_RIVER_L;
-  const p = along(TOWN_RIVER, d);
-  return i % 2 ? {...p, rot: p.rot + Math.PI} : p;
+  const k = beatK('town', t);
+  const u = smooth((k + 0.05 - (i === 0 ? 0.1 : 0)) / 0.6);
+  if (i < 2) return along(TOWN_RIVER, MOOR_D[i === 0 ? 0 : 1] * u);
+  const p = along(TOWN_RIVER, TOWN_RIVER_L - (TOWN_RIVER_L - MOOR_D[2]) * u);
+  return {...p, rot: p.rot + Math.PI};
 };
+/** the new town's houses on the bank, each raised in turn through the town beat (stays: footprints keep the sprawl off) */
+export const TOWN_HOUSES: [number, number, number][] = [[-1.2, -3.6, 0.3], [-0.8, -5.4, 1.2], [-2.4, -4.6, 0.9], [3.2, -5.2, -0.4], [3.6, -3.4, 0.2]];
+export const townHouseK = (j: number, t: number, Y: number) =>
+  Y < 1790 ? 0 : t > STORY.at('town')[1] ? 1 : smooth((beatK('town', t) - 0.12 - j * 0.11) / 0.22);
+export const landingK = (t: number, Y: number) => (Y < 1790 ? 0 : t > STORY.at('town')[1] ? 1 : smooth((beatK('town', t) - 0.02) / 0.25));
 /** settlers come down the road from the north into the town with their loads and ox carts (the town beat's verb) */
 const SETTLE_PATH: P[] = [[0.9, -15.5], [-0.4, -11.6], [0.2, -7.4], [1.4, -4.2], [2.0, -1.6]];
 const SETTLE_L = lengthOf(SETTLE_PATH);

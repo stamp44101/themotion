@@ -255,6 +255,14 @@ for k in range(10):
     add(sfx, thud(0.28, rng.uniform(100, 140)), at(town, 0.3 + 0.06 * k), pan=rng.uniform(-0.5, 0.5))
     add(sfx, filt(clink(), "low", 2000), at(town, 0.32 + 0.06 * k), pan=rng.uniform(-0.4, 0.4), gain=0.2)
 add(sfx, babble(town[1] - town[0] - 1.5, 0.8), town[0] + 1.0, pan=0.1, gain=0.18)
+# the boats tie up at the landing (a knock of hull on post, a rope), and a hammer at each house as it goes up
+for k in range(3):
+    add(sfx, thud(0.3, 95), at(town, 0.62 + 0.06 * k), pan=-0.4)
+    add(sfx, filt(creak(0.4), "low", 1500) * 0.25, at(town, 0.64 + 0.06 * k), pan=-0.4)
+for j in range(5):
+    t = at(town, 0.14 + 0.11 * j)
+    for m in range(5):
+        add(sfx, filt(clink(), "low", 1900), t + m * 0.18, pan=rng.uniform(-0.3, 0.5), gain=0.22)
 # the railway: rails spiked from both edges toward the station, the first train's chuff, whistle and brakes
 t = rail[0] + 0.3
 k = 0
