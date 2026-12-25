@@ -8,6 +8,7 @@ fetch tool (sources at the end) and OpenStreetMap (Nominatim and Overpass). Buil
 cover pick, storyline v1 and the stills pass below are cloud's own calls, taken without stopping for approval.
 
 ## Cover: A, cloud's pick under the owner's delegation (25 Dec)
+> **Superseded in v3 (see the end): the cover is now B, King Naresuan's war elephant; the giant lotus was dropped because Pathum Thani has the stronger claim to it.**
 - **A บัวหลวงยักษ์บนหนองบัว (picked).** A pink lotus (บัวหลวง) as wide as the town (radius 24 units = 2.4 km, its heart 1.2 km
   up), rising on its stem out of the Nong Bua pond on the forest plain, three cupped leaves held up on their stalks round it.
   At frame 0 it is a half-open bud; it opens and turns slowly to full bloom by 2.6 s (the petal tips travel well over 30 px a
@@ -136,3 +137,20 @@ battle is the column, the defenders drawing back and the banners changing.
   beside the town. Between it and the town (x -34 to -16) there is an open plain of fields (a cleared band) and forest, and
   `villages` keeps village centres off that side.
 - Contact sheet v2: [nongbualamphu_v2_contact.jpg](nongbualamphu_v2_contact.jpg).
+
+## v3: the cover is changed to King Naresuan's war elephant (lead, 25 Dec)
+**This replaces the lotus cover above.** Pathum Thani (#133, the same batch) opens on a giant lotus and has the stronger claim
+to it ("city of lotus"), so the lead moved this city's hero to King Naresuan's war elephant, the second candidate in the cover
+pick.
+- Cover: the king on his war elephant, a giant over most of the tile (scale 17, standing on the plain by the pond, side-on to
+  the camera). It walks in place, its ears flap, it raises its trunk to trumpet by 1.2 s and the king lifts his glaive with it.
+  The war cloth is red with a gilt hem, there is a gilt headdress, and a three-tier white parasol stands behind him. The top of
+  the parasol stays below the intro subtitle's last line. The elephant sinks into the plain over 2.9-4.0 s (1.1 s), and the luma
+  step across the sink is at most 3 per frame (frames 95/96 and 105/106). The intro subtitle now reads 'ช้างศึกพระนเรศวร ริมหนองบัว'.
+- The giant lotus is gone from the cover and the finale. The pond keeps ordinary lotus plants at figure scale: leaves and pink
+  flowers scattered on the water, the flowers glowing softly at dusk. The callout 'บัวหลวง ดอกไม้ประจำจังหวัด' points at them.
+- Callback: the king of the cover comes back as the shrine's statue, floodlit as the fair gathers (47.4-49 s) and lit by the
+  dusk lamps to the end. I did not add an elephant statue at the shrine, because no source here says the shrine has one.
+- Sound: the cover is the elephant's heavy footfalls on its stride, its trumpet, a gong and a rumble as it sinks. The callback is
+  a shimmer and a far trumpet. Still -16.0 LUFS, with the score +1.7 LU over the effects.
+- Contact sheet v3: [nongbualamphu_v3_contact.jpg](nongbualamphu_v3_contact.jpg).

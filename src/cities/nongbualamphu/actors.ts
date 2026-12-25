@@ -2,7 +2,7 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  ARMY_LANE, ATTACK_LANE, BUDDHA, BUDDHA_Y, CAMP_C, FLEE_LANE, GATE_S, GOV, LOTUS_AT, LOTUS_R, LOTUS_Y, PILGRIM_LANE, POND_C,
+  ARMY_LANE, ATTACK_LANE, BUDDHA, BUDDHA_Y, CAMP_C, FLEE_LANE, GATE_S, GOV, HERO_AT, HERO_S, HERO_TOP, PILGRIM_LANE, POND_C,
   SETTLER_LANE, SHRINE, SIAM_LANE, STOCKADE,
 } from './places';
 import {STORY} from './timeline';
@@ -40,13 +40,14 @@ const column = (lane: P[], head: number, back: number) => {
   return d < 0 ? null : along(lane, d);
 };
 
-// ------------------------------------------------------------------ the cover: the giant lotus out of the Nong Bua pond
-/** the lotus stands through the cover, then sinks back into the pond over 1.3 s as the camera leaves (gone by 4.3 s) */
-export const heroK = (t: number) => 1 - smooth((t - 3.0) / 1.3);
-/** how far the petals have opened: a half-open bud at frame 0, wide open by 2.6 s */
-export const bloomK = (t: number) => 0.32 + 0.68 * smooth(t / 2.6);
-export const spin = (t: number) => t * 0.3;
-export {LOTUS_AT, LOTUS_R, LOTUS_Y};
+// ------------------------------------------------------------------ the cover: King Naresuan's war elephant
+/** the giant stands through the cover, then sinks into the plain over 1.1 s as the camera leaves (gone by 4.0 s) */
+export const heroK = (t: number) => 1 - smooth((t - 2.9) / 1.1);
+/** the elephant raises its trunk to trumpet (up by 1.4 s, down again by 2.8 s); the king lifts his glaive with it */
+export const trunkK = (t: number) => smooth(t / 1.2) * (1 - 0.6 * smooth((t - 2.0) / 0.8));
+/** the walk in place: the legs swing, the ears flap */
+export const heroStep = (t: number) => Math.sin(t * 3.2);
+export {HERO_AT, HERO_S, HERO_TOP};
 
 // ------------------------------------------------------------------ found: the settlers from Vientiane (from frame 0)
 const SETTLER_L = lengthOf(SETTLER_LANE);
@@ -192,15 +193,14 @@ export const festCrowdAt = (i: number, t: number): P => {
 };
 /** the fair's stalls in สนามนเรศวร, north-west of the shrine (on land) */
 export const STALLS: P[] = [[-2.6, -2.6], [-1.6, -3.2], [-0.5, -3.4], [-3.2, -1.4], [-3.3, -0.2], [0.6, -2.7]];
-/** the callback: the lotus rises on the pond again (seconds into the beat) */
+/** the callback: the king of the cover comes back as the shrine's statue, floodlit as the fair gathers (seconds into the beat) */
 export const callbackT = (t: number) => t - STORY.at('fest')[0] - 0.8;
-export const CALLBACK_R = 1.5;
 export const callbackK = (t: number, Y: number) => (Y < 2006 ? 0 : smooth(callbackT(t) / 1.8));
 export {POND_C, SHRINE};
 
 export const ACTORS: Actor[] = [
   // the flower is 30 units across and its petal tips stand ~20 above the pond
-  {id: 'lotus', role: 'hero', during: [0, 3.0], size: LOTUS_R, tall: LOTUS_Y + LOTUS_R * 0.5, at: () => [LOTUS_AT[0], LOTUS_Y, LOTUS_AT[1]]},
+  {id: 'elephant', role: 'hero', during: [0, 3.0], size: HERO_S * 2, tall: HERO_S * HERO_TOP * 0.5, at: () => [HERO_AT[0], HERO_S * HERO_TOP * 0.5, HERO_AT[1]]},
   {
     id: 'settlers',
     during: [3.6, 8.2],
@@ -272,8 +272,8 @@ export const ACTORS: Actor[] = [
       return pilgrimK(t) > 0.05 ? [p.x, pilgrimY([p.x, p.z], 0.3) + 0.3, p.z] : null;
     },
   },
-  // the flower's heart stands ~0.6 above the pond and its petal tips ~1.4 above that
-  {id: 'lotus-back', role: 'callback', during: [47.6, 54.0], size: CALLBACK_R, tall: CALLBACK_R, at: () => [POND_C[0], 0.6, POND_C[1]]},
+  // the king of the cover, back as the shrine's floodlit statue (~1.2 tall with its terrace)
+  {id: 'king-back', role: 'callback', during: [47.6, 54.0], size: 1.0, tall: 1.2, at: () => [SHRINE[0], 0.6, SHRINE[1]]},
   {
     id: 'fair',
     during: [47.2, 53.8],

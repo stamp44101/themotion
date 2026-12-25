@@ -1,6 +1,6 @@
 """Nong Bua Lamphu soundtrack: an Isan-Lan Xang palette (the khaen's chords, the phin's plucked lines, the pong lang's wooden
-bars, a klong and ching, the khong gong) under a small sound for everything that appears or moves: water swelling and a bell
-chord as the giant lotus opens out of the pond, a whoosh and a ripple as it sinks; the settlers' feet and ox carts with their
+bars, a klong and ching, the khong gong) under a small sound for everything that appears or moves: King Naresuan's giant war
+elephant stamping in place to a war drum, its trumpet as the trunk goes up, a gong, a rumble as it sinks into the plain; the settlers' feet and ox carts with their
 wooden bells, huts knocked up; the army's feet, three elephants' trumpets, tents pegged, a gong at the prince's parasol; posts
 rammed in for the stockade; Vientiane's drums at the north gate, the smoke's crackle, the people's carts creaking away; the
 Siamese drums and feet, an elephant, the banner run up; the town's pops and traffic; the hall's pops and the flag; the
@@ -195,19 +195,17 @@ def shimmer(dur, gain=1.0):
     return out * gain
 
 
-def swell(dur, gain=1.0):
-    """water rising round a stem: a slow low swell"""
-    n = int(dur * SR)
-    return filt(pink(n), "band", (90, 600)) * env_ar(n, dur * 0.55, dur * 0.4) * 0.5 * gain
-
-
-# the cover: the pond swells and the bell chord rings as the lotus opens (0 -> 2.6 s); a whoosh and a ripple as it sinks
-add(sfx, swell(2.4, 0.6), 0.0, pan=0.0)
-add(sfx, shimmer(2.6, 0.16), 0.2, pan=-0.1)
-add(sfx, gong(87, 3.0, 0.22), 0.05, pan=0.0)
-add(sfx, filt(whoosh(1.0, 0.5), "low", 1400), 3.1, pan=0.0, gain=0.5)
-for k in range(5):
-    add(sfx, splash() * 0.1, 3.5 + k * 0.18, pan=rng.uniform(-0.3, 0.3))
+# the cover: the giant elephant's footfalls (heavy, on its walk in place), its trumpet as the trunk rises (by 1.2 s), a gong;
+# a low rumble as it sinks into the plain (2.9 -> 4.0 s)
+t = 0.1
+while t < 2.9:
+    add(sfx, drum(48, 30, 0.4, 0.8), t, pan=rng.uniform(-0.2, 0.2), gain=0.5)
+    t += 0.49  # the legs swing on sin(3.2 t), a 1.96 s stride: a foot comes down about every 0.49 s
+add(sfx, filt(trumpet_elephant(1.6), "low", 2300), 0.7, pan=0.1, gain=0.75)
+add(sfx, gong(87, 3.0, 0.24), 0.05, pan=0.0)
+add(sfx, filt(whoosh(1.0, 0.5), "low", 1400), 2.9, pan=0.0, gain=0.5)
+n_ = int(1.3 * SR)
+add(sfx, filt(pink(n_), "low", 180) * env_ar(n_, 0.3, 0.8) * 0.6, 2.9, pan=0.0)
 # found: the settlers' feet, the carts' creak and the oxen's wooden bells, the huts knocked up as they arrive
 t = found[0] + 0.2
 while t < found[1] - 0.2:
@@ -293,11 +291,11 @@ while t < erawan[1]:
     add(sfx, footstep(0.2), t, pan=rng.uniform(-0.3, 0.3))
     t += BEAT * 0.75
 add(sfx, filt(bell(392, 2.8, decay=1.6), "low", 2300), at(erawan, 0.75), pan=0.1, gain=0.18)
-# fest: the crowd, the fair's khaen and drums, a shimmer as the lotus opens on the pond again, bells
+# fest: the crowd, the fair's khaen and drums, a shimmer and a far trumpet as the king's statue is floodlit (the callback), bells
 add(sfx, babble(today[1] - fest[0], 1.2), fest[0], pan=0.2, gain=0.28)
 add(sfx, crowd(today[1] - fest[0]), fest[0] + 0.3, pan=-0.2, gain=0.16)
-add(sfx, swell(1.8, 0.5), fest[0] + 0.8, pan=0.2)
-add(sfx, shimmer(2.4, 0.16), fest[0] + 0.9, pan=0.2)
+add(sfx, shimmer(2.4, 0.16), fest[0] + 0.9, pan=0.0)
+add(sfx, filt(trumpet_elephant(1.2), "low", 1800), fest[0] + 1.2, pan=-0.2, gain=0.3)
 add(sfx, gong(88, 3.0, 0.26), fest[0] + 2.0, pan=0.0)
 add(sfx, filt(bell(392, 3.0, decay=1.6), "low", 2300), at(fest, 0.7), pan=-0.1, gain=0.2)
 

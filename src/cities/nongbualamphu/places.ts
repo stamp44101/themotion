@@ -63,11 +63,11 @@ export const RING_N: P[] = [[15.1, -9.4], [1, -16], [-14, -29.9], [-20.4, -32.7]
 /** the spur from Highway 210 to the government centre */
 export const GOV_ROAD: P[] = [[-17.6, -12.6], [-17.3, -19.4]];
 
-// ---- the cover: a giant lotus (บัวหลวง) blooming out of the Nong Bua pond
-export const LOTUS_AT: P = [POND_C[0], POND_C[1]];
-/** the flower's radius when open, and the height of its heart */
-export const LOTUS_R = 34;
-export const LOTUS_Y = 16;
+// ---- the cover: King Naresuan on his war elephant, a giant on the plain by the Nong Bua pond (he camped here in 2117)
+export const HERO_AT: P = [-3, -1];
+/** the elephant model is ~4.2 long with its trunk and ~3.3 tall to the king's crown: this scale makes it most of the tile */
+export const HERO_S = 17;
+export const HERO_TOP = 3.3;
 
 // ---- lanes for the moving things
 /** ราว 2106: the settlers from Vientiane come down from the north to the pond */

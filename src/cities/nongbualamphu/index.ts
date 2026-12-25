@@ -55,7 +55,7 @@ export const NONGBUALAMPHU: CityConfig = {
     yearAt,
     beat: STORY.beat,
     beats: STORY.beats,
-    intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'หนองบัวลำภู', sub: 'เมืองริมหนองบัว ดอกบัวหลวงบาน'},
+    intro: {kicker: 'ไทม์แลปส์ประวัติศาสตร์', title: 'หนองบัวลำภู', sub: 'ช้างศึกพระนเรศวร ริมหนองบัว'},
     finale: {kicker: 'นครเขื่อนขันธ์กาบแก้วบัวบาน', title: 'หนองบัวลำภู', sub: 'ศาลสมเด็จพระนเรศวร เด่นสกาวถ้ำเอราวัณ'},
     get approxBefore() {
       return exact(lastY) ? -1e9 : 1e9;

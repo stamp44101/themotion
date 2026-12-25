@@ -12,9 +12,9 @@ import {BUDDHA, BUDDHA_Y, ERAWAN, GOV, POND_C, SHRINE} from './places';
 
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
-// the cover: the giant lotus opening over the Nong Bua pond on the whole tile, from the south
-const C0: Key = [0, -3, 20, 0, 330, 8, 34, 30];
-const C1: Key = [2.8, -3, 20, 0, 316, 11, 35, 30];
+// the cover: King Naresuan's war elephant, a giant over the whole tile by the Nong Bua pond, side-on from the south
+const C0: Key = [0, -3, 30, 0, 330, 8, 34, 30];
+const C1: Key = [2.8, -3, 30, 0, 318, 11, 35, 30];
 // found: the settlers from Vientiane come down from the north to the pond, huts going up, from the south-south-west
 const FD_IN: Key = [4.4, -2.0, 0.6, -5.0, 24, 8, 46, 30];
 const FD_END: Key = [8.0, 0.2, 0.6, -0.6, 24, 18, 48, 30];
@@ -39,10 +39,10 @@ const PV_END: Key = [40.6, GOV[0], 1, GOV[1], 30, -6, 42, 30];
 // erawan: the big Buddha on the cliff at the west edge, the pilgrims up the stair, from the east
 const ER_IN: Key = [42.8, BUDDHA[0] + 1, BUDDHA_Y, BUDDHA[1], 32, 102, 34, 30];
 const ER_END: Key = [46.0, BUDDHA[0] + 1, BUDDHA_Y, BUDDHA[1], 24, 80, 32, 30];
-// fest: the Naresuan fair at the shrine, from the north-west as on the seal: the shrine in front, the pond and the lotus behind
+// fest: the Naresuan fair at the shrine, from the north-west as on the seal: the shrine in front, the lotus pond behind
 const FE_IN: Key = [48.0, 2.2, 1.2, 2.0, 26, 210, 38, 30];
 const FE_END: Key = [53.6, 2.3, 1.4, 2.1, 22, 232, 34, 30];
-// the landing: close on the lit shrine and the glowing lotus on the pond at dusk, the end card above
+// the landing: close and low on the lit shrine at dusk, the lotus pond behind, the end card above
 const END: Key = [56.4, 0.5, 1.35, 0.5, 9.5, 222, 15, 30];
 
 export const STORY = buildStory({
@@ -66,7 +66,7 @@ export const STORY = buildStory({
   ],
   beats: [
     {
-      // the cover: the giant lotus opening out of the Nong Bua pond on the forest plain. No counter.
+      // the cover: King Naresuan on his war elephant, trumpeting, on the plain by the pond. No counter.
       id: 'hero',
       kind: 'legend',
       t: [0, 3.0],
@@ -152,14 +152,14 @@ export const STORY = buildStory({
       camera: [ER_IN, ER_END],
     },
     {
-      // the payoff: the annual fair at the Naresuan shrine; the lotus rises on the pond again (the callback)
+      // the payoff: the annual fair at the Naresuan shrine; the king of the cover comes back as the shrine's floodlit statue (the callback)
       id: 'fest',
       kind: 'celebrate',
       t: [46.6, 54.4],
       year: [2007, 2025.5],
       caption: {t0: 46.7, t1: 53.8, title: 'งานศาลสมเด็จพระนเรศวร', sub: 'งานประจำปี หน้าศาลริมหนองบัว'},
       callouts: [
-        {label: 'บัวหลวง ดอกไม้ประจำจังหวัด', dx: 120, dy: -160, p: [POND_C[0], 1.2, POND_C[1]], t0: 49.4, t1: 52.2},
+        {label: 'บัวหลวง ดอกไม้ประจำจังหวัด', dx: 120, dy: -160, p: [POND_C[0], 0.15, POND_C[1]], t0: 49.4, t1: 52.2},
         {label: 'ศาลสมเด็จพระนเรศวรฯ', dx: -120, dy: -150, p: [SHRINE[0], 1.6, SHRINE[1]], t0: 51.6, t1: 54.2},
       ],
       camera: [FE_IN, FE_END],

@@ -4,14 +4,14 @@ import type {LandmarkProps} from '../../engine/types';
 import {Elephant, HipRoof, SmallChedi, Viharn, lathe} from '../../engine/parts';
 import {Cart, Walker} from '../nan/figures';
 import {
-  ARMY_ELEPHANTS, ARMY_SOLDIERS, ATTACKERS, BUILDERS, CALLBACK_R, DEFENDERS, FEST_CROWD, FLEERS, FLEE_CARTS, GOV_BLOCKS, OFFICIALS,
+  ARMY_ELEPHANTS, ARMY_SOLDIERS, ATTACKERS, BUILDERS, DEFENDERS, FEST_CROWD, FLEERS, FLEE_CARTS, GOV_BLOCKS, OFFICIALS,
   CREW_L, PILGRIMS, RING, SETTLERS, SETTLER_CARTS, SIAM_ELEPHANTS, SIAM_SOLDIERS, STALLS, TENTS, anouK, armyAt, armyK, attackerAt,
-  bloomK, buddhaK, builderAt, builderK, callbackK, callbackT, defenderAt, fallK, festCrowdAt, festK, fleerAt, govK, heroK,
-  officialAt, officialK, pilgrimAt, pilgrimK, settlerAt, settlerK, shrineK, siamAt, smokeK, smooth, spin, stockadeF, stockadeK,
+  buddhaK, builderAt, builderK, callbackK, defenderAt, fallK, festCrowdAt, festK, fleerAt, govK, heroK,
+  officialAt, officialK, pilgrimAt, pilgrimK, settlerAt, settlerK, shrineK, siamAt, smokeK, smooth, trunkK, heroStep, stockadeF, stockadeK,
   takenK, templesK, tentK,
 } from './actors';
 import {
-  BUDDHA, CAMP_C, GATE_N, GATE_S, GATE_SE, GOV, LAK_MUEANG, LOTUS_AT, LOTUS_R, LOTUS_Y, PILGRIM_LANE, POND, POND_C, SHRINE,
+  BUDDHA, CAMP_C, GATE_N, GATE_S, GATE_SE, GOV, LAK_MUEANG, HERO_AT, HERO_S, HERO_TOP, PILGRIM_LANE, POND, POND_C, SHRINE,
   WAT_MAHACHAI, WAT_PHOCHAI, WAT_SIKHUN,
 } from './places';
 
@@ -94,94 +94,207 @@ const Pond: React.FC = () => (
   </group>
 );
 
-// ------------------------------------------------------------------ the lotus (unit radius, heart at the origin)
-/** one petal: a long cupped ellipsoid, its base at the heart, leaning out by `open` (0 = closed bud, 1 = flat open) */
-const Petal: React.FC<{a: number; ring: number; open: number; len: number; glow: number}> = ({a, ring, open, len, glow}) => {
-  const lean = (0.1 + open * (ring === 0 ? 0.62 : ring === 1 ? 0.46 : 0.28)) * (Math.PI / 2);
-  return (
-    <group rotation-y={a}>
-      <group rotation-x={lean}>
-        <mesh position={[0, len * 0.5, 0]} scale={[len * 0.36, len * 0.5, len * 0.1]} castShadow>
-          <sphereGeometry args={[1, 14, 10]} />
-          <meshStandardMaterial
-            color={ring === 2 ? PINK_DK : PINK}
-            roughness={0.6}
-            emissive={ring === 2 ? PINK_DK : '#f6b0c8'}
-            emissiveIntensity={0.12 + glow * 0.5}
-          />
+// ------------------------------------------------------------------ the pond's lotus plants (stylised at figure scale)
+const LILIES: [number, number, number][] = (() => {
+  // scattered over the pond's open water, kept inside its outline
+  const out: [number, number, number][] = [];
+  const inside = (x: number, z: number) => {
+    let c = false;
+    for (let i = 0, j = POND.length - 1; i < POND.length; j = i++) {
+      const [xi, zi] = POND[i];
+      const [xj, zj] = POND[j];
+      if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    }
+    return c;
+  };
+  for (let k = 0; out.length < 34 && k < 400; k++) {
+    const h = (v: number) => v - Math.floor(v);
+    const x = 2.4 + h(Math.sin(k * 12.9898) * 43758.5453) * 4.2;
+    const z = 2.3 + h(Math.sin(k * 78.233 + 1.7) * 24634.6345) * 3.4;
+    if (inside(x, z) && inside(x + 0.15, z) && inside(x - 0.15, z) && inside(x, z + 0.15) && inside(x, z - 0.15)) out.push([x, z, k]);
+  }
+  return out;
+})();
+const PondLotus: React.FC<{glow: number}> = ({glow}) => (
+  <group>
+    {LILIES.map(([x, z, k]) => (
+      <group key={k} position={[x, 0.05, z]}>
+        <mesh rotation-x={-Math.PI / 2} scale={0.1 + (k % 3) * 0.025}>
+          <circleGeometry args={[1, 10, 0.3, Math.PI * 1.85]} />
+          <meshStandardMaterial color={LEAF} roughness={0.7} side={THREE.DoubleSide} />
         </mesh>
+        {k % 3 === 0 && (
+          <group position={[0.04, 0.1, 0.03]}>
+            <mesh position={[0, -0.05, 0]}>
+              <cylinderGeometry args={[0.008, 0.008, 0.1, 4]} />
+              <meshStandardMaterial color={LEAF} />
+            </mesh>
+            <mesh scale={[0.05, 0.06, 0.05]}>
+              <sphereGeometry args={[1, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+              <meshStandardMaterial color={PINK} roughness={0.6} emissive={PINK_DK} emissiveIntensity={0.1 + glow * 0.6} side={THREE.DoubleSide} />
+            </mesh>
+          </group>
+        )}
       </group>
-    </group>
-  );
+    ))}
+  </group>
+);
+
+// ------------------------------------------------------------------ the cover: King Naresuan on his war elephant (facing +z, unit scale)
+const ELE = '#8a857e';
+const RED = '#a8312a';
+/** the trunk: six segments hanging down from the base, curling forward and up as `raise` goes to 1 */
+const Trunk: React.FC<{raise: number; m: React.ReactNode}> = ({raise, m}) => {
+  const n = 6;
+  const L = 0.27;
+  const seg = (i: number): React.ReactNode => {
+    const r = 0.17 - i * 0.018;
+    const a = i === 0 ? -(0.25 + raise * 0.5) : -(0.05 + raise * 0.48);
+    return (
+      <group rotation-x={a} position={[0, i === 0 ? 0 : -L, 0]}>
+        <mesh position={[0, -L / 2, 0]} castShadow>
+          <cylinderGeometry args={[r - 0.018, r, L + 0.02, 7]} />
+          {m}
+        </mesh>
+        {i < n - 1 && seg(i + 1)}
+      </group>
+    );
+  };
+  return <>{seg(0)}</>;
 };
-const Lotus: React.FC<{open: number; turn: number; glow?: number; leaves?: boolean}> = ({open, turn, glow = 0, leaves = true}) => {
-  const pod = useMemo(() => lathe([[0, 0], [0.16, 0], [0.2, 0.1], [0.17, 0.15], [0, 0.16]], 16), []);
+const WarElephant: React.FC<{step: number; raise: number}> = ({step, raise}) => {
+  const m = <meshStandardMaterial color={ELE} flatShading roughness={0.92} />;
+  const gilt = <meshStandardMaterial color={GOLD} roughness={0.55} metalness={0.3} />;
+  const ivory = <meshStandardMaterial color="#efe6cf" roughness={0.6} />;
+  const flap = 0.25 + 0.2 * Math.sin(step * 2.1);
   return (
     <group>
-      <group rotation-y={turn}>
-        {[0, 1, 2].map((ring) =>
-          Array.from({length: ring === 2 ? 6 : 8}, (_, j) => (
-            <Petal
-              key={`${ring}-${j}`}
-              ring={ring}
-              a={((j + (ring % 2) * 0.5) / (ring === 2 ? 6 : 8)) * Math.PI * 2}
-              open={open}
-              len={ring === 0 ? 1.0 : ring === 1 ? 0.86 : 0.7}
-              glow={glow}
-            />
-          )),
-        )}
-        {/* the seed pod at the heart */}
-        <mesh geometry={pod} position={[0, 0.1, 0]} castShadow>
-          <meshStandardMaterial color="#d6c24a" roughness={0.7} emissive="#e8d060" emissiveIntensity={0.15 + glow * 0.6} />
-        </mesh>
-        {/* the sepals under the flower */}
-        <mesh position={[0, -0.12, 0]} scale={[0.32, 0.22, 0.32]}>
-          <sphereGeometry args={[1, 12, 8]} />
-          <meshStandardMaterial color={LEAF} roughness={0.8} />
-        </mesh>
-      </group>
-      {/* the stem down to the water */}
-      <mesh position={[0, -LOTUS_Y / LOTUS_R / 2 - 0.1, 0]}>
-        <cylinderGeometry args={[0.045, 0.07, LOTUS_Y / LOTUS_R, 8]} />
-        <meshStandardMaterial color={LEAF} roughness={0.8} />
+      {/* body, rump and the four legs walking in place */}
+      <mesh position={[0, 1.5, 0]} scale={[0.85, 0.82, 1.3]} castShadow>
+        <icosahedronGeometry args={[1, 2]} />
+        {m}
       </mesh>
-      {leaves &&
-        [
-          [0.85, -0.05, 0.7, 0.42],
-          [-0.8, 0.05, -0.45, 0.38],
-          [0.15, -0.15, -0.95, 0.34],
-        ].map(([x, y, z, r], i) => (
-          <group key={i} position={[x, y, z]} rotation={[0.35 * (i % 2 ? 1 : -1), i, 0.3]}>
-            {/* a lotus leaf held above the water on its own stalk, cupped */}
-            <mesh scale={[r, 0.22 * r, r]} castShadow>
-              <sphereGeometry args={[1, 18, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-              <meshStandardMaterial color={i % 2 ? '#4f9a4e' : '#5aa65a'} roughness={0.8} side={2} />
-            </mesh>
-            {/* the leaf's pale veins from its middle */}
-            {Array.from({length: 6}, (_, v) => (
-              <mesh key={v} position={[0, -0.015, 0]} rotation-y={(v / 6) * Math.PI * 2}>
-                <boxGeometry args={[0.02, 0.012, r * 1.9]} />
-                <meshStandardMaterial color="#9fd08a" roughness={0.8} />
-              </mesh>
-            ))}
-            <mesh position={[0, -(LOTUS_Y / LOTUS_R + y) / 2, 0]}>
-              <cylinderGeometry args={[0.025, 0.035, LOTUS_Y / LOTUS_R + y, 6]} />
-              <meshStandardMaterial color={LEAF} roughness={0.8} />
+      {[
+        [0.45, 0.75, 1],
+        [-0.45, 0.75, -1],
+        [0.45, -0.75, -1],
+        [-0.45, -0.75, 1],
+      ].map(([lx, lz, sgn], j) => (
+        <group key={j} position={[lx, 1.0, lz]} rotation-x={step * 0.28 * sgn}>
+          <mesh position={[0, -0.5, 0]} castShadow>
+            <cylinderGeometry args={[0.23, 0.21, 1.05, 8]} />
+            {m}
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, 1.55, -1.3]} rotation-x={0.35}>
+        <cylinderGeometry args={[0.03, 0.04, 0.8, 5]} />
+        {m}
+      </mesh>
+      {/* the war cloth: red with a gilt hem, and the gilt saddle */}
+      <mesh position={[0, 1.62, -0.05]} scale={[0.9, 0.62, 1.1]}>
+        <sphereGeometry args={[1, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.6]} />
+        <meshStandardMaterial color={RED} roughness={0.7} />
+      </mesh>
+      <mesh position={[0, 1.82, -0.05]} scale={[0.92, 0.06, 1.12]}>
+        <cylinderGeometry args={[1, 1, 1, 16, 1, true]} />
+        {gilt}
+      </mesh>
+      <Box p={[0, 2.38, -0.25]} s={[0.62, 0.16, 0.7]} c={GOLD} />
+      {/* head, domed brow, flapping ears, gilt headdress */}
+      <group position={[0, 1.8, 1.25]}>
+        <mesh scale={[0.6, 0.62, 0.55]} castShadow>
+          <icosahedronGeometry args={[1, 1]} />
+          {m}
+        </mesh>
+        <mesh position={[0, 0.38, 0.08]} scale={[0.42, 0.3, 0.36]}>
+          <icosahedronGeometry args={[1, 1]} />
+          {m}
+        </mesh>
+        {[-1, 1].map((sx) => (
+          <group key={sx} position={[sx * 0.5, 0.05, -0.1]} rotation-y={sx * flap}>
+            <mesh position={[sx * 0.04, 0, -0.32]} scale={[0.06, 0.55, 0.42]} castShadow>
+              <sphereGeometry args={[1, 10, 8]} />
+              {m}
             </mesh>
           </group>
         ))}
+        <mesh position={[0, 0.6, 0.12]} rotation-x={0.3}>
+          <coneGeometry args={[0.16, 0.42, 8]} />
+          {gilt}
+        </mesh>
+        <mesh position={[0, 0.3, 0.42]} rotation-x={0.6} scale={[0.36, 0.3, 0.04]}>
+          <boxGeometry args={[1, 1, 1]} />
+          {gilt}
+        </mesh>
+        {/* tusks and the trunk */}
+        {[-1, 1].map((sx) => (
+          <mesh key={sx} position={[sx * 0.22, -0.35, 0.42]} rotation-x={-2.0} rotation-z={sx * 0.12}>
+            <coneGeometry args={[0.06, 0.6, 7]} />
+            {ivory}
+          </mesh>
+        ))}
+        <group position={[0, -0.15, 0.5]}>
+          <Trunk raise={raise} m={m} />
+        </group>
+      </group>
+      {/* the king on the neck: armour, crown (chada), the glaive (ngao) lifted with the trunk */}
+      <group position={[0, 2.3, 0.75]}>
+        <mesh position={[0, 0.25, 0]} castShadow>
+          <cylinderGeometry args={[0.1, 0.14, 0.46, 10]} />
+          <meshStandardMaterial color="#6e2a22" roughness={0.65} />
+        </mesh>
+        <mesh position={[0, 0.44, 0]} scale={[0.16, 0.05, 0.12]}>
+          <sphereGeometry args={[1, 10, 6]} />
+          {gilt}
+        </mesh>
+        <mesh position={[0, 0.58, 0]}>
+          <sphereGeometry args={[0.11, 12, 10]} />
+          <meshStandardMaterial color="#c9956a" roughness={0.7} />
+        </mesh>
+        <mesh position={[0, 0.8, 0]}>
+          <coneGeometry args={[0.09, 0.32, 10]} />
+          {gilt}
+        </mesh>
+        <group position={[0.18, 0.35, 0.05]} rotation-x={0.95 - raise * 0.6}>
+          <mesh position={[0, 0.55, 0]}>
+            <cylinderGeometry args={[0.018, 0.018, 1.3, 5]} />
+            <meshStandardMaterial color="#5a3a22" />
+          </mesh>
+          <mesh position={[0, 1.3, 0]} scale={[0.05, 0.28, 0.015]}>
+            <boxGeometry args={[1, 1, 1]} />
+            {gilt}
+          </mesh>
+        </group>
+      </group>
+      {/* the royal parasol behind him, three tiers */}
+      <group position={[0, 2.46, -0.45]}>
+        <mesh position={[0, 0.45, 0]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.9, 5]} />
+          {gilt}
+        </mesh>
+        {[0, 1, 2].map((k) => (
+          <mesh key={k} position={[0, 0.55 + k * 0.17, 0]}>
+            <cylinderGeometry args={[0.3 - k * 0.07, 0.34 - k * 0.07, 0.1, 14]} />
+            <meshStandardMaterial color="#f4efe2" roughness={0.6} />
+          </mesh>
+        ))}
+        <mesh position={[0, 1.08, 0]}>
+          <coneGeometry args={[0.04, 0.18, 8]} />
+          {gilt}
+        </mesh>
+      </group>
     </group>
   );
 };
-/** the cover: the lotus as wide as the town, opening out of the pond; it sinks back over 1.3 s before the camera comes down */
 const Hero: React.FC<{t: number}> = ({t}) => {
   const k = heroK(t);
   if (k < 0.02) return null;
-  const drop = -(1 - k) * (LOTUS_Y + LOTUS_R * 1.2);
+  const drop = -(1 - k) * HERO_S * 4.8;
+  // side-on to the cover camera (it looks north), walking east
   return (
-    <group position={[LOTUS_AT[0], LOTUS_Y + drop, LOTUS_AT[1]]} scale={LOTUS_R}>
-      <Lotus open={bloomK(t)} turn={spin(t)} />
+    <group position={[HERO_AT[0], drop, HERO_AT[1]]} rotation-y={Math.PI / 2} scale={HERO_S}>
+      <WarElephant step={heroStep(t)} raise={trunkK(t)} />
     </group>
   );
 };
@@ -469,10 +582,11 @@ const LAMPS: [number, number, number][] = [
   [-0.8, 0.42, 0.8], [0.8, 0.42, 0.8], [-0.8, 0.42, -0.8], [0.8, 0.42, -0.8],
   ...[-1, 1].flatMap((sx) => [-1, 1].map((sz) => [sx * 0.62, 0.78, -0.35 + sz * 0.52] as [number, number, number])),
 ];
-const Shrine: React.FC<{Y: number; night: number}> = ({Y, night}) => {
+const Shrine: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => {
   const k = shrineK(Y);
   if (k < 0.02) return null;
-  const lit = night * 0.9;
+  // the callback: the king of the cover is floodlit as the fair gathers, then the dusk lamps take over
+  const lit = Math.max(night * 0.9, callbackK(t, Y) * 0.5);
   return (
     <group position={[SHRINE[0], 0, SHRINE[1]]} rotation-y={-Math.PI * 0.75} scale={[1, k, 1]}>
       {/* the terrace, the pavilion behind (toward the pond) and the king before it */}
@@ -660,10 +774,9 @@ const Erawan: React.FC<{t: number; Y: number; terrainH: (x: number, z: number) =
   );
 };
 
-// ------------------------------------------------------------------ fest: the fair at the shrine, the lotus comes back
+// ------------------------------------------------------------------ fest: the fair at the shrine
 const Fest: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => {
   const k = festK(t, Y);
-  const ck = callbackK(t, Y);
   return (
     <group>
       {k > 0.02 &&
@@ -685,12 +798,6 @@ const Fest: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =>
             )}
           </group>
         ))}
-      {ck > 0.02 && (
-        // the callback: the lotus opens on the pond again, lit from within at dusk
-        <group position={[POND_C[0], -0.4 + ck * (CALLBACK_R * 0.4 + 0.4), POND_C[1]]} scale={CALLBACK_R * ck}>
-          <Lotus open={0.25 + 0.75 * smooth(callbackT(t) / 2.6)} turn={t * 0.12} glow={0.2 + night * 0.6} leaves={false} />
-        </group>
-      )}
     </group>
   );
 };
@@ -698,6 +805,7 @@ const Fest: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =>
 export const NongBuaLamphuLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => (
   <group>
     <Pond />
+    <PondLotus glow={night} />
     <Hero t={t} />
     <Settlers t={t} />
     <Temples Y={Y} night={night} />
@@ -705,7 +813,7 @@ export const NongBuaLamphuLandmarks: React.FC<LandmarkProps> = ({Y, t, night, te
     <Stockade t={t} Y={Y} />
     <Fall t={t} />
     <Anou t={t} />
-    <Shrine Y={Y} night={night} />
+    <Shrine t={t} Y={Y} night={night} />
     <Gov t={t} Y={Y} />
     <Erawan t={t} Y={Y} terrainH={terrainH} />
     <Fest t={t} Y={Y} night={night} />
