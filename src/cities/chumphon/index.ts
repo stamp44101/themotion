@@ -51,7 +51,8 @@ const yearAt = (t: number) => {
   lastT = t;
   return STORY.yearAt(t);
 };
-const exactAt = (t: number) => EXACT.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6);
+// once the counter shows today's year (it rounds 2025.5 up to 2569 just before the today beat), it is exact too
+const exactAt = (t: number) => EXACT.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6) || STORY.yearAt(t) >= 2025.5;
 
 export const CHUMPHON: CityConfig = {
   id: 'chumphon',
