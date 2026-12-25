@@ -42,10 +42,11 @@ const HE_END: Key = [44.2, HERB_GARDEN[0] + 0.4, 0.5, HERB_GARDEN[1] - 0.8, 22, 
 const FO_IN: Key = [46.0, 15, 1.0, -33.4, 30, -12, 40, 30];
 const FO_END: Key = [49.2, 19, 1.0, -33.8, 26, 14, 38, 30];
 // bodhi: the Bodhi tree of Si Mahosot at dusk, candles round it, Sa Morakot glowing, from the south
-const BO_IN: Key = [51.0, TREE[0] + 1.5, 3.0, TREE[1], 32, 22, 30, 30];
-const BO_END: Key = [54.4, TREE[0] + 1.0, 3.4, TREE[1] + 0.4, 30, -8, 28, 30];
-// the end: close on the lit tree and the pond, the counter on today
-const END: Key = [56.6, TREE[0] + 0.9, 2.6, TREE[1] + 0.6, 23, -26, 30, 30];
+const BO_IN: Key = [51.0, TREE[0] + 1.5, 3.0, TREE[1], 32, 30, 30, 30];
+const BO_END: Key = [54.4, TREE[0] + 0.6, 3.4, TREE[1] + 0.2, 28, -46, 24, 30];
+// the end: the camera keeps swinging round the tree as dusk falls, then comes in low from the north-west, the candle ring
+// in the foreground and the crown under the end card, the sky (beyond the tile's south edge) behind the card
+const END: Key = [57.0, TREE[0], 3.2, TREE[1], 21, -118, 13, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -64,7 +65,7 @@ export const STORY = buildStory({
     ...between(FO_END, BO_IN, 4),
     ...between(BO_END, END, 3),
     END,
-    [60, TREE[0] + 1.0, 2.6, TREE[1] + 0.7, 24, -32, 30, 30],
+    [60, TREE[0], 3.8, TREE[1], 18, -146, 9, 30],
   ],
   beats: [
     {

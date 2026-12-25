@@ -128,3 +128,11 @@ Notes for the owner:
   new reckonings give different พ.ศ. years.
 - The Bodhi tree's 2,000 years is a local claim; the sub says "ที่เล่ากันว่า".
 - Taksin's route through Prachin is a hypothesis outside the chronicle, so it was dropped.
+
+## v1.1 (cloud, 25 Dec; lead's review of v1)
+- The last ~6 s held one angle on the tree (53.0, 55.3, 59.0 s nearly the same frame). The camera now keeps travelling: it
+  swings round the tree as dusk falls (azimuth 30 → −46 by 54.4 s), then comes in low from the north-west (−118 at 57 s,
+  −146 at 60 s, elevation 13 → 9). The candle ring is in the foreground, the crown sits under the end card, and the card
+  reads on the dusk sky beyond the tile's south edge. Two clearings keep trees out from between the lens and the ring.
+- Luma across the move (frames 1625–1715 at scale 0.25): the largest step is 2.65.
+- The contact sheet's last two stills are the new 55.0 s and 59.7 s frames.

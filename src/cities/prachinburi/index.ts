@@ -95,6 +95,9 @@ export const PRACHINBURI: CityConfig = {
       [MOAT_C[0] + 3.5, MOAT_C[1] - 3.0, 3.0, -1e9],
       [SA_MORAKOT[0], SA_MORAKOT[1] - 0.8, 2.8, -1e9],
       [TREE[0], TREE[1], 3.6, -1e9],
+      // the low end shot looks in from the north-west: no tree between the lens and the candle ring
+      [TREE[0] - 3.2, TREE[1] - 2.4, 3.2, -1e9],
+      [TREE[0] - 6.0, TREE[1] - 4.4, 3.0, -1e9],
       // the cover's plain under the tree
       [TREE[0] + 1, TREE[1] - 4, 4.5, -1e9],
       // the families' track north to the river (bangkhang)
