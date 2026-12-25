@@ -83,12 +83,14 @@ export const OLD_MOSQUE: P = [-24.0, -7.6];
 export const MINE: P = [25.2, 12.4];
 
 // ---- far place 2: Betong and the Aiyoeweng skywalk, really ~88 km SSW (bearing 195); hills along the south edge
-export const SKYWALK: P = [-28.0, 34.0];
+// The skywalk stands 1.6 units from the south edge: 218 deg from the pillar (real 195) and 170 deg from the cave (real 191),
+// as far south as the tile goes inside check_story's 30 deg; 30 units of forest lie between it and the town.
+export const SKYWALK: P = [-28.5, 36.4];
 export const BETONG_HILLS: [number, number, number, number][] = [
-  [-28.0, 34.8, 6.4, 3.4],
-  [-33.5, 36.6, 4.6, 2.6],
-  [-21.5, 35.8, 5.2, 3.0],
-  [-15.5, 36.4, 4.0, 2.6],
+  [-28.5, 37.2, 6.0, 3.4],
+  [-34.5, 37.6, 4.4, 2.6],
+  [-22.0, 37.6, 5.0, 3.0],
+  [-16.0, 37.8, 3.8, 2.4],
 ];
 
 // ---- the payoff: the hero comes back as the lit web over the real roads

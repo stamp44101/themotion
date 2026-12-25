@@ -5,7 +5,7 @@ radial, a shimmer as each ring closes, a gong); the pilgrims' soft feet, a templ
 boats bumping the bank, hammers and voices as the stilt houses go up; hoes, the sluice's water and the baskets at the tin
 pit; sleepers knocked in, the first train's chuff, whistle and brakes, the platform's voices; the grow shot's pops and
 traffic; the mosque going up and the worshippers' feet; the mountain wind and the mist at Aiyoeweng, dawn birds and feet on
-the glass walk; the park's crowd and the lit web's shimmer; fireworks at the end. All code (no generated audio); kept
+the glass walk; the park's crowd and the lit web's shimmer, glowing on at the end. All code (no generated audio); kept
 under ~2.4 kHz (the owner dislikes sharp highs).
 
 Run:  node scripts/export_timeline.mjs src/cities/yala/timeline.ts out/timeline_yala.json
@@ -309,8 +309,9 @@ order = [cave, mueang, tin, train, grow, mosque, skywalk, payoff]
 for a_, b_ in zip(order, order[1:]):
     bridge_gap(a_[1] - 0.9, b_[0] + 0.05)
     add(sfx, gong(74, 2.6, 0.2), b_[0], pan=0.05)
-for i in range(6):
-    add(sfx, filt(firework_pop(), "low", 2000), DUR - 4.4 + i * 0.6 + rng.uniform(0, 0.2), pan=rng.uniform(-0.6, 0.6), gain=0.3)
+# no fireworks (the engine finale is off): the lit web glows on in soft shimmers as the camera settles on the shrine
+for i in range(5):
+    add(sfx, shimmer(1.6, 0.5), DUR - 5.2 + i * 0.9 + rng.uniform(0, 0.15), pan=rng.uniform(-0.5, 0.5), gain=0.25)
 for i in range(4):
     add(music, gong(rng.choice([110, 147, 165]), 2.4, 0.1), DUR - 4.0 + i * 0.8, pan=rng.uniform(-0.5, 0.5))
 music *= MUSIC_GAIN

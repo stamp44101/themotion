@@ -16,7 +16,7 @@ import {
   worshipperAt,
 } from './actors';
 import {
-  CAVE, CAVE_HILL, KWAN_PARK, MINE, MOSQUE, OLD_HOUSES, OLD_MOSQUE, RADIALS, RAIL, RAIL_BRIDGE, RAIL_ROT, RINGS, SKYWALK,
+  CAVE, CAVE_HILL, KWAN_PARK, MINE, MOSQUE, OLD_HOUSES, OLD_MOSQUE, RADIALS, RAIL, RAIL_BRIDGE, RAIL_ROT, RINGS, RIVER, RIVER_W, SKYWALK,
   STATION, WEB_SCALE, dirOf,
 } from './places';
 
@@ -644,19 +644,19 @@ const Skywalk: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terrainH
           </group>
         </group>
       )}
-      {/* the sea of mist: thin translucent layers lying in the valleys between the hills, below the crown, drifting slowly */}
+      {/* the sea of mist: smooth soft-edged sheets lying over the forest in the valleys north of the crown; the canopy goes
+          under them and the hilltops stand out of them as islands, drifting slowly */}
       {mist > 0.02 &&
-        Array.from({length: 14}, (_, i) => {
-          const x = SKYWALK[0] - 10 + hash(i) * 20 + Math.sin(t * 0.2 + i) * 1.0;
-          const z = SKYWALK[1] - 3.5 + hash(i + 20) * 5;
-          const y = 2.6 + hash(i + 40) * 1.0;
-          return (
-            <mesh key={i} position={[x, y, z]} scale={[3.0 + hash(i + 5) * 2.0, 0.18, 1.8 + hash(i + 9) * 1.2]}>
-              <sphereGeometry args={[1, 16, 8]} />
-              <meshStandardMaterial color="#f7f8fa" roughness={1} transparent opacity={mist * (0.28 + hash(i + 3) * 0.14)} depthWrite={false} />
-            </mesh>
-          );
-        })}
+        MIST_SHEETS.map((m, i) => (
+          <mesh
+            key={i}
+            position={[SKYWALK[0] + m.dx + Math.sin(t * 0.18 + i * 2) * 0.9, m.y, SKYWALK[1] + m.dz]}
+            rotation={[-Math.PI / 2, 0, m.rot]}
+          >
+            <planeGeometry args={[m.w, m.l]} />
+            <meshBasicMaterial map={mistTex()} color="#eef2f6" transparent opacity={mist * m.a} depthWrite={false} toneMapped={false} />
+          </mesh>
+        ))}
     </group>
   );
 };
@@ -744,6 +744,104 @@ const Park: React.FC<{t: number; night: number}> = ({t, night}) => {
   );
 };
 
+
+// soft round alpha for the mist sheets (one texture, made on first use)
+let MIST_TEX: THREE.Texture | null = null;
+const mistTex = () => {
+  if (MIST_TEX) return MIST_TEX;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  const g = cv.getContext('2d')!;
+  const gr = g.createRadialGradient(64, 64, 6, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.6, 'rgba(255,255,255,1)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 128);
+  MIST_TEX = new THREE.CanvasTexture(cv);
+  return MIST_TEX;
+};
+const MIST_SHEETS = [
+  {dx: -4.0, dz: -5.0, y: 4.1, w: 16, l: 8, rot: 0.2, a: 0.97},
+  {dx: 5.0, dz: -4.0, y: 4.2, w: 15, l: 7, rot: -0.3, a: 0.97},
+  {dx: 0.5, dz: -8.5, y: 3.9, w: 20, l: 7, rot: 0.05, a: 0.93},
+  {dx: -9.0, dz: -1.5, y: 4.3, w: 9, l: 6, rot: 0.5, a: 0.7},
+  {dx: 9.5, dz: -0.5, y: 4.3, w: 9, l: 6, rot: -0.6, a: 0.7},
+];
+
+// ------------------------------------------------------------------ the forest toward Betong
+// The south of the tile stays forest: Betong is 88 km away in reality, and the engine's forest is cleared there by the
+// city's spread. A static belt of trees on the land between the town and the southern hills (off the river, off the hills,
+// clear of the skywalk) keeps that distance readable from the skywalk shot.
+const SOUTH_TREES = (() => {
+  const out: {x: number; z: number; s: number; tint: number}[] = [];
+  const nearRiver = (x: number, z: number) => {
+    for (let i = 0; i < RIVER.length - 1; i++) {
+      const [ax, az] = RIVER[i];
+      const [bx, bz] = RIVER[i + 1];
+      const dx = bx - ax, dz = bz - az;
+      const k = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+      if (Math.hypot(x - ax - dx * k, z - az - dz * k) < RIVER_W / 2 + 1.0) return true;
+    }
+    return false;
+  };
+  for (let i = 0; i < 900 && out.length < 420; i++) {
+    const x = -39.2 + hash(i + 500) * 36;
+    const z = 19.5 + hash(i + 1500) * 17.8;
+    if (Math.hypot(x - SKYWALK[0], z - SKYWALK[1]) < 2.6 || nearRiver(x, z)) continue;
+    // none under the mist sheets: the mist hides the forest there, and crowns under a sheet read as white lumps
+    if (Math.abs(x - SKYWALK[0]) < 17 && z > SKYWALK[1] - 13.5) continue;
+    if (out.some((o) => Math.hypot(o.x - x, o.z - z) < 0.75)) continue;
+    out.push({x, z, s: 0.75 + hash(i + 2500) * 0.6, tint: hash(i + 3500)});
+  }
+  return out;
+})();
+const CROWN_COLS = ['#3f7d3a', '#4f8f3f', '#2f6a36'];
+const SouthForest: React.FC<{terrainH: LandmarkProps['terrainH']}> = ({terrainH}) => {
+  const trunk = React.useRef<THREE.InstancedMesh>(null);
+  const crowns = [React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null)];
+  const items = React.useMemo(() => SOUTH_TREES.map((tr) => ({...tr, y: terrainH(tr.x, tr.z)})).filter((tr) => tr.y < 1.2), [terrainH]);
+  // one crown mesh per colour (a per-instance colour set after the material compiles is ignored and reads white)
+  const groups = React.useMemo(() => [0, 1, 2].map((g) => items.filter((tr) => Math.min(2, Math.floor(tr.tint * 3)) === g)), [items]);
+  React.useLayoutEffect(() => {
+    const o = new THREE.Object3D();
+    items.forEach((tr, i) => {
+      o.position.set(tr.x, tr.y + 0.35 * tr.s, tr.z);
+      o.rotation.set(0, 0, 0);
+      o.scale.setScalar(tr.s);
+      o.updateMatrix();
+      trunk.current?.setMatrixAt(i, o.matrix);
+    });
+    if (trunk.current) trunk.current.instanceMatrix.needsUpdate = true;
+    groups.forEach((list, g) => {
+      const m = crowns[g].current;
+      if (!m) return;
+      list.forEach((tr, i) => {
+        o.position.set(tr.x, tr.y + 1.15 * tr.s, tr.z);
+        o.rotation.set(tr.tint * 3, tr.tint * 7, 0);
+        o.scale.set(tr.s, tr.s * 1.1, tr.s);
+        o.updateMatrix();
+        m.setMatrixAt(i, o.matrix);
+      });
+      m.instanceMatrix.needsUpdate = true;
+    });
+  });
+  return (
+    <>
+      <instancedMesh ref={trunk} args={[undefined, undefined, items.length]} castShadow>
+        <cylinderGeometry args={[0.09, 0.13, 0.7, 5]} />
+        <meshStandardMaterial color="#6b4a32" flatShading roughness={1} />
+      </instancedMesh>
+      {groups.map((list, g) => (
+        <instancedMesh key={g} ref={crowns[g]} args={[undefined, undefined, list.length]} castShadow receiveShadow>
+          <icosahedronGeometry args={[0.75, 0]} />
+          <meshStandardMaterial color={CROWN_COLS[g]} flatShading roughness={0.95} />
+        </instancedMesh>
+      ))}
+    </>
+  );
+};
+
 export const YalaLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => (
   <group>
     <Hero t={t} />
@@ -756,6 +854,7 @@ export const YalaLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) 
     <CentralMosque Y={Y} night={night} />
     <Worshippers t={t} />
     <Skywalk t={t} Y={Y} terrainH={terrainH} />
+    <SouthForest terrainH={terrainH} />
     <PillarShrine Y={Y} night={night} />
     <LitWeb t={t} night={night} />
     <Park t={t} night={night} />

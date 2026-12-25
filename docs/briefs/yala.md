@@ -29,10 +29,11 @@ The ring-and-radial streets (วงเวียน 1 round the pillar, ถนน
 ผังเมือง 4 / เทศบาล 1) are drawn from OSM, stylised to three rings (r 0.7, 2.1, 4.0) and eight radials.
 **Two far places** (storyline §7 rule 3), each on its real bearing from the pillar with open ground between it and the town:
 - **วัดคูหาภิมุข (วัดหน้าถ้ำ)**, really 6.5 km W (bearing 257°), drawn on a limestone hill at the tile's west edge (bearing ~255°).
-- **เบตง and อัยเยอร์เวง**, really ~88 km SSW (bearing 195° from the pillar, 191° from the cave), drawn in a range of hills at
-  the tile's south-west edge at (−28, 34): 219° from the pillar and 168° from the cave, both inside check_story's 30° limit (at
-  due SSW of the pillar it read 133° from the cave, 58° off). Malaysia beyond the edge. The skywalk's hill is the one the camera
-  visits.
+- **เบตง and อัยเยอร์เวง**, really ~88 km SSW in a straight line (≈140 km by road; bearing 195° from the pillar, 191° from
+  the cave), drawn on the last hill at the tile's south edge, 1.6 units from it, at (−28.5, 36.4): 218° from the pillar and 170°
+  from the cave, both inside check_story's 30° limit (due SSW of the pillar it read 133° from the cave, 58° off). Malaysia
+  beyond the edge. v2: the town stops at z 18 (`urbanBox`) and a hand-drawn forest belt (`SouthForest`) fills the land
+  between the town and the mist, so the skywalk shot opens high over that forest and pushes in to the edge, sky beyond.
 
 Drawing liberties (in `places.ts`): the first town (ราว 2350s) is drawn on the river's north bank west of the centre, toward
 where th.wiki puts the old town (near ภูเขายะลา, ~12 km W); the tin workings stand in the eastern hills at the tile edge
@@ -111,3 +112,16 @@ one build. Finale kicker "ราว พ.ศ. 1300 – 2569".
 - **Sound:** `scripts/soundtrack_yala.py` → `public/soundtrack_yala.wav`: -16.0 LUFS, true peak -1.6 dBTP, score +2.1 LU over
   the effects, ambience -10.6 LU under the score. Rebana, gambus and a serunai-like reed for the river town, the ranat for the
   grow shot; no bells at the mosque.
+
+## v2 (lead review of PR #130, cloud, 25 Dec 2569)
+1. **Payoff, one beat, one travelling move** (no two look-alike frames): 46.2 s close on the people and lamps at Suan Khwan
+   Mueang (dist 28, el 36) → 50.2 s up and round over the whole lit web (dist 118, el 62, azimuth +50°) → 54.2 s down onto the
+   pillar shrine (dist 36) → the close end. The callout ศาลหลักเมือง waits until 49 s, when the centre is in frame.
+2. **Betong at the south edge** (above): skywalk moved to (−28.5, 36.4), the southern hills to the edge, a forest belt between
+   town and mist, and the camera turned round: from high over the forest at the town's southern edge, pushing in to the skywalk
+   standing above a soft sea of mist (smooth soft-edged sheets, not spheres), sky beyond the edge.
+3. **Engine finale off** from city data (`finale: 'none'`, a mode the engine does not draw): the lit web is the finale. The
+   firework pops in the score became soft shimmers. Consecutive stills (scale 0.25) at 54.0, 54.7, 55.0, 55.3, 55.8, 56.3, 57,
+   58, 59 and 59.8 s: max mean-luma step 1.8 (limit 8).
+4. **The landing reads "พ.ศ. 2569"** with no ราว from 2568.5 on (checked in full-size crops at 55.0, 55.4, 55.7 and 56.0 s).
+- Contact sheet `yala_v2_contact.jpg`; `npm run check` 0 errors; soundtrack -16.0 LUFS, -1.6 dBTP.

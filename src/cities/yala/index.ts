@@ -161,7 +161,8 @@ export const YALA: CityConfig = {
     ],
     urban: {from: 1930, rate: 1.9},
     // the whole tile: outside the box the engine gives paddies urban = Infinity and ramp() a NaN colour (white squares)
-    urbanBox: {x0: -40, x1: 34, z0: -40, z1: 38},
+    // the town spreads north, east and west; the south stays forest toward Betong (SouthForest in Landmarks.tsx)
+    urbanBox: {x0: -40, x1: 34, z0: -40, z1: 18},
     // a low provincial town: no towers
     sprawl: {height: 0.55, tall: 0.05},
     highRise: 1e9,
@@ -181,7 +182,9 @@ export const YALA: CityConfig = {
     ringRoadYear: 1e9,
     cars: [1950, 2026],
     boats: [1806, 2026],
-    finale: 'fireworks',
+    // no engine finale: the lit web is the finale (fireworks or lanterns under bloom over the glowing lines are a luma-step risk
+    // and land in the lens); a mode the engine does not know draws nothing
+    finale: 'none' as unknown as CityConfig['layout']['finale'],
     life: {
       buffalo: [
         {x: -8, z: 16, r: 3, count: 4, from: 1806, to: 1990},

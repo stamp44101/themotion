@@ -7,7 +7,7 @@
 // ราว and keep moving (index.ts makes approxBefore follow the held spans).
 import {between, type CameraKey} from '../../engine/glide';
 import {buildStory} from '../../engine/story';
-import {CAVE, LANDING, MINE, MOSQUE, SKYWALK, STATION} from './places';
+import {CAVE, LANDING, MINE, MOSQUE, SKYWALK, STATION, KWAN_PARK} from './places';
 
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
@@ -33,15 +33,17 @@ const GR_END: Key = [33.4, 2, 1, -6, 192, 32, 42, 30];
 // mosque: the dome rises north-east of the town, from the south
 const MO_IN: Key = [34.9, MOSQUE[0], 1.7, MOSQUE[1], 31, 18, 36, 30];
 const MO_END: Key = [38.0, MOSQUE[0], 1.7, MOSQUE[1], 26, 44, 35, 30];
-// skywalk: the sea of mist in the southern hills at dawn, seen from the north (the sun stays behind the camera's side)
-const SK_IN: Key = [40.6, SKYWALK[0] + 0.6, 5.6, SKYWALK[1] - 0.4, 34, 160, 31, 30];
-const SK_END: Key = [43.6, SKYWALK[0] + 0.2, 5.6, SKYWALK[1] - 0.2, 28, 196, 31, 30];
-// payoff: the lit web over the real roads round the pillar, swinging round from the south-east
-const PA_IN: Key = [46.2, 0, 0.5, -1.5, 70, 24, 46, 30];
-const PA_MID: Key = [50.0, 0, 0.5, -1.0, 52, 62, 44, 30];
-const PA_END: Key = [54.2, 0, 0.5, -0.5, 34, 96, 42, 30];
+// skywalk: a travelling shot from the town's southern edge, high over 20 units of forest and the sea of mist, pushing in to
+// the skywalk on the last hill at the tile's south edge, the sky beyond it: Betong is the far south, not a hill in the city
+const SK_IN: Key = [40.6, SKYWALK[0] + 1.6, 2.5, SKYWALK[1] - 9.0, 64, 194, 42, 30];
+const SK_END: Key = [43.6, SKYWALK[0] + 0.4, 4.8, SKYWALK[1] - 0.8, 30, 184, 30, 30];
+// payoff, one travelling move: close on the people at Suan Khwan Mueang, then up and round over the whole lit web, then
+// down onto the pillar shrine where every road meets
+const PA_IN: Key = [46.2, KWAN_PARK[0] + 0.4, 0.4, KWAN_PARK[1] - 0.4, 28, 20, 36, 30];
+const PA_MID: Key = [50.2, 0, 0.5, -0.6, 118, 70, 62, 30];
+const PA_END: Key = [54.2, 0, 0.5, -0.4, 36, 112, 44, 30];
 // the end: close on the lit pillar shrine and the converging roads
-const END: Key = [56.6, 0, 0.6, 0, 30, 116, 40, 30];
+const END: Key = [56.6, 0, 0.6, 0, 31, 128, 41, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -58,7 +60,7 @@ export const STORY = buildStory({
     ...between(SK_END, PA_IN, 4, 0.5),
     ...between(PA_END, END, 4),
     END,
-    [60, 0, 0.6, 0, 27, 132, 40, 30],
+    [60, 0, 0.6, 0, 27, 142, 40, 30],
   ],
   beats: [
     {
@@ -146,7 +148,7 @@ export const STORY = buildStory({
       t: [44.4, 54.4],
       year: [2021.5, 2025.5],
       caption: {t0: 44.5, t1: 53.8, title: 'ทุกถนนมุ่งสู่หลักเมือง', sub: 'เทศบาลนครยะลา สวนขวัญเมือง'},
-      callouts: [{label: 'ศาลหลักเมือง', dx: 120, dy: -150, p: [0, 0.9, 0], t0: 47.0, t1: 53.4}],
+      callouts: [{label: 'ศาลหลักเมือง', dx: 120, dy: -150, p: [0, 0.9, 0], t0: 49.0, t1: 53.4}],
       camera: [PA_IN, PA_MID, PA_END],
     },
     {id: 'today', kind: 'today', t: [54.6, 56.4], year: [2025.6, 2026]},
