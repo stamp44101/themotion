@@ -12,8 +12,8 @@ type Key = CameraKey;
 const [BX, BZ] = BUDDHA;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the giant gilt Buddha on the whole tile, from the south
-const C0: Key = [0, COVER_AT[0], 20, COVER_AT[1] + 8, 330, 8, 34, 30];
-const C1: Key = [2.8, COVER_AT[0], 20, COVER_AT[1] + 8, 316, 12, 35, 30];
+const C0: Key = [0, COVER_AT[0], 34, COVER_AT[1] + 8, 330, 8, 34, 30];
+const C1: Key = [2.8, COVER_AT[0], 34, COVER_AT[1] + 8, 316, 12, 35, 30];
 // sandstone: carvers set up the two red images on Dan Phra Bat, from the south-east
 const SA_IN: Key = [4.4, BX + 0.8, HILL_H + 0.3, BZ + 1.4, 20, 30, 36, 30];
 const SA_END: Key = [7.4, BX + 0.8, HILL_H + 0.3, BZ + 1.0, 18, 55, 36, 30];
@@ -37,11 +37,13 @@ const BD_END: Key = [40.4, BX, HILL_H + 1.2, BZ, 18, 350, 24, 30];
 // province: the crowd and the flags at the district office, from the south-east
 const PR_IN: Key = [42.0, SQUARE[0] + 0.4, 0.8, SQUARE[1] - 1.2, 22, 400, 36, 30];
 const PR_END: Key = [45.8, SQUARE[0], 0.8, SQUARE[1] - 1.6, 26, 430, 36, 30];
-// payoff: candles up the rise and round the statue at dusk, from the south-east
-const PA_IN: Key = [47.8, BX + 0.6, HILL_H + 0.8, BZ + 1.0, 26, 410, 28, 30];
-const PA_END: Key = [53.4, BX + 0.3, HILL_H + 0.8, BZ + 0.6, 22, 382, 24, 30];
-// the end: close on the lit statue over the town lights (the town in the foreground, the camera over it)
-const END: Key = [56.6, BX, HILL_H + 1.4, BZ, 28, 378, 20, 30];
+// payoff: candles up the rise and round the statue at dusk; the camera swings round the crown from the east to the south-west
+const PA_IN: Key = [47.8, BX + 0.6, HILL_H + 0.8, BZ + 1.0, 30, 450, 30, 30];
+const PA_END: Key = [53.2, BX + 0.2, HILL_H + 1.0, BZ + 0.4, 24, 330, 24, 30];
+// today: the camera comes down the slope to the statue's front
+const TD: Key = [55.6, BX, HILL_H + 1.8, BZ, 15, 365, 13, 30];
+// the end: close and low on the lit statue on its crown, filling the lower half; the sky above for the end card
+const END: Key = [57.8, BX + 0.7, HILL_H + 2.5, BZ, 16, 388, 9, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -59,9 +61,10 @@ export const STORY = buildStory({
     ...between(GR_END, BD_IN, 4),
     ...between(BD_END, PR_IN, 3),
     ...between(PR_END, PA_IN, 3),
-    ...between(PA_END, END, 3),
+    ...between(PA_END, TD, 3),
+    ...between(TD, END, 3),
     END,
-    [60, BX, HILL_H + 1.4, BZ, 31, 370, 20, 30],
+    [60, BX + 0.7, HILL_H + 2.55, BZ, 15.2, 394, 9, 30],
   ],
   beats: [
     {

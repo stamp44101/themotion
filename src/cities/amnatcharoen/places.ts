@@ -57,7 +57,7 @@ export const SQUARE: P = [-2.4, 4.4];
 
 // ---- the cover: the giant gilt seated Buddha, rising out of the paddies in the middle of the tile
 export const COVER_AT: P = [-1.0, -8.0];
-export const COVER_S = 40;
+export const COVER_S = 60;
 
 // ---- ราว 1200-1400: carvers set up the red sandstone images on the rise
 export const CARVERS_AT: P = [-2.0, -24.2];

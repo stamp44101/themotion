@@ -35,7 +35,7 @@ export const lengthOf = (pts: P[]) => pts.slice(1).reduce((s, p, i) => s + Math.
 /** rises out of the paddies over 0-1.9 s; holds; sinks back into the land over 2.6-3.7 s (≥ 1 s), before the camera closes in */
 export const heroPose = (t: number) => {
   // frame 0 (the thumbnail) already shows most of it; it finishes rising over the first 1.6 s
-  const rise = 0.62 + 0.38 * smooth(t / 1.6);
+  const rise = 0.8 + 0.2 * smooth(t / 1.4);
   const k = 1 - smooth((t - 2.6) / 1.1);
   const y = -(1 - rise) * COVER_S * 1.05 - (1 - k) * COVER_S * 1.05;
   return {y, rise, k, glow: smooth((t - 0.8) / 1.0) * k};

@@ -39,8 +39,8 @@ without a sourced exact year reads "ราว พ.ศ." and keeps moving.
 
 ## Cover: the gilt Buddha in the paddies (cloud's pick)
 - **A พระมงคลมิ่งเมือง rising (picked).** A giant gilt seated Buddha subduing Mara, on a lotus throne with the Chinnarat-style
-  flame arch and naga heads. It is legend scale: 40 units, ~4 km at 100 m/unit, standing on the jasmine-rice paddies in the
-  middle of the tile. At frame 0 it is already most of the way up, so the thumbnail shows it; it finishes rising by 1.6 s,
+  flame arch and naga heads. It is legend scale: 60 units, ~6 km at 100 m/unit, spanning most of the tile, standing on the jasmine-rice paddies in the
+  middle of the tile. At frame 0 it is already 80% up, so the thumbnail shows it, and its tip stays below the intro subtitle; it finishes rising by 1.4 s,
   then sinks into the paddies over 2.6–3.7 s, before the camera closes in. It is the province's emblem and slogan
   ("พระมงคลมิ่งเมือง แหล่งรุ่งเรืองเจ็ดลุ่มน้ำ"). The callback is the same statue at real scale on the hill's crown: built in the
   buddha beat, and lit with candles in the payoff and the close.
@@ -78,7 +78,7 @@ Drawing liberties (all in `places.ts` with comments):
 | buddha | build | 34.8–40.8 | **2508** | **2508 ≥ 1 s** | "สร้างพระมงคลมิ่งเมือง" / "พ.ศ. 2508 สูง 20 เมตร ประดับโมเสกทองทั้งองค์" | bamboo scaffold on the crown; the grey concrete image rises; the gold mosaic; the scaffold comes down; callout |
 | province | celebrate | 40.8–46.4 | **2536** | **2536 ≥ 1 s** | "ตั้งจังหวัดอำนาจเจริญ" / "พ.ศ. 2536 แยกจากอุบลราชธานี" | seven flagpoles go up on the square; a crowd in a loose arc |
 | payoff | procession | 46.4–54.4 | 2537→2568 | – | "พระใหญ่คู่เมือง" / "ผู้คนเดินถือเทียนขึ้นไหว้พระประจำจังหวัด" | dusk to night: pilgrims with candles walk up and circle the lit statue (callback); callout พระมงคลมิ่งเมือง |
-| today | today | 54.6–56.4 | 2569 | 2569 | finale "อำนาจเจริญ" / "พระมงคลมิ่งเมือง แหล่งรุ่งเรืองเจ็ดลุ่มน้ำ" | close on the lit gold statue over the town's lights |
+| today | today | 54.6–56.4 | 2569 | 2569 | finale "อำนาจเจริญ" / "พระมงคลมิ่งเมือง แหล่งรุ่งเรืองเจ็ดลุ่มน้ำ" | the camera comes down the slope to the statue's front; the end holds close and low on the lit statue on its crown, filling the lower half, with the town lights behind and the end card on the night sky |
 
 Kinds: legend / build / procession / celebrate / arrive / grow / build / celebrate / procession / today. No kind repeats
 back to back; motion starts at 3.6 s. The clip ends close on something big and lit: the gold statue at night. The finale
@@ -106,3 +106,10 @@ Fixed on the first stills before handing them over:
 - Trace the ONEP municipal footprint (`city.outline`); new camera keys after that.
 - Pin บ้านค้อใหญ่คอนไชย (OSM lacks it; it is drawn at the Lue Amnat district centroid).
 - Confirm the statue's facing from aerial imagery.
+
+## v2 (cloud, 25 Dec): the lead's review of v1
+Stills: `amnatcharoen_v2_contact.jpg`.
+1. **Cover.** The statue was about a quarter of the tile. It is now 60 units (most of the tile) and starts 80% risen. The cover camera looks a little higher, so the arch's tip stays below the intro subtitle's last line. It sinks over 2.6–3.7 s (1.1 s), before the camera closes in. Gilt stays matte (roughness 0.62).
+2. **Ending.** The statue was small among the town lights. The payoff now swings round the crown from the east to the south-west (110° over 5.4 s). `today` comes down the slope to the statue's front, and the end holds close and low (16 out, 9°) on the lit statue on its crown. It fills the lower half, with the town lights behind and the end card on the night sky. Luma across the dusk move, sampled every 5 frames from 1640 to 1680 and in consecutive pairs: the largest step is 2.8 per frame (limit 8), and the lowest level before the finale is 47 (floor 35).
+3. **2551 and 2569 were nearly the same frame.** 2551 is now a high three-quarter view from the east as the camera swings; 2569 is low in front of the statue, on the way down the slope.
+4. **1239 and 1334 share a caption on purpose.** They are one beat (sandstone): the counter runs ราว 1203→1403 while the carvers work and the two images take shape one after the other.
