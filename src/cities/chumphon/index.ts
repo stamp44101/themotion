@@ -89,7 +89,8 @@ export const CHUMPHON: CityConfig = {
       {path: RIVER_UP, width: W_UP},
       {path: RIVER_MID, width: W_MID},
       {path: RIVER_LOW, width: W_LOW},
-      {path: KHLONG, width: 0.35},
+      // drawn 90 m wide (the real khlong is ~35 m): at 0.35 the engine's bank strips met over it and the bridge read dry
+      {path: KHLONG, width: 0.9},
     ],
     bridges: [],
     noMoat: true,
