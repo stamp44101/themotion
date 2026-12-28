@@ -123,3 +123,7 @@ repeat back to back, and there are 2 `build` beats. The spectacle starts at 0 s,
   - 52–54 s: the elephant's trunk went into the dam's west end. CALLBACK_AT moved to [18.8,-40] and the elephant now walks
     toward the camera, so its trunk points away from the dam.
   - Stills: `nakhonnayok_v1b_fix.jpg` (45, 52, 53, 54 s).
+- Finale (owner: show the lanterns in every city; engine `finaleAt` / `finaleSpread` merged from engine/finale-culling).
+  The end camera sits SE of the dam looking NW, so the lanterns are centred on its line of sight beyond the dam's far end
+  (finaleAt [20,-49], finaleSpread 0.45). Many small lanterns rise behind the crest into the sky; none covers the dam or
+  comes near the lens. Stills: `nakhonnayok_finale.jpg` (56.0, 58.0, 59.5 s).

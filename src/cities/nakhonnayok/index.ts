@@ -150,6 +150,9 @@ export const NAKHONNAYOK: CityConfig = {
     // generic river boats end before the rafting beat (2548.6+): a cargo barge passed through the rafts below the dam
     boats: [1400, 2004.5],
     finale: 'lanterns',
+    // behind the closing subject as the end camera (SE of the dam, looking NW) sees it: over the reservoir and the hills
+    finaleAt: [20, -49],
+    finaleSpread: 0.45,
     life: {
       buffalo: [
         {x: NAYOK_FIELDS[0] + 4, z: NAYOK_FIELDS[1] + 2, r: 2.5, count: 4, from: 1470, to: 1990},
