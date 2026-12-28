@@ -3,7 +3,7 @@ import type {CityConfig} from '../../engine/types';
 import {AngThongLandmarks} from './Landmarks';
 import {ACTORS, FINALE_STALLS, SHELLS, WISET_HOUSES} from './actors';
 import {
-  BANG_CHAK, BANG_KAEO, BANG_KAEO_W, CHAI_SONGKHRAM, CHAO, CHAO_W, DRUMS, FAIR, HAUL_FROM, HAUL_TO, KHUN_IN, LANDING, MARCH,
+  BANG_CHAK, BANG_KAEO, BANG_KAEO_W, CHAI_SONGKHRAM, CHAI_SONGKHRAM_SITE, CHAO, CHAO_W, DRUMS, FAIR, HAUL_FROM, HAUL_TO, KHUN_IN, LANDING, MARCH,
   MOVE_TOWN, MOVE_TRACK, NOI, NOI_W, R309N, R309S, R32, R33, R3195, TILE, TOWN, WAT_MUANG, WISET,
 } from './places';
 import {STORY} from './timeline';
@@ -124,7 +124,7 @@ export const ANGTHONG: CityConfig = {
       [PA_MOK_MID[0], PA_MOK_MID[1], 2.4, -1e9],
       [WISET[0] + 0.4, WISET[1] + 1.0, 6.4, -1e9],
       [BANG_CHAK[0] + 0.8, BANG_CHAK[1] - 0.4, 5.6, -1e9],
-      [CHAI_SONGKHRAM[0] - 0.4, CHAI_SONGKHRAM[1], 0.9, -1e9],
+      [CHAI_SONGKHRAM_SITE[0], CHAI_SONGKHRAM_SITE[1], 0.9, -1e9],
       [FAIR[0], FAIR[1], 5.2, -1e9],
       [DRUMS[0], DRUMS[1] + 0.6, 2.0, -1e9],
       ...alongPath(MARCH, 1.0, 1.2, -1e9),
@@ -141,7 +141,7 @@ export const ANGTHONG: CityConfig = {
       [KHUN_IN[0], KHUN_IN[1], 3.0],
       [PA_MOK_MID[0], PA_MOK_MID[1], 1.8],
             [BANG_CHAK[0], BANG_CHAK[1], 2.2],
-      [CHAI_SONGKHRAM[0] - 0.35, CHAI_SONGKHRAM[1], 0.6],
+      [CHAI_SONGKHRAM_SITE[0], CHAI_SONGKHRAM_SITE[1], 0.6],
       [FAIR[0], FAIR[1], 4.0],
       [DRUMS[0], DRUMS[1] + 0.6, 1.6],
     ],

@@ -46,6 +46,9 @@ export const PILLAR: P = [0, 0];
 export const CITY_HALL: P = [0.53, -0.42];
 /** วัดไชยสงคราม (OSM node 7505681806), west bank: บ้านแห, where the town first stood after leaving the Noi */
 export const CHAI_SONGKHRAM: P = [-3.25, 7.29];
+/** where the viharn is drawn: 0.9 inland of the OSM pin, square off the river, so the hall stands clear of the bank strip
+ *  ([local]/lead, 29 s: at the pin it straddled the bank and reached into the water) */
+export const CHAI_SONGKHRAM_SITE: P = [-4.31, 7.84];
 /** the town's landing on the bank south of the bend, where the rice boats load */
 export const LANDING: P = [-1.4, 3.4];
 

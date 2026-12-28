@@ -149,3 +149,6 @@ Notes for the owner:
   1.9 long, inside the 0.85 of open channel between the banks), sit on the water (y 0.1, the water's top), and have a plank
   deck and the arched rattan roof (its half-cylinder was facing down). Stills: `angthong_fix/rice_840.png`, `rice_870.png`,
   `rice_915.png`.
+- Lead's follow-up (same still): Wat Chai Songkhram's viharn, drawn at the OSM pin 1.0 from the Chao Phraya's centreline,
+  straddled the bank strip and reached into the water. It is now drawn at `CHAI_SONGKHRAM_SITE` [-4.31, 7.84], 0.9 inland
+  square off the river (~180 m, a drawing liberty); its clearing and site moved with it. The pin itself (geo audit) is unchanged.

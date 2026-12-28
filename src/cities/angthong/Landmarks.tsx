@@ -10,7 +10,7 @@ import {
   workshopK,
 } from './actors';
 import {Beater, GiantDrum, GreatBuddha, RecliningBuddha} from './hero';
-import {CHAI_SONGKHRAM, COVER_AT, COVER_R, DRUMS, KHUN_IN, LANDING, WAT_MUANG, WISET} from './places';
+import {CHAI_SONGKHRAM_SITE, COVER_AT, COVER_R, DRUMS, KHUN_IN, LANDING, WAT_MUANG, WISET} from './places';
 
 const PERSON = 0.34;
 const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: number}> = ({p, s, c, r = 0}) => (
@@ -575,7 +575,7 @@ export const AngThongLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => (
     <PalatChu t={t} />
     <Move t={t} />
     <Rice t={t} Y={Y} />
-    <Viharn pos={[CHAI_SONGKHRAM[0] - 0.35, 0, CHAI_SONGKHRAM[1]]} k={1} rot={0.6} scale={0.32} />
+    <Viharn pos={[CHAI_SONGKHRAM_SITE[0], 0, CHAI_SONGKHRAM_SITE[1]]} k={1} rot={0.6} scale={0.32} />
     <WatMuang t={t} Y={Y} night={night} />
     <DrumVillage Y={Y} />
     <Fair t={t} Y={Y} night={night} />
