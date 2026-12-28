@@ -6,14 +6,14 @@ import {HipRoof} from '../../engine/parts';
 import {
   BOUGH, CARS, DIGGERS, DUSK_MOUNDS, DUSK_RAKER, ESCORTS, FISH_PORTERS, GODOWN, HEAPS, HERO_ROT, JETTY, MOORED, MOUND_R, OUTBOUND,
   PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk, secondJunk, STOCKADE, STOCKADE_R, STOCKADE_POSTS, postK, hallK,
-  bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, campAt, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
+  bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, campAt, BANK_PLANTS, plantK, SPOIL_OFF, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
   moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, trainAt, trawlerAt, earlyK, millK,
 } from './actors';
 import {
-  Box, CLOTHES, Coach, Deck, FlatWater, Figure, INDIGO, Junk, Loco, LongTail, PlankBoat, Raker, RoyalBarge, SALT, SEA_C, SaltMound, Shed,
+  Box, CLOTHES, Coach, Deck, Flag, FlatWater, Figure, INDIGO, Junk, Loco, LongTail, PlankBoat, Raker, RoyalBarge, SALT, SEA_C, SaltMound, Shed,
   Shophouse, Trawler, UNDYED, WHITE, Windmill, hash, shapeOf,
 } from './models';
-import {CUT, FORT, HERO_AT, HERO_S, MARKET, MOUND_RX, RAIL, SEA, STATION, type P} from './places';
+import {CANAL_W, CUT, FORT, HERO_AT, KHOKKHAM_OLD, MAHACHAI_CANAL, OLD_W, HERO_S, MARKET, MOUND_RX, RAIL, SEA, STATION, type P} from './places';
 
 type TH = LandmarkProps['terrainH'];
 const SEA_SHAPE = shapeOf(SEA);
@@ -165,6 +165,23 @@ const Barge: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
 };
 
 // ------------------------------------------------------------------ ราว 2248: คลองมหาชัย dug by the levy, gang by gang
+/** the old canals' water near the cut's mouth, segment by segment as the engine draws it (box per segment, disc per joint) */
+const MATTE_R = 6.5;
+const MATTE_SEGS: {x: number; z: number; rot: number; w: number; len: number; r?: number}[] = [
+  [MAHACHAI_CANAL.slice(0, MAHACHAI_CANAL.length - 1), CANAL_W],
+  [KHOKKHAM_OLD, OLD_W],
+].flatMap(([pts, w]) => {
+  const P = pts as P[];
+  const W = w as number;
+  const near = (x: number, z: number) => Math.hypot(x - CUT[0][0], z - CUT[0][1]) < MATTE_R;
+  const segs = P.slice(1).map((b, i) => {
+    const a = P[i];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return {x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, rot: Math.atan2(b[0] - a[0], b[1] - a[1]), w: W - 0.05, len: len + 0.1};
+  });
+  const joints = P.slice(1, -1).map(([x, z]) => ({x, z, rot: 0, w: 0, len: 0, r: W / 2 - 0.03}));
+  return [...segs, ...joints].filter((m) => near(m.x, m.z));
+});
 const SEG = 1.0;
 const EARTH = '#6a5038';
 const SPOIL = '#7a5a3a';
@@ -179,12 +196,63 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
     return (
       <mesh key={key} position={[m.x, y, m.z]} rotation-y={rot}>
         <boxGeometry args={[0.8, 0.03, d1 - d0 + 0.02]} />
-        {wet ? <meshStandardMaterial color={SEA_C} roughness={0.62} metalness={0.05} /> : <meshStandardMaterial color={c} roughness={0.95} />}
+        {wet ? <meshStandardMaterial color={SEA_C} roughness={0.9} /> : <meshStandardMaterial color={c} roughness={0.95} />}
       </mesh>
     );
   };
+  const pk = plantK(t);
   return (
     <group>
+      {pk > 0.02 &&
+        BANK_PLANTS.map((pl, i) => (
+          <group key={`pl${i}`} position={[pl.x, terrainH(pl.x, pl.z), pl.z]} rotation-y={pl.rot} scale={pl.s * pk}>
+            {pl.nipa ? (
+              // a nipa palm: fronds straight from the mud, no trunk
+              [0, 1, 2, 3, 4, 5].map((q) => (
+                <mesh key={q} position={[0, 0.22, 0]} rotation-y={(q / 6) * Math.PI * 2} rotation-z={0.55 + 0.12 * (q % 2)}>
+                  <boxGeometry args={[0.035, 0.5, 0.09]} />
+                  <meshStandardMaterial color={q % 2 ? '#5f8f3a' : '#6e9a44'} roughness={0.9} />
+                </mesh>
+              ))
+            ) : (
+              // mangrove scrub: low dark clumps on stilt roots
+              <group>
+                {[[0, 0.16, 0, 0.2], [0.14, 0.12, 0.05, 0.14], [-0.1, 0.11, -0.08, 0.13]].map(([x, y, z, r], q) => (
+                  <mesh key={q} position={[x, y, z]} scale={[r, r * 0.8, r]}>
+                    <icosahedronGeometry args={[1, 0]} />
+                    <meshStandardMaterial color={q ? '#3f6e3a' : '#36603a'} roughness={0.95} flatShading />
+                  </mesh>
+                ))}
+                {[0, 1, 2].map((q) => (
+                  <mesh key={`r${q}`} position={[Math.cos(q * 2.1) * 0.12, 0.04, Math.sin(q * 2.1) * 0.12]} rotation-z={0.5} rotation-y={q * 2.1}>
+                    <cylinderGeometry args={[0.012, 0.012, 0.12, 4]} />
+                    <meshStandardMaterial color="#5a4632" />
+                  </mesh>
+                ))}
+              </group>
+            )}
+          </group>
+        ))}
+      {/* the old canal by the junction gets a matte skin through the canal beat: the engine's glossy water flared white in
+          the low sun there (v4c); it fades in and out so the water never changes in one frame */}
+      {MATTE_SEGS.length > 0 &&
+        (() => {
+          const mk = smooth((t - 15.0) / 0.5) * (1 - smooth((t - 21.2) / 0.5));
+          if (mk < 0.01) return null;
+          return MATTE_SEGS.map((m, i) =>
+            m.r ? (
+              <mesh key={`mj${i}`} position={[m.x, 0.103, m.z]}>
+                <cylinderGeometry args={[m.r, m.r, 0.004, 14]} />
+                <meshStandardMaterial color="#3f8fc0" roughness={0.9} transparent opacity={mk} depthWrite={false} />
+              </mesh>
+            ) : (
+              <mesh key={`ms${i}`} position={[m.x, 0.103, m.z]} rotation-y={m.rot}>
+                <boxGeometry args={[m.w, 0.004, m.len]} />
+                <meshStandardMaterial color="#3f8fc0" roughness={0.9} transparent opacity={mk} depthWrite={false} />
+              </mesh>
+            ),
+          );
+        })()}
       {Array.from({length: GANGS}, (_, g) => {
         const start = g * GANG_L;
         const f = faceD(g, t);
@@ -197,18 +265,22 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
           <group key={g}>
             {wetEnd - start > 0.01 && box(start, wetEnd, y + 0.035, EARTH, 'w', true)}
             {f - wetEnd > 0.01 && box(wetEnd, f, y + 0.02, EARTH, 'd', false)}
-            {/* spoil banks of dug earth either side, heaped as the stretch is dug (they stay a while after the join) */}
+            {/* one low ridge of dug earth along each side, laid out as the stretch is dug (v4c: separate heaps read as boulders) */}
             {k > 0.02 &&
-              Array.from({length: n}, (_, i) => {
-                const d0 = start + i * SEG;
-                const d1 = Math.min(f, d0 + SEG);
-                const q = along(CUT, (d0 + d1) / 2);
-                return [-1, 1].map((s) => (
-                  <mesh key={`${i}${s}`} position={[q.x + Math.cos(rot) * s * 0.95, y, q.z - Math.sin(rot) * s * 0.95]} rotation-y={rot} scale={[0.26, 0.16 * k, (d1 - d0) * 0.55]}>
-                    <sphereGeometry args={[1, 8, 5]} />
-                    <meshStandardMaterial color={SPOIL} roughness={0.95} />
-                  </mesh>
-                ));
+              [-1, 1].map((s) => {
+                const q = along(CUT, (start + f) / 2);
+                const L = f - start;
+                const ox = Math.cos(rot) * s * SPOIL_OFF;
+                const oz = -Math.sin(rot) * s * SPOIL_OFF;
+                return (
+                  <group key={`sp${s}`} position={[q.x + ox, y, q.z + oz]} rotation-y={rot} scale={[1, k, 1]}>
+                    {/* a rounded ridge: half a cylinder laid along the cut, flattened */}
+                    <mesh rotation-x={Math.PI / 2} scale={[1, 1, 0.26]} receiveShadow>
+                      <cylinderGeometry args={[0.3, 0.3, L, 10, 1, false, Math.PI / 2, Math.PI]} />
+                      <meshStandardMaterial color="#9a7a56" roughness={1} flatShading />
+                    </mesh>
+                  </group>
+                );
               })}
             {k > 0.02 &&
               (() => {
@@ -246,6 +318,29 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
                 <coneGeometry args={[0.07, 0.08, 6]} />
                 <meshBasicMaterial color="#ff9a3a" toneMapped={false} />
               </mesh>
+              {/* cooking smoke, puffs rising and thinning */}
+              {[0, 1, 2, 3].map((q) => {
+                const u = (t * 0.45 + q / 4 + g * 0.13) % 1;
+                return (
+                  <mesh key={`sm${q}`} position={[0.55 + 0.12 * u, 0.15 + u * 0.6, 0.05 * Math.sin(u * 5 + g)]} scale={0.05 + 0.09 * u}>
+                    <sphereGeometry args={[1, 8, 6]} />
+                    <meshStandardMaterial color="#d8d4cc" roughness={1} transparent opacity={0.55 * (1 - u) * smooth(u * 6)} depthWrite={false} />
+                  </mesh>
+                );
+              })}
+              {/* two guards of the levy with red flags, at the camp's edge */}
+              {[-1, 1].map((q) => (
+                <group key={`gd${q}`} position={[-0.05, 0, q * 1.05]} rotation-y={q > 0 ? Math.PI : 0} scale={0.3}>
+                  <Figure c={q > 0 ? '#a8282a' : INDIGO} hat="#3a2a1a" />
+                  <mesh position={[0.22, 1.0, 0]}>
+                    <cylinderGeometry args={[0.025, 0.025, 2.0, 5]} />
+                    <meshStandardMaterial color="#5a3a22" />
+                  </mesh>
+                  <group position={[0.22, 0, 0]}>
+                    <Flag kind="red" w={0.55} h={0.36} y={1.78} wave={t * 2 + g + q} />
+                  </group>
+                </group>
+              ))}
               {[0, 1, 2].map((m) => (
                 <group key={m} position={[0.55 + Math.cos(m * 2.1) * 0.3, 0, Math.sin(m * 2.1) * 0.3]} rotation-y={-m * 2.1 - Math.PI / 2} scale={0.3}>
                   <Figure c={CLOTHES[(g + m) % 5]} arm={m === 1 ? 0.4 + 0.3 * Math.sin(t * 2 + g) : undefined} hat={m === 0 ? '#c8a868' : undefined} />
@@ -260,14 +355,27 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
           if (!p) return null;
           const sw = Math.sin(t * 5 + i * 1.7);
           return (
-            <group key={i} position={[p.x, terrainH(p.x, p.z) + p.y, p.z]} rotation-y={p.rot} scale={0.3 * k}>
-              <Figure c={CLOTHES[(i + 2) % 5]} step={p.carry ? p.step : 0} arm={p.dig ? 0.5 + 0.5 * sw : p.carry ? undefined : 0.1} hat={i % 3 === 0 ? '#c8a868' : undefined} />
+            <group key={i} position={[p.x, terrainH(p.x, p.z) + p.y, p.z]} rotation-y={p.rot} scale={0.36 * k}>
+              <Figure c={CLOTHES[(i + 2) % 5]} step={p.carry ? p.step : 0} arm={p.dig ? 0.5 + 0.5 * sw : p.carry ? undefined : p.pass !== undefined ? 0.9 : 0.1} hat={i % 3 === 0 ? '#c8a868' : undefined} />
               {/* a hoe swung into the earth */}
               {p.dig && (
                 <mesh position={[0.2, 0.7, 0.2]} rotation-x={0.6 + 0.6 * sw}>
                   <cylinderGeometry args={[0.025, 0.025, 0.8, 4]} />
                   <meshStandardMaterial color="#8a6a40" />
                 </mesh>
+              )}
+              {/* a basket passed along the line, swinging from one neighbour toward the next */}
+              {p.pass !== undefined && (
+                <group position={[0.14 * p.pass, 0.62, 0.22]}>
+                  <mesh>
+                    <cylinderGeometry args={[0.13, 0.1, 0.16, 8, 1, true]} />
+                    <meshStandardMaterial color="#b89058" roughness={0.9} side={THREE.DoubleSide} />
+                  </mesh>
+                  <mesh position={[0, 0.07, 0]} scale={[0.12, 0.06, 0.12]}>
+                    <sphereGeometry args={[1, 8, 5]} />
+                    <meshStandardMaterial color={SPOIL} roughness={0.95} />
+                  </mesh>
+                </group>
               )}
               {/* the shoulder pole and its two baskets of earth (empty on the way back) */}
               {p.carry && (

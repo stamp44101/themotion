@@ -167,3 +167,15 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   cone sat under the pan's surface and only its flat base showed): they are now steep cones on the pan floor that grow whole,
   cast shadows and are gated at k > 0.05. Light over 440–520 every second frame: max **2.3** a frame. Stills:
   `samutsakhon_v4b_strip.jpg` (15–17 s at 2 a second, and 23 s).
+- **v4c ([local]'s PR #135 comment 8148507199, via the lead):** the caption says thirty thousand, so the canal needed a mass.
+  Each gang is now 36 (10 hoeing in two ranks across the face, 14 on the banks, and a basket line of 6 a side passing earth
+  back to the spoil): 252 on the cut, every gang at its own face up the line, all at work from the beat's first frame (the
+  rows close up while a stretch is short). Figures are drawn at 0.36 and the camera comes to 10.5–11 out, so a near figure is
+  ≥ 80 px. The spoil is one low rounded ridge along each side (the octagon heaps read as boulders). The banks get nipa palms
+  and mangrove scrub (on land, 1.8–3 off the cut, clear of the camps; they come in while the camera is on the barge and go
+  while it is on the pans, so they never meet later houses); each camp has cooking smoke and two guards with red flags
+  (Ayutthaya's plain red ensign); the last gang's camp is on the far bank (Rama II runs on the near one). The engine's glossy
+  water flared white at the old canal's mouth in the low sun: through the canal beat a matte skin is laid over the old canals
+  within 6.5 of the junction (fading in and out over 0.5 s), and the cut's own water is matte.
+  Light over 440–700 (every third frame, every frame over 626–646): max **2.6** a frame. Stills: `samutsakhon_v4c_strip.jpg`
+  (15–23 s a second, plus 15.5 and 16.5).

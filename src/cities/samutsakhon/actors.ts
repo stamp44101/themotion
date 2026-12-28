@@ -173,44 +173,62 @@ export const wetLag = (t: number) => 0.75 * (1 - smooth((t - (DIG_T1 - 0.4)) / 0
 /** kept for the soundtrack and older callers: the dug length of the cut */
 export const digFront = (t: number) => CUT_L * digP(t);
 export const waterTo = (t: number) => Math.max(0, digFront(t) - wetLag(t));
-/** per gang: FACE_N in the trench at the face, BANK_N on the banks behind it (diggers and basket carriers), one earth boat */
-export const FACE_N = 3;
-export const BANK_N = 8;
-export const DIGGERS = GANGS * (FACE_N + BANK_N);
-export type Digger = {x: number; z: number; y: number; rot: number; dig: boolean; carry: boolean; loaded: boolean; step: number};
+/** per gang (v4c, [local]: "thirty thousand" needs a mass): FACE_N hoeing packed across the face in two ranks, BANK_N on the
+ *  banks behind it (diggers on the lip, carriers taking baskets out to the line), CHAIN_N in a basket line along each bank
+ *  passing the earth back hand to hand to the spoil ridge; 36 a gang, 252 on the cut */
+export const FACE_N = 10;
+export const BANK_N = 14;
+export const CHAIN_N = 12;
+export const PER_GANG = FACE_N + BANK_N + CHAIN_N;
+export const DIGGERS = GANGS * PER_GANG;
+/** how far out the basket line stands, and the spoil ridge beyond it */
+export const CHAIN_OFF = 1.05;
+export const SPOIL_OFF = 1.38;
+export type Digger = {x: number; z: number; y: number; rot: number; dig: boolean; carry: boolean; loaded: boolean; step: number; pass?: number};
 const CUT_ROT = Math.atan2(CUT[1][0] - CUT[0][0], CUT[1][1] - CUT[0][1]);
 export const diggerAt = (i: number, t: number): Digger | null => {
-  const g = Math.floor(i / (FACE_N + BANK_N));
-  const j = i % (FACE_N + BANK_N);
+  const g = Math.floor(i / PER_GANG);
+  const j = i % PER_GANG;
   if (g >= GANGS) return null;
   const start = g * GANG_L;
   const f = faceD(g, t);
+  if (f - start < 0.2) return null;
   const done = digP(t) >= 1;
+  const len = f - start;
   if (j < FACE_N) {
-    // in the trench, hoeing the face (the work goes on after the join: they trim the banks)
-    const d = Math.max(start + 0.12, f - 0.18 - 0.12 * j);
-    const p = beside(CUT, d, (j - 1) * 0.24);
+    // in the trench, two ranks of five hoeing the face (they trim the banks once the stretches join)
+    const rank = Math.floor(j / 5);
+    const d = Math.max(start + 0.08, f - 0.12 - rank * 0.2);
+    const p = beside(CUT, d, ((j % 5) - 2) * 0.15 + (rank ? 0.07 : 0));
     return {x: p.x, z: p.z, y: -0.06, rot: CUT_ROT, dig: true, carry: false, loaded: false, step: 0};
   }
-  const b = j - FACE_N;
-  const side = b % 2 ? 1 : -1;
-  const row = b >> 1;
-  // the rows close up while the stretch is short, so the whole gang is at work from the first second (lead, v4)
-  const gap = Math.max(0.22, Math.min(0.62, (f - start - 0.3) / 3));
-  const d = Math.max(start + 0.1, f - 0.4 - row * gap);
-  if (f - start < 0.25) return null;
-  if (row % 2 === 0) {
-    // a digger on the lip of the trench, facing the water
-    const p = beside(CUT, d, side * 0.5);
-    return {x: p.x, z: p.z, y: 0, rot: CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2), dig: !done, carry: false, loaded: false, step: 0};
+  if (j < FACE_N + BANK_N) {
+    const b = j - FACE_N;
+    const side = b % 2 ? 1 : -1;
+    const row = b >> 1;
+    // the rows close up while the stretch is short, so the whole gang is at work from the first second
+    const gap = Math.max(0.16, Math.min(0.5, (len - 0.3) / 6));
+    const d = Math.max(start + 0.1, f - 0.35 - row * gap);
+    if (row % 2 === 0) {
+      const p = beside(CUT, d, side * 0.5);
+      return {x: p.x, z: p.z, y: 0, rot: CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2), dig: !done, carry: false, loaded: false, step: 0};
+    }
+    // a carrier with two baskets on a shoulder pole, from the trench out to the basket line and back
+    const ph = (t * 0.55 + g * 0.31 + b * 0.17) % 1;
+    const out = ph < 0.5;
+    const u = out ? ph * 2 : 2 - ph * 2;
+    const p = beside(CUT, d + 0.06, side * (0.45 + (CHAIN_OFF - 0.6) * smooth(u)));
+    const rot = CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2) + (out ? Math.PI : 0);
+    return {x: p.x, z: p.z, y: 0, rot, dig: false, carry: true, loaded: out, step: t * 1.8 + b * 0.3};
   }
-  // a carrier with two baskets on a shoulder pole, walking from the trench to the spoil bank and back
-  const ph = (t * 0.55 + g * 0.31 + b * 0.17) % 1;
-  const out = ph < 0.5;
-  const u = out ? ph * 2 : 2 - ph * 2;
-  const p = beside(CUT, d + 0.1, side * (0.42 + 0.5 * smooth(u)));
-  const rot = CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2) + (out ? Math.PI : 0);
-  return {x: p.x, z: p.z, y: 0, rot, dig: false, carry: true, loaded: out, step: t * 1.8 + b * 0.3};
+  // the basket line: six a side standing along the bank, passing a basket back toward the spoil ridge
+  const c = j - FACE_N - BANK_N;
+  const side = c % 2 ? 1 : -1;
+  const k = c >> 1;
+  const gap = Math.max(0.15, Math.min(0.32, (len - 0.2) / 6));
+  const d = Math.max(start + 0.08, f - 0.25 - k * gap);
+  const p = beside(CUT, d, side * CHAIN_OFF);
+  return {x: p.x, z: p.z, y: 0, rot: CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2), dig: false, carry: false, loaded: true, step: 0, pass: Math.sin(t * 3.2 + k * Math.PI)};
 };
 /** an earth boat per gang in the flooded stretch behind the face, poled back and forth with baskets of spoil */
 export const earthBoatAt = (g: number, t: number) => {
@@ -226,7 +244,8 @@ export const earthBoatAt = (g: number, t: number) => {
 export const digK = (t: number) => fadeIn('canal', t, 0.8) * fadeAfter('canal', t);
 /** each gang's camp beside its stretch: two thatched shelters, a cooking fire, men resting (v4: no bare grass by the face) */
 export const campAt = (g: number) => {
-  const p = beside(CUT, g * GANG_L + 1.3, CAMP_SIDE * 1.8);
+  // the last gang's camp is on the far side (Rama II runs on the near one there)
+  const p = beside(CUT, g * GANG_L + 0.05, (g === GANGS - 1 ? -CAMP_SIDE : CAMP_SIDE) * 2.35);
   return {x: p.x, z: p.z, rot: p.rot};
 };
 export const CAMP_SIDE = -1;
@@ -499,3 +518,22 @@ export {MOUND_R, RAKER_AT};
 /** a windmill near the salt camera is up before the beat (with the early pans); the rest rise in the salt beat's years */
 export const millK = (i: number, t: number, Y: number) =>
   isEarly(WINDMILLS[i][0], WINDMILLS[i][1]) ? earlyK(t) : smooth((Y - 1792) / 6);
+
+/** nipa palms and mangrove scrub on the banks of the cut, seen only in the canal scenes (they come in while the camera is on
+ *  the barge and go while it is on the pans, so they never meet the houses of later eras) */
+export type Plant = {x: number; z: number; s: number; rot: number; nipa: boolean};
+export const BANK_PLANTS: Plant[] = (() => {
+  const out: Plant[] = [];
+  let n = 0;
+  for (let d = 0.3; d < CUT_L - 0.3; d += 0.3)
+    for (const side of [-1, 1]) {
+      n++;
+      const off = side * (1.8 + 1.2 * hash(n * 7 + 3));
+      const p = beside(CUT, d + 0.2 * hash(n * 5), off);
+      // clear of each gang's camp and its guards
+      if (Array.from({length: GANGS}, (_, g) => campAt(g)).some((c) => Math.hypot(c.x - p.x, c.z - p.z) < 1.35)) continue;
+      out.push({x: p.x, z: p.z, s: 0.75 + 0.5 * hash(n * 11), rot: hash(n * 13) * 6.28, nipa: hash(n * 17) < 0.55});
+    }
+  return out;
+})();
+export const plantK = (t: number) => smooth((t - 14.0) / 0.6) * (1 - smooth((t - 22.0) / 0.6));

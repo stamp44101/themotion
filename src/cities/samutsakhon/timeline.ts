@@ -28,8 +28,8 @@ const BG_END: Key = [14.9, KHOKKHAM[0] + 6.1, 0.5, KHOKKHAM[1] + 2.8, 16, 40, 50
 // ราว 2248: the dig. v4 (owner: "no digger can be seen"): the levy digs in gangs, every stretch at once; the camera stays close
 // on the first gang's face (dug west from the old canal at โคกขาม) with the next gangs strung out beyond it along the cut,
 // then rises away south to the pans as the stretches join and the water runs through
-const CN_IN: Key = [15.9, 36.2, 0.3, -15.4, 12.5, 72, 48, 30];
-const CN_MID: Key = [18.4, 33.9, 0.3, -14.35, 12, 80, 46, 30];
+const CN_IN: Key = [15.9, 36.1, 0.3, -15.35, 11, 72, 48, 30];
+const CN_MID: Key = [18.4, 33.8, 0.3, -14.3, 10.5, 80, 46, 30];
 const CN_END: Key = [20.6, 31.8, 0.3, -13.4, 13.5, 86, 46, 30];
 // the salt pans east of the mouth: the first pans already made, the rakers at work, the fields filling white
 const SL_IN: Key = [22.2, 21.2, 0.3, 18.2, 17, -24, 40, 30];
