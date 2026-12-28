@@ -125,3 +125,9 @@ landmarks changed (`src/engine/` is untouched).
 - **Light.** The largest mean-luma step between consecutive frames was 3.3, measured at frames 100–101, 115–116, 470–471,
   584–586 and 615–616 (limit 8).
 - **Strip.** `mahasarakham_mid_v4.jpg` has one still per second over 9–14 s, 20–25 s and 39–48 s.
+
+## v5 ([local], comment 8147805800)
+- 13–14 s: some of the stilt houses round the pillar rose on the settlers' track, and the lead cart ended up inside them. The
+  town's stilt houses are now kept ≥ 1.5 units off the track and ≥ 2 units from its end, so the carts pull up on open ground in
+  front of the houses. The houses keep their keep-outs in the occupancy map. Strip, two stills per second over 12–15 s:
+  `mahasarakham_found_v5.jpg`.

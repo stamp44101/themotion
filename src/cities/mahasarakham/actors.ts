@@ -113,6 +113,8 @@ export const TOWN_HOUSES: {x: number; z: number; built: number; i: number}[] = (
       if (r > 8.2) continue;
       if (distLine(p, ROADS[0]) < 1.2 || distLine(p, ROADS[1]) < 1.2 || distLine(p, ROADS[2]) < 1.2) continue;
       if (Math.hypot(p[0] - PILLAR[0], p[1] - PILLAR[1]) < 1.8) continue;
+      // clear of the settlers' track and its end, so the carts pull up in front of the houses, not inside them ([local], PR #125)
+      if (distLine(p, SETTLE_LANE) < 1.5 || Math.hypot(p[0] - SETTLE_LANE[SETTLE_LANE.length - 1][0], p[1] - SETTLE_LANE[SETTLE_LANE.length - 1][1]) < 2.0) continue;
       if (Math.hypot(p[0] - WAT_MAHACHAI[0], p[1] - WAT_MAHACHAI[1]) < 2.4) continue;
       out.push({x: p[0], z: p[1], built: 0, i: n++});
     }
