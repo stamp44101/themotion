@@ -27,10 +27,10 @@ const BK_END: Key = [20.2, 0.6, 0.5, 7.0, 36, -46, 42, 30];
 // mansion: the two-storey European house rises in its park on the south bank; it faces the river, so the camera stands
 // over the water to the north-west and looks across it (no trees between)
 const MA_IN: Key = [22.2, ABHAI[0], 1.0, ABHAI[1], 12, -150, 30, 30];
-const MA_END: Key = [26.0, ABHAI[0], 1.0, ABHAI[1], 10, -125, 32, 30];
+const MA_END: Key = [25.4, ABHAI[0], 1.0, ABHAI[1], 10, -125, 34, 30];
 // train: the first train runs down the line past the new station, from the west looking east along the track so the
 // train comes toward the lens (a portrait frame is narrow across the line)
-const TR_IN: Key = [27.8, STATION[0] + 8, 0.5, RAIL_Z, 34, -98, 30, 30];
+const TR_IN: Key = [28.2, STATION[0] + 8, 0.5, RAIL_Z, 34, -98, 34, 30];
 const TR_END: Key = [30.8, STATION[0] - 3, 0.5, RAIL_Z + 1, 30, -110, 32, 30];
 // grow: the whole town from the south, as on the cover
 const GR_IN: Key = [33.6, 2, 1, 4, 170, -12, 40, 30];
@@ -58,7 +58,9 @@ export const STORY = buildStory({
     ...between(MO_END, KH_IN, 3),
     ...between(KH_END, BK_IN, 3),
     ...between(BK_END, MA_IN, 3),
-    ...between(MA_END, TR_IN, 3),
+    // the mansion-to-station crossing (2 km over the trees): slow, and lifted so it does not skim the canopy; [local]'s
+    // first render failed check_render with a 9.6 luma step here at 26.86 s
+    ...between(MA_END, TR_IN, 6, 0.8),
     ...between(TR_END, GR_IN, 3),
     ...between(GR_END, HE_IN, 4),
     ...between(HE_END, FO_IN, 3),
@@ -116,7 +118,7 @@ export const STORY = buildStory({
       year: {hold: 1909},
       caption: {t0: 20.7, title: 'ตึกรอรับเสด็จรัชกาลที่ 5', sub: 'เจ้าพระยาอภัยภูเบศร สร้าง พ.ศ. 2452'},
       era: 'รัตนโกสินทร์',
-      callouts: [{label: 'ตึกเจ้าพระยาอภัยภูเบศร', dx: 120, dy: -150, p: [ABHAI[0], 1.2, ABHAI[1]], t0: 23.2, t1: 26.0}],
+      callouts: [{label: 'ตึกเจ้าพระยาอภัยภูเบศร', dx: 120, dy: -150, p: [ABHAI[0], 1.2, ABHAI[1]], t0: 23.0, t1: 25.3}],
       camera: [MA_IN, MA_END],
     },
     {

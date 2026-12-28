@@ -136,3 +136,12 @@ Notes for the owner:
   reads on the dusk sky beyond the tile's south edge. Two clearings keep trees out from between the lens and the ring.
 - Luma across the move (frames 1625–1715 at scale 0.25): the largest step is 2.65.
 - The contact sheet's last two stills are the new 55.0 s and 59.7 s frames.
+
+## v1.2 (cloud, 28 Dec; [local]'s check_render)
+- [local]'s first render failed check_render: a 9.6 mean-luma step at 26.86 s (frames 804–807), as the camera crossed
+  fast from the mansion's bright field to the dark trees by the station. The crossing now takes 2.8 s instead of 1.8 s
+  (the mansion shot ends at 25.4 s, its callout at 25.3 s; the train shot starts at 28.2 s), runs through six eased keys
+  instead of three, and is lifted (`between(..., 6, 0.8)`) so it goes over the canopy instead of skimming it. Both ends
+  sit at 34° elevation.
+- Measured on consecutive stills at scale 0.5: frames 790–820 step at most 3.15, frames 755–791 at most 2.45. Strip:
+  `prachinburi_v1_luma_795_815.jpg`. `npm run check`: 0 errors. Merged origin/main.
