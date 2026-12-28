@@ -5,7 +5,7 @@ import {Box, CLOTHES, Figure, Flag, LongTail, PlankBoat} from '../trat/models';
 import {
   BANK_CROWD, BUILDERS, RAFT_S, CLIMBERS, COVER_L, FAMILY, HERD, LONGTAILS, MOVERS, OLD_HOUSES, RAFTS, RICE_BOATS, ROYAL_BOATS,
   STALLS, STOCKADE_N, STOCKADE_R, bankCrowdAt, beatK, builderAt, climberAt, dusk, familyAt, familyBoatAt, heroPose, herdAt,
-  homeK, longtailAt, mondopK, moverAt, oldHouseK, pavilionK, raftK, riceBoatAt, royalBoatAt, smooth, stallK, stockadeK, tigerAt,
+  homeK, VILLAGE_HOUSES, villageK, longtailAt, mondopK, moverAt, oldHouseK, pavilionK, raftK, riceBoatAt, royalBoatAt, smooth, stallK, stockadeK, tigerAt,
   TIGER_S, unveilK,
 } from './actors';
 import {Gaur, Mondop, Pavilion, RaftHouse, RoyalBarge, StiltHouse, Tiger, Villager} from './hero';
@@ -83,6 +83,14 @@ const Thongdi: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           <StiltHouse c="#8a5a36" roof="#6e4a2e" />
         </group>
       )}
+      {VILLAGE_HOUSES.map(([x, z], i) => {
+        const k = villageK(i, t);
+        return k > 0.02 ? (
+          <group key={`v${i}`} position={[x, 0, z]} rotation-y={Math.PI / 2 + i * 0.25} scale={[0.85 * k, 0.85 * k, 0.85 * k]}>
+            <StiltHouse c={i % 2 ? '#7a4e2e' : '#8a5a36'} roof={i % 2 ? '#5e3e26' : '#6e4a2e'} />
+          </group>
+        ) : null;
+      })}
       {b && (
         <group position={[b.x, 0.03, b.z]} rotation-y={b.rot}>
           <PlankBoat L={1.3} c="#6b4325" canopy="#c9a46a" crew={b.landed ? 0 : 3} paddle={b.landed ? undefined : t} />

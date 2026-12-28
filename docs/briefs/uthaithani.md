@@ -105,3 +105,11 @@ Contact sheet: `uthaithani_v2_contact.jpg`. `npm run check`: 0 errors; soundtrac
 2. **Raft houses float.** Each raft sits on the water (not under its surface) on a wider bamboo pontoon with cross-ties. A
    gangway plank runs ashore; side windows are lit. The rafts are scaled to 0.72 and moored 0.33 off the centreline, so two rows
    leave the channel open; the longtails run the middle.
+
+## Fix after [local]'s render (28 Dec)
+Frame 420 (14.0 s): two engine houses west of ทองดี's house (built ค.ศ. 1792) popped up in one frame. The roll from 2274 to
+2376 runs 100 years in a second, and the engine raises a house over 6 years. The engine now keeps out of that spot
+(`keepOut` at (−5.35, 3.2), r 1.6). Three hand-placed houses (`VILLAGE_HOUSES` in actors.ts) grow there by the clock, 1.2 s
+each from 13.5 s, staggered 0.35 s. They scale on all axes, so no flat slab shows from the high camera; they sit clear of
+ถนนท่าช้าง and are in the occupancy map from 1731. Each gets a thud and knocks in the soundtrack (still −16.0 LUFS).
+Stills: `uthaithani_fix_f418-422.jpg`.

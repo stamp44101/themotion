@@ -88,6 +88,11 @@ export const familyBoatAt = (t: number) => {
 };
 /** the family's stilt house goes up after they land */
 export const homeK = (t: number, Y: number) => (Y > 1740 ? 1 : smooth((beatK('thongdi', t) - 0.52) / 0.3));
+/** บ้านสะแกกรัง grows west of the family's house: three houses rise on the roll from the thongdi beat to the market (2274 to
+ *  2376 runs 100 years in a second, so they grow by the clock over 1.2 s each, not on the engine's 6-year ramp, which pops) */
+export const VILLAGE_HOUSES: [number, number][] = [[-5.42, 1.99], [-6.55, 2.45], [-5.0, 4.62]];
+export const VILLAGE_T0 = STORY.at('thongdi')[1] + 0.1;
+export const villageK = (i: number, t: number) => smooth((t - VILLAGE_T0 - i * 0.35) / 1.2);
 export const FAMILY = 4;
 export const familyAt = (i: number, t: number) => {
   const k = beatK('thongdi', t);

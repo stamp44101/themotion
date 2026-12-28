@@ -1,7 +1,7 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {UthaiThaniLandmarks} from './Landmarks';
-import {ACTORS, OLD_HOUSES, STALLS} from './actors';
+import {ACTORS, OLD_HOUSES, STALLS, VILLAGE_HOUSES} from './actors';
 import {
   COVER_AT, HILL, HILL_H, HILL_R, STAIR, HKK, LICK, MARKET, PAVILION, R_EAST, R_NORTH, R_NORTH2, R_S, R_SE, R_SOUTH, R_WEST, R_WEST_333, RIVER, RIVER_W,
   SI_UTHAI, TEMPLE, THA_CHANG, THONGDI_HOME, TILE, TOWN, UPOSATHARAM, UTHAI_KAO,
@@ -79,6 +79,8 @@ export const UTHAITHANI: CityConfig = {
         [MARKET[0] + 0.1, MARKET[1] - 1.9, 1.0],
         [THONGDI_HOME[0], THONGDI_HOME[1] + 0.4, 1.2],
         [TEMPLE[0], TEMPLE[1], 1.2],
+        // the village houses west of ทองดี's house are hand-placed (Landmarks), so they grow in rather than pop on the roll
+        [-5.35, 3.2, 1.6],
         [UPOSATHARAM[0] + 0.9, UPOSATHARAM[1], 0.9],
       ],
     },
@@ -124,6 +126,7 @@ export const UTHAITHANI: CityConfig = {
     ],
     footprints: [
       ...STALLS.map(([x, z], j) => ({fp: {rect: [x, z, 0.5, 0.4] as [number, number, number, number]}, from: 1833, label: `market stall ${j}`})),
+      ...VILLAGE_HOUSES.map(([x, z], j) => ({fp: {rect: [x, z, 0.8, 0.8] as [number, number, number, number]}, from: 1731, label: `village house ${j}`})),
       ...OLD_HOUSES.map(([x, z], j) => ({fp: {rect: [x, z, 0.8, 0.8] as [number, number, number, number]}, from: 1256, to: 1840, label: `old-town house ${j}`})),
     ],
     openGround: [

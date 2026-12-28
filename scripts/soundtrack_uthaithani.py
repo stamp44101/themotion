@@ -244,6 +244,12 @@ while t < at(thongdi, 0.55):
     add(sfx, oar(1.0), t, pan=rng.uniform(-0.3, 0.3))
     t += 0.45
 add(sfx, thud(0.4, 70), at(thongdi, 0.56), pan=0.0)
+# the three village houses rising west of the family's house on the roll to the market (VILLAGE_T0 in actors.ts)
+for i in range(3):
+    t = thongdi[1] + 0.1 + i * 0.35
+    add(sfx, thud(0.3, 85 + i * 8), t + 0.15, pan=-0.35)
+    for j in range(3):
+        add(sfx, knock(0.3), t + 0.4 + j * 0.22, pan=-0.35 + j * 0.05)
 add(sfx, filt(creak(0.6), "low", 1800) * 0.3, at(thongdi, 0.57), pan=0.1)
 t = at(thongdi, 0.6)
 while t < at(thongdi, 0.72):
