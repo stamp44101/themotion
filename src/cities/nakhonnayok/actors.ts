@@ -167,8 +167,9 @@ export const raftAt = (i: number, t: number) => {
 export const callbackPose = (t: number) => {
   const [a, b] = STORY.at('dusk');
   const u = clamp01((t - a - 0.3) / (b - a - 1.5));
-  // it comes out of the forest NW of the shore, walking toward the camera (3/4 view, trunk and tusks)
-  const from: P = [CALLBACK_AT[0] - 3.5, CALLBACK_AT[1] - 3.0];
+  // it comes out of the forest north of the shore, walking toward the camera (trunk and tusks to the camera, away from
+  // the dam's west end at x 23.6, which its trunk used to reach into at 52-54 s)
+  const from: P = [CALLBACK_AT[0] - 1.0, CALLBACK_AT[1] - 3.5];
   const e = smooth(u);
   const k = smooth((t - a + 0.2) / 1.2) * (1 - smooth((t - 54.6) / 1.2));
   const trunk = smooth((u - 0.85) / 0.15);

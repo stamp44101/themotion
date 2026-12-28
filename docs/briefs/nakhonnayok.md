@@ -118,3 +118,8 @@ repeat back to back, and there are 2 `build` beats. The spectacle starts at 0 s,
 - Lead review of v1: the cover elephant's back and head rose into the intro subtitle at 0.5 s and 2.0 s. The cover camera
   target was raised from y 12 to 28 at the same distance and elephant size, so the whole silhouette now sits below the
   subtitle's last line. The camera's jerk limit still passes.
+- [local] render of v1 (check_render passed) flagged two minor faults, now fixed in city data:
+  - 45 s (2555): a brown cargo barge passed through the rafts. The generic river boats now end in 2004.5, before rafting.
+  - 52–54 s: the elephant's trunk went into the dam's west end. CALLBACK_AT moved to [18.8,-40] and the elephant now walks
+    toward the camera, so its trunk points away from the dam.
+  - Stills: `nakhonnayok_v1b_fix.jpg` (45, 52, 53, 54 s).

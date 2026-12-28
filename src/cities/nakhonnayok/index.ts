@@ -147,7 +147,8 @@ export const NAKHONNAYOK: CityConfig = {
     ],
     ringRoadYear: 1e9,
     cars: [1950, 2026],
-    boats: [1400, 2026],
+    // generic river boats end before the rafting beat (2548.6+): a cargo barge passed through the rafts below the dam
+    boats: [1400, 2004.5],
     finale: 'lanterns',
     life: {
       buffalo: [

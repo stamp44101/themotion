@@ -80,5 +80,5 @@ export const RESERVOIR: P[] = [[23.6, -40.6], [38.6, -28.6], [38.8, -35.0], [38.
 /** rafting below the dam: the rapids reach of the river (the real rafting runs below the dam, in อ.เมือง) */
 export const RAFT_LANE: P[] = RIVER.slice(0, 12);
 /** the elephants come down to the reservoir's shore by the dam at dusk (the callback) */
-export const CALLBACK_AT: P = [20.5, -40.0];
+export const CALLBACK_AT: P = [18.8, -40.0];
 export const CALLBACK_S = 2.0;
