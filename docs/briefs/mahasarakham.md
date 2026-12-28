@@ -98,3 +98,30 @@ missed the settlers (camera now follows the column). Contact sheet: `mahasarakha
   the close shots. Champa Si and Phra That Na Dun moved inward to z = 3.2 km (drawn bearing 184–198° vs the real 188°), and open
   ground now starts at z = 1.4 km, leaving 1.8 km of fields between them and the town. Stills: `mahasarakham_v3/f165, f1095,
   f1290, f1530, f1710.png`.
+
+## v4 (owner via [local], comment 8146753295): the middle was too empty
+Kept as before: the cover, the story, the captions and years, the beat times, the soundtrack and the finale. Only city data and
+landmarks changed (`src/engine/` is untouched).
+- **Why it was bare.** The cover's red-earth field is a permanent clearing of radius 31.5 round the reliquary, so the engine
+  never grows forest over the middle of the tile. New `dress.ts` hand-places ~600 trees and bushes, five Lao stilt-house
+  villages and the founding pond. They are drawn instanced in `Landmarks.tsx` and claimed in the occupancy map (footprints), so
+  no house, road or block lands on them. They come up as the cover's field fades (3.0–4.1 s, camera still wide). The plain's
+  trees go as the modern town spreads (1945–1958). The scrub where the town will stand goes as the stilt houses fill in
+  (1866–1885).
+- **9–14 s, founding (2408).** The camera leaves Champa Si at 7.6 s and is on the column at 8.9 s, at 22–25 units and following
+  it (one mid key). The column starts further in, so it is on screen from the beat's first frame. It walks through open
+  woodland and scrub, past the founding pond, and the first ten stilt houses and the pillar shrine go up round the settlers.
+  - The pond is drawn as **กุดนางใย**, east of the first town: the decree's "บ้านลาดกุดยางใหญ่" was later written กุดนางใย, and
+    the MSU note puts กุดนางใย and หนองกระทุ่ม east of the first town. It rises out of the ground over the cover's fade, so it is
+    never seen on the red earth.
+- **20–25 s, teachers' college (2505).** The college is now the subject, at 17–19 units. It is a U of three blocks round a yard,
+  open to the camera, plus a hall, among shade trees. Its blocks go up as the beat opens. 24 trainees walk in off ถนนนครสวรรค์,
+  turn in by the north block and line up in the yard, 6 across and 4 deep.
+- **ราว 2526–2537 (Phra That Na Dun to the university).** The rice plain round Champa Si and Na Dun has tree clumps and two
+  villages. Fourteen builders work the Phra That: half walk round the terrace, and half carry bricks and lime from four stacks
+  to the scaffold. The plain the camera crosses to the campus has two more villages and trees. The move from Na Dun to the
+  campus is 0.6 s shorter (42.3 → 44.0 s), so the campus is in frame by 44 s. The Phra That callout moved to 40.9–42.4 s. The
+  college's trees are kept clear of the old campus lawn.
+- **Light.** The largest mean-luma step between consecutive frames was 3.3, measured at frames 100–101, 115–116, 470–471,
+  584–586 and 615–616 (limit 8).
+- **Strip.** `mahasarakham_mid_v4.jpg` has one still per second over 9–14 s, 20–25 s and 39–48 s.

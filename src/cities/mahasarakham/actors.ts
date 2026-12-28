@@ -86,7 +86,7 @@ export const SETTLERS = 14;
 export const CARTS = 3;
 const settleHead = (t: number) => {
   const k = beatK('found', t);
-  return lerp(SETTLE_L * 0.45, SETTLE_L + 0.2, smooth((k + 0.05) / 0.85));
+  return lerp(SETTLE_L * 0.6, SETTLE_L + 0.2, smooth((k + 0.05) / 0.85));
 };
 /** walker i (carts are every fifth slot): strung out ~0.7 apart, each stopping at its own place on the track */
 export const settlerAt = (i: number, t: number) => {
@@ -116,13 +116,14 @@ export const TOWN_HOUSES: {x: number; z: number; built: number; i: number}[] = (
       if (Math.hypot(p[0] - WAT_MAHACHAI[0], p[1] - WAT_MAHACHAI[1]) < 2.4) continue;
       out.push({x: p[0], z: p[1], built: 0, i: n++});
     }
-  // the nearest to the pillar go up first (the founding), the rest through the name beat outward
+  // the nearest ten to the pillar go up first (the founding), the rest through the name beat outward
   out.sort((a, b) => Math.hypot(a.x - 1.5, a.z - 1) - Math.hypot(b.x - 1.5, b.z - 1));
-  return out.map((h, j) => ({...h, built: j < 6 ? 1865 : 1866.5 + (j - 6) * 1.25}));
+  return out.map((h, j) => ({...h, built: j < 10 ? 1865 : 1866.5 + (j - 10) * 1.25}));
 })();
 export const houseK = (j: number, t: number, Y: number) => {
   const h = TOWN_HOUSES[j];
-  if (j < 6) return Y > 1865.6 ? 1 : smooth((beatK('found', t) - 0.6 - j * 0.05) / 0.2);
+  // the first ten go up round the pillar as the column comes in (owner: the first houses going up round the settlers)
+  if (j < 10) return Y > 1865.6 ? 1 : smooth((beatK('found', t) - 0.3 - j * 0.055) / 0.2);
   return smooth((Y - h.built) / 2.5);
 };
 /** the stilt houses give way to the engine's modern town as it grows */
@@ -133,31 +134,44 @@ export {PILLAR, WAT_MAHACHAI};
 
 // ------------------------------------------------------------------ teach (1 พ.ค. 2505): the teachers' college
 export const RAJ_BLOCKS: [number, number, number, number, number][] = [
-  // x, z, w, l, floors
-  [RAJABHAT[0] - 1.9, RAJABHAT[1] - 0.6, 2.0, 0.8, 2],
-  [RAJABHAT[0] + 1.6, RAJABHAT[1] - 0.6, 2.0, 0.8, 2],
-  [RAJABHAT[0] - 0.2, RAJABHAT[1] + 1.6, 2.6, 0.8, 3],
-  [RAJABHAT[0] - 0.2, RAJABHAT[1] - 2.6, 1.6, 0.7, 1],
+  // x, z, w (x), l (z), floors: a U of three blocks round the yard, open to the south (the camera's side)
+  [RAJABHAT[0] - 2.6, RAJABHAT[1] + 0.7, 1.0, 3.2, 2],
+  [RAJABHAT[0] + 2.6, RAJABHAT[1] + 0.7, 1.0, 3.2, 2],
+  [RAJABHAT[0] - 0.6, RAJABHAT[1] - 2.2, 3.2, 1.0, 3],
+  // the hall at the yard's south-west corner
+  [RAJABHAT[0] - 2.4, RAJABHAT[1] + 2.9, 1.2, 0.8, 1],
   // later blocks (the grow beat)
-  [RAJABHAT[0] - 3.4, RAJABHAT[1] + 1.8, 1.6, 0.8, 3],
-  [RAJABHAT[0] + 2.9, RAJABHAT[1] + 1.8, 1.6, 0.8, 4],
+  [RAJABHAT[0] + 4.0, RAJABHAT[1] - 0.6, 0.8, 1.6, 3],
+  [RAJABHAT[0] + 3.4, RAJABHAT[1] + 3.0, 1.4, 0.8, 4],
 ];
+/** the college opens: its blocks go up at the start of the teach beat (1 พ.ค. 2505, held), staggered */
 export const rajK = (j: number, t: number, Y: number) => {
   if (j >= 4) return smooth((Y - 1966 - (j - 4) * 4) / 2.5);
-  return Y > 1962.6 ? 1 : smooth((beatK('teach', t) - 0.1 - j * 0.12) / 0.3);
+  return Y > 1962.6 ? 1 : smooth((beatK('teach', t) + 0.1 - j * 0.04) / 0.26);
 };
-const TEACH_PATH: P[] = [...TEACH_LANE, [RAJABHAT[0] + 0.6, RAJABHAT[1] - 2.0]];
+/** the trainee teachers walk in along ถนนนครสวรรค์, turn in at the gap by the north block, and line up in the yard */
+const TEACH_PATH: P[] = [...TEACH_LANE, [RAJABHAT[0] + 2.2, RAJABHAT[1] - 2.1], [RAJABHAT[0] + 1.2, RAJABHAT[1] - 1.0]];
 const TEACH_L = lengthOf(TEACH_PATH);
-export const TRAINEES = 16;
+export const TRAINEES = 24;
+const YARD_COLS = 6;
 export const traineeAt = (i: number, t: number) => {
   const k = beatK('teach', t);
   if (k < -0.1 || k > 1.12) return null;
-  const head = lerp(5.5, TEACH_L, smooth((k + 0.05) / 0.85));
-  const d = head - i * 0.62;
+  const head = lerp(TEACH_L - 4.5, TEACH_L + 9, smooth((k + 0.05) / 0.8));
+  const d = head - i * 0.6;
   if (d < 0) return null;
+  const fade = 1 - smooth((k - 1.0) / 0.16);
+  // past the gate: on to a place in the yard rows (6 across, 4 deep), facing the north block
+  const slot: P = [RAJABHAT[0] - 1.4 + (i % YARD_COLS) * 0.56, RAJABHAT[1] - 0.3 + Math.floor(i / YARD_COLS) * 0.55];
+  if (d > TEACH_L) {
+    const gate: P = TEACH_PATH[TEACH_PATH.length - 1];
+    const len = Math.hypot(slot[0] - gate[0], slot[1] - gate[1]);
+    const u = Math.min(1, (d - TEACH_L) / Math.max(len, 0.01));
+    return {x: lerp(gate[0], slot[0], u), z: lerp(gate[1], slot[1], u), rot: u < 1 ? Math.atan2(slot[0] - gate[0], slot[1] - gate[1]) : Math.PI, moving: u < 1, fade};
+  }
   const p = along(TEACH_PATH, d);
   const s = (i % 2 ? 1 : -1) * 0.2;
-  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, moving: head < TEACH_L - 0.1, fade: 1 - smooth((k - 1.0) / 0.16)};
+  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, moving: true, fade};
 };
 export {RAJABHAT};
 
@@ -193,7 +207,7 @@ export const findK = (t: number) => {
 // ------------------------------------------------------------------ that (ราว 2528-2530): Phra That Na Dun rises
 export const thatK = (Y: number) => smooth((Y - 1983.2) / 3.4);
 export const thatH = (0.24 + 1.25 * 3.14) * THAT_S;
-export const BUILDERS = 6;
+export const BUILDERS = 14;
 export {NADUN, THAT_S};
 
 // ------------------------------------------------------------------ univ (9 ธ.ค. 2537): students fill the old campus lawn
@@ -235,7 +249,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'monks',
-    during: [5.4, 8.6],
+    during: [5.4, 7.6],
     size: 1.2,
     minInFrame: 0.8,
     at: (t) => {
@@ -245,7 +259,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'settlers',
-    during: [9.6, 14.2],
+    during: [8.8, 14.2],
     size: 1.2,
     minInFrame: 0.7,
     at: (t) => {
@@ -256,7 +270,7 @@ export const ACTORS: Actor[] = [
   {id: 'stilt-houses', during: [15.4, 19.8], size: 3.5, at: () => [2.0, 0.5, 1.5]},
   {
     id: 'trainees',
-    during: [21.4, 25.2],
+    during: [20.6, 25.4],
     size: 1.2,
     minInFrame: 0.7,
     at: (t) => {
@@ -266,7 +280,7 @@ export const ACTORS: Actor[] = [
   },
   {id: 'sprawl', during: [26.4, 33.4], size: 12, at: () => [-4, 0.5, -3]},
   {id: 'casket-found', role: 'callback', during: [35.0, 38.4], size: 1.2, at: () => [FIND[0], 0.5, FIND[1]]},
-  {id: 'phra-that', during: [39.4, 42.8], size: 2.6, tall: thatH - 1.0, at: () => [NADUN[0], 1.0, NADUN[1]]},
+  {id: 'phra-that', during: [39.4, 42.3], size: 2.6, tall: thatH - 1.0, at: () => [NADUN[0], 1.0, NADUN[1]]},
   {
     id: 'students',
     during: [44.0, 48.0],

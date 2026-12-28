@@ -7,6 +7,7 @@ import {
   RAJABHAT, SETTLE_LANE, THAT_S, TILE, TOWN, WAT_MAHACHAI,
 } from './places';
 import {STORY} from './timeline';
+import {PLAIN_GONE, POND_C, TOWN_GONE, TREES, VILLAGES} from './dress';
 
 // World origin = the city pillar shrine of Maha Sarakham (places.ts), 100 m/unit, +x east, +z south: the town, the Chi,
 // แก่งเลิงจาน, the campuses and the roads at true scale and place. The engine's `city` is the old town round the pillar
@@ -116,10 +117,14 @@ export const MAHASARAKHAM: CityConfig = {
       [PILLAR[0], PILLAR[1], 0.8],
       [WAT_MAHACHAI[0], WAT_MAHACHAI[1], 1.4],
       [CHAMPA[0], CHAMPA[1], 1.4],
+      [POND_C[0], POND_C[1], 2.6],
       [NADUN[0], NADUN[1], 2.6 * THAT_S],
       ...KLC_DISCS.map(([x, z, r]) => [x, z, r] as [number, number, number]),
     ],
     footprints: [
+      // the ground dressing (dress.ts): the plain's trees until the modern town comes, the rest for good
+      ...TREES.map((tr, j) => ({fp: {disc: [tr.x, tr.z, 0.35] as [number, number, number]}, ...(tr.zone === 'plain' ? {to: PLAIN_GONE[1]} : tr.zone === 'town' ? {to: TOWN_GONE[1]} : {}), label: `tree ${j}`})),
+      ...VILLAGES.map((h, j) => ({fp: {disc: [h.x, h.z, 0.55] as [number, number, number]}, from: h.from, label: `village hut ${j}`})),
       ...RAJ_BLOCKS.map(([x, z, w, l], j) => ({fp: {rect: [x, z, w, l] as [number, number, number, number]}, from: 1962, label: `Rajabhat block ${j}`})),
       ...MSU_BLOCKS.map(([x, z, w, l], j) => ({fp: {rect: [x, z, w, l] as [number, number, number, number]}, from: 1968, label: `MSU block ${j}`})),
     ],
@@ -130,6 +135,8 @@ export const MAHASARAKHAM: CityConfig = {
       {x0: -12, x1: -2, z0: -18.5, z1: -12.5},
       // the far place: Na Dun is 55 km out, rice fields round Champa Si and the stupa's park; no sprawl south of the town
       {x0: TILE.x0, x1: TILE.x1, z0: 14, z1: TILE.z1},
+      // the founding pond (กุดนางใย) east of the first town
+      {x0: POND_C[0] - 2.8, x1: POND_C[0] + 2.8, z0: POND_C[1] - 2.2, z1: POND_C[1] + 2.0},
       // the campuses' lawns
       {x0: RAJABHAT[0] - 4, x1: RAJABHAT[0] + 4, z0: RAJABHAT[1] - 3.5, z1: RAJABHAT[1] + 3},
       {x0: MSU[0] - 3.4, x1: MSU[0] + 3.4, z0: MSU[1] - 3, z1: MSU[1] + 5},

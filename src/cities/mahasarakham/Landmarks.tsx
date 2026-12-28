@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import type {LandmarkProps} from '../../engine/types';
 import {Cart, Walker} from '../nan/figures';
@@ -11,6 +11,7 @@ import {
 } from './actors';
 import {Block, BrickStupa, Monk, PhraThat, PillarShrine, Reliquary, Sim, StiltHouse, Student} from './figures';
 import {CHAMPA, CHAMPA_RX, CHAMPA_RZ, KLC, KUT, MOAT_W} from './places';
+import {POND, TREES, VILLAGES, treeK} from './dress';
 
 type P = [number, number];
 const WATER = '#4f8fb3';
@@ -45,6 +46,82 @@ const ringOf = (rx: number, rz: number, w: number) => {
 const MOAT_SHAPE = ringOf(CHAMPA_RX, CHAMPA_RZ, MOAT_W);
 const BANK_SHAPE = ringOf(CHAMPA_RX + MOAT_W * 0.9, CHAMPA_RZ + MOAT_W * 0.9, MOAT_W * 0.9);
 const KUT_SHAPE = shapeOf(KUT);
+const POND_SHAPE = shapeOf(POND);
+
+// ------------------------------------------------------------------ the ground dressing (dress.ts): trees, bushes, villages
+const TREE_COLORS = ['#3f7d3a', '#4f8f3f', '#2f6a36'];
+const Grove: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const trunk = useRef<THREE.InstancedMesh>(null);
+  const crown = useRef<THREE.InstancedMesh>(null);
+  const crown2 = useRef<THREE.InstancedMesh>(null);
+  const o = useMemo(() => new THREE.Object3D(), []);
+  useLayoutEffect(() => {
+    const col = new THREE.Color();
+    TREES.forEach((tr, i) => {
+      col.set(tr.bush ? '#5a8a3c' : TREE_COLORS[Math.floor(tr.tint * 3)]);
+      crown.current?.setColorAt(i, col);
+      col.offsetHSL(0.01, 0, 0.06);
+      crown2.current?.setColorAt(i, col);
+    });
+    if (crown.current?.instanceColor) crown.current.instanceColor.needsUpdate = true;
+    if (crown2.current?.instanceColor) crown2.current.instanceColor.needsUpdate = true;
+  }, []);
+  useLayoutEffect(() => {
+    TREES.forEach((tr, i) => {
+      const k = treeK(tr, t, Y) * tr.s;
+      const on = k > 0.02;
+      const set = (m: THREE.InstancedMesh | null, y: number, sc: [number, number, number], rx: number, ry: number, dx = 0, dz = 0) => {
+        if (!m) return;
+        o.position.set(tr.x + dx, y, tr.z + dz);
+        o.rotation.set(rx, ry, 0);
+        o.scale.set(...(on ? sc : ([0, 0, 0] as [number, number, number])));
+        o.updateMatrix();
+        m.setMatrixAt(i, o.matrix);
+      };
+      if (tr.bush) {
+        set(trunk.current, 0, [0, 0, 0], 0, 0);
+        set(crown.current, 0.35 * k, [k * 1.1, k * 0.6, k * 1.1], tr.tint * 3, tr.tint * 7);
+        set(crown2.current, 0, [0, 0, 0], 0, 0);
+      } else {
+        set(trunk.current, 0.35 * k, [k, k, k], 0, 0);
+        set(crown.current, 1.15 * k, [k, k * 1.1, k], tr.tint * 3, tr.tint * 7);
+        const k2 = tr.tint > 0.45 ? k * 0.62 : 0;
+        set(crown2.current, 1.75 * k, [k2, k2, k2], tr.tint * 5, tr.tint * 2, 0.25 * k, -0.15 * k);
+      }
+    });
+    for (const m of [trunk.current, crown.current, crown2.current]) if (m) m.instanceMatrix.needsUpdate = true;
+  }, [t, Y, o]);
+  return (
+    <group>
+      <instancedMesh ref={trunk} args={[undefined, undefined, TREES.length]} castShadow frustumCulled={false}>
+        <cylinderGeometry args={[0.09, 0.13, 0.7, 5]} />
+        <meshStandardMaterial color="#6b4a32" flatShading roughness={1} />
+      </instancedMesh>
+      <instancedMesh ref={crown} args={[undefined, undefined, TREES.length]} castShadow receiveShadow frustumCulled={false}>
+        <icosahedronGeometry args={[0.75, 0]} />
+        <meshStandardMaterial flatShading roughness={0.95} />
+      </instancedMesh>
+      <instancedMesh ref={crown2} args={[undefined, undefined, TREES.length]} castShadow frustumCulled={false}>
+        <icosahedronGeometry args={[0.75, 0]} />
+        <meshStandardMaterial flatShading roughness={0.95} />
+      </instancedMesh>
+    </group>
+  );
+};
+/** the villages on the plain and round Na Dun: stilt houses going up over 20 years from 1870 (~1.3 s of the name beat) */
+const Villages: React.FC<{t: number; Y: number}> = ({t, Y}) => (
+  <group>
+    {VILLAGES.map((h, j) => {
+      const k = smooth((Y - h.from - (j % 5) * 3) / 20) * smooth((t - 3.0) / 1.1);
+      if (k < 0.02) return null;
+      return (
+        <group key={j} position={[h.x, 0, h.z]} rotation-y={h.rot}>
+          <StiltHouse k={k} i={h.i} />
+        </group>
+      );
+    })}
+  </group>
+);
 
 // ------------------------------------------------------------------ the cover: the giant bronze reliquary
 const HERO_H = 2.94 * COVER_S;
@@ -156,16 +233,23 @@ const Town: React.FC<{t: number; Y: number}> = ({t, Y}) => (
 // ------------------------------------------------------------------ teach + grow: the two campuses
 const Campuses: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => (
   <group>
-    {RAJ_BLOCKS.map(([x, z, w, l, f], j) => (
-      <group key={`r${j}`} position={[x, 0, z]}>
-        <Block k={rajK(j, t, Y)} w={w} l={l} floors={f} night={night} />
-      </group>
-    ))}
-    {MSU_BLOCKS.map(([x, z, w, l, f], j) => (
-      <group key={`m${j}`} position={[x, 0, z]}>
-        <Block k={msuK(j, Y)} w={w} l={l} floors={f} roof="#b4502a" night={night} />
-      </group>
-    ))}
+    {/* a block grows whole from its footing (grown by its height alone, its roof lay flat at full width: CLAUDE.md) */}
+    {RAJ_BLOCKS.map(([x, z, w, l, f], j) => {
+      const k = rajK(j, t, Y);
+      return (
+        <group key={`r${j}`} position={[x, 0, z]} scale={k}>
+          <Block k={k > 0.02 ? 1 : 0} w={w} l={l} floors={f} night={night} />
+        </group>
+      );
+    })}
+    {MSU_BLOCKS.map(([x, z, w, l, f], j) => {
+      const k = msuK(j, Y);
+      return (
+        <group key={`m${j}`} position={[x, 0, z]} scale={k}>
+          <Block k={k > 0.02 ? 1 : 0} w={w} l={l} floors={f} roof="#b4502a" night={night} />
+        </group>
+      );
+    })}
   </group>
 );
 const Trainees: React.FC<{t: number}> = ({t}) => (
@@ -222,6 +306,8 @@ const Find: React.FC<{t: number}> = ({t}) => {
 };
 
 // ------------------------------------------------------------------ that (ราว 2528-2530): Phra That Na Dun rises
+/** the builders' stacks round the terrace, relative to the Phra That (outside the candle path, inside the park) */
+const STACKS: P[] = [[3.9, 1.6], [-3.6, 2.4], [1.4, 4.0], [-2.0, -3.8]];
 const That: React.FC<{t: number; Y: number; night: number; terrainH: LandmarkProps['terrainH']}> = ({t, Y, night, terrainH}) => {
   const k = thatK(Y);
   const b = beatK('that', t);
@@ -241,14 +327,44 @@ const That: React.FC<{t: number; Y: number; night: number; terrainH: LandmarkPro
         ))}
       {crew > 0.02 &&
         Array.from({length: BUILDERS}, (_, i) => {
-          const a = (i / BUILDERS) * Math.PI * 2 + t * 0.2;
-          const r = 2.6 * THAT_S;
+          // half walk round the terrace; the rest carry bricks and lime from the stacks to the scaffold and back
+          if (i % 2 === 0) {
+            const a = (i / BUILDERS) * Math.PI * 2 + t * 0.2;
+            const r = 2.6 * THAT_S;
+            return (
+              <group key={i} position={[Math.cos(a) * r, 0, Math.sin(a) * r]} rotation-y={-a} scale={FIG * crew}>
+                <Walker step={t * 1.2 + i} i={i + 5} load={i % 4 === 0} />
+              </group>
+            );
+          }
+          const [px, pz] = STACKS[(i >> 1) % STACKS.length];
+          const u = 0.5 - 0.5 * Math.cos(t * 0.9 + i * 1.3);
+          const back = Math.sin(t * 0.9 + i * 1.3) < 0;
+          const ex = px * 0.42;
+          const ez = pz * 0.42;
+          const x = px + (ex - px) * u;
+          const z = pz + (ez - pz) * u;
+          const rot = Math.atan2(ex - px, ez - pz) + (back ? Math.PI : 0);
           return (
-            <group key={i} position={[Math.cos(a) * r, 0, Math.sin(a) * r]} rotation-y={-a} scale={FIG * crew}>
-              <Walker step={t * 1.2 + i} i={i + 5} load={i % 2 === 0} />
+            <group key={i} position={[x, 0, z]} rotation-y={rot} scale={FIG * crew}>
+              <Walker step={t * 1.2 + i} i={i + 5} load={!back} />
             </group>
           );
         })}
+      {/* the brick and lime stacks the carriers fetch from, cleared with the scaffold */}
+      {crew > 0.02 &&
+        STACKS.map(([x, z], i) => (
+          <group key={`s${i}`} position={[x, 0, z]} scale={crew}>
+            <mesh position={[0, 0.16, 0]} castShadow>
+              <boxGeometry args={[0.7, 0.32, 0.5]} />
+              <meshStandardMaterial color={i % 2 ? '#b0603e' : '#d8d2c2'} roughness={0.95} />
+            </mesh>
+            <mesh position={[0.5, 0.11, 0.2]} castShadow>
+              <boxGeometry args={[0.4, 0.22, 0.4]} />
+              <meshStandardMaterial color="#a4583a" roughness={0.95} />
+            </mesh>
+          </group>
+        ))}
     </group>
   );
 };
@@ -318,6 +434,10 @@ export const MahasarakhamLandmarks: React.FC<LandmarkProps> = ({Y, t, night, ter
   <group>
     <FlatWater shape={KLC_SHAPE} top={0.1} depth={1.2} />
     <FlatWater shape={KUT_SHAPE} top={0.1} depth={1.0} color="#5b93a6" />
+    {/* the pond comes up through the ground as the cover's field fades (it would sit on the red earth under the reliquary) */}
+    {t > 2.9 && <FlatWater shape={POND_SHAPE} top={-0.7 + 0.8 * smooth((t - 3.0) / 1.1)} depth={0.6} color="#5b93a6" />}
+    <Grove t={t} Y={Y} />
+    <Villages t={t} Y={Y} />
     <FlatWater shape={MOAT_SHAPE} top={0.07} depth={0.3} color="#55899a" />
     <FlatWater shape={BANK_SHAPE} top={0.14} depth={0.3} color="#8f8a5a" />
     <Hero t={t} />

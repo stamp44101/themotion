@@ -16,16 +16,17 @@ const C0: Key = [0, COVER_AT[0] + 1, 44, COVER_AT[1] - 4, 420, 8, 34, 30];
 const C1: Key = [3.6, COVER_AT[0] + 1, 44, COVER_AT[1] - 4, 405, 11, 35, 30];
 // relic: monks circle the brick stupa of Champa Si inside its oval moat, from the south
 const RE_IN: Key = [5.4, CHAMPA[0], 0.8, CHAMPA[1] - 0.2, 24, 10, 42, 30];
-const RE_END: Key = [8.4, CHAMPA[0], 0.8, CHAMPA[1], 22, 40, 44, 30];
+const RE_END: Key = [7.6, CHAMPA[0], 0.8, CHAMPA[1], 22, 40, 44, 30];
 // found: carts and families come in from Roi Et (east) to the pillar, from the south-east
-const FO_IN: Key = [10.4, 18.0, 0.8, 7.0, 34, 38, 40, 30];
-const FO_END: Key = [14.2, 3.6, 0.8, 0.6, 36, 16, 42, 30];
+const FO_IN: Key = [8.9, 20.5, 0.8, 8.3, 22, 40, 38, 30];
+const FO_MID: Key = [11.6, 11.8, 0.8, 4.3, 23, 31, 39, 30];
+const FO_END: Key = [14.2, 3.6, 0.8, 0.2, 25, 24, 40, 30];
 // name: the stilt houses fill out round the pillar, the sim of Wat Mahachai goes up
 const NA_IN: Key = [15.8, 2.2, 0.8, 1.2, 56, -6, 44, 30];
-const NA_END: Key = [19.8, 2.6, 0.8, 1.4, 66, -28, 44, 30];
-// teach: the trainee teachers walk out along ถนนนครสวรรค์ to the new college, from the south
-const TE_IN: Key = [21.6, -17.5, 0.8, -12.2, 32, 24, 40, 30];
-const TE_END: Key = [25.2, RAJABHAT[0] + 0.6, 0.8, RAJABHAT[1] - 0.4, 28, 8, 42, 30];
+const NA_END: Key = [19.0, 2.6, 0.8, 1.4, 66, -28, 44, 30];
+// teach: the new college is the subject: its blocks round the yard, the trainee teachers walking in and lining up, from the south
+const TE_IN: Key = [20.4, RAJABHAT[0] + 0.9, 1.0, RAJABHAT[1] - 0.6, 19, 28, 42, 30];
+const TE_END: Key = [25.2, RAJABHAT[0], 1.0, RAJABHAT[1] + 0.2, 17, 8, 44, 30];
 // grow: the whole town, the campuses, the Chi to the north and แก่งเลิงจาน to the west
 const GR_IN: Key = [27.0, -6, 1, -4, 170, 10, 40, 30];
 const GR_END: Key = [33.4, -6, 1, -4, 195, 35, 40, 30];
@@ -34,9 +35,9 @@ const ND_IN: Key = [35.2, CHAMPA[0], 0.6, CHAMPA[1], 18, 20, 40, 30];
 const ND_END: Key = [38.4, CHAMPA[0], 0.6, CHAMPA[1], 16, 45, 38, 30];
 // that: Phra That Na Dun rises on its terrace, from the south, low
 const TH_IN: Key = [40.0, NADUN[0], 3, NADUN[1], 30, 20, 46, 30];
-const TH_END: Key = [42.8, NADUN[0], 3.4, NADUN[1], 32, 0, 44, 30];
+const TH_END: Key = [42.3, NADUN[0], 3.4, NADUN[1], 32, 0, 44, 30];
 // univ: the students fill the lawn of the old campus, from the south-west
-const UN_IN: Key = [44.6, MSU[0], 0.8, MSU[1] + 1.6, 30, -20, 42, 30];
+const UN_IN: Key = [44.0, MSU[0], 0.8, MSU[1] + 1.6, 30, -20, 42, 30];
 const UN_END: Key = [48.0, MSU[0], 0.8, MSU[1] + 1.8, 26, -40, 42, 30];
 // wian: the candles circle the Phra That at dusk
 const WI_IN: Key = [50.0, NADUN[0], 2.6, NADUN[1], 26, 30, 44, 30];
@@ -52,6 +53,7 @@ export const STORY = buildStory({
   camera: [
     ...between(C1, RE_IN, 5),
     ...between(RE_END, FO_IN, 4),
+    FO_MID,
     ...between(FO_END, NA_IN, 3),
     ...between(NA_END, TE_IN, 3),
     ...between(TE_END, GR_IN, 4),
@@ -141,7 +143,7 @@ export const STORY = buildStory({
       t: [38.8, 43.2],
       year: [1983, 1988],
       caption: {t0: 38.9, title: 'สร้างพระธาตุนาดูน', sub: 'สูง 50.5 เมตร จำลองรูปสถูปที่ขุดพบ'},
-      callouts: [{label: 'พระธาตุนาดูน', dx: 120, dy: -150, p: [NADUN[0], 4.6, NADUN[1]], t0: 41.6, t1: 43.1}],
+      callouts: [{label: 'พระธาตุนาดูน', dx: 120, dy: -150, p: [NADUN[0], 4.6, NADUN[1]], t0: 40.9, t1: 42.4}],
       camera: [TH_IN, TH_END],
     },
     {
