@@ -67,7 +67,7 @@ Left out on purpose:
 |---|---|---|---|---|---|---|
 | hero | legend | 0–3.0 | hidden | – | title สระแก้ว / "สระน้ำคู่ที่ทัพสยามแวะพัก" | the giant war elephant walks in, drinks from the east pond, trumpets, sinks |
 | prasat | build | 3.0–8.8 | ราว 1589→1601 | – | "ขอมสร้างปราสาทหินใหญ่" / "สด๊กก๊อกธม จารึกเล่าตระกูลราชครูของกษัตริย์ขอม" | the sanctuary rises part by part (wall, moats, gallery, libraries, tower); masons and elephant sledges; callout ปราสาทสด๊กก๊อกธม |
-| army | procession | 8.8–14.6 | ราว 2320→2327 | – | "ทัพสยามพักที่สระน้ำคู่" / "ทัพเจ้าพระยามหากษัตริย์ศึกไปเขมร ใช้น้ำถือน้ำพิพัฒน์สัตยา" | war elephants and spearmen march down from the north-west; the elephants halt at the ponds and drink; tents go up |
+| army | procession | 8.8–14.6 | ราว 2320→2327 | – | "ทัพสยามพักที่สระน้ำคู่" / "ทัพไปตีเขมร ใช้น้ำสระนี้ถือน้ำพิพัฒน์สัตยา" (v3: shortened to one line for [local]) | war elephants and spearmen march down from the north-west; the elephants halt at the ponds and drink; tents go up |
 | village | build | 14.6–20.4 | ราว 2431→2458 | – | "ชุมชนรอบสระแก้ว" / "ยกเป็นกิ่งอำเภอสระแก้ว ขึ้นกับเมืองกบินทร์บุรี" | ox carts come in; houses go up; the wat's hall rises; callout วัดสระแก้ว |
 | rail | arrive | 20.4–26.4 | **2469** | **2469 ≥ 1 s** | "รถไฟมาถึงสระแก้ว" / "8 พ.ย. 2469 เปิดทางรถไฟถึงอรัญประเทศ" | the track is laid; the first steam train pulls into the station; the crowd on the platform; callout สถานีสระแก้ว |
 | grow | grow | 26.4–35.0 | 2470→2535 | – | "เมืองโตตามทางรถไฟ" / "ยกเป็นอำเภอ แล้วเปิดค่ายพักพิงผู้หนีภัยสงครามจากกัมพูชา" | wide shot 165→190: the town spreads along the line and Route 33; a second train; callout ป่าปางสีดา มรดกโลก |
