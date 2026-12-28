@@ -44,7 +44,7 @@ The owner asked for fuller middles in six cities ([local]'s comments at 10:08 UT
 
 | | PR | City | Branch | Render | Status |
 |---|---|---|---|---|---|
-| 1 | #112 | อ่างทอง | `claude/angthong` | `npm run render:angthong && npm run encode -- angthong` | 🔁 render `c92ca84` (on #136, density round) |
+| 1 | #112 | อ่างทอง | `claude/angthong` | `npm run render:angthong && npm run encode -- angthong` | 🔁 render `4e43213` (on #136, density round) |
 | 2 | #113 | แม่ฮ่องสอน | `claude/maehongson` | `npm run render:maehongson && npm run encode -- maehongson` | ✅ on release (28 Dec) |
 | 3 | #114 | กระบี่ | `claude/krabi` | `npm run render:krabi && npm run encode -- krabi` | ✅ on release (28 Dec, with #136) |
 | 4 | #115 | มุกดาหาร | `claude/mukdahan` | `npm run render:mukdahan && npm run encode -- mukdahan` | ✅ on release (28 Dec) |
