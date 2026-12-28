@@ -42,7 +42,7 @@ The owner asked for fuller middles in six cities ([local]'s comments at 10:08 UT
 
 ## Round 5 (28 Dec 2026, night)
 
-[local] asked for one more density round on #112, #133, #134 and #135 (comments 13:04-13:10 UTC). Each city fixed its spots in city data only. The lead checked every strip, and [local] passed the stills for #112, #132, #133 and #134. Render the 🔁 rows at the commit shown, with #136 applied, and upload with `--clobber`. #135 still waits for [local]'s look at its v5 stills.
+[local] asked for one more density round on #112, #133, #134 and #135 (comments 13:04-13:10 UTC). Each city fixed its spots in city data only. The lead checked every strip, and [local] passed the stills for #112, #132, #133 and #134. Render the 🔁 rows at the commit shown, with #136 applied, and upload with `--clobber`. #135 passed at dbccd32 (palm crowns fixed).
 
 ## Queue
 
@@ -71,6 +71,6 @@ The owner asked for fuller middles in six cities ([local]'s comments at 10:08 UT
 | 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | 🔁 render `7d64664` (on #136; stills passed) |
 | 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | 🔁 render `f4ba12f` (on #136, round 5; stills passed) |
 | 23 | #134 | กรุงเทพมหานคร | `claude/bangkok` | `npm run render:bangkok && npm run encode -- bangkok` | 🔁 render `8e9c698` (on #136, round 5; stills passed) |
-| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | 🔁 render `816cc3c` (on #136, round 5; stills not yet seen by [local]) |
+| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | 🔁 render `dbccd32` (on #136, round 5; stills passed) |
 
 After this queue the series has all 77 provinces. Old clips rendered before engine fix #111 (white paddy squares) should be re-rendered from `main` when there is time; that is a separate queue.
