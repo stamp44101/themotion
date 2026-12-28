@@ -43,7 +43,8 @@ export const BANGNARA: P[] = [
   [44.0, 53.5], [37.6, 51.4], [36.3, 49.8], [36.1, 46.2], [31.4, 42.0], [30.0, 42.0], [29.1, 40.5], [27.7, 40.3], [24.6, 41.6],
   [19.1, 41.0], [16.4, 41.5], [14.7, 40.5], [11.5, 36.3], [11.0, 32.8], [12.0, 29.6], [12.1, 25.8], [8.1, 20.4], [8.4, 17.7],
   [7.0, 11.8], [9.7, 7.9], [9.5, 5.8], [12.6, 3.2], [13.0, 1.7], [11.5, 1.0], [9.4, 1.2], [7.5, -0.2], [8.2, -3.0], [9.1, -5.2],
-  [9.3, -6.1],
+  // ends on the coastline (the sea's notch at z -5.7), so the engine's bank strips stop at the shore, not out in the gulf
+  [9.22, -5.72],
 ];
 export const BANGNARA_W = 1.2;
 /** the river's tidal arm behind หาดนราทัศน์ (way 173559322), from its head north-west of the town to the river by the mouth */
@@ -119,4 +120,5 @@ export const HERO_AT: P = [21.0, -17.0];
 export const HERO_S = 44; // the kolek model (~1.25 units long) at ×44: ~55 units long
 
 /** the payoff's callback: the cover's kolek, moored in the river mouth as the town's festival boat (in the channel) */
-export const CALLBACK_AT: P = [8.95, -5.4];
+/** the festival kolek moored just off the river mouth, in open water clear of the banks */
+export const CALLBACK_AT: P = [9.2, -7.1];

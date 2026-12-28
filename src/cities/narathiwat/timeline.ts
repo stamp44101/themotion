@@ -35,8 +35,8 @@ const BU_END: Key = [27.9, KHAO_KONG[0] + 0.1, 2.0, KHAO_KONG[1], 12, 86, 24, 30
 // from the south-east over the shore road: the cars come along it from the west and turn up the drive to the residence, the
 // gulf behind it
 const PL_IN: Key = [30.2, 19.2, 1.0, 6.2, 17, 70, 36, 30];
-const PL_MID: Key = [31.9, 21.0, 1.1, 5.6, 16, 58, 35, 30];
-const PL_END: Key = [33.9, PALACE[0] - 0.2, 1.4, PALACE[1] + 1.0, 13, 48, 34, 30];
+const PL_MID: Key = [31.9, PALACE[0] - 0.3, 1.3, PALACE[1] + 1.4, 14, 88, 36, 30];
+const PL_END: Key = [33.9, PALACE[0], 1.6, PALACE[1] + 0.4, 12, 96, 34, 30];
 // the grow shot: the town spreading along its roads, wide from over the sea, swinging south (สุไหงโก-ลก and the peat swamp
 // at the far edge)
 const GR_IN: Key = [35.8, 6, 1, 20, 170, 176, 40, 30];
@@ -108,7 +108,7 @@ export const STORY = buildStory({
       kind: 'procession',
       t: [15.9, 22.0],
       year: {hold: 1915},
-      caption: {t0: 16.0, title: 'บางนรากลายเป็นนราธิวาส', sub: 'พ.ศ. 2458 ย้ายเมืองมาบ้านมะนาลอ ร.6 พระราชทานชื่อ ที่อยู่ของคนดี'},
+      caption: {t0: 16.0, title: 'บางนรากลายเป็นนราธิวาส', sub: 'ร.6 พระราชทานชื่อ แปลว่าที่อยู่ของคนดี'},
       era: 'เมืองนราธิวาส',
       callouts: [{label: 'ศาลาว่าการเมือง', dx: -120, dy: -150, p: [HALL[0], 1.2, HALL[1]], t0: 20.2, t1: 21.8}],
       camera: [RN_IN, RN_MID, RN_END],
@@ -119,7 +119,7 @@ export const STORY = buildStory({
       kind: 'build',
       t: [22.3, 28.3],
       year: {hold: 1969},
-      caption: {t0: 22.4, title: 'พระใหญ่สีทองบนเขากง', sub: 'พ.ศ. 2512 พระพุทธทักษิณมิ่งมงคล หน้าตักกว้าง 17 เมตร'},
+      caption: {t0: 22.4, title: 'พระใหญ่สีทองบนเขากง', sub: 'พระพุทธทักษิณมิ่งมงคล หน้าตัก 17 เมตร'},
       camera: [BU_IN, BU_END],
     },
     {
@@ -129,7 +129,7 @@ export const STORY = buildStory({
       kind: 'arrive',
       t: [28.6, 34.2],
       year: {hold: 1973},
-      caption: {t0: 28.7, title: 'พระตำหนักริมอ่าวมะนาว', sub: 'พ.ศ. 2516 สร้างพระตำหนักทักษิณราชนิเวศน์ บนเขาตันหยง'},
+      caption: {t0: 28.7, title: 'พระตำหนักริมอ่าวมะนาว', sub: 'พระตำหนักทักษิณราชนิเวศน์ เขาตันหยง'},
       callouts: [{label: 'พระตำหนักทักษิณราชนิเวศน์', dx: -140, dy: -160, p: [PALACE[0], 2.4, PALACE[1]], t0: 33.0, t1: 34.0}],
       camera: [PL_IN, PL_MID, PL_END],
     },
@@ -139,7 +139,7 @@ export const STORY = buildStory({
       kind: 'grow',
       t: [34.5, 42.6],
       year: [1974, 2008],
-      caption: {t0: 34.6, title: 'เมืองนราธิวาสขยายตัว', sub: 'ถนนสู่ตากใบ ป่าพรุโต๊ะแดง และด่านชายแดนสุไหงโก-ลก'},
+      caption: {t0: 34.6, title: 'เมืองนราธิวาสขยายตัว', sub: 'ถนนสู่ตากใบ ป่าพรุ และสุไหงโก-ลก'},
       era: 'ปัจจุบัน',
       callouts: [
         {label: 'ป่าพรุโต๊ะแดง', dx: 170, dy: 120, p: [TODAENG[0], 1.0, TODAENG[1]], t0: 38.2, t1: 42.4},

@@ -256,7 +256,7 @@ export const TOWN_LAMPS: P[] = Array.from({length: 22}, (_, i) => [0.5 + (i % 6)
 
 /** more kolek moored along the mouth for the evening, each strung with lamps (only where the river is water) */
 export const LAMP_BOATS: {x: number; z: number; rot: number}[] = (
-  [[9.55, -5.9, 0.3], [8.35, -5.0, -0.2], [9.3, -4.4, -0.5], [7.75, -3.2, 0.1], [8.95, -2.6, -0.3], [7.6, -1.9, 0.2], [8.6, -1.0, -0.1]] as [number, number, number][]
+  [[10.5, -7.3, 0.6], [8.35, -5.0, -0.2], [9.3, -4.4, -0.5], [7.75, -3.2, 0.1], [8.95, -2.6, -0.3], [7.6, -1.9, 0.2], [8.6, -1.0, -0.1]] as [number, number, number][]
 )
   .filter(([x, z]) => inWater(x, z) && Math.hypot(x - CALLBACK_AT[0], z - CALLBACK_AT[1]) > 1.1)
   .map(([x, z, rot]) => ({x, z, rot}));
