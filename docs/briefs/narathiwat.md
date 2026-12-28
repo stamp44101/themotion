@@ -125,5 +125,6 @@ Facts with nothing to show: ลองกอง, แร่ทอง (the slogan);
   `finale_f1740.jpg`, `finale_f1785.jpg` (56.0, 58.0, 59.5 s).
 - Fact fix ([local]): พระพุทธทักษิณมิ่งมงคล is ปางปฐมเทศนา (cross-legged; sources: travel.trueid.net, gotoknow.org). The model
   was mirrored: the image faces +z, so its right is -x; the raised right forearm and hand now sit at -x, the forearm runs
-  from the elbow up to the hand at the chest, and the left hand rests in the lap at +x. Close still:
+  from the elbow up to the hand at the chest, and the left forearm runs from the left elbow down to the hand in the lap
+  at +x. Close still:
   `docs/briefs/narathiwat_fix/buddha_close_f0830.jpg`.

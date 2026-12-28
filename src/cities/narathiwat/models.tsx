@@ -319,6 +319,11 @@ export const GoldenBuddha: React.FC<{k: {scaffold: number; base: number; body: n
             <sphereGeometry args={[1, 8, 6]} />
             {mat(k.gold)}
           </mesh>
+          {/* the left forearm, from the left elbow ([0.382, 0.509, -0.033]) down and forward to the hand in the lap */}
+          <mesh position={[0.241, 0.415, 0.164]} rotation-x={2.02} rotation-z={0.573}>
+            <capsuleGeometry args={[0.065, 0.39, 4, 8]} />
+            {mat(k.gold)}
+          </mesh>
           <mesh position={[0.1, 0.32, 0.36]} scale={[0.2, 0.06, 0.12]}>
             <sphereGeometry args={[1, 8, 6]} />
             {mat(k.gold)}
