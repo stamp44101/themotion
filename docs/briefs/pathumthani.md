@@ -142,3 +142,19 @@ Rangsit field.
 
 Sound: lantern-boat laps and creaks at 53.5 s, and an oar stroke for the company boats. Master -16.0 LUFS, score +1.7 LU
 over the effects. `npm run check` reports 0 errors.
+
+## v3: filling the middle (owner via [local], comment 8146753836)
+Strip: `pathumthani_mid_v3_strip.jpg`, one still per second over 25-43 s. Cover, story, captions, years, beat times,
+soundtrack and finale are unchanged.
+- **25-30 s, canal (2433):** the camera arrives at the canal 0.8 s sooner (KL_IN 25.2 s), and the cut starts ~10 units in, so
+  the diggers are in frame from the first second. The crew grows to 34 along the cut, plus 6 at the heads of the
+  cross-canals, and 6 company boats follow behind. 1,400 reed clumps and scrub cover the ทุ่ง; they fade in while the
+  camera is away at Sam Khok and fade out as the field is farmed. Brown spoil heaps rise beside the cut as the head passes,
+  and five camps of three thatched huts stand along it with crews and cook fires.
+- **31-38 s, Rangsit field:** the grow shot opens closer (92 out, was 176) on the canal and its laterals, then pulls back to
+  the same wide end. The engine's paddies come in 1890-1902 (was 1891-1960), so the green-gold plots fill the grid from
+  ~32 s. Farmhouses on posts with granaries line the laterals and the main canal; the company sold the land in plots
+  along the canals.
+- **42-44 s, leaving Thammasat:** the move lifts so it reads the corridor. It follows ถนนพหลโยธิน (it really runs from
+  Thammasat's gate down to Rangsit, east of the railway) and the 1950s-70s houses and shophouses lining it. A red-and-cream
+  Northern Line train runs south to Rangsit station.

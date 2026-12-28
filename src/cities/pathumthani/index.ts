@@ -2,7 +2,7 @@ import {GROUND} from '../../Scene';
 import type {Story} from '../../Overlay';
 import type {CityConfig} from '../../engine/types';
 import {PathumThaniLandmarks} from './Landmarks';
-import {ACTORS, KILN_SITES, LATERAL_AT, LATERAL_N, LATERAL_S, MON_HOUSES, RANGSIT_BLOCKS, WAVE_HOUSES, WAVE_LANE} from './actors';
+import {ACTORS, FARMS, PHAHON_X, PHAHON_Z, RIBBON, KILN_SITES, LATERAL_AT, LATERAL_N, LATERAL_S, MON_HOUSES, RANGSIT_BLOCKS, WAVE_HOUSES, WAVE_LANE} from './actors';
 import {
   CHAO, CHAO_W, KHLONG, KHLONG_W, LATLUM, MOUNDS, POND, POND_R, R346, RAIL_X, SAMKHOK_RD, SAMPHAN, STATION, TILE, TIWANON, TOWN,
   TIWANON_BRIDGE, TU, VIADUCT_X, RED_STATION, WAT_SINGH,
@@ -99,7 +99,8 @@ export const PATHUMTHANI: CityConfig = {
       ...alongPath(WAVE_LANE, 1.0, 2.2, 1767),
       ...PLAIN,
     ],
-    paddies: [1891, 1960],
+    // the Rangsit field farmed fast once the laterals are dug (the 1890s-1900s land rush): most plots by ~1910
+    paddies: [1890, 1902],
     sites: [
       [POND[0], POND[1], POND_R + 1.0],
       [WAT_SINGH[0], WAT_SINGH[1], 0.8],
@@ -119,6 +120,9 @@ export const PATHUMTHANI: CityConfig = {
     footprints: [
       ...MON_HOUSES.map((h, j) => ({fp: {rect: [h.x, h.z, 0.5, 0.46] as [number, number, number, number]}, from: h.built, label: `mon house ${j}`})),
       ...WAVE_HOUSES.map((h, j) => ({fp: {rect: [h.x, h.z, 0.5, 0.46] as [number, number, number, number]}, from: h.built, label: `bank house ${j}`})),
+      ...RIBBON.map((b, j) => ({fp: {rect: [b.x, b.z, b.w, b.d] as [number, number, number, number]}, from: b.built, label: `phahon house ${j}`})),
+      ...bands([[PHAHON_X, PHAHON_Z[0]], [PHAHON_X, PHAHON_Z[1]]], 0.7, 1951, 'phahonyothin'),
+      ...FARMS.map((f, j) => ({fp: {rect: [f.x, f.z, 0.9, 0.9] as [number, number, number, number]}, from: f.built, label: `farmhouse ${j}`})),
       ...RANGSIT_BLOCKS.map((b, j) => ({fp: {rect: [b.x, b.z, b.w, b.d] as [number, number, number, number]}, from: b.built, label: `rangsit block ${j}`})),
       ...bands([[VIADUCT_X, 72], [VIADUCT_X, RED_STATION[1] - 1.2]], 0.7, 2019, 'red line viaduct'),
       {fp: {rect: [(TU.x0 + TU.x1) / 2, (TU.z0 + TU.z1) / 2, TU.x1 - TU.x0, TU.z1 - TU.z0] as [number, number, number, number]}, from: 1984, label: 'thammasat rangsit'},

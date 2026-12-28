@@ -1,7 +1,7 @@
 // Pathum Thani's hand-built things: the giant lotus (cover + payoff), Sam Khok's mounds, Mon houses, kilns and jars, the
 // boats on the Chao Phraya, Khlong Rangsit and its laterals, Rangsit, Thammasat, the Red Line and the lotus festival.
 // Every moving thing takes its position from actors.ts, so check_story sees what is drawn.
-import React from 'react';
+import React, {useLayoutEffect, useRef} from 'react';
 import * as THREE from 'three';
 import type {LandmarkProps} from '../../engine/types';
 import {HipRoof, SmallChedi, Viharn, lathe} from '../../engine/parts';
@@ -11,7 +11,7 @@ import {Monk} from '../saraburi/figures';
 import {
   BANK_CROWD, BARGES, DECK_Y, DIGGERS, FEST_CROWD, JARS, KHLONG_L, LATERAL_AT, LATERAL_N, LATERAL_S, MONK_BOATS, MON_HOUSES,
   OFFER_BOATS, PARTY, POTTERS, RANGSIT_BLOCKS, RED_CARS, SETTLERS, STUDENTS, TU_BLOCKS, WAVE_HOUSES, BOATS, atAlong, bankAt, bankK,
-  bargeAt, bargeK, beatK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
+  bargeAt, bargeK, beatK, PHAHON_X, PHAHON_Z, phahonK, RIBBON, trainK, trainZ, CAMPS, campK, FARMS, farmK, SPOIL, spoilK, TUFTS, tuftK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
   jarBoatK, jarK, jarPos, kilnK, lateralK, monkAt, monkK, offerAt, offerK, openK, partyAt, partyK, potterAt, potterK, redAt, redK,
   royalAt, royalK, settlerAt, settlerK, smokeK, smooth, studentAt, studentK, tuK, viaductK,
 } from './actors';
@@ -489,6 +489,124 @@ const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   );
 };
 
+// ------------------------------------------------------------------ the ทุ่ง: reeds and scrub, the diggers' camps, spoil heaps,
+// then the farmhouses and granaries along the canals as the field is farmed
+const TUFT_GEO = [new THREE.ConeGeometry(0.11, 0.5, 5), new THREE.IcosahedronGeometry(0.2, 0)];
+TUFT_GEO[0].translate(0, 0.25, 0);
+TUFT_GEO[1].translate(0, 0.12, 0);
+const TUFT_IDX = [0, 1].map((kd) => TUFTS.map((u, i) => (u.kind === kd ? i : -1)).filter((i) => i >= 0));
+const TUFT_COL = ['#a3a95c', '#5f7a3b'];
+const _o = new THREE.Object3D();
+const Tufts: React.FC<{t: number; kind: number}> = ({t, kind}) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const idx = TUFT_IDX[kind];
+  useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    let n = 0;
+    for (const i of idx) {
+      const u = TUFTS[i];
+      const k = tuftK(t, u.ph);
+      if (k < 0.02) continue;
+      _o.position.set(u.x, 0.03, u.z);
+      _o.rotation.set(0, u.ph * 6, Math.sin(t * 1.3 + u.ph * 9) * 0.06 * (1 - kind));
+      const sc = u.s * k;
+      _o.scale.set(sc * (kind ? 1.3 : 1), sc * (kind ? 0.9 : 1 + u.ph * 0.5), sc * (kind ? 1.1 : 1));
+      _o.updateMatrix();
+      m.setMatrixAt(n++, _o.matrix);
+    }
+    m.count = n;
+    m.instanceMatrix.needsUpdate = true;
+  });
+  return (
+    <instancedMesh ref={ref} args={[TUFT_GEO[kind], undefined, idx.length]} frustumCulled={false}>
+      <meshStandardMaterial color={TUFT_COL[kind]} roughness={0.95} />
+    </instancedMesh>
+  );
+};
+const HUT_ROOF = new THREE.ConeGeometry(0.42, 0.34, 4);
+const Field: React.FC<{t: number; Y: number}> = ({t, Y}) => (
+  <group>
+    <Tufts t={t} kind={0} />
+    <Tufts t={t} kind={1} />
+    {SPOIL.map((h, i) => {
+      const k = spoilK(t, h.d);
+      if (k < 0.02) return null;
+      return (
+        <mesh key={`s${i}`} geometry={MoundGeo} position={[h.x, 0.03, h.z]} scale={[0.36 * h.s * k, 0.24 * h.s * k, 0.3 * h.s * k]}>
+          <meshStandardMaterial color="#8a6a45" roughness={1} />
+        </mesh>
+      );
+    })}
+    {CAMPS.map((c) => {
+      const k = campK(t, c.d);
+      if (k < 0.02) return null;
+      return (
+        <group key={`c${c.i}`} position={[c.x, 0, c.z]} rotation-y={c.rot} scale={k}>
+          {/* a diggers' hut: a low bamboo frame under a steep thatch, a cook fire and two of the crew */}
+          <Box p={[0, 0.16, 0]} s={[0.5, 0.26, 0.42]} c="#9b7b4e" />
+          <mesh geometry={HUT_ROOF} position={[0, 0.45, 0]} rotation-y={Math.PI / 4} scale={[1, 1, 0.85]}>
+            <meshStandardMaterial color="#c4a764" roughness={1} />
+          </mesh>
+          {c.i % 3 === 1 && (
+            <group position={[0.55, 0, 0.3]}>
+              <Box p={[0, 0.04, 0]} s={[0.16, 0.06, 0.16]} c="#4b3a2a" />
+              <group position={[0, 0.1, 0]} scale={0.6}>
+                <Smoke t={t + c.i * 0.2} speed={0} count={5} />
+              </group>
+            </group>
+          )}
+          {c.i % 3 !== 2 &&
+            [0, 1].map((j) => (
+              <group key={j} position={[-0.5 + j * 0.25, 0.03, 0.42 - j * 0.12]} rotation-y={j * 2 + c.i} scale={0.32}>
+                <Walker step={0} i={c.i + j} still load={j === 1} />
+              </group>
+            ))}
+        </group>
+      );
+    })}
+    {FARMS.map((f, i) => {
+      const k = farmK(Y, f.built);
+      if (k < 0.02) return null;
+      return (
+        <group key={`f${i}`} position={[f.x, 0, f.z]} rotation-y={f.rot} scale={[1, k, 1]}>
+          {/* a farmhouse on posts facing the canal, and a granary (ยุ้งข้าว) beside it */}
+          {[-1, 1].map((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * 0.2, 0.14, sz * 0.16]} s={[0.05, 0.28, 0.05]} c={TEAK} />))}
+          <Box p={[0, 0.42, 0]} s={[0.52, 0.26, 0.42]} c={i % 3 ? TEAK : '#9a7650'} />
+          <HipRoof w={0.6} l={0.5} h={0.28} y={0.55} color={i % 4 ? ROOF : '#8b8f8c'} />
+          {f.barn && (
+            <group position={[0.62, 0, -0.1]}>
+              <Box p={[0, 0.25, 0]} s={[0.3, 0.3, 0.3]} c="#a1814f" />
+              <HipRoof w={0.38} l={0.38} h={0.2} y={0.4} color="#b49558" />
+            </group>
+          )}
+        </group>
+      );
+    })}
+  </group>
+);
+
+// ------------------------------------------------------------------ a Northern Line train (State Railway red and cream)
+const Train: React.FC<{t: number}> = ({t}) => {
+  const k = trainK(t);
+  if (k < 0.02) return null;
+  const z = trainZ(t);
+  return (
+    <group position={[RAIL_X, 0.05, z]} scale={k}>
+      {/* the diesel leads south (+z), five coaches behind it to the north */}
+      <Box p={[0, 0.3, 0]} s={[0.46, 0.42, 1.5]} c="#b23a2a" />
+      <Box p={[0, 0.54, 0.55]} s={[0.4, 0.12, 0.3]} c="#e9e1cc" />
+      {[1, 2, 3, 4, 5].map((j) => (
+        <group key={j} position={[0, 0, -j * 1.62]}>
+          <Box p={[0, 0.28, 0]} s={[0.44, 0.38, 1.5]} c="#e6dcc4" />
+          <Box p={[0, 0.2, 0]} s={[0.45, 0.12, 1.51]} c="#b23a2a" />
+          <Box p={[0, 0.49, 0]} s={[0.4, 0.04, 1.46]} c="#8e8a82" />
+        </group>
+      ))}
+    </group>
+  );
+};
+
 // ------------------------------------------------------------------ Rangsit: the market town at the canal and the station
 const Rangsit: React.FC<{Y: number}> = ({Y}) => (
   <group>
@@ -683,6 +801,27 @@ export const PathumThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => 
     <Wave t={t} />
     <Rename t={t} />
     <Canal t={t} Y={Y} />
+    <Field t={t} Y={Y} />
+    <Train t={t} />
+    {phahonK(Y) > 0.02 && (
+      <group>
+        <Box p={[PHAHON_X, 0.07, (PHAHON_Z[0] + PHAHON_Z[1]) / 2]} s={[0.7 * phahonK(Y), 0.04, PHAHON_Z[1] - PHAHON_Z[0]]} c="#77736c" />
+        {RIBBON.map((b, i) => {
+          const k = smooth((Y - b.built) / 12);
+          if (k < 0.02) return null;
+          return (
+            <group key={i} position={[b.x, 0, b.z]} scale={[1, k, 1]}>
+              <Box p={[0, b.h / 2, 0]} s={[b.w, b.h, b.d]} c={i % 3 ? '#e2dacb' : '#cdbfa6'} />
+              {b.tile ? (
+                <HipRoof w={b.w + 0.1} l={b.d + 0.1} h={0.22} y={b.h} color={i % 2 ? '#b5553a' : '#8b8f8c'} />
+              ) : (
+                <Box p={[0, b.h + 0.03, 0]} s={[b.w + 0.05, 0.06, b.d + 0.05]} c="#9a958d" />
+              )}
+            </group>
+          );
+        })}
+      </group>
+    )}
     <Rangsit Y={Y} />
     <Thammasat t={t} Y={Y} />
     <RedLine t={t} />

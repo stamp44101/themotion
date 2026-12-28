@@ -197,13 +197,13 @@ export const canalD = (t: number) => {
   if (t < STORY.at('canal')[0]) return 0;
   const kc = clamp01(beatK('canal', t));
   const kg = clamp01(beatK('grow', t));
-  return (0.06 + 0.39 * smooth(kc / 0.95)) * KHLONG_L + 0.55 * KHLONG_L * smooth(kg / 0.45);
+  return (0.12 * smooth((t - STORY.at('canal')[0]) / 1.0) + 0.33 * smooth(kc / 0.95)) * KHLONG_L + 0.55 * KHLONG_L * smooth(kg / 0.45);
 };
 export const canalHead = (t: number) => along(KHLONG, Math.max(0.5, canalD(t)));
 /** the crews: 22 strung out in pairs along the last ~10 units of the cut (hoes at the head, basket carriers to the spoil
  *  banks behind), and 6 at the heads of the first three cross-canals */
-export const DIGGERS = 28;
-const MAIN_CREW = 22;
+export const DIGGERS = 40;
+const MAIN_CREW = 34;
 export const diggerAt = (i: number, t: number) => {
   if (i >= MAIN_CREW) {
     const j = (i - MAIN_CREW) >> 1;
@@ -214,7 +214,7 @@ export const diggerAt = (i: number, t: number) => {
     return {rot: 0, side: 0.32, px: q.x + 0.32, pz: hz + (north ? 0.3 : -0.3), on: k > 0.03 && k < 0.97, lat: true};
   }
   const h = canalD(t);
-  const back = 0.4 + (i >> 1) * 0.95 + hash(i + 3) * 0.3;
+  const back = 0.4 + (i >> 1) * 0.72 + hash(i + 3) * 0.3;
   const on = h - back > 0.3;
   const p = along(KHLONG, Math.max(0.2, h - back));
   const side = (i % 2 ? 1 : -1) * (0.5 + hash(i) * 0.45);
@@ -227,9 +227,9 @@ export const lateralK = (i: number, t: number) =>
   Math.max(0.5 * smooth((canalD(t) - LATERALS[i] - 1.0) / 9), smooth((beatK('grow', t) - 0.12 - i * 0.07) / 0.18));
 export const LATERAL_AT = LATERALS.map((d) => along(KHLONG, d));
 /** the company's boats follow the cut in, bringing tools and rice to the crews */
-export const CANAL_BOATS = 3;
+export const CANAL_BOATS = 6;
 export const canalBoatAt = (i: number, t: number) => {
-  const d = canalD(t) - 2.6 - i * 2.2;
+  const d = canalD(t) - 2.4 - i * 1.7;
   if (d < 1.0) return null;
   const p = along(KHLONG, d);
   return {x: p.x, z: p.z, rot: p.rot};
@@ -271,6 +271,113 @@ export const RANGSIT_BLOCKS: {x: number; z: number; w: number; d: number; h: num
     }
   return out;
 })();
+
+// ------------------------------------------------------------------ the ทุ่ง before and while it is dug: reeds, scrub, camps
+const onLateral = (x: number, z: number, m: number) =>
+  LATERAL_AT.some((q) => Math.abs(x - q.x) < m && z > q.z - LATERAL_N - m && z < q.z + LATERAL_S + m);
+const fieldFree = (x: number, z: number, m: number) =>
+  segDist(KHLONG, x, z) > 0.9 + m &&
+  !onLateral(x, z, 0.5 + m) &&
+  segDist(TIWANON, x, z) > 0.7 + m &&
+  segDist(R346, x, z) > 0.7 + m &&
+  segDist(CHAO, x, z) > CHAO_W / 2 + 0.7 + m &&
+  Math.abs(x - RAIL_X) > 1.0 + m &&
+  !RANGSIT_BLOCKS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 + m && Math.abs(z - b.z) < b.d / 2 + 0.2 + m);
+/** reed clumps (kind 0) and scrub (kind 1) over the Rangsit plain east of the river: they come in while the camera is away
+ *  at Sam Khok and go as the paddies take the ground in the grow beat */
+export const TUFTS: {x: number; z: number; kind: number; s: number; ph: number}[] = (() => {
+  const out: {x: number; z: number; kind: number; s: number; ph: number}[] = [];
+  for (let n = 0; out.length < 1400 && n < 9000; n++) {
+    const x = 6 + hash(n * 3 + 1) * 66;
+    const z = 34 + hash(n * 3 + 2) * 35.5;
+    if (!fieldFree(x, z, 0.1)) continue;
+    out.push({x, z, kind: hash(n * 7 + 5) < 0.62 ? 0 : 1, s: 0.7 + hash(n * 5 + 3) * 0.6, ph: hash(n * 11 + 7)});
+  }
+  return out;
+})();
+export const tuftK = (t: number, ph: number) => smooth((t - 21.6) / 1.4) * (1 - smooth((t - 33.2 - ph * 1.6) / 1.3));
+/** the diggers' camps beside the cut: thatched huts put up ahead of the head, three to a camp, gone as the field is farmed */
+export const CAMPS: {x: number; z: number; rot: number; d: number; i: number}[] = (() => {
+  const out: {x: number; z: number; rot: number; d: number; i: number}[] = [];
+  [4, 13, 22.5, 31, 40].forEach((d, c) => {
+    const side = c % 2 ? 1 : -1;
+    for (let j = 0; j < 3; j++) {
+      const p = along(KHLONG, d + j * 0.9);
+      const off = side * (1.7 + (j % 2) * 0.6);
+      out.push({x: p.x + Math.cos(p.rot) * off, z: p.z - Math.sin(p.rot) * off, rot: p.rot + j * 0.4, d, i: c * 3 + j});
+    }
+  });
+  return out;
+})();
+export const campK = (t: number, d: number) =>
+  smooth((t - Math.max(22.4, STORY.at('canal')[0] + (d - 10) / 7)) / 1.2) * (1 - smooth((t - 35.4) / 1.3));
+/** spoil heaps thrown up beside the cut as the head passes, flattened into the dykes as the field is farmed */
+export const SPOIL: {x: number; z: number; d: number; s: number}[] = (() => {
+  const out: {x: number; z: number; d: number; s: number}[] = [];
+  for (let d = 1.5, n = 0; d < KHLONG_L * 0.47; d += 1.25, n++) {
+    const p = along(KHLONG, d);
+    const side = n % 2 ? 1 : -1;
+    const off = side * (1.05 + hash(n + 40) * 0.2);
+    out.push({x: p.x + Math.cos(p.rot) * off, z: p.z - Math.sin(p.rot) * off, d, s: 0.8 + hash(n + 70) * 0.5});
+  }
+  return out;
+})();
+export const spoilK = (t: number, d: number) => smooth((canalD(t) - d - 0.8) / 5) * (1 - smooth((t - 35.6) / 1.4));
+/** farmhouses on posts along the laterals and the main canal, each with its granary, built as the field is farmed (the
+ *  company sold the land in plots along the canals) */
+export const FARMS: {x: number; z: number; rot: number; built: number; barn: boolean}[] = (() => {
+  const out: {x: number; z: number; rot: number; built: number; barn: boolean}[] = [];
+  let n = 0;
+  LATERAL_AT.forEach((q, i) => {
+    for (const off of [-4.4, -1.8, 1.8, 4.6, 7.6, 10.6]) {
+      n++;
+      const side = n % 2 ? 1 : -1;
+      const x = q.x + side * 0.85;
+      const z = q.z + off;
+      if (!fieldFree(x, z, -0.3) || z > 69.5) continue;
+      out.push({x, z, rot: side > 0 ? Math.PI / 2 : -Math.PI / 2, built: 1893 + i * 1.6 + Math.abs(off) * 0.8 + hash(n) * 3, barn: hash(n + 30) < 0.6});
+    }
+  });
+  for (let d = 9, m = 0; d < KHLONG_L * 0.72; d += 3.4, m++) {
+    n++;
+    const p = along(KHLONG, d);
+    const side = m % 2 ? 1 : -1;
+    const x = p.x + Math.cos(p.rot) * side * 1.35;
+    const z = p.z - Math.sin(p.rot) * side * 1.35;
+    if (!fieldFree(x, z, -0.45)) continue;
+    out.push({x, z, rot: p.rot + (side > 0 ? 0 : Math.PI), built: 1891 + d * 0.12 + hash(n) * 3, barn: hash(n + 30) < 0.5});
+  }
+  return out;
+})();
+export const farmK = (Y: number, b: number) => smooth((Y - b) / 12);
+
+/** ถนนพหลโยธิน between the railway and Thammasat, from the campus gate south to Rangsit, and the houses and shophouses that
+ *  lined it from the 1950s-70s (the corridor the camera follows from Thammasat to Rangsit) */
+export const PHAHON_X = 75.4;
+export const PHAHON_Z: [number, number] = [-35.6, 25.6];
+export const phahonK = (Y: number) => smooth((Y - 1951) / 14);
+export const RIBBON: {x: number; z: number; w: number; d: number; h: number; built: number; tile: boolean}[] = (() => {
+  const out: {x: number; z: number; w: number; d: number; h: number; built: number; tile: boolean}[] = [];
+  let n = 0;
+  for (let z = -34.4; z < 24.6; z += 1.25) {
+    for (const x of [76.4, 77.6, 71.9]) {
+      n++;
+      if (hash(n + 500) < (x < 73 ? 0.55 : 0.25)) continue;
+      const bx = x + (hash(n + 510) - 0.5) * 0.2;
+      const bz = z + (hash(n + 520) - 0.5) * 0.3;
+      if (segDist(R346, bx, bz) < 1.2 || segDist(KHLONG, bx, bz) < 1.3) continue;
+      if (bx > TU.x0 - 0.6 && bz < TU.z1 + 0.8) continue;
+      const near = Math.abs(bz - 25) / 60;
+      out.push({x: bx, z: bz, w: 0.8 + hash(n + 530) * 0.3, d: 0.8 + hash(n + 540) * 0.3, h: 0.45 + hash(n + 550) * 0.5, built: 1955 + near * 18 + hash(n + 560) * 6, tile: hash(n + 570) < 0.5});
+    }
+  }
+  return out;
+})();
+
+/** a Northern Line train running south down the line from the Thammasat end to Rangsit as the camera leaves the campus; it
+ *  stops at Rangsit station and fades out there */
+export const trainZ = (t: number) => -14 + (STATION[1] - 0.6 + 14) * smooth((t - 41.6) / 3.4);
+export const trainK = (t: number) => smooth((t - 40.6) / 1.2) * (1 - smooth((t - 46.4) / 1.3));
 
 // ------------------------------------------------------------------ tu: Thammasat Rangsit's buildings and students
 export const tuK = (t: number, Y: number) => (Y < 1984 ? 0 : t > STORY.at('tu')[1] ? 1 : smooth((beatK('tu', t) + 0.12) / 0.6));
