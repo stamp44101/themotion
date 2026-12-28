@@ -104,6 +104,10 @@ const PhraNon: React.FC = () => (
 const Kilns: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const work = kilnsWorkK(Y);
   const near = t < 9;
+  // the year jumps 2243 -> 2301 at the 7.4 s cut, which would drop the working kiln's people, jars, boats and smoke in one
+  // frame; they shrink away over the beat's last second instead (tied to the clip time, not the year)
+  const out = 1 - smooth((t - 6.4) / 1.0);
+  const live = near ? out : 1;
   return (
     <group>
       {KILN_AT.map(([x, z], i) => (
@@ -111,13 +115,13 @@ const Kilns: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           {/* a long brick cross-draught kiln, a low humped mound with its chimney at the back */}
           <mesh position={[0, 0.0, 0]} scale={[0.24, 0.14, 0.5]} castShadow receiveShadow>
             <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color={work > 0.5 ? '#86553d' : '#7d6a52'} roughness={1} flatShading />
+            <meshStandardMaterial color={work > 0.5 || near ? '#86553d' : '#7d6a52'} roughness={1} flatShading />
           </mesh>
           {/* the firing mouth at the front, dark */}
           <Box p={[0, 0.05, 0.49]} s={[0.12, 0.08, 0.04]} c="#2a1c14" />
           <Box p={[0, 0.14, -0.47]} s={[0.12, 0.28, 0.12]} c="#7a4630" />
-          {near && work > 0.5 && (
-            <group position={[0, 0.28, -0.47]}>
+          {near && work > 0.5 && live > 0.02 && (
+            <group position={[0, 0.28, -0.47]} scale={live}>
               {[0, 1, 2].map((j) => (
                 <Smoke key={j} u={((t * 0.45 + i * 0.17 + j / 3) % 1)} r={0.12} />
               ))}
@@ -127,24 +131,27 @@ const Kilns: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       ))}
       {/* the jars stacked on the bank, waiting for the boats */}
       {work > 0.3 &&
+        live > 0.02 &&
         Array.from({length: 14}, (_, j) => (
-          <mesh key={j} position={[KILNS[0] - 1.0 + (j % 7) * 0.3, 0.12, KILNS[1] + 1.4 + Math.floor(j / 7) * 0.28]} castShadow>
+          <mesh key={j} position={[KILNS[0] - 1.0 + (j % 7) * 0.3, 0.12 * live, KILNS[1] + 1.4 + Math.floor(j / 7) * 0.28]} scale={live} castShadow>
             <sphereGeometry args={[0.12, 8, 6]} />
             <meshStandardMaterial color={j % 3 ? '#6b4a2c' : '#86603a'} roughness={0.75} />
           </mesh>
         ))}
       {near &&
         work > 0.5 &&
+        live > 0.02 &&
         Array.from({length: POTTERS}, (_, i) => {
           const p = potterAt(i, t);
-          return <Person key={i} x={p.x} z={p.z} rot={p.rot} i={i} step={t * 1.6 + i * 0.3} load={p.load} />;
+          return <Person key={i} x={p.x} z={p.z} rot={p.rot} i={i} step={t * 1.6 + i * 0.3} load={p.load} s={0.33 * live} />;
         })}
       {near &&
+        live > 0.02 &&
         Array.from({length: JAR_BOATS}, (_, i) => {
           const p = jarBoatAt(i, t);
           if (!p) return null;
           return (
-            <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot}>
+            <group key={i} position={[p.x, 0.02, p.z]} rotation-y={p.rot} scale={live}>
               <Boat t={t} i={i} load="jars" len={1.2} />
             </group>
           );
