@@ -136,3 +136,22 @@ stays ≥ 8 units from the river and the landing. Stills are in `krabi_fix/`:
 boat's own crew. `PlankBoat` spaced canopied crew 0.6 L apart, so with 4 crew the last two stood off the bow. The crew are
 now spread evenly inside the hull, and the boats of the move at 18 s are right too. Stills:
 `krabi_fix/f0330.jpg` and `krabi_fix/f0540.jpg`.
+
+## Finale fireworks behind the closing subject (lead / owner #136, 28 Dec 2569)
+The owner wants the finale shown in every city. This merges the engine branch `engine/finale-culling` and uses its new
+layout options: `finaleAt` and `finaleSpread`.
+
+**The constraint:** the engine bursts at y 16–26. The old closing camera was close at 18° and saw nothing that high.
+
+**The closing camera now** looks low and nearly level from the south down the river: 29–31 units, elevation 5°, target y
+4.4.
+- เขาขนาบน้ำ stands whole in the bottom third with the crossed swords, the river lights small below and เขาพนมเบญจา behind.
+- The sky above is open.
+
+**Where the bursts go:** `finaleAt: [1.4, -64]` puts them ~70 units out on the camera's line of sight, past the north edge,
+so they open in the sky behind and above the peaks, small and sharp. None covers the subject or comes near the lens.
+`finaleSpread: 0.7` keeps them inside the frame's width at that distance.
+
+**Luma:** frames 1590–1799, largest step 2.7 per frame.
+
+**Stills:** `krabi_finale/f1680.jpg`, `f1740.jpg` and `f1785.jpg` (56.0, 58.0 and 59.5 s).

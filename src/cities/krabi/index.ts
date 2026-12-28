@@ -170,6 +170,10 @@ export const KRABI: CityConfig = {
     cars: [1950, 2026],
     boats: [1700, 2026],
     finale: 'fireworks',
+    // the bursts open in the sky behind เขาขนาบน้ำ as the closing camera sees it: ~70 units north of the camera, past the
+    // tile's north edge, centred on its line of sight; spread kept inside the frame's width at that distance (±10 units)
+    finaleAt: [1.4, -64],
+    finaleSpread: 0.7,
     life: {
       buffalo: [
         {x: -14, z: -10, r: 2.0, count: 3, from: 1700, to: 1975},
