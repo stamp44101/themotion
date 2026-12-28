@@ -280,14 +280,21 @@ export const EuroBlock: React.FC<{w: number; d: number; h: number; k: number; c?
 /** a crenellated white wall (ใบเสมา) along a polyline of [x, z]; `k` grows it up, `gone` 0..1 takes it down */
 export const Crenellated: React.FC<{pts: [number, number][]; h: number; k: number; t?: number; c?: string; skip?: (x: number, z: number) => boolean}> = ({pts, h, k, t = 0.16, c = WHITE, skip}) => {
   if (k < 0.02) return null;
+  // the battlements rise on the wall as it tops out, running along it from its first point to its last
+  // (each merlon over k 0.15, the run spread over k 0.55-1), so none appears in a single frame
+  const segL = pts.slice(1).map((b, i) => Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]));
+  const total = segL.reduce((a, b) => a + b, 0) || 1;
+  let run = 0;
   return (
     <group>
       {pts.slice(1).map((b, i) => {
         const a = pts[i];
+        const L = segL[i];
+        const start = run;
+        run += L;
         const mx = (a[0] + b[0]) / 2;
         const mz = (a[1] + b[1]) / 2;
         if (skip?.(mx, mz)) return null;
-        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const r = Math.atan2(b[0] - a[0], b[1] - a[1]);
         const n = Math.max(1, Math.round(L / 0.22));
         return (
@@ -296,13 +303,18 @@ export const Crenellated: React.FC<{pts: [number, number][]; h: number; k: numbe
               <boxGeometry args={[t, h, L + t * 0.6]} />
               <Mat c={c} />
             </mesh>
-            {k > 0.9 &&
-              Array.from({length: n}, (_, j) => (
-                <mesh key={j} position={[0, h + h * 0.13, -L / 2 + ((j + 0.5) * L) / n]}>
-                  <boxGeometry args={[t * 1.05, h * 0.26, (L / n) * 0.5]} />
-                  <Mat c={c} />
-                </mesh>
-              ))}
+            {k > 0.55 &&
+              Array.from({length: n}, (_, j) => {
+                const u = (start + ((j + 0.5) * L) / n) / total;
+                const mk = Math.max(0, Math.min(1, (k - 0.55 - 0.3 * u) / 0.15));
+                if (mk < 0.02) return null;
+                return (
+                  <mesh key={j} position={[0, h * k + h * 0.13 * mk, -L / 2 + ((j + 0.5) * L) / n]} scale={[1, mk, 1]}>
+                    <boxGeometry args={[t * 1.05, h * 0.26, (L / n) * 0.5]} />
+                    <Mat c={c} />
+                  </mesh>
+                );
+              })}
           </group>
         );
       })}

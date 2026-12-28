@@ -9,6 +9,7 @@ import {
   nightLightK, palaceK, phoK, pillarK, prangK, processionAt, scaffoldK, skytrainAt, smooth, stationK, throughBoatAt, trackK,
   trainAt, viaductK, wallGone, wallK,
 } from './actors';
+import {STORY} from './timeline';
 import {EscortBarge, SwanBarge} from './hero';
 import {
   ArunPrang, BellChedi, Block, EuroBlock, ThaiRoof, Chakri, Crenellated, DemocracyMonument, DusitPrasat, Fort, GoldMat, GoldenMount, PhraKaew,
@@ -17,7 +18,7 @@ import {
 import {
   AIRPORT, ANANTA, AVENUE_TREES, BAIYOKE, EURO_BLOCKS, BAMRUNG_MUEANG, BTS_SIL, BTS_SUK, CHAKRI, CHAROEN_KRUNG, COVER_S, DEMOCRACY, DUSIT, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, MAHAKAN, MAHANAKHON, MEMORIAL, PALACE, PHRA_SUMEN, PILLAR, RAIL, RD_KLANG, ROP_KRUNG, ROP_W,
-  ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen, DUSIT_BEDS, RAIL_PADDIES, RIVER, roadDist, RIVER_W, toRiverEdge,
+  ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen, DUSIT_BEDS, RAIL_BUFFALO, RAIL_FARMERS, RAIL_HOUSES, RAIL_WATCHERS, WALL_BUILDERS, WALL_TOWN, RAIL_PADDIES, RIVER, roadDist, RIVER_W, toRiverEdge,
 } from './places';
 
 type P = [number, number];
@@ -147,6 +148,54 @@ const Moat: React.FC<{Y: number}> = ({Y}) => {
   );
 };
 
+/** the town that grew along the new wall: wooden houses on low posts and fruit trees, each going up over ~0.4 s;
+ *  they give way to the modern city over 2488-2493 */
+const WallTown: React.FC<{Y: number}> = ({Y}) => {
+  const late = 1 - smooth((Y - 1945) / 5);
+  if (Y < 1785.5 || late < 0.02) return null;
+  return (
+    <group>
+      {WALL_TOWN.map(([x, z, rot, y0, kind], i) => {
+        const k = smooth((Y - y0) / 0.6) * late;
+        if (k < 0.02) return null;
+        return kind === 0 ? (
+          <group key={i} position={[x, 0, z]} rotation-y={rot} scale={[1.45 * k, 1.45 * k, 1.45 * k]}>
+            <Block p={[0, 0.05, 0]} s={[0.46, 0.1, 0.36]} c="#5a4030" />
+            <Block p={[0, 0.2, 0]} s={[0.42, 0.22, 0.32]} c={i % 3 ? '#8a6440' : '#7a5636'} />
+            <ThaiRoof w={0.38} l={0.38} h={0.24} y={0.31} tiers={1} c="#4a2c1e" edge="#3a2216" />
+          </group>
+        ) : (
+          <group key={i} position={[x, 0, z]} scale={[k, k, k]}>
+            <Block p={[0, 0.22, 0]} s={[0.07, 0.44, 0.07]} c="#6a4a30" />
+            <mesh position={[0, 0.58, 0]} castShadow>
+              <icosahedronGeometry args={[0.3 + (i % 3) * 0.05, 0]} />
+              <meshStandardMaterial color={i % 2 ? '#3f7a3a' : '#4d8a40'} roughness={0.9} flatShading />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+/** the men building the wall, carrying bricks and lime along it while it goes up (from the wall's start to the moat's end) */
+const WallBuilders: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const k = smooth((Y - 1785.3) / 0.5) * (1 - smooth((Y - 1789.0) / 0.5));
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {WALL_BUILDERS.map(([x, z, h, side], i) => {
+        // each shuttles a short way along the wall and back
+        const u = Math.sin(t * 0.9 + i * 1.3) * 0.22;
+        const dir = Math.cos(t * 0.9 + i * 1.3) > 0 ? 0 : Math.PI;
+        return (
+          <group key={i} position={[x + Math.sin(h) * u, 0, z + Math.cos(h) * u]} rotation-y={h + dir} scale={0.27 * k}>
+            <Walker step={t * 1.5 + i * 0.7} i={side ? 1 : (i % 3) + 1} load={i % 2 === 0} />
+          </group>
+        );
+      })}
+    </group>
+  );
+};
 const Walls: React.FC<{Y: number}> = ({Y}) => {
   const up = wallK(Y);
   if (up < 0.02) return null;
@@ -281,17 +330,29 @@ const Pillar: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   // the shrine round it: the open sala of 2325 (here from the raising), the prang-topped shrine of Rama IV (2395)
   const shrine = smooth((Y - 1851) / 2.5);
   const k = beatK('found', t);
+  // the sala goes up over ~0.6 s once the pillar is near upright (k 0.74 is ~6.7 s in the 5 s beat)
+  const [fa, fb] = STORY.at('found');
+  const sala = Y > 1783 ? 1 : smooth((k - 0.74) * (fb - fa) / 0.6);
+  const postK = smooth(sala / 0.5);
+  const roofK = smooth((sala - 0.45) / 0.55);
   const court = k > -0.05 && k < 1.1 ? Array.from({length: 18}, (_, i) => courtAt(i, t)) : [];
   return (
     <group position={[PILLAR[0], 0, PILLAR[1]]}>
       <PillarShrine k={shrine} pillar={raise} h={1.5} />
       {/* the sala over the pillar from 2325 until the shrine */}
-      {raise > 0.98 && shrine < 0.5 && (
+      {/* posts rise over the first ~0.3 s once the pillar stands, then the roof over the next ~0.3 s */}
+      {sala > 0.02 && shrine < 0.5 && (
         <group>
           {[[-0.42, -0.42], [0.42, -0.42], [-0.42, 0.42], [0.42, 0.42]].map(([x, z], i) => (
-            <Block key={i} p={[x, 0.45, z]} s={[0.06, 0.9, 0.06]} c="#8a5a34" />
+            <group key={i} position={[x, 0, z]} scale={[1, postK, 1]}>
+              <Block p={[0, 0.45, 0]} s={[0.06, 0.9, 0.06]} c="#8a5a34" />
+            </group>
           ))}
-          <ThaiRoof w={0.8} l={0.95} h={0.4} y={0.9} tiers={2} />
+          {roofK > 0.02 && (
+            <group position={[0, 0.9, 0]} scale={[roofK, roofK, roofK]}>
+              <ThaiRoof w={0.8} l={0.95} h={0.4} y={0} tiers={2} />
+            </group>
+          )}
         </group>
       )}
       {/* the court and the Brahmins at the raising (white robes) */}
@@ -383,6 +444,73 @@ const RailPaddies: React.FC<{Y: number}> = ({Y}) => {
       </group>
     ))}
   </group>
+  );
+};
+/** a water buffalo, dark grey, swept-back horns, walking slowly */
+const Buffalo: React.FC<{walk: number}> = ({walk}) => {
+  const a = Math.sin(walk * Math.PI * 2) * 0.35;
+  return (
+    <group>
+      <Block p={[0, 0.5, 0]} s={[0.5, 0.42, 1.05]} c="#4a4a4e" />
+      <Block p={[0, 0.58, 0.66]} s={[0.3, 0.3, 0.34]} c="#3e3e42" />
+      {[-1, 1].map((sx) => (
+        <Block key={sx} p={[sx * 0.24, 0.78, 0.6]} s={[0.26, 0.06, 0.07]} c="#d8d0c0" r={sx * 0.5} />
+      ))}
+      {[[-0.18, 0.38], [0.18, -0.38], [-0.18, -0.38], [0.18, 0.38]].map(([lx, lz], i) => (
+        <group key={i} position={[lx, 0.3, lz]} rotation-x={(i % 2 ? 1 : -1) * a}>
+          <Block p={[0, -0.15, 0]} s={[0.1, 0.3, 0.1]} c="#3a3a3e" />
+        </group>
+      ))}
+    </group>
+  );
+};
+/** the life on the fields at the first train: farmers in the rice, buffalo at the plough, villagers watching from the
+ *  far side of the line (only on the held year), and the farmhouses (with the paddies) */
+const RailLife: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const k = 1 - smooth((Y - 1926) / 8);
+  if (k < 0.02) return null;
+  const day = Y > 1895.95 && Y < 1896.6;
+  return (
+    <group>
+      {RAIL_HOUSES.map(([x, z, rot], i) => (
+        <group key={`h${i}`} position={[x, 0, z]} rotation-y={rot} scale={[1.45 * k, 1.45 * k, 1.45 * k]}>
+          <Block p={[0, 0.05, 0]} s={[0.46, 0.1, 0.36]} c="#5a4030" />
+          <Block p={[0, 0.2, 0]} s={[0.42, 0.22, 0.32]} c={i % 2 ? '#8a6440' : '#7a5636'} />
+          <ThaiRoof w={0.38} l={0.38} h={0.24} y={0.31} tiers={1} c="#4a2c1e" edge="#3a2216" />
+        </group>
+      ))}
+      {day &&
+        RAIL_FARMERS.map(([x, z, f], i) => (
+          <group key={`f${i}`} position={[x, 0.06, z]} rotation-y={f} scale={0.22}>
+            <Walker step={0} i={i % 4} still />
+          </group>
+        ))}
+      {day &&
+        RAIL_BUFFALO.map(([x, z, h], i) => {
+          // the buffalo walk the plot's length and back, a farmer behind the plough
+          const u = Math.sin(t * 0.5 + i * 1.7) * 0.4;
+          const dir = Math.cos(t * 0.5 + i * 1.7) > 0 ? 0 : Math.PI;
+          const bx = x + Math.sin(h) * u;
+          const bz = z + Math.cos(h) * u;
+          const back = dir ? 1 : -1;
+          return (
+            <group key={`b${i}`}>
+              <group position={[bx, 0.06, bz]} rotation-y={h + dir} scale={0.3}>
+                <Buffalo walk={t * 0.8 + i} />
+              </group>
+              <group position={[bx + Math.sin(h) * 0.45 * back, 0.06, bz + Math.cos(h) * 0.45 * back]} rotation-y={h + dir} scale={0.22}>
+                <Walker step={t * 0.8 + i} i={(i + 1) % 4} />
+              </group>
+            </group>
+          );
+        })}
+      {day &&
+        RAIL_WATCHERS.map(([x, z, n], i) => (
+          <group key={`w${i}`} position={[x, 0, z]} rotation-y={Math.PI / 2 + Math.sin(n * 1.3) * 0.4} scale={0.22}>
+            <Walker step={0} i={n % 4} still />
+          </group>
+        ))}
+    </group>
   );
 };
 const Railway: React.FC<{t: number; Y: number}> = ({t, Y}) => {
@@ -796,8 +924,11 @@ export const BangkokLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => {
       <Hero t={t} />
       <MatteRiver />
       <RailPaddies Y={Y} />
+      <RailLife t={t} Y={Y} />
       <Moat Y={Y} />
       <Walls Y={Y} />
+      <WallTown Y={Y} />
+      <WallBuilders t={t} Y={Y} />
       <Palace Y={Y} glow={glow} />
       <WatPho Y={Y} glow={glow} />
       <Pillar t={t} Y={Y} />

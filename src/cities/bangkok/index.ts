@@ -3,7 +3,7 @@ import type {CityConfig} from '../../engine/types';
 import {BangkokLandmarks} from './Landmarks';
 import {ACTORS} from './actors';
 import {
-  AIRPORT, ANANTA, ARUN_AMARIN, AVENUE_TREES, DUSIT_BEDS, EURO_BLOCKS, BAIYOKE, BAMRUNG_MUEANG, BKK_NOI, BKK_YAI, CANAL_W, CHAROEN_KRUNG, DEMOCRACY, GOLDEN_MOUNT,
+  AIRPORT, ANANTA, ARUN_AMARIN, AVENUE_TREES, DUSIT_BEDS, RAIL_HOUSES, WALL_TOWN, EURO_BLOCKS, BAIYOKE, BAMRUNG_MUEANG, BKK_NOI, BKK_YAI, CANAL_W, CHAROEN_KRUNG, DEMOCRACY, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, ISLAND, KHU_DOEM, KHU_DOEM_W, KRUNG_KASEM, LUMPHINI, MAHAKAN, MAHANAKHON, PALACE, PHAYA_THAI,
   PHETCHABURI, PHLOEN_CHIT, PHRA_SUMEN, PILLAR, PINKLAO_ROAD, RAIL, RAIL_FIELDS, RAMA1, RAMA4, RATCHADAMRI, RATCHADAMRI_S, RD_KLANG,
   RD_NAI, RD_NOK, RIVER, RIVER_W, ROYAL_PLAZA, SAMPHENG, SANAM_LUANG, SATHORN, SILOM, SUVARNABHUMI, TAKSIN_ROAD, TILE,
@@ -189,6 +189,8 @@ export const BANGKOK: CityConfig = {
       [25.9, 35.6, 0.6],
     ],
     footprints: [
+      ...RAIL_HOUSES.map(([x, z], j) => ({fp: {disc: [x, z, 0.4] as [number, number, number]}, from: 1700, to: 1934, label: `Bang Rak farmhouse ${j}`})),
+      ...WALL_TOWN.map(([x, z, , y0, kind], j) => ({fp: {disc: [x, z, kind ? 0.3 : 0.4] as [number, number, number]}, from: y0, to: 1950, label: `wall town ${kind ? 'tree' : 'house'} ${j}`})),
       ...DUSIT_BEDS.map(([x, z], j) => ({fp: {disc: [x, z, 0.75] as [number, number, number]}, from: 1899.3, label: `Dusit garden bed ${j}`})),
       ...EURO_BLOCKS.map(([x, z, , year], j) => ({fp: {disc: [x, z, 0.75] as [number, number, number]}, from: year, label: `Ratchadamnoen building ${j}`})),
       ...AVENUE_TREES.map(([x, z], j) => ({fp: {disc: [x, z, 0.12] as [number, number, number]}, from: 1901.6, label: `avenue tree ${j}`})),

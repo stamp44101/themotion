@@ -286,3 +286,75 @@ export const DUSIT_BEDS: [number, number, number][] = RD_NOK.slice(0, 5).flatMap
     [0.25, 0.75].map((u) => [x + dx * u + nx * side * off, z + dz * u + nz * side * off, rot] as [number, number, number]),
   );
 }).filter(([x, z]) => roadDist([x, z]) > 1.1 && nearestOn(ROP_KRUNG, x, z).d > 1.4 && EURO_BLOCKS.every(([ex, ez]) => Math.hypot(ex - x, ez - z) > 1.4));
+
+// ---- the town along the new wall (build beat, 2328-2331): wooden houses and orchards either side of คลองรอบกรุง
+/** points every `step` along a path, with the path's heading there */
+const resample = (pts: P[], step: number): [number, number, number][] => {
+  const out: [number, number, number][] = [];
+  let carry = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, az] = pts[i - 1];
+    const [bx, bz] = pts[i];
+    const L = Math.hypot(bx - ax, bz - az);
+    for (let d = carry; d < L; d += step) out.push([ax + ((bx - ax) * d) / L, az + ((bz - az) * d) / L, Math.atan2(bx - ax, bz - az)]);
+    carry = (carry - L) % step;
+    if (carry < 0) carry += step;
+  }
+  return out;
+};
+/** [x, z, rotation, year, kind]: kind 0 a house, 1 a fruit tree. Inside the wall (west, + offsets) and beyond the moat
+ *  (east, - offsets), from Phra Sumen's reach south to Mahakan's; never on a road, the river, the moat or the wall */
+export const WALL_TOWN: [number, number, number, number, number][] = resample(ROP_KRUNG.slice(9), 1.05).flatMap(
+  ([x, z, h], i) => {
+    const side = [2.0, 3.1, 4.3, 5.5, -1.75, -2.85];
+    return side.map((off, j) => {
+      const jit = (((i * 7 + j * 3) % 5) - 2) * 0.12;
+      const px = x - Math.cos(h) * (off + jit);
+      const pz = z + Math.sin(h) * (off + jit);
+      const kind = (i + j) % 3 === 2 ? 1 : 0;
+      return [px, pz, h + (((i + j) % 2) * Math.PI) / 2, 1785.6 + ((i * 3 + j * 5) % 9) * 0.25, kind] as [number, number, number, number, number];
+    });
+  },
+).filter(
+  ([x, z]) =>
+    roadDist([x, z]) > 0.75 &&
+    nearestOn(RIVER, x, z).d > RIVER_W / 2 + 0.7 &&
+    nearestOn(ROP_KRUNG, x, z).d > 1.2 &&
+    nearestOn(KHU_DOEM, x, z).d > KHU_DOEM_W / 2 + 0.6 &&
+    // Dusit's avenue and gardens (2442 on) keep their ground
+    nearestOn(RD_NOK, x, z).d > 3.0,
+);
+/** the wall builders: [x, z, heading, side] strung along the wall's eastern reach, inside it and on the bank between it
+ *  and the moat, never in the water */
+export const WALL_BUILDERS: [number, number, number, number][] = resample(ROP_KRUNG.slice(10, 17), 0.9).flatMap(([x, z, h], i) =>
+  [1.35, 0.55].map((off, j) => [x - Math.cos(h) * off, z + Math.sin(h) * off, h, j] as [number, number, number, number]).filter((_, j) => (i + j) % 2 === 0 || j === 0),
+);
+
+// ---- life on Bang Rak's fields at the first train (2439): farmers, buffalo, villagers watching, a few farmhouses
+/** the people are there only on the held year, so they keep off the roads of 2439 (Charoen Krung, Bamrung Mueang), not
+ *  the later ones */
+const road1896 = (p: P) => Math.min(...[CHAROEN_KRUNG, BAMRUNG_MUEANG].flatMap((r) => r.slice(1).map((b, i) => segDist(p, r[i], b))));
+const railStations = (fn: (x: number, z: number, rot: number, i: number, j: number) => [number, number, number][]) =>
+  RAIL.slice(0, 5).flatMap((p, i, a) => {
+    if (i === a.length - 1) return [];
+    const q = a[i + 1];
+    const rot = Math.atan2(q[0] - p[0], q[1] - p[1]);
+    return [1 / 6, 1 / 2, 5 / 6].flatMap((u, j) => fn(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, rot, i, j));
+  });
+/** farmhouses beyond the plots, east and west: [x, z, rotation] */
+export const RAIL_HOUSES: [number, number, number][] = railStations((x, z, rot, i, j) =>
+  (i + j) % 2 === 0 ? [[x + 7.9, z, rot]] : [[x - 4.4, z, rot + Math.PI / 2]],
+).filter(([x, z]) => roadDist([x, z]) > 0.8 && Math.hypot(x - HUA_LAMPHONG[0], z - HUA_LAMPHONG[1]) > 2.5);
+/** farmers bent over the rice, in the plots: [x, z, facing] */
+export const RAIL_FARMERS: [number, number, number][] = railStations((x, z, rot, i, j) =>
+  [1.5, 3.1, 4.7].filter((_, k) => (i * 3 + j + k) % 3 !== 0).map((dx, k) => [x + dx + 0.25 - k * 0.1, z + ((k % 2) - 0.5) * 0.4, rot + k * 1.9] as [number, number, number]),
+).filter(([x, z]) => road1896([x, z]) > 0.6);
+/** buffalo ploughing a plot: [x, z, heading] */
+export const RAIL_BUFFALO: [number, number, number][] = railStations((x, z, rot, i, j) =>
+  (i + j) % 2 === 1 ? [[x + (j % 2 ? 3.1 : 4.7), z - 0.2, rot]] : [],
+).filter(([x, z]) => road1896([x, z]) > 0.7);
+/** villagers come out to watch the first train, along the dike on the far (west) side of the line, so none stands
+ *  between it and the camera and none reads as riding on it: [x, z, i] */
+export const RAIL_WATCHERS: [number, number, number][] = railStations((x, z, rot, i, j) =>
+  [0, 1, 2].map((n) => [x - 2.2 - ((n + i + j) % 3) * 0.12, z + (n - 1) * 0.32, i * 9 + j * 3 + n] as [number, number, number]),
+).filter(([x, z]) => road1896([x, z]) > 0.5 && Math.hypot(x - HUA_LAMPHONG[0], z - HUA_LAMPHONG[1]) > 1.6);

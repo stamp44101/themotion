@@ -167,6 +167,25 @@ landing. Every other moment reads "ราว พ.ศ." and keeps moving. `index.
   - The camera at 28.2 s is higher (34°), so it looks over the trees to the avenue's start.
 - Strip: docs/briefs/bangkok_mid_strip.jpg (22–28.5 s, one still a second).
 
+## Round after the 62f1622 render ([local], PR #134 comment 8151230447)
+- **City pillar sala, 6.7–7.3 s:** its four posts rise once the pillar is near upright, then the roof grows on them
+  (about 0.6 s together). Before, the whole sala appeared in one frame at 6.87 s.
+- **Battlements, 9.15–10.1 s:** the merlons on every crenellated wall (the palace, the city wall, Wat Pho) rise as the
+  wall tops out, running along the wall from its first point to its last. Each one takes about 0.15 of the wall's
+  growth. Before, all of them appeared in one frame at 9.70 s.
+- **The town along the new wall, 2328–2331:** a row of wooden houses with fruit trees on both sides of คลองรอบกรุง
+  (inside the wall, and beyond the moat). They are never on a road, the river, คูเมืองเดิม or the moat, and they keep
+  clear of Ratchadamnoen's ground. Each goes up over about 0.4 s, and they give way to the modern city over 2488–2493
+  (footprints to 1950). Wall builders carry bricks and lime along the wall, inside it and on the bank between it and the
+  moat, while it goes up.
+- **Bang Rak's fields at the first train, 2439:**
+  - Nine farmhouses beyond the plots, which go with the paddies.
+  - On the held year only: farmers in the rice and buffalo at the plough with a man behind.
+  - Also on the held year only: villagers watching along the dike on the far (west) side of the line, so none stands
+    between the train and the camera or reads as riding on it. They keep off the roads of 2439 only (Charoen Krung,
+    Bamrung Mueang), since the later roads there are not built yet.
+- Strip: docs/briefs/bangkok_round2_strip.jpg.
+
 ## Liberties in the timing
 - **Charoen Krung (2404)** comes in during the arun run, which reaches 2409 on the counter.
 - **Chakri Maha Prasat (2425)** appears as the rail hold starts, because the counter jumps over 2409→2439.
