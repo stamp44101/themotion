@@ -127,3 +127,10 @@ Stills: `amnatcharoen_v2_contact.jpg`.
   rising to ~2.2× its distance mid-move), so each frame takes in clearing and forest together. Measured on consecutive
   stills across frames 222–300: max step 4.9. Jerk stays within `check_story`. Strip: `amnatcharoen_v2_2_luma.jpg`
   (frames 230, 250, 265, 285).
+
+## v2.3: the image was mirrored (fixed)
+[local] found พระมงคลมิ่งเมือง mirrored (PR #128, comment 8142901428). The image faces +z, so its own right is -x. Fixed in
+`buddha.tsx`: in ปางมารวิชัย the RIGHT hand (-x) now lies over the right knee and the LEFT hand (+x) rests in the lap. The
+sash hangs from the LEFT shoulder (+x). Each arm is now two capsules, shoulder to elbow and elbow to hand, built from joint
+points (`Limb`), so the elbows meet with no gap. Stills: `amnatcharoen_v2_3_f45.png` (cover, 1.5 s) and
+`amnatcharoen_v2_3_f1740.png` (close, 58 s).

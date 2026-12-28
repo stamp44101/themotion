@@ -44,6 +44,37 @@ const ARCH = archCurve();
 const ARCH_GEO = new THREE.TubeGeometry(ARCH, 48, 0.032, 6, false);
 const ARCH_IN = new THREE.TubeGeometry(ARCH, 48, 0.014, 5, false);
 
+type V3 = [number, number, number];
+const SHOULDER_R: V3 = [-0.15, 0.44, 0.0];
+const ELBOW_R: V3 = [-0.175, 0.28, 0.05];
+const HAND_R: V3 = [-0.205, 0.205, 0.15]; // on the right knee's top
+const SHOULDER_L: V3 = [0.15, 0.44, 0.0];
+const ELBOW_L: V3 = [0.17, 0.28, 0.04];
+const HAND_L: V3 = [0.035, 0.225, 0.1]; // palm up in the lap
+const ARMS: [V3, V3, number][] = [
+  [SHOULDER_R, ELBOW_R, 0.032],
+  [ELBOW_R, HAND_R, 0.028],
+  [SHOULDER_L, ELBOW_L, 0.032],
+  [ELBOW_L, HAND_L, 0.028],
+];
+const HANDS: V3[] = [HAND_R, HAND_L];
+const UP = new THREE.Vector3(0, 1, 0);
+/** a capsule from a to b (radius r); the round ends overlap at the joints, so the elbow is closed */
+const Limb: React.FC<{a: V3; b: V3; r: number; glow: number; bare: number}> = ({a, b, r, glow, bare}) => {
+  const va = new THREE.Vector3(...a);
+  const vb = new THREE.Vector3(...b);
+  const d = vb.clone().sub(va);
+  const len = d.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(UP, d.normalize());
+  const mid = va.clone().add(vb).multiplyScalar(0.5);
+  return (
+    <mesh position={mid} quaternion={q} castShadow>
+      <capsuleGeometry args={[r, len, 4, 8]} />
+      <Gilt glow={glow} bare={bare} />
+    </mesh>
+  );
+};
+
 export const MongkhonBuddha: React.FC<{glow?: number; bare?: number}> = ({glow = 0, bare = 0}) => {
   const arch = ARCH_GEO;
   const archIn = ARCH_IN;
@@ -90,27 +121,22 @@ export const MongkhonBuddha: React.FC<{glow?: number; bare?: number}> = ({glow =
         <sphereGeometry args={[1, 14, 8]} />
         <Gilt glow={glow} bare={bare} />
       </mesh>
-      <mesh position={[-0.05, 0.34, 0.075]} rotation-z={0.5} scale={[0.03, 0.17, 0.01]}>
+      {/* the sash (สังฆาฏิ) hangs from the image's LEFT shoulder: it faces +z, so its left is +x */}
+      <mesh position={[0.05, 0.34, 0.075]} rotation-z={-0.5} scale={[0.03, 0.17, 0.01]}>
         <boxGeometry args={[1, 1, 1]} />
         <Gilt glow={glow} bare={bare} dark />
       </mesh>
-      {/* the arms: the left hand in the lap, the right down over the right knee (subduing Mara) */}
-      <mesh position={[-0.15, 0.33, 0.02]} rotation-z={-0.18} castShadow>
-        <capsuleGeometry args={[0.032, 0.17, 4, 8]} />
-        <Gilt glow={glow} bare={bare} />
-      </mesh>
-      <mesh position={[-0.09, 0.2, 0.09]} rotation-z={1.25} rotation-y={0.5} castShadow>
-        <capsuleGeometry args={[0.028, 0.12, 4, 8]} />
-        <Gilt glow={glow} bare={bare} />
-      </mesh>
-      <mesh position={[0.155, 0.32, 0.03]} rotation-z={0.15} castShadow>
-        <capsuleGeometry args={[0.032, 0.17, 4, 8]} />
-        <Gilt glow={glow} bare={bare} />
-      </mesh>
-      <mesh position={[0.19, 0.19, 0.11]} rotation-x={0.5} castShadow>
-        <capsuleGeometry args={[0.026, 0.08, 4, 8]} />
-        <Gilt glow={glow} bare={bare} />
-      </mesh>
+      {/* the arms, subduing Mara (ปางมารวิชัย): the RIGHT hand (-x) down over the right knee, the LEFT hand (+x) in the lap.
+          Each arm is shoulder -> elbow -> hand, joined at the elbow */}
+      {ARMS.map((seg, i) => (
+        <Limb key={i} a={seg[0]} b={seg[1]} r={seg[2]} glow={glow} bare={bare} />
+      ))}
+      {HANDS.map((h, i) => (
+        <mesh key={i} position={h} scale={[0.032, 0.022, 0.036]} castShadow>
+          <sphereGeometry args={[1, 10, 8]} />
+          <Gilt glow={glow} bare={bare} />
+        </mesh>
+      ))}
       {/* the neck and head, the long earlobes, the curls' cap and the flame finial (เปลวรัศมี) */}
       <mesh position={[0, 0.505, 0]} castShadow>
         <cylinderGeometry args={[0.03, 0.035, 0.04, 10]} />
