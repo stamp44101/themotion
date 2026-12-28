@@ -126,3 +126,6 @@ giant's sink (frames 80–136) falls ~3 per frame at most (limit 8).
   in by 1908 (`built [1828, 80]`), and the monument's clear zone is 6.2 (festival crowd ring ~5.5 and lawn fit).
 - Stills (scale 0.5) in `docs/briefs/chaiyaphum_v3/`: frames 1026–1034 have a mean luma of 69.7–73.0 (≤ 1.6 per frame);
   1050 and 1100 show the fuller centre.
+- **v4: krachiao field missing at 43–46 s ([local] render after v3).** three.js keeps an InstancedMesh's bounding sphere from
+  its first draw; with the buds waiting underground the sphere stayed there and the whole field was culled. The two flower
+  meshes and the lanterns now have `frustumCulled={false}`. Stills: `docs/briefs/chaiyaphum_v4/f1260.jpg`, `f1330.jpg`, `f1400.jpg`.

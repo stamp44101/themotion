@@ -528,11 +528,13 @@ const TulipField: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terra
         <circleGeometry args={[1, 40]} />
         <meshStandardMaterial color="#6f8f44" roughness={1} />
       </mesh>
-      <instancedMesh ref={refL} args={[undefined, undefined, FLOWERS]} castShadow>
+      {/* frustumCulled off: three.js keeps an InstancedMesh's bounding sphere from its first draw, when every bud waits
+          underground, and then culls the whole field ([local], 28 Dec) */}
+      <instancedMesh ref={refL} args={[undefined, undefined, FLOWERS]} castShadow frustumCulled={false}>
         <coneGeometry args={[1, 1, 5]} />
         <meshStandardMaterial color="#4f7a34" roughness={0.9} flatShading />
       </instancedMesh>
-      <instancedMesh ref={refF} args={[undefined, undefined, FLOWERS]}>
+      <instancedMesh ref={refF} args={[undefined, undefined, FLOWERS]} frustumCulled={false}>
         <coneGeometry args={[1, 1, 6]} />
         <meshStandardMaterial color="#e36aa6" roughness={0.7} emissive="#c2407e" emissiveIntensity={0.15} />
       </instancedMesh>
@@ -700,7 +702,7 @@ const Lanterns: React.FC<{t: number}> = ({t}) => {
   });
   if (t < 54.8) return null;
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, LANTERN_N]}>
+    <instancedMesh ref={ref} args={[undefined, undefined, LANTERN_N]} frustumCulled={false}>
       <sphereGeometry args={[0.07, 8, 6]} />
       <meshBasicMaterial color="#ffc870" toneMapped={false} />
     </instancedMesh>
