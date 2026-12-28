@@ -1,0 +1,448 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-18T11:08:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3636087966,
+  "lat": 14.4821950,
+  "lon": 100.4483760,
+  "tags": {
+    "addr:district": "Pa Mok",
+    "addr:postcode": "14130",
+    "addr:province": "Ang Thong",
+    "addr:subdistrict": "Pa Mok",
+    "amenity": "place_of_worship",
+    "name": "วัดป่าโมกวรวิหาร",
+    "name:en": "Wat Pa Mok Worawiharn",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 7856667701,
+  "lat": 14.4969293,
+  "lon": 100.4440391,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "โรงพยาบาลป่าโมก",
+    "name:en": "Pa Mok Hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 9315721621,
+  "lat": 14.4079941,
+  "lon": 100.5192911,
+  "tags": {
+    "admin_level": "10",
+    "alt_name": "หมู่ที่ 5;หมู่ 5",
+    "alt_name:en": "Mu 5",
+    "name": "บ้านบางแพ่ง",
+    "name:en": "Ban Bang Phaeng",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11569460108,
+  "lat": 14.4977549,
+  "lon": 100.4525694,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "name": "ศาลารอรถตีนสะพานป่าโมก  ขาออก",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 11569460109,
+  "lat": 14.4973626,
+  "lon": 100.4525542,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "ศาลารอรถตีนสะพานป่าโมก ขาเข้า",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 11569475968,
+  "lat": 14.4891123,
+  "lon": 100.4512626,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "ศาลารอรถที่ว่าการอำเภอป่าโมก",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11592568410,
+  "lat": 14.4815129,
+  "lon": 100.4495984,
+  "tags": {
+    "amenity": "school",
+    "name": "โรงเรียนวัดป่าโมกข์"
+  }
+},
+{
+  "type": "node",
+  "id": 11592568607,
+  "lat": 14.4893869,
+  "lon": 100.4359417,
+  "tags": {
+    "amenity": "police",
+    "name": "สถานีตำรวจภูธรป่าโมก",
+    "operator": "ตำรวจแห่งชาติ",
+    "operator:en": "Royal Thai Police",
+    "operator:short": "RTP",
+    "operator:th": "ตำรวจแห่งชาติ",
+    "operator:wikidata": "Q1831399"
+  }
+},
+{
+  "type": "node",
+  "id": 11711849122,
+  "lat": 14.4887196,
+  "lon": 100.4508310,
+  "tags": {
+    "name": "ที่ว่าการอำเภอป่าโมก",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 12148420531,
+  "lat": 14.4946890,
+  "lon": 100.4328858,
+  "tags": {
+    "addr:district": "Pa Mok",
+    "addr:postcode": "14130",
+    "addr:province": "Ang Thong",
+    "addr:street": "เอกราช หมู่บ้านทำกลอง",
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าพ่อจุ้ย ป่าโมก",
+    "name:en": "Chao Pho Chui Shrine",
+    "name:th": "ศาลเจ้าพ่อจุ้ย",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "way",
+  "id": 94165210,
+  "center": {
+    "lat": 14.4085721,
+    "lon": 100.5162638
+  },
+  "tags": {
+    "name": "คลองบางแพ่ง",
+    "name:en": "Khlong Bang Phaeng",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 94253059,
+  "center": {
+    "lat": 14.4981723,
+    "lon": 100.4496074
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "สะพานป่าโมก",
+    "name:en": "Pa Mok Bridge",
+    "name:th": "สะพานป่าโมก",
+    "oneway": "yes",
+    "ref": "33",
+    "source": "GPS;sign"
+  }
+},
+{
+  "type": "way",
+  "id": 122354013,
+  "center": {
+    "lat": 14.5672060,
+    "lon": 100.4452380
+  },
+  "tags": {
+    "highway": "residential",
+    "lit": "24/7",
+    "name": "ถนนริมคลอง อ่างทอง-ป่าโมก",
+    "sidewalk": "no",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 729521233,
+  "center": {
+    "lat": 14.4170382,
+    "lon": 100.5254353
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "คลองบางแพ่ง",
+    "name:en": "Khlong Bang Phaeng",
+    "tunnel": "culvert",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 729521234,
+  "center": {
+    "lat": 14.4171549,
+    "lon": 100.5254949
+  },
+  "tags": {
+    "name": "คลองบางแพ่ง",
+    "name:en": "Khlong Bang Phaeng",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 754625645,
+  "center": {
+    "lat": 14.4982987,
+    "lon": 100.4496347
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "name": "สะพานป่าโมก",
+    "name:en": "Pa Mok Bridge",
+    "name:th": "สะพานป่าโมก",
+    "oneway": "yes",
+    "ref": "33"
+  }
+},
+{
+  "type": "way",
+  "id": 969275503,
+  "center": {
+    "lat": 14.4020765,
+    "lon": 100.5125738
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "ถนนสายหางกระเบน-บางแพ่ง",
+    "name:en": "Hang Kraben-Bang Phaeng Road",
+    "unsigned_ref": "อย.ถ104-01"
+  }
+},
+{
+  "type": "way",
+  "id": 1246957888,
+  "center": {
+    "lat": 14.4944287,
+    "lon": 100.4465622
+  },
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "bus_station",
+    "building": "transportation",
+    "building:levels": "1",
+    "bus": "yes",
+    "email": "admin@pamok.go.th",
+    "height": "10",
+    "internet_access": "no",
+    "name": "สถานีขนส่งผู้โดยสารอำเภอป่าโมก",
+    "name:en": "Pa Mok Bus Station",
+    "name:th": "สถานีขนส่งผู้โดยสารอำเภอป่าโมก",
+    "operator": "เทศบาลตำบลป่าโมก",
+    "phone": "035-661347",
+    "public_transport": "station",
+    "website": "http://www.at-transit.com/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1246957889,
+  "center": {
+    "lat": 14.4977069,
+    "lon": 100.4471919
+  },
+  "tags": {
+    "man_made": "water_works",
+    "name": "สำนักงานการประปาป่าโมก"
+  }
+},
+{
+  "type": "way",
+  "id": 1246957892,
+  "center": {
+    "lat": 14.4922180,
+    "lon": 100.4446505
+  },
+  "tags": {
+    "amenity": "townhall",
+    "name": "เทศบาลตำบลป่าโมก",
+    "name:en": "Pa Mok Sub-district Municipality Office"
+  }
+},
+{
+  "type": "way",
+  "id": 1312490843,
+  "center": {
+    "lat": 14.4943068,
+    "lon": 100.4470055
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "community_centre": "community_hall",
+    "name": "ศาลาประชาคม ป่าโมก",
+    "name:en": "Pa Mok Community Hall",
+    "name:th": "ศาลาประชาคม ป่าโมก"
+  }
+},
+{
+  "type": "way",
+  "id": 1430522613,
+  "center": {
+    "lat": 14.4960746,
+    "lon": 100.4561987
+  },
+  "tags": {
+    "area": "yes",
+    "junction": "yes",
+    "name": "แยกป่าโมก",
+    "name:th": "แยกป่าโมก"
+  }
+},
+{
+  "type": "relation",
+  "id": 1908765,
+  "center": {
+    "lat": 14.6198458,
+    "lon": 100.3499595
+  },
+  "tags": {
+    "ISO3166-2": "TH-15",
+    "admin_level": "4",
+    "alt_name:fr": "Province d'Ang Thong",
+    "alt_name:pl": "Prowincja Ang Thong",
+    "boundary": "administrative",
+    "name": "จังหวัดอ่างทอง",
+    "name:ace": "Propinsi Ang Thong",
+    "name:ar": "محافظة أنغ ثونغ",
+    "name:be": "Ангтхонг",
+    "name:bg": "Анг Тонг",
+    "name:bpy": "চাংৱাত আঙ থং",
+    "name:cdo": "Ang Thong Hū",
+    "name:ceb": "Changwat Ang Thong",
+    "name:ckb": "پارێزگای ئانگ تۆنگ",
+    "name:de": "Ang Thong",
+    "name:en": "Ang Thong Province",
+    "name:es": "Provincia de Ang Thong",
+    "name:eu": "Ang Thong probintzia",
+    "name:fa": "استان آنگ تونگ",
+    "name:fi": "Ang Thong",
+    "name:fr": "Ang Thong",
+    "name:gl": "Provincia de Ang Thong",
+    "name:hi": "आंग थोंग प्रान्त",
+    "name:it": "Provincia di Ang Thong",
+    "name:ja": "アーントーン県",
+    "name:km": "ខេត្តអាងថង",
+    "name:ko": "앙통주",
+    "name:lo": "ຈັງຫວັດອ່າງທອງ",
+    "name:mg": "Faritanin'i Ang Thong",
+    "name:ms": "Ang Thong",
+    "name:nan": "Ang Thong Hú",
+    "name:nl": "Ang Thong",
+    "name:no": "Ang Thong",
+    "name:pl": "Ang Thong",
+    "name:pnb": "صوبہ آنگ تھونگ",
+    "name:pt": "Ang Thong",
+    "name:ro": "Provincia Ang Thong",
+    "name:ru": "Ангтхонг",
+    "name:sco": "Ang Thong Province",
+    "name:sv": "Ang Thong",
+    "name:tg": "Вилояти Анг Тонг",
+    "name:th": "จังหวัดอ่างทอง",
+    "name:tl": "Lalawigan ng Ang Thong",
+    "name:tr": "Ang Thong",
+    "name:uk": "Ангтхонг",
+    "name:ur": "صوبہ آنگ تھونگ",
+    "name:vi": "Ang Thong",
+    "name:war": "Ang Thong",
+    "name:yue": "紅統府",
+    "name:zh": "紅統府",
+    "name:zh-Hant": "紅統府",
+    "ref": "ATG",
+    "type": "boundary",
+    "wikidata": "Q243795",
+    "wikipedia": "en:Ang Thong Province"
+  }
+},
+{
+  "type": "relation",
+  "id": 18906960,
+  "center": {
+    "lat": 14.5751142,
+    "lon": 100.4411228
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "อำเภอเมืองอ่างทอง",
+    "name:en": "Mueang Ang Thong District",
+    "name:th": "อำเภอเมืองอ่างทอง",
+    "short_name": "เมืองอ่างทอง",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18917846,
+  "center": {
+    "lat": 14.4886462,
+    "lon": 100.4486711
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "อำเภอป่าโมก",
+    "name:en": "Pa Mok District",
+    "name:th": "อำเภอป่าโมก",
+    "short_name": "ป่าโมก",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 20582354,
+  "center": {
+    "lat": 14.5918270,
+    "lon": 100.4522735
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "เทศบาลเมืองอ่างทอง",
+    "type": "boundary",
+    "wikidata": "Q530241"
+  }
+}
+
+  ]
+}

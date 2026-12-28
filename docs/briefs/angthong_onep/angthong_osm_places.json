@@ -1,0 +1,310 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T15:35:38Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3636087966,
+  "lat": 14.4821950,
+  "lon": 100.4483760,
+  "tags": {
+    "addr:district": "Pa Mok",
+    "addr:postcode": "14130",
+    "addr:province": "Ang Thong",
+    "addr:subdistrict": "Pa Mok",
+    "amenity": "place_of_worship",
+    "name": "วัดป่าโมกวรวิหาร",
+    "name:en": "Wat Pa Mok Worawiharn",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 7505681806,
+  "lat": 14.5750459,
+  "lon": 100.4479346,
+  "tags": {
+    "addr:city": "อ่างทอง",
+    "amenity": "place_of_worship",
+    "check_date": "2023-07-23",
+    "name": "วัดไชยสงคราม",
+    "name:en": "Wat Chai Songkhram",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 8856722886,
+  "lat": 14.5882343,
+  "lon": 100.4539579,
+  "tags": {
+    "addr:postcode": "14000",
+    "addr:province": "Ang Thong",
+    "amenity": "place_of_worship",
+    "name": "ศาลหลักเมืองอ่างทอง",
+    "name:en": "City Pillar Shrine of Ang Thong",
+    "name:th-Latn": "San Lak Mueang Ang Thong"
+  }
+},
+{
+  "type": "node",
+  "id": 11592568410,
+  "lat": 14.4815129,
+  "lon": 100.4495984,
+  "tags": {
+    "amenity": "school",
+    "name": "โรงเรียนวัดป่าโมกข์"
+  }
+},
+{
+  "type": "node",
+  "id": 13945189322,
+  "lat": 14.4502679,
+  "lon": 100.4611998,
+  "tags": {
+    "addr:district": "Pa Mok",
+    "addr:postcode": "14130",
+    "addr:province": "Ang Thong",
+    "addr:subdistrict": "Bang Sadet",
+    "name": "ศูนย์ตุ๊กตาชาววังบ้านบางเสด็จ",
+    "name:en": "Ban Bang Sadet Court Doll Center",
+    "opening_hours": "Mo-Su 09:00-16:00",
+    "tourism": "attraction",
+    "website": "https://www.facebook.com/tukkatachaowang"
+  }
+},
+{
+  "type": "way",
+  "id": 257505185,
+  "center": {
+    "lat": 14.5930618,
+    "lon": 100.3790700
+  },
+  "tags": {
+    "addr:district": "Wiset Chai Chan",
+    "addr:postcode": "14110",
+    "addr:province": "Ang Thong",
+    "addr:subdistrict": "Phai Cham Sin",
+    "amenity": "place_of_worship",
+    "attraction": "park",
+    "barrier": "wall",
+    "denomination": "theravada",
+    "name": "วัดม่วง",
+    "name:en": "Wat Muang",
+    "name:th": "วัดม่วง",
+    "religion": "buddhist",
+    "wikidata": "Q1403433"
+  }
+},
+{
+  "type": "way",
+  "id": 448849017,
+  "center": {
+    "lat": 14.5936702,
+    "lon": 100.3803800
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "temple",
+    "name": "อุโบสถดอกบัว วัดม่วง",
+    "name:en": "Lotus Ubosot of Wat Muang",
+    "name:ru": "Зеркальный (хрустальный) храм",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "way",
+  "id": 621556008,
+  "center": {
+    "lat": 14.5738686,
+    "lon": 100.4486635
+  },
+  "tags": {
+    "highway": "residential",
+    "import": "yes",
+    "lit": "yes",
+    "name": "ถนนทางเข้าวัดไชยสงคราม",
+    "sidewalk": "separate",
+    "source": "digitalglobe",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 621556015,
+  "center": {
+    "lat": 14.5734520,
+    "lon": 100.4487440
+  },
+  "tags": {
+    "highway": "residential",
+    "import": "yes",
+    "lit": "yes",
+    "name": "ถนนทางเข้าวัดไชยสงคราม",
+    "sidewalk": "separate",
+    "source": "digitalglobe",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 805239061,
+  "center": {
+    "lat": 14.7175439,
+    "lon": 100.4372161
+  },
+  "tags": {
+    "addr:city": "จังหวัด อ่างทอง",
+    "alt_name:en": "Wat Ket Chaiyo",
+    "amenity": "place_of_worship",
+    "landuse": "religious",
+    "name": "วัดไชโยวรวิหาร",
+    "name:en": "Wat Chaiyo Worawihan",
+    "religion": "buddhist",
+    "wikidata": "Q2552259"
+  }
+},
+{
+  "type": "way",
+  "id": 1249176221,
+  "center": {
+    "lat": 14.5646122,
+    "lon": 100.4675824
+  },
+  "tags": {
+    "addr:district": "Mueang Ang Thong",
+    "addr:postcode": "14000",
+    "addr:province": "Ang Thong",
+    "addr:subdistrict": "Hua Phai",
+    "amenity": "place_of_worship",
+    "name": "วัดจันทรังษี",
+    "name:en": "Wat Chantharangsi",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "way",
+  "id": 1249176222,
+  "center": {
+    "lat": 14.5631222,
+    "lon": 100.4684978
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "วัดจันทรังษี (ส่วนสังฆาวาส)",
+    "name:en": "Wat Chantharangsee (monks' living quarter)",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "way",
+  "id": 1312486088,
+  "center": {
+    "lat": 14.7159097,
+    "lon": 100.4363535
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "โรงเรียนวัดไชโย (เพิ่มเกษมสุวรรณ)",
+    "name:en": "Wat Chaiyo (Phoem Kasem Suwan) School",
+    "name:th": "โรงเรียนวัดไชโย"
+  }
+},
+{
+  "type": "way",
+  "id": 1312486090,
+  "center": {
+    "lat": 14.6429994,
+    "lon": 100.4275602
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "theravada",
+    "layer": "1",
+    "name": "วัดขุนอินทประมูล",
+    "name:en": "Wat Khun Inthapramun",
+    "name:th": "วัดขุนอินทประมูล",
+    "religion": "buddhist",
+    "wikidata": "Q1570597"
+  }
+},
+{
+  "type": "way",
+  "id": 1312486091,
+  "center": {
+    "lat": 14.6426582,
+    "lon": 100.4277541
+  },
+  "tags": {
+    "area": "yes",
+    "artwork_type": "statue",
+    "name": "พระพุทธไสยาสน์ วัดขุนอินทประมูล",
+    "name:en": "Luang Pho Khao",
+    "subject:wikidata": "Q9441",
+    "subject:wikipedia": "en:The Buddha",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "way",
+  "id": 1312581976,
+  "center": {
+    "lat": 14.7161415,
+    "lon": 100.4374970
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "โรงเรียนพระปริยัติธรรมวัดไชโยวรวิหาร",
+    "name:th": "โรงเรียนพระปริยัติธรรมวัดไชโยวรวิหาร"
+  }
+},
+{
+  "type": "way",
+  "id": 1430522618,
+  "center": {
+    "lat": 14.7148640,
+    "lon": 100.4359422
+  },
+  "tags": {
+    "area": "yes",
+    "junction": "yes",
+    "name": "แยกวัดไชโย",
+    "name:th": "แยกวัดไชโย"
+  }
+},
+{
+  "type": "relation",
+  "id": 7102431,
+  "center": {
+    "lat": 14.5889904,
+    "lon": 100.4549382
+  },
+  "tags": {
+    "addr:city": "บางแก้ว",
+    "addr:postcode": "14000",
+    "addr:street": "ศาลากลางจังหวัด",
+    "amenity": "townhall",
+    "building": "yes",
+    "check_date": "2024-03-14",
+    "email": "saraban_angthong@moi.go.th",
+    "fax": "0-3561-4912",
+    "image": "https://atg.onab.go.th/th/file/get/file/20210614e3f0cad5eaa36b501dd05b2a9f0607a5114614.jpg",
+    "name": "ศาลากลางจังหวัดอ่างทอง",
+    "name:en": "Ang Thong Provincial Hall",
+    "name:th": "ศาลากลางจังหวัดอ่างทอง",
+    "opening_hours": "Mo-Sa 08:30-17:30",
+    "operator": "กรมการปกครอง",
+    "phone": "0-3561-1235",
+    "townhall:type": "city",
+    "type": "multipolygon",
+    "website": "http://www.angthong.go.th/2564/frontpage"
+  }
+}
+
+  ]
+}
