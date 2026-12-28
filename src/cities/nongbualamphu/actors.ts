@@ -41,8 +41,8 @@ const column = (lane: P[], head: number, back: number) => {
 };
 
 // ------------------------------------------------------------------ the cover: King Naresuan's war elephant
-/** the giant stands through the cover, then sinks into the plain over 1.1 s as the camera leaves (gone by 4.0 s) */
-export const heroK = (t: number) => 1 - smooth((t - 2.9) / 1.1);
+/** the giant stands through the cover, then sinks into the plain over 0.55 s as the camera dives to the shore (gone by ~3.45 s) */
+export const heroK = (t: number) => 1 - smooth((t - 2.9) / 0.55);
 /** the elephant raises its trunk to trumpet (up by 1.4 s, down again by 2.8 s); the king lifts his glaive with it */
 export const trunkK = (t: number) => smooth(t / 1.2) * (1 - 0.6 * smooth((t - 2.0) / 0.8));
 /** the walk in place: the legs swing, the ears flap */

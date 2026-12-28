@@ -186,3 +186,11 @@ The owner compared the clip with Ubon and Lopburi: the covers are fine, the midd
 - **Light:** the engine's 6 s day cycle puts a night at 4.9 s and 10.9 s. A city `ambient` fill over each (Y 1558.7 ± 4.4 and 1575.0 ± 4.0, both inside their beats' years, as Chanthaburi does) keeps the landing and the prince lit. The low point is luma 85.6 against 100–120 around it, and steps are at most ~1 luma per frame (measured on consecutive frames 120/121, 150/151, 270/271, 300/301, 316/317, 330/331, 360/361, 390/391).
 - No new pops: the huts, tents, banners and pavilion grow, the trees shrink inside the grow beat, and the camp is gone before the 2124 → 2300 jump.
 - Strip, one still per second over 4–14 s: docs/briefs/nongbualamphu_v4_mid_strip.jpg. `npm run check`: 0 errors.
+
+### v4.1 — the founding opens on the pond (lead, 2026-12-28)
+The lead passed the camp. At 4–5 s the camera was still diving from the cover, so the founding opened on bare green with a thin column and no pond.
+- **Camera:** the cover's last key moves 2.8 → 2.6 s; the cover frame holds and only starts easing in. The founding key lands at 4.2 s (dist 11.5, az −4, el 27, target [2.4, 0.4, 1.9]). By 4.0 s the dive is ~98% done: low on the north shore, the lotus pond in the lower right, the first trees round it, the settlers at phone size below the caption. The founding's end key is now dist 11.5, el 33.
+- **Jerk:** the dive passes `check_story` (≤ 700 deg/s²). Earlier landings and other key counts lurched.
+- **The cover's giant sinks over 0.55 s instead of 1.1 s:** it still starts at 2.9 s on its rumble and is gone by ~3.45 s, so the earlier dive never passes through it.
+- **Light:** steps on consecutive frames 90/91, 100/101, 110/111, 120/121, 150/151, 180/181 and 210/211 are at most 3.2 luma.
+- Strip, 4–7.5 s at two stills per second: docs/briefs/nongbualamphu_v4_found_strip.jpg.

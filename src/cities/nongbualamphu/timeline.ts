@@ -14,11 +14,11 @@ type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: King Naresuan's war elephant, a giant over the whole tile by the Nong Bua pond, side-on from the south
 const C0: Key = [0, -3, 30, 0, 330, 8, 34, 30];
-const C1: Key = [2.8, -3, 30, 0, 318, 11, 35, 30];
+const C1: Key = [2.6, -3, 30, 0, 318, 11, 35, 30];
 // found: close on the pond's north shore from the south-south-west, the pond below, the settlers coming in from the upper
 // left and stopping on the shore while the first houses rise and the shade trees stand round
-const FD_IN: Key = [4.4, 1.3, 0.4, -0.7, 15, -18, 44, 30];
-const FD_END: Key = [7.8, 3.3, 0.4, 1.0, 13, -6, 42, 30];
+const FD_IN: Key = [4.2, 2.4, 0.4, 1.9, 11.5, -4, 27, 30];
+const FD_END: Key = [7.8, 3.4, 0.4, 1.3, 11.5, -4, 33, 30];
 // camp: close on the prince's war elephant from the east-south-east (the pond in front), walking in at the head of the
 // army and halting in the middle of the camp as the tents and banners go up round him and his escort spreads into a guard
 const CM_IN: Key = [9.0, -0.6, 0.7, 2.4, 16, 52, 40, 30];
