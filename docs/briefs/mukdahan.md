@@ -22,7 +22,7 @@ The town is a strip on the Mekong's west bank; the river runs north to south, 1.
 far bank, east-south-east of the origin. From the origin (วัดศรีมงคลใต้, 16.54368, 104.73106): the provincial hall 560 m
 WNW, the city pillar 470 m W, the Indochina market 290 m SSE on the bank, Ho Kaeo Mukdahan 1.95 km S (drawn 140 m nearer
 the river so road 2034 passes west of it), the Second Friendship Bridge 6.3 km N (1.6 km over the water, Thai end to Lao
-end), Savannakhet's centre 2.1 km ENE across the river. Everything is at true scale on one 8.4 x 12.2 km tile; no far place
+end), Savannakhet's centre 2.1 km ENE across the river. Everything is at true scale on one 10.2 x 10.2 km tile; no far place
 is drawn closer. The tower is drawn x5 tall (it would be a pin otherwise); the 7-crowned palm of the cover is legend scale.
 
 ## Years for the screen
@@ -100,3 +100,10 @@ palm (legend). Score `scripts/soundtrack_mukdahan.py`. Stills: `mukdahan_v1_cont
 5. **2313** stays held; the single 2331 source is noted above as too weak to call a dispute.
 Brightness, consecutive frames at 0.25 scale: the cover and its exit (0-4 s) max step 2.8; the bridge, the night market and
 the ending (48-60 s) max step 3.1. Stills: `mukdahan_v2_contact.jpg`.
+
+## v3 ([local]'s render of v2, cloud)
+The engine's ground is a square as wide as the tile (`w.S = x1 - x0`, centred on the tile), so the 84 x 122 tile had no
+ground south of z +21 (Ho Kaeo stood at the edge: the tile's brown side and floating roads and fields at 39-43 s, the same
+strip under the fields at 27-32 s) or north of z -63. The tile is now square, 102 x 102 (x -46..56, z -72..30), and the
+Mekong, the roads at the edges and the villages are clipped or extended to it; the cover camera moved out (405) so the
+whole tile is in frame. Stills: `mukdahan_v3_ground.jpg` (0, 30, 39.3, 43, 47.3, 59.7 s).

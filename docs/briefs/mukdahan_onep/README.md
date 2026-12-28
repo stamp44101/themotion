@@ -5,9 +5,9 @@ timed out), tag queries only (regex name queries time out). No ONEP polygon: the
 so the story is held by the river, not a municipal outline (`noWall`, the engine's `city` is the old-town strip).
 
 **The Mekong.** OSM riverbank relation 3987015, simplified to 26 points (`places.ts`, `MEKONG`): the Thai bank north to
-south, then the Lao bank back north, cut at the tile's north edge (z -82). The river runs north to south, 1.2-1.6 km wide.
-South of z +26 the last 14 units (both banks) are **extrapolated** along the river's course, not traced: they exist only so
-the tower shot has ground behind it. Drawn as ONE flat shape, never a path river.
+south, then the Lao bank back north, cut at the tile's north edge (z -72). The river runs north to south, 1.2-1.6 km wide.
+South of z +26 the last 4 units to the tile's south edge (z +30, both banks) are **extrapolated** along the river's
+course, not traced. Drawn as ONE flat shape, never a path river.
 
 **Pins** (origin วัดศรีมงคลใต้, 16.54368, 104.73106; 100 m/unit, +x east, +z south; `src/cities/mukdahan/geo.ts`)
 1. วัดศรีมงคลใต้ (origin): OSM way 1452159194. Phra Chao Ong Luang.
@@ -26,4 +26,4 @@ Roads (OSM, simplified): ทล.212, ทล.239 to the bridge, the riverside roa
 car-on-water check only knows path rivers).
 
 Every story place except the bridge is within ~2 km of the origin; the bridge (6.3 km N) is on the same tile at true scale
-(84 x 122 units): no far place is drawn closer. Phu Pha Thoep (~15 km S) is off the tile and not in the story.
+(102 x 102 units): no far place is drawn closer. Phu Pha Thoep (~15 km S) is off the tile and not in the story.

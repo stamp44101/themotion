@@ -13,8 +13,8 @@ import {BRIDGE, HALL, MARKET, TOWER, WAT_SMT} from './places';
 type Key = CameraKey;
 // [t, target x, y, z, distance, azimuth, elevation, fov]; azimuth from +z (south) toward +x (east)
 // the cover: the whole tile from the south-south-west, the Mekong running up the frame, the town on its left bank
-const C0: Key = [0, 4, 15, -20, 345, -12, 40, 30];
-const C1: Key = [2.8, 4, 13, -19, 320, -10, 40, 30];
+const C0: Key = [0, 5, 15, -21, 405, -12, 40, 30];
+const C1: Key = [2.8, 5, 13, -20, 375, -10, 40, 30];
 // hunter: the dugout crosses from the Lao bank to the creek's mouth, from the south-west over the town's bank
 const HU_IN: Key = [4.6, 1.6, 1, -6.4, 40, -30, 40, 30];
 const HU_END: Key = [8.0, -0.8, 1, -5.0, 32, -18, 40, 30];
