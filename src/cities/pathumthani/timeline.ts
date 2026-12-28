@@ -28,7 +28,7 @@ const WV_END: Key = [17.6, 0.0, 1, -14, 46, 16, 44, 30];
 const RN_IN: Key = [19.2, 17.0, 0.6, -33.0, 36, 24, 42, 30];
 const RN_END: Key = [23.2, 11.6, 0.6, -39.0, 26, 40, 44, 30];
 // canal: Khlong Rangsit dug east from the Chao Phraya at Ban Mai, from the south
-const KL_IN: Key = [25.2, 9.0, 0.6, 60.0, 24, -64, 42, 30];
+const KL_IN: Key = [25.6, 9.0, 0.6, 60.0, 24, -64, 42, 30];
 const KL_END: Key = [30.0, 35.0, 0.6, 53.4, 28, -56, 42, 30];
 const KL_MID: Key = [28.0, 25.0, 0.6, 56.4, 26, -60, 42, 30];
 // grow: the Rangsit field: the laterals, the paddies, the rail, the towns spreading; wide from the south-south-west
@@ -57,7 +57,7 @@ export const STORY = buildStory({
     ...between(MN_END, JR_IN, 3),
     ...between(JR_END, WV_IN, 3),
     ...between(WV_END, RN_IN, 3),
-    ...between(RN_END, KL_IN, 5, 0.4),
+    ...between(RN_END, KL_IN, 5, 0.8),
     ...between(KL_END, GR_IN, 4),
     ...between(GR_END, TU_IN, 4),
     ...between(TU_END, RL_IN, 3, 0.9),
