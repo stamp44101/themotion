@@ -86,8 +86,10 @@ export const CHAIYAPHUM: CityConfig = {
     noMoat: true,
     noWall: true,
     city: {
-      hx: 6,
-      hz: 5,
+      // the house grid spans the whole old town (the engine lays it round the origin, the monument): with 6 x 5 the
+      // monument's clear zone took nearly all of it and the town centre stayed empty through the grow beat
+      hx: 19.5,
+      hz: 15.5,
       outline: OLD_TOWN,
       // no wall: these years only clear the town's ground, inside the banluang beat (the counter holds on 1822)
       moat: [1822.3, 1822.35],
@@ -97,7 +99,7 @@ export const CHAIYAPHUM: CityConfig = {
     },
     gates: [],
     houses: {
-      built: [1828, 140],
+      built: [1828, 80],
       // engine work-around (Pattani): a house never abandoned gets gone = Infinity and its fade turns NaN
       abandon: {prob: 1, from: 1e8, spread: 1, rebuild: 1e9, rebuildSpread: 1},
       modern: [1960, 50],
@@ -105,7 +107,7 @@ export const CHAIYAPHUM: CityConfig = {
         [SHRINE[0], SHRINE[1], 1.2],
         [TAMARIND[0], TAMARIND[1], 1.0],
         [PILLAR[0], PILLAR[1], 1.0],
-        [MONUMENT[0], MONUMENT[1], 8.4],
+        [MONUMENT[0], MONUMENT[1], 6.2],
         [-1.6, -3.6, 1.2],
         [HEADMAN[0], HEADMAN[1], 0.9],
         [PUTA[0], PUTA[1], 0.5],
@@ -139,7 +141,7 @@ export const CHAIYAPHUM: CityConfig = {
       [PILLAR[0], PILLAR[1], 1.4, 1822.05],
       // the shrine (end of the anouvong beat) and the monument's square
       [SHRINE[0], SHRINE[1], 1.8, 1822.05],
-      [MONUMENT[0], MONUMENT[1], 8.0, 1960],
+      [MONUMENT[0], MONUMENT[1], 6.2, 1960],
       // the far places: the tulip field's open grassland and Mo Hin Khao's rock garden
       [TULIP[0], TULIP[1], TULIP_R * 1.5, -1e9],
       [MO_HIN[0], MO_HIN[1], 4.0, -1e9],
@@ -170,7 +172,7 @@ export const CHAIYAPHUM: CityConfig = {
       bbox(NONG_PLA_THAO, 0.8),
       bbox(TA_DAM, 0.8),
       // the monument's square and the festival ring
-      {x0: -8.4, x1: 8.4, z0: -8.4, z1: 8.4},
+      {x0: -6.2, x1: 6.2, z0: -6.2, z1: 6.2},
       // the tulip field and Mo Hin Khao: national-park land, never built over
       {x0: -56, x1: -38, z0: 0, z1: 24},
       {x0: -26, x1: -6, z0: -42, z1: -30},

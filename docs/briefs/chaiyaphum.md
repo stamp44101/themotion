@@ -113,3 +113,16 @@ giant's sink (frames 80–136) falls ~3 per frame at most (limit 8).
 3. **Ending:** the camera closes to 19 (from 38), so the floodlit statue fills the lower half. The engine's lanterns (3.4-unit glow sprites around the origin, which here is the monument) made out-of-focus blobs in a close lens, so the engine finale is off for this city (`finale` set to a value Diorama does not draw). Landmarks.tsx draws 140 small, sharp lanterns that rise beside and behind the statue, never in front of the lens. The festival bulbs are halved, and the elephants walk a tighter ring (r 3.0) at the base. Luma across the dusk move (54–60 s) changes ≤ ~1.1 per frame.
 4. **Monument (40 s):** the crane stands behind the statue (north-west of the plinth, off the roads), and its boom tip rides just above the head, under the caption band.
 `npm run check`: 0 errors; soundtrack re-synthesised to the new cover timings, -16.0 LUFS.
+
+## v3 — [local] check_render fix (28 Dec)
+- **Black frame 1030 (34.33 s, year 1904.5).** The Ban Luang headman's house and the village puta shrine were
+  gated on their rise (`headK`/`putaK` > 0.02) but scaled by `rise × fade`, and the village fade
+  (`1 - smooth((Y-1878)/26)`) is exactly 0 from 1904 until the group drops at 1905: two groups drawn at height 0
+  → bloom blacks the frame. Now every part is gated on its whole scale (`hd`, `pu`, `hk` > 0.02). Also: the tulip
+  buds and the lanterns, which waited at a near-zero scale (0.001 / 0.0001), now wait under the ground at a real
+  size; the prang's laterite walls only draw once their height is above 0.
+- **Empty centre in the grow beat.** The house grid was 6 × 5 around the monument and the monument's clear zone
+  (keepOut 8.4, open ground ±8.4) took almost all of it. The grid now spans the old town (19.5 × 15.5), houses come
+  in by 1908 (`built [1828, 80]`), and the monument's clear zone is 6.2 (festival crowd ring ~5.5 and lawn fit).
+- Stills (scale 0.5) in `docs/briefs/chaiyaphum_v3/`: frames 1026–1034 have a mean luma of 69.7–73.0 (≤ 1.6 per frame);
+  1050 and 1100 show the fuller centre.

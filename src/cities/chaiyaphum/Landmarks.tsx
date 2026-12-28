@@ -88,7 +88,7 @@ const PrangKu: React.FC<{t: number; Y: number}> = ({t, Y}) => {
     <group>
       {k > 0.02 && <Prang pos={[PRANG_KU[0], 0, PRANG_KU[1]]} k={k} scale={0.42} color={LATERITE} />}
       {/* the laterite wall round the sanctuary (a gopura gap to the east) */}
-      {k > 0.3 &&
+      {k > 0.36 &&
         [0, 1, 2, 3].map((s) => {
           const a = (s * Math.PI) / 2;
           return (
@@ -193,11 +193,17 @@ const Hut: React.FC<{k: number; j: number}> = ({k, j}) => (
 const BanLuang: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   if (Y < 1821.9 || Y > 1905) return null;
   const k = beatK('banluang', t);
+  // the village gives way to the town's houses through the grow beat (faded over > 1 s). The fade reaches exactly 0 a year
+  // before this group is dropped (frame 1030 = 1904.5): every part is gated on its whole scale, never drawn at scale 0
+  // (a zero-height group turns the whole frame black under bloom; check_render, [local] 28 Dec)
+  const fade = 1 - smooth((Y - 1878) / 26);
+  const hd = headK(t, Y) * fade;
+  const pu = putaK(t, Y) * fade;
   return (
     <group>
       {HUTS.map(([x, z], j) => {
         // the huts give way to the town's houses through the grow beat (faded over > 1 s)
-        const hk = hutK(j, t, Y) * (1 - smooth((Y - 1878) / 26));
+        const hk = hutK(j, t, Y) * fade;
         return hk > 0.02 ? (
           <group key={j} position={[x, 0, z]} rotation-y={hash(j) * 0.6}>
             <Hut k={hk} j={j} />
@@ -246,8 +252,8 @@ const BanLuang: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           );
         })}
       {/* the headman's house: a bigger raised house with a gable-high roof and a ladder; the village shrine on its post */}
-      {headK(t, Y) > 0.02 && (
-        <group position={[HEADMAN[0], 0, HEADMAN[1]]} rotation-y={0.2} scale={[1, headK(t, Y) * (1 - smooth((Y - 1878) / 26)), 1]}>
+      {hd > 0.02 && (
+        <group position={[HEADMAN[0], 0, HEADMAN[1]]} rotation-y={0.2} scale={[1, hd, 1]}>
           {[-1, 0, 1].map((x) => [-1, 1].map((z) => <Box key={`${x}${z}`} p={[x * 0.5, 0.25, z * 0.36]} s={[0.07, 0.5, 0.07]} c="#5a4030" />))}
           <Box p={[0, 0.5, 0]} s={[1.2, 0.06, 0.9]} c="#7a5a3a" />
           <Box p={[0, 0.72, 0]} s={[1.0, 0.4, 0.7]} c="#9a7446" />
@@ -257,8 +263,8 @@ const BanLuang: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           </group>
         </group>
       )}
-      {putaK(t, Y) > 0.02 && (
-        <group position={[PUTA[0], 0, PUTA[1]]} scale={[1, putaK(t, Y) * (1 - smooth((Y - 1878) / 26)), 1]}>
+      {pu > 0.02 && (
+        <group position={[PUTA[0], 0, PUTA[1]]} scale={[1, pu, 1]}>
           <Box p={[0, 0.3, 0]} s={[0.08, 0.6, 0.08]} c="#5a4030" />
           <Box p={[0, 0.7, 0]} s={[0.36, 0.24, 0.32]} c="#b48a52" />
           <HipRoof w={0.46} l={0.42} h={0.28} y={0.82} color="#8a3b2a" />
@@ -506,7 +512,9 @@ const TulipField: React.FC<{t: number; Y: number; terrainH: LandmarkProps['terra
       // each bloom opens as the bloom front passes it (from the middle out)
       const o = clamp01((bk * 1.25 - p.d) / 0.25);
       leaves.position.set(p.x, g + 0.28 * p.s, p.z);
-      const fs = 0.11 * p.s * Math.max(0.001, o);
+      // a closed bloom is parked under the ground at a real size, never drawn at a near-zero scale
+      if (o < 0.02) leaves.position.set(p.x, -50, p.z);
+      const fs = 0.11 * p.s * Math.max(0.2, o);
       leaves.scale.set(fs, fs * 1.4, fs);
       leaves.updateMatrix();
       mF.setMatrixAt(i, leaves.matrix);
@@ -652,7 +660,7 @@ const Festival: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}
       {/* strings of lights round the square, lit at night */}
       {Array.from({length: 36}, (_, i) => {
         const a = (i / 36) * Math.PI * 2;
-        const r = 7.4;
+        const r = 5.9;
         return (
           <mesh key={i} position={[MONUMENT[0] + Math.cos(a) * r, 1.0, MONUMENT[1] + Math.sin(a) * r]}>
             <sphereGeometry args={[0.05, 6, 5]} />
@@ -682,9 +690,9 @@ const Lanterns: React.FC<{t: number}> = ({t}) => {
     if (!m) return;
     LANTERNS.forEach((l, i) => {
       const age = t - l.t0;
-      if (age < 0) o.scale.setScalar(0.0001);
-      else o.scale.setScalar(Math.min(1, age / 0.6));
-      o.position.set(l.x + Math.sin(age * 1.3 + l.w) * 0.25, 0.8 + Math.max(0, age) * l.v, l.z - Math.max(0, age) * 0.15);
+      // a lantern not yet lit is parked under the ground at a real size (never a near-zero scale)
+      o.scale.setScalar(age < 0 ? 0.3 : Math.max(0.3, Math.min(1, age / 0.6)));
+      o.position.set(l.x + Math.sin(age * 1.3 + l.w) * 0.25, age < 0 ? -50 : 0.8 + age * l.v, l.z - Math.max(0, age) * 0.15);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
     });
