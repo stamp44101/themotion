@@ -144,13 +144,21 @@ export {STATION};
 // ------------------------------------------------------------------ the central mosque (ราว 2527)
 export const mosqueK = (Y: number) => smooth((Y - 1978) / 7);
 export const WORSHIPPERS = 12;
+/** a point in the mosque's frame (Landmarks: position MOSQUE, rotation-y -0.4, scale 1.6) in world x, z */
+const mosqueLocal = (lx: number, lz: number): P => {
+  const r = -0.4, s = 1.6;
+  return [MOSQUE[0] + s * (lx * Math.cos(r) + lz * Math.sin(r)), MOSQUE[1] + s * (-lx * Math.sin(r) + lz * Math.cos(r))];
+};
 /** men in white walk up from the south to the mosque for prayer once it stands */
 export const worshipperAt = (i: number, t: number) => {
   const k = beatK('mosque', t);
   const u = (k - 0.55 - (i % 6) * 0.05) / 0.4;
   if (u < 0 || k > 1.25) return null;
-  const from: P = [MOSQUE[0] - 3.6 + (i % 4) * 0.5, MOSQUE[1] + 4.2 + Math.floor(i / 4) * 0.4];
-  const to: P = [MOSQUE[0] - 1.9 + (i % 4) * 0.3, MOSQUE[1] + 1.9 + Math.floor(i / 4) * 0.35];
+  // in the mosque's own frame (rotated -0.4, scale 1.6 in Landmarks): they walk up on the paving east of the reflecting
+  // pool (local x -0.4..0.4, z 1.35..2.65) and gather in front of the facade beside it: never on the water, and clear of
+  // the railway embankment that runs west of the mosque
+  const from = mosqueLocal(0.75 + (i % 4) * 0.18, 3.7 + Math.floor(i / 4) * 0.3);
+  const to = mosqueLocal(0.65 + (i % 4) * 0.18, 1.75 + Math.floor(i / 4) * 0.28);
   const e = smooth(u);
   return {x: lerp(from[0], to[0], e), z: lerp(from[1], to[1], e), rot: Math.atan2(to[0] - from[0], to[1] - from[1]), moving: u < 1};
 };

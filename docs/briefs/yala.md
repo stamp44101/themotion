@@ -134,3 +134,6 @@ one build. Finale kicker "ราว พ.ศ. 1300 – 2569".
   as up (from 15% width), over ราว 2521–2528; the clearing is cut at the beat's first year. Consecutive stills 1044–1056: max
   step 1.4.
 - Stills: `yala_v3_fix_stills.jpg` (34.9, 35.1, 35.4, 38.3, 38.6, 39.1 s). `npm run check` 0 errors.
+- **Worshippers off the pool** (lead, v3 stills at 2546/2549): they walked up across the reflecting pool. Their path is now
+  set in the mosque's own frame, on the paving east of the pool (the west side is the railway embankment). Still:
+  `yala_v3_worshippers.jpg` (37.7, 38.3, 38.6 s).
