@@ -3,7 +3,7 @@ import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
   BANG_CHAK, BANK_DIR, BARGE_LANE, CHAI_SONGKHRAM, COVER_AT, COVER_FROM, COVER_R, DRUMS, FAIR, FERRY, HAUL_DIR, HAUL_FROM,
-  HAUL_TO, LANDING, MARCH, MOVE_TOWN, MOVE_TRACK, NOI_LANE, WAT_MUANG, WISET, WISET_BANK,
+  HAUL_TO, LANDING, MARCH, MOVE_TOWN, CLASH_V, CLASH_B, MOVE_TRACK, NOI_LANE, WAT_MUANG, WISET, WISET_BANK,
 } from './places';
 import {STORY} from './timeline';
 
@@ -96,54 +96,135 @@ export const imageAt = (t: number, Y: number) => {
 export const bankK = (t: number, Y: number) => (Y < 1719 ? 0 : Y > 1733 ? 1 : smooth((beatK('pamok', t) - 0.02) / 0.5));
 /** the new open pavilion goes up over the image once it is in place */
 export const pavilionK = (t: number, Y: number) => (Y < 1719 ? 0 : Y > 1733 ? 1 : smooth((beatK('pamok', t) - 0.8) / 0.18));
-export const HAULERS = 20;
-/** the haulers in two lines on two ropes ahead of the image, leaning into it while it moves */
+/** the image as drawn since the owner's mid-clip review: 3.0 long along the bank, 0.9 deep across the haul */
+export const IMAGE_L = 3.0;
+/** four ropes across the image's length, ten men on each, leaning into it while it moves */
+export const ROPES = [-1.05, -0.36, 0.36, 1.05];
+export const PER_ROPE = 10;
+export const HAULERS = ROPES.length * PER_ROPE;
+export const ropeStart = 0.95;
+export const ROPE_STEP = 0.27;
 export const haulerAt = (i: number, t: number, Y: number) => {
   const k = beatK('pamok', t);
   if (k < -0.1 || k > 1.1) return null;
   const im = imageAt(t, Y);
-  const line = i % 2 ? 1 : -1;
-  const j = Math.floor(i / 2);
-  const d = 1.15 + j * 0.24;
+  const line = ROPES[i % ROPES.length];
+  const j = Math.floor(i / ROPES.length);
+  const d = ropeStart + j * ROPE_STEP;
+  // each man a hand's breadth off his rope, alternate sides
+  const off = line + (j % 2 ? 0.09 : -0.09);
   return {
-    x: im.x + HAUL_DIR[0] * d + BANK_DIR[0] * line * 0.32,
-    z: im.z + HAUL_DIR[1] * d + BANK_DIR[1] * line * 0.32,
+    x: im.x + HAUL_DIR[0] * d + BANK_DIR[0] * off,
+    z: im.z + HAUL_DIR[1] * d + BANK_DIR[1] * off,
     rot: Math.atan2(HAUL_DIR[0], HAUL_DIR[1]),
     moving: im.u > 0.01 && im.u < 0.99,
   };
 };
+/** the bank's trees round the haul ([along the bank, inland] from the old site, clear of the image's path and the ropes) and
+ *  Wat Pa Mok's chedi behind the new site, in world x, z */
+export const PAMOK_TREES_AT: P[] = (
+  [[-3.2, 0.3], [-3.6, 1.4], [-2.9, 2.5], [-3.9, 3.4], [3.1, 0.2], [3.6, 1.2], [3.0, 2.6], [4.0, 3.3], [-2.6, 4.6], [2.7, 4.8]] as P[]
+).map(([a, c]) => [HAUL_FROM[0] + BANK_DIR[0] * a + HAUL_DIR[0] * c, HAUL_FROM[1] + BANK_DIR[1] * a + HAUL_DIR[1] * c] as P);
+export const PAMOK_CHEDI: P = [HAUL_TO[0] + HAUL_DIR[0] * 1.5 - BANK_DIR[0] * 2.4, HAUL_TO[1] + HAUL_DIR[1] * 1.5 - BANK_DIR[1] * 2.4];
+/** the monks and villagers watching from the sides of the new site, standing, facing the image */
+export const WATCHERS = 14;
+export const watcherAt = (i: number) => {
+  const side = i % 2 ? 1 : -1;
+  const j = Math.floor(i / 2);
+  const along = side * (IMAGE_L / 2 + 0.55 + (j % 2) * 0.35);
+  const across = 0.2 + j * 0.42;
+  const x = HAUL_TO[0] + BANK_DIR[0] * along + HAUL_DIR[0] * across;
+  const z = HAUL_TO[1] + BANK_DIR[1] * along + HAUL_DIR[1] * across;
+  return {x, z, rot: Math.atan2(-BANK_DIR[0] * side, -BANK_DIR[1] * side), monk: j < 3};
+};
 export {HAUL_DIR, BANK_DIR, HAUL_FROM, HAUL_TO};
 
 // ------------------------------------------------------------------ palatchu (2302): the volunteers drill, then march
-export const PAIRS = 7;
-/** the sparring pairs on the field at Bang Chak (กระบี่กระบอง), each pair facing across 0.5 */
+export const PAIRS = 16;
+/** the sparring pairs on the field at Bang Chak (กระบี่กระบอง), 4 by 4, each pair facing across 0.5 */
 export const pairAt = (i: number, t: number) => {
   const k = beatK('palatchu', t);
   if (k < -0.1 || k > 0.62) return null;
   const row = Math.floor(i / 4);
   const col = i % 4;
-  const x = BANG_CHAK[0] - 1.2 + col * 0.8;
-  const z = BANG_CHAK[1] - 0.6 + row * 0.9;
+  const x = BANG_CHAK[0] - 2.6 + col * 0.95 + (row % 2) * 0.2;
+  const z = BANG_CHAK[1] - 1.4 + row * 0.85;
   const swing = Math.sin(t * 7 + i * 1.3);
-  const fade = smooth((k + 0.1) / 0.1) * (1 - smooth((k - 0.5) / 0.1));
+  // the field empties by rows as the column forms behind the banner (k 0.36-0.55)
+  const fade = smooth((k + 0.1) / 0.1) * (1 - smooth((k - 0.36 - row * 0.03) / 0.1));
   return {x, z, swing, fade};
 };
 const MARCH_L = lengthOf(MARCH);
-export const MARCHERS = 24;
-const marchHead = (t: number) => 0.6 + 10.5 * clamp01((beatK('palatchu', t) - 0.42) / 0.62);
+/** three files of 16 behind Khun Rong Palat Chu */
+export const MARCHERS = 48;
+const FILES = [-0.3, 0, 0.3];
+/** the column's head: forms at the muster (k 0.34), marches south, halts facing the Burmese (k 0.7), and charges home over
+ *  the last stretch (k 0.76-0.88), while the camera is still on it */
+const marchHead = (t: number) => {
+  const k = beatK('palatchu', t);
+  return 0.6 + (CLASH_V - 0.6) * smooth((k - 0.34) / 0.36) + 1.4 * smooth((k - 0.76) / 0.12);
+};
 export const marcherAt = (i: number, t: number) => {
   const k = beatK('palatchu', t);
-  if (k < 0.4 || k > 1.1) return null;
-  const d = marchHead(t) - 0.9 - Math.floor(i / 2) * 0.42;
+  if (k < 0.32 || k > 1.1) return null;
+  const d = marchHead(t) - 0.7 - Math.floor(i / 3) * 0.36;
   if (d < 0 || d > MARCH_L) return null;
   const p = along(MARCH, d);
-  const s = i % 2 ? 0.17 : -0.17;
-  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot};
+  const s = FILES[i % 3];
+  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, fade: smooth(d / 0.6)};
 };
 export const leaderAt = (t: number) => {
   const k = beatK('palatchu', t);
-  if (k < 0.4 || k > 1.1) return null;
+  if (k < 0.32 || k > 1.1) return null;
   return along(MARCH, marchHead(t));
+};
+/** the Burmese line: three ranks of 11 and a war elephant. They march in from the west across the field (in from the side of
+ *  the frame, below the caption, k 0.2-0.68), turn to face the column at their halt 8.2 down the march, and give ground as it
+ *  charges home */
+export const BURMESE = 33;
+const burmeseIn = (t: number) => smooth((beatK('palatchu', t) - 0.2) / 0.48);
+const burmeseBack = (t: number) => 0.9 * smooth((beatK('palatchu', t) - 0.8) / 0.1);
+/** how far west of its place the line still is, and how far round it has turned to face the column (0 = facing east) */
+const burmeseShift = (t: number) => 6.5 * (1 - burmeseIn(t));
+const burmeseTurn = (t: number) => smooth((burmeseIn(t) - 0.82) / 0.18);
+const turnRot = (faceRot: number, u: number) => {
+  const east = Math.PI / 2;
+  let d = faceRot - east;
+  d = Math.atan2(Math.sin(d), Math.cos(d));
+  return east + d * u;
+};
+export const burmeseAt = (i: number, t: number) => {
+  const k = beatK('palatchu', t);
+  if (k < 0.18 || k > 1.1) return null;
+  const rank = Math.floor(i / 11);
+  const j = (i % 11) - 5;
+  const d = CLASH_B + burmeseBack(t) + rank * 0.42 + (j % 2 ? 0.08 : 0);
+  const p = along(MARCH, d);
+  const side = j * 0.34;
+  const moving = k < 0.7 || k > 0.8;
+  return {
+    x: p.x + Math.cos(p.rot) * side - burmeseShift(t),
+    z: p.z - Math.sin(p.rot) * side,
+    rot: turnRot(p.rot + Math.PI, burmeseTurn(t)),
+    moving,
+  };
+};
+export const elephantAt = (t: number) => {
+  const k = beatK('palatchu', t);
+  if (k < 0.18 || k > 1.1) return null;
+  const p = along(MARCH, CLASH_B + burmeseBack(t) + 1.75);
+  return {x: p.x - burmeseShift(t), z: p.z, rot: turnRot(p.rot + Math.PI, burmeseTurn(t)), moving: k < 0.7 || k > 0.8};
+};
+/** the men of the villages streaming to the muster at Bang Chak, seen as the camera crosses from Pa Mok (14-15.6 s) */
+const MUSTER_ROAD: P[] = [[-35.0, 38.0], [-47.0, 21.5]];
+export const MUSTER_MEN = 20;
+export const musterManAt = (i: number, t: number) => {
+  if (t < 13.8 || t > 15.8) return null;
+  const d = (t - 13.1) * 3.2 - Math.floor(i / 2) * 0.42;
+  if (d < 0) return null;
+  const p = along(MUSTER_ROAD, d);
+  const s = i % 2 ? 0.17 : -0.17;
+  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot};
 };
 export {BANG_CHAK};
 
@@ -273,17 +354,17 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'reclining-image',
-    during: [9.8, 14.2],
-    size: 1.2,
+    during: [10.0, 13.6],
+    size: IMAGE_L,
     at: (t) => {
       const p = imageAt(t, STORY.yearAt(t));
       return [p.x, 0.4, p.z];
     },
   },
-  {id: 'drill', during: [15.5, 17.0], size: 1.6, at: () => [BANG_CHAK[0], 0.5, BANG_CHAK[1]]},
+  {id: 'drill', during: [15.8, 16.8], size: 3.2, at: () => [BANG_CHAK[0] - 1.3, 0.5, BANG_CHAK[1] - 0.2]},
   {
     id: 'march',
-    during: [17.4, 19.9],
+    during: [17.0, 19.4],
     size: 1.0,
     minInFrame: 0.7,
     at: (t) => {
@@ -292,8 +373,20 @@ export const ACTORS: Actor[] = [
     },
   },
   {
+    // the Burmese line across the field from the column (owner's review: their side must be in view)
+    id: 'burmese',
+    during: [17.6, 19.4],
+    size: 1.0,
+    minInFrame: 0.7,
+    at: (t) => {
+      const p = burmeseAt(16, t);
+      return p ? [p.x, 0.5, p.z] : null;
+    },
+  },
+  {
+    // the move opens on the carts (owner's review), not on empty fields
     id: 'carts',
-    during: [21.6, 25.2],
+    during: [20.6, 25.2],
     size: 1.0,
     minInFrame: 0.7,
     at: (t) => {

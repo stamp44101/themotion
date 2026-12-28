@@ -161,3 +161,25 @@ Notes for the owner:
   its right is -x): the right hand over the right knee, fingers to the earth; the left hand palm up in the lap. The sash
   is one band from the left shoulder to the right of the waist, laid on the chest's curve (`SASH`). Close stills:
   `angthong_fix/buddha_1320_close.jpg` (44 s, concrete), `buddha_1740_close.jpg` (58 s, gilt).
+
+## The middle, 10-20 s (owner via [local] comment 8146755445: "the middle is too empty")
+Kept: the cover, story, captions, years, beat times, soundtrack, finale and the fixed Buddha. City data only.
+- **Pa Mok, 10-14 s.** The image is 3.0 long (was 1.3) and 0.9 deep, a drawing liberty like the rest of the haul. The
+  haul's drawn ends sit 0.45 inland of the pins so the bigger image stays on the bank. Forty haulers (4 ropes x 10, was
+  2 x 10), monks and villagers watching, the old viharn wall and the eroded earth behind, and Wat Pa Mok's chedi and the
+  bank's trees round it. The camera arrives by 10.3 s, 13.5 to 12.5 out. It looks from inland across the haul (az -8 to
+  -40), so the image shows its full length, the crowd and ropes fill the foreground, and the river sits behind.
+- **Palat Chu, 15-19.4 s.**
+  - Men stream to the muster across the plain as the camera crosses from Pa Mok (15 s).
+  - The drill is 16 pairs (was 7), then 48 men in three files behind Khun Rong Palat Chu's banner (was 24).
+  - The Burmese line: 33 men in indigo with white headcloths and shields, plus a war elephant. They march in from the
+    side of the frame (from the west, below the caption), turn to face the column 8.2 down the march, and give ground
+    as it charges home (18.8-19.5 s).
+  - The camera is closer (15 to 18 out) and swings from az -160 to -138; a middle key at 17.5 s keeps both sides below
+    the caption. A site on the battlefield keeps the nearby village's huts off it.
+- **The move, from 20.2 s.** It opens on the carts: the camera arrives on the convoy at 21.0 s (was 21.8), the carts
+  are in frame from 20.6 s (actor), and the families walk beside them with their loads. 19.4-20.6 s is the camera's
+  crossing from the battlefield (44 units; a faster one lurches past 700).
+- Camera azimuths are kept on the short way round (Palat Chu written as -160/-138, not 200/222): a 240-322 degree swing
+  had tripped the lurch check.
+- Strip: `angthong_mid_strip.jpg` (one still a second over 10-20 s).

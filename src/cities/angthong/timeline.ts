@@ -17,14 +17,21 @@ const C1: Key = [3.0, -9, 21, 22, 412, 8, 37, 30];
 // wiset: boats come up the Noi to the east-bank landing, the town goes up; from the east across the fields
 const WI_IN: Key = [4.6, WISET[0] - 5.1, 1, WISET[1] + 7.7, 30, -30, 40, 30];
 const WI_END: Key = [8.2, WISET[0] - 2.4, 1, WISET[1] + 1.2, 26, -40, 40, 30];
-// pamok: the crowd hauls the reclining image inland from the eroding bank; from the south-west, the river behind
-const PM_IN: Key = [10.8, HAUL_TO[0] + 0.6, 0.5, HAUL_TO[1] - 0.6, 24, 30, 42, 30];
-const PM_END: Key = [14.0, HAUL_TO[0] + 0.3, 0.5, HAUL_TO[1] - 0.3, 21, 58, 40, 30];
-// palatchu: the volunteers drill at Bang Chak, then file out south; from the east across the Noi's plain
-const PC_IN: Key = [16.4, BANG_CHAK[0] - 0.4, 1, BANG_CHAK[1] - 0.2, 26, 60, 40, 30];
-const PC_END: Key = [19.8, BANG_CHAK[0] - 1.2, 1, BANG_CHAK[1] + 3.2, 32, 30, 40, 30];
+// pamok: the crowd hauls the reclining image inland from the eroding bank. Close, from inland and across the haul (the
+// image's length lies along the bank, az ~47, so the camera swings round from az -8 to -40 to see it side-on), the four
+// ropes and the haulers in front, the river and the far bank behind (owner's mid-clip review: it was tiny and end-on)
+const PM_IN: Key = [10.3, HAUL_TO[0] + 0.15, 0.4, HAUL_TO[1] + 0.25, 13.5, -8, 38, 30];
+const PM_END: Key = [13.6, HAUL_TO[0] - 0.55, 0.4, HAUL_TO[1] + 0.75, 12.5, -40, 36, 30];
+// palatchu: the volunteers drill at Bang Chak, file out south behind the banner and meet the Burmese line coming up the
+// field; close, from the north, swinging round so the column runs up the frame into the Burmese (owner's review)
+const PC_IN: Key = [15.8, BANG_CHAK[0] - 1.0, 0.5, BANG_CHAK[1] + 0.6, 15, -160, 40, 30];
+// the middle key keeps the column and the Burmese line both below the caption as they close (the line halts 8.2 down the
+// march at (-50.3, 26.7), the column 5.2 down)
+const PC_MID: Key = [17.5, BANG_CHAK[0] - 1.3, 0.5, BANG_CHAK[1] + 4.7, 17, -148, 35, 30];
+const PC_END: Key = [19.4, BANG_CHAK[0] - 1.4, 0.5, BANG_CHAK[1] + 6.1, 18, -138, 34, 30];
 // move: the carts go east across the plain to บ้านแห; the boats ferry the town over to บางแก้ว
-const MV_IN: Key = [21.8, -12, 1, -2.4, 32, -105, 42, 30];
+// the move opens on the carts (owner's review): the convoy strung out on the track east, from behind it
+const MV_IN: Key = [21.0, -22.5, 0.5, -5.4, 26, -100, 40, 30];
 const MV_END: Key = [25.6, -3.4, 1, 1.8, 30, -95, 42, 30];
 // rice: the barges come down the Chao Phraya round the town's bend past the landing; from across the river
 const RI_IN: Key = [27.4, -1.5, 1, 1.0, 34, -25, 44, 30];
@@ -50,8 +57,8 @@ export const STORY = buildStory({
   camera: [
     ...between(C1, WI_IN, 5),
     ...between(WI_END, PM_IN, 5, 0.9),
-    ...between(PM_END, PC_IN, 5, 0.8),
-    ...between(PC_END, MV_IN, 4),
+    ...between(PM_END, PC_IN, 7, 1.4),
+    ...between(PC_END, MV_IN, 5, 1.2),
     ...between(MV_END, RI_IN, 4),
     ...between(RI_END, GR_IN, 4),
     ...between(GR_END, BU_IN, 4),
@@ -96,7 +103,7 @@ export const STORY = buildStory({
       t: [14.4, 20.2],
       year: [1755, 1762],
       caption: {t0: 14.5, title: 'กองอาทมาตออกสู้พม่า', sub: 'ขุนรองปลัดชู ชาววิเศษไชยชาญ'},
-      camera: [PC_IN, PC_END],
+      camera: [PC_IN, PC_MID, PC_END],
     },
     {
       // the Noi silts up; the town moves to the Chao Phraya, first to บ้านแห, then over to the mouth of คลองบางแก้ว

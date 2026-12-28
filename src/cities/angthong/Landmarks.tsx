@@ -1,10 +1,10 @@
 import React from 'react';
-import {HipRoof, SmallChedi, Viharn} from '../../engine/parts';
+import {Elephant, HipRoof, SmallChedi, Viharn} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Cart, Walker} from '../nan/figures';
 import {
   BANK_DIR, BARGES, BUDDHA_H, CARTS, DRUMMERS, FAIR, FAIR_CROWD, FINALE_STALLS, FAIR_DRUM_R, FERRIES, HAULERS, HAUL_DIR, HAUL_FROM, HAUL_TO,
-  MARCHERS, PAIRS, PORTERS, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
+  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
   clamp01, drummerAt, fairBoom, fairCrowdAt, ferryAt, festK, floodK, giltK, hash, haulerAt, heroPose, imageAt, leaderAt,
   marcherAt, pairAt, pavilionK, porterAt, riceK, ringAt, riseK, scaffoldK, settlerAt, smooth, wisetBoatAt, wisetHouseK,
   workshopK,
@@ -120,8 +120,38 @@ const Wiset: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 };
 
 // ------------------------------------------------------------------ Pa Mok: the haul, and the image ever after
-const IMAGE_L = 1.3;
 const BANK_ROT = -Math.atan2(BANK_DIR[1], BANK_DIR[0]);
+const BankTree: React.FC = () => (
+  <group>
+    <mesh position={[0, 0.25, 0]} castShadow>
+      <cylinderGeometry args={[0.06, 0.08, 0.5, 6]} />
+      <meshStandardMaterial color="#5a4128" roughness={0.9} />
+    </mesh>
+    <mesh position={[0, 0.78, 0]} castShadow>
+      <dodecahedronGeometry args={[0.45, 0]} />
+      <meshStandardMaterial color="#2f6a35" flatShading roughness={0.9} />
+    </mesh>
+  </group>
+);
+/** a monk standing: saffron robe over the left shoulder, shaved head; the Walker's build (~1.7 tall at scale 1) */
+const Monk: React.FC = () => (
+  <group>
+    {[-1, 1].map((x) => (
+      <mesh key={x} position={[x * 0.1, 0.3, 0]} castShadow>
+        <cylinderGeometry args={[0.07, 0.06, 0.6, 6]} />
+        <meshStandardMaterial color="#b98258" roughness={0.9} />
+      </mesh>
+    ))}
+    <mesh position={[0, 0.98, 0]} castShadow>
+      <capsuleGeometry args={[0.2, 0.62, 4, 8]} />
+      <meshStandardMaterial color="#c8661f" roughness={0.9} />
+    </mesh>
+    <mesh position={[0, 1.6, 0.02]} castShadow>
+      <sphereGeometry args={[0.14, 10, 8]} />
+      <meshStandardMaterial color="#b98258" roughness={0.9} />
+    </mesh>
+  </group>
+);
 const PaMok: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => {
   const im = imageAt(t, Y);
   const k = beatK('pamok', t);
@@ -141,8 +171,8 @@ const PaMok: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =
             // rollers: logs under the base, turning as it goes
             const off = ((j * 0.32 - im.u * 2.0) % 1.6 + 1.6) % 1.6 - 0.8;
             return (
-              <mesh key={j} position={[0, 0.03, off * 0.3]} rotation={[im.u * 30, 0, Math.PI / 2]}>
-                <cylinderGeometry args={[0.035, 0.035, IMAGE_L * 1.05, 6]} />
+              <mesh key={j} position={[0, 0.05, off * 0.55]} rotation={[im.u * 30, 0, Math.PI / 2]}>
+                <cylinderGeometry args={[0.06, 0.06, IMAGE_L * 1.05, 6]} />
                 <meshStandardMaterial color="#7a5232" roughness={0.9} />
               </mesh>
             );
@@ -150,19 +180,19 @@ const PaMok: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =
       </group>
       {/* the old viharn on the eroding bank: it leans toward the river as the bank goes, then is gone */}
       {Y < 1736 && (
-        <group position={[HAUL_FROM[0] - HAUL_DIR[0] * 0.15, 0, HAUL_FROM[1] - HAUL_DIR[1] * 0.15]} rotation-y={BANK_ROT}>
+        <group position={[HAUL_FROM[0], 0, HAUL_FROM[1]]} rotation-y={BANK_ROT}>
           <group rotation-x={-bk * 0.35} position-y={-bk * 0.25} scale={[1, 1 - smooth((k - 0.55) / 0.3), 1]}>
-            {[-1, 1].map((x) => (
-              <Box key={x} p={[x * 0.75, 0.3, -0.18]} s={[0.06, 0.6, 0.06]} c="#e9e2d2" />
+            {[-1, 0, 1].map((x) => (
+              <Box key={x} p={[x * IMAGE_L * 0.55, 0.42, -0.5]} s={[0.1, 0.84, 0.1]} c="#e9e2d2" />
             ))}
-            <Box p={[0, 0.25, -0.22]} s={[1.6, 0.5, 0.06]} c="#d9d0bd" />
+            <Box p={[0, 0.34, -0.56]} s={[IMAGE_L * 1.2, 0.68, 0.08]} c="#d9d0bd" />
           </group>
         </group>
       )}
       {/* the bank's edge breaking away: a raw earth face where the old site stood */}
       {bk > 0.02 && (
-        <group position={[HAUL_FROM[0] - HAUL_DIR[0] * 0.3, 0, HAUL_FROM[1] - HAUL_DIR[1] * 0.3]} rotation-y={BANK_ROT}>
-          <Box p={[0, 0.06, 0]} s={[1.8, 0.12, 0.22 * bk]} c="#8a6a48" />
+        <group position={[HAUL_FROM[0], 0, HAUL_FROM[1]]} rotation-y={BANK_ROT}>
+          <Box p={[0, 0.012, -0.25]} s={[IMAGE_L * 1.25, 0.02, 0.4 * bk]} c="#8a6a48" />
         </group>
       )}
       {/* the haulers on their two ropes */}
@@ -178,30 +208,52 @@ const PaMok: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =
           ) : null;
         })}
       {live &&
-        [-1, 1].map((line) => {
-          const len = 1.15 + ((HAULERS / 2) - 1) * 0.24;
-          const cx = im.x + HAUL_DIR[0] * (len / 2 + 0.1) + BANK_DIR[0] * line * 0.32;
-          const cz = im.z + HAUL_DIR[1] * (len / 2 + 0.1) + BANK_DIR[1] * line * 0.32;
+        ROPES.map((line) => {
+          const len = ropeStart + (PER_ROPE - 1) * ROPE_STEP;
+          const cx = im.x + HAUL_DIR[0] * (len / 2 + 0.25) + BANK_DIR[0] * line;
+          const cz = im.z + HAUL_DIR[1] * (len / 2 + 0.25) + BANK_DIR[1] * line;
           return (
             <mesh
               key={line}
-              position={[cx, 0.28, cz]}
+              position={[cx, 0.3, cz]}
               rotation-y={Math.atan2(HAUL_DIR[0], HAUL_DIR[1])}
               rotation-order="YXZ"
               rotation-x={Math.PI / 2}
             >
-              <cylinderGeometry args={[0.012, 0.012, len + 0.2, 4]} />
-              <meshStandardMaterial color="#c9b07a" />
+              <cylinderGeometry args={[0.022, 0.022, len, 5]} />
+              <meshStandardMaterial color="#d8c48a" />
             </mesh>
           );
         })}
+      {/* monks (saffron) and villagers watching from both sides of the new site */}
+      {live &&
+        Array.from({length: WATCHERS}, (_, i) => {
+          const w = watcherAt(i);
+          return (
+            <group key={i} position={[w.x, 0, w.z]} rotation-y={w.rot} scale={PERSON}>
+              {w.monk ? <Monk /> : <Walker step={0} i={i + 2} still />}
+            </group>
+          );
+        })}
+      {/* Wat Pa Mok's grounds on the bank: a chedi behind the new site and the bank's trees either side of the haul */}
+      <SmallChedi pos={[PAMOK_CHEDI[0], 0, PAMOK_CHEDI[1]]} scale={0.9} k={1} color="#e9e2d2" />
+      {PAMOK_TREES_AT.map(([x, z], j) => (
+        <group key={j} position={[x, 0, z]} scale={0.8 + hash(j + 40) * 0.5}>
+          <BankTree />
+        </group>
+      ))}
       {/* the new viharn round the image at its new place: walls, then the roof goes on */}
       {pk > 0.02 && (
         <group position={[HAUL_TO[0], 0, HAUL_TO[1]]} rotation-y={BANK_ROT}>
           {[-1, 1].map((z) => (
-            <Box key={z} p={[0, 0.2 * pk, z * 0.42]} s={[IMAGE_L * 1.3, 0.4 * pk, 0.05]} c="#efe9dc" />
+            <Box key={z} p={[0, 0.36 * pk, z * 0.62]} s={[IMAGE_L * 1.2, 0.72 * pk, 0.08]} c="#efe9dc" />
           ))}
-          {pk > 0.6 && <HipRoof w={IMAGE_L * 1.45} l={1.05} h={0.55} y={0.4} color="#8e3a2a" />}
+          {/* the roof grows out from the ridge (x and z), not switched on whole: at full size it covers the image in one frame */}
+          {smooth((pk - 0.5) / 0.5) > 0.02 && (
+            <group scale={[smooth((pk - 0.5) / 0.5), 1, smooth((pk - 0.5) / 0.5)]}>
+              <HipRoof w={IMAGE_L * 1.3} l={1.5} h={0.8} y={0.72} color="#8e3a2a" />
+            </group>
+          )}
         </group>
       )}
     </group>
@@ -247,6 +299,14 @@ const PalatChu: React.FC<{t: number}> = ({t}) => {
           </group>
         );
       })}
+      {Array.from({length: MUSTER_MEN}, (_, i) => {
+        const p = musterManAt(i, t);
+        return p ? (
+          <group key={`m${i}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON}>
+            <Walker step={t * 1.7 + i * 0.29} i={i} spear />
+          </group>
+        ) : null;
+      })}
       {lead && (
         <group position={[lead.x, 0, lead.z]} rotation-y={lead.rot} scale={PERSON * 1.15}>
           <Walker step={t * 1.6} i={0} spear />
@@ -261,11 +321,64 @@ const PalatChu: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: MARCHERS}, (_, i) => {
         const p = marcherAt(i, t);
         return p ? (
-          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON}>
+          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={[PERSON, PERSON * p.fade, PERSON]}>
             <Walker step={t * 1.6 + i * 0.27} i={i} spear />
           </group>
         ) : null;
       })}
+      {/* the Burmese line: indigo jackets, white headcloths, round shields; the war elephant behind with its howdah */}
+      {Array.from({length: BURMESE}, (_, i) => {
+        const p = burmeseAt(i, t);
+        return p ? (
+          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON}>
+            <Burmese step={p.moving ? t * 1.5 + i * 0.31 : 0} i={i} />
+          </group>
+        ) : null;
+      })}
+      {(() => {
+        const e = elephantAt(t);
+        return e ? (
+          <group position={[e.x, 0, e.z]} rotation-y={e.rot} scale={0.42}>
+            <Elephant step={e.moving ? t * 2.2 : 0} howdah />
+          </group>
+        ) : null;
+      })()}
+    </group>
+  );
+};
+/** a Burmese soldier: indigo jacket, white headcloth, a round shield and a short spear; ~1.7 tall at scale 1 */
+const Burmese: React.FC<{step: number; i: number}> = ({step, i}) => {
+  const a = Math.sin(step * Math.PI * 2) * 0.45;
+  return (
+    <group>
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 0.1, 0.85, 0]} rotation-x={a * s}>
+          <mesh position={[0, -0.42, 0]} castShadow>
+            <cylinderGeometry args={[0.07, 0.06, 0.84, 6]} />
+            <meshStandardMaterial color={i % 3 ? '#a8714a' : '#c68e5f'} roughness={0.9} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, 1.12, 0]} castShadow>
+        <capsuleGeometry args={[0.19, 0.4, 4, 8]} />
+        <meshStandardMaterial color="#26355e" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 1.6, 0.02]} castShadow>
+        <sphereGeometry args={[0.14, 10, 8]} />
+        <meshStandardMaterial color="#a8714a" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 1.74, 0.02]} scale={[0.17, 0.09, 0.17]}>
+        <sphereGeometry args={[1, 10, 6]} />
+        <meshStandardMaterial color="#f4f1ea" roughness={0.9} />
+      </mesh>
+      <mesh position={[-0.26, 1.1, 0.16]} rotation-x={Math.PI / 2}>
+        <cylinderGeometry args={[0.26, 0.26, 0.05, 12]} />
+        <meshStandardMaterial color="#8e3a2a" roughness={0.8} />
+      </mesh>
+      <mesh position={[0.26, 1.3, 0.1]} rotation-x={0.15} castShadow>
+        <cylinderGeometry args={[0.025, 0.025, 2.0, 5]} />
+        <meshStandardMaterial color="#6b4a2a" />
+      </mesh>
     </group>
   );
 };
@@ -283,6 +396,20 @@ const Move: React.FC<{t: number}> = ({t}) => {
             <Cart step={p.moving ? t * 1.2 + i : 0} />
           </group>
         ) : null;
+      })}
+      {/* the families walking beside their carts with what they carry, two to a cart */}
+      {Array.from({length: CARTS * 2}, (_, j) => {
+        const p = cartAt(j >> 1, t);
+        if (!p) return null;
+        const s = j % 2 ? 0.42 : -0.42;
+        const back = 0.35 + (j % 2) * 0.3;
+        const x = p.x + Math.cos(p.rot) * s - Math.sin(p.rot) * back;
+        const z = p.z - Math.sin(p.rot) * s - Math.cos(p.rot) * back;
+        return (
+          <group key={`w${j}`} position={[x, 0, z]} rotation-y={p.rot} scale={PERSON}>
+            <Walker step={p.moving ? t * 1.3 + j * 0.4 : 0} i={j + 1} load={j % 3 === 0} still={!p.moving} />
+          </group>
+        );
       })}
       {Array.from({length: FERRIES}, (_, i) => {
         const p = ferryAt(i, t);

@@ -100,8 +100,13 @@ export const NOI_LANE: P[] = [[-51.62, 10.66], [-53.15, 10.58], [-54.87, 5.61], 
 export const WISET_BANK: P = [-51.0, -3.9];
 
 // ---- ป่าโมก (ราว 2269): the reclining image is hauled on rollers inland, away from the eroding bank
-export const HAUL_FROM: P = PA_MOK_OLD;
-export const HAUL_TO: P = PA_MOK;
+/** the haul as drawn: both ends 0.45 inland of the pins, so the image (3.0 long, 0.9 deep since the owner's mid-clip
+ *  review) stands on the bank at the old site instead of reaching over the water */
+export const HAUL_FROM: P = [PA_MOK_OLD[0] - 0.682 * 0.45, PA_MOK_OLD[1] + 0.731 * 0.45];
+export const HAUL_TO: P = [PA_MOK[0] - 0.682 * 0.45, PA_MOK[1] + 0.731 * 0.45];
+/** the Palat Chu clash: where the volunteers' column halts and where the Burmese line stands across the field (along MARCH) */
+export const CLASH_V = 5.2;
+export const CLASH_B = 8.2;
 
 // ---- ขุนรองปลัดชู's volunteers (ราว 2302): they drill at Bang Chak, then march south down the Noi's west bank
 export const MUSTER: P = BANG_CHAK;

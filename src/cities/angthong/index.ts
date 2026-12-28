@@ -1,9 +1,9 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {AngThongLandmarks} from './Landmarks';
-import {ACTORS, FINALE_STALLS, SHELLS, WISET_HOUSES} from './actors';
+import {ACTORS, FINALE_STALLS, PAMOK_CHEDI, PAMOK_TREES_AT, SHELLS, WISET_HOUSES, along} from './actors';
 import {
-  BANG_CHAK, BANG_KAEO, BANG_KAEO_W, CHAI_SONGKHRAM, CHAI_SONGKHRAM_SITE, CHAO, CHAO_W, DRUMS, FAIR, HAUL_FROM, HAUL_TO, KHUN_IN, LANDING, MARCH,
+  BANG_CHAK, BANG_KAEO, BANG_KAEO_W, CLASH_B, CHAI_SONGKHRAM, CHAI_SONGKHRAM_SITE, CHAO, CHAO_W, DRUMS, FAIR, HAUL_FROM, HAUL_TO, KHUN_IN, LANDING, MARCH,
   MOVE_TOWN, MOVE_TRACK, NOI, NOI_W, R309N, R309S, R32, R33, R3195, TILE, TOWN, WAT_MUANG, WISET,
 } from './places';
 import {STORY} from './timeline';
@@ -45,6 +45,11 @@ for (let z = TILE.z0 + 3; z < TILE.z1; z += 5.5)
   }
 const xs = TOWN.map((p) => p[0]);
 const zs = TOWN.map((p) => p[1]);
+/** a point along the Palat Chu march, d units from the muster */
+const MARCH_AT = (d: number): P => {
+  const p = along(MARCH, d);
+  return [p.x, p.z];
+};
 const PA_MOK_MID: P = [(HAUL_FROM[0] + HAUL_TO[0]) / 2, (HAUL_FROM[1] + HAUL_TO[1]) / 2];
 
 /**
@@ -121,7 +126,10 @@ export const ANGTHONG: CityConfig = {
       [-12, 18, 16, -1e9],
       [WAT_MUANG[0], WAT_MUANG[1], 7.2, -1e9],
       [KHUN_IN[0], KHUN_IN[1], 3.4, -1e9],
-      [PA_MOK_MID[0], PA_MOK_MID[1], 2.4, -1e9],
+      [PA_MOK_MID[0], PA_MOK_MID[1], 3.4, -1e9],
+      // the Palat Chu field: the drill, the column's road south and the clash with the Burmese line
+      [BANG_CHAK[0] - 0.6, BANG_CHAK[1] + 3.0, 4.2, -1e9],
+      [MARCH_AT(CLASH_B)[0], MARCH_AT(CLASH_B)[1], 3.2, -1e9],
       [WISET[0] + 0.4, WISET[1] + 1.0, 6.4, -1e9],
       [BANG_CHAK[0] + 0.8, BANG_CHAK[1] - 0.4, 5.6, -1e9],
       [CHAI_SONGKHRAM_SITE[0], CHAI_SONGKHRAM_SITE[1], 0.9, -1e9],
@@ -139,13 +147,17 @@ export const ANGTHONG: CityConfig = {
       [WAT_MUANG[0], WAT_MUANG[1], 5.6],
       [WAT_MUANG[0] + 6.8, WAT_MUANG[1], 1.6],
       [KHUN_IN[0], KHUN_IN[1], 3.0],
-      [PA_MOK_MID[0], PA_MOK_MID[1], 1.8],
-            [BANG_CHAK[0], BANG_CHAK[1], 2.2],
+      [PA_MOK_MID[0], PA_MOK_MID[1], 2.4],
+      [BANG_CHAK[0], BANG_CHAK[1], 2.2],
+      // the Palat Chu battlefield, so the village's huts stay off it
+      [MARCH_AT(6.4)[0], MARCH_AT(6.4)[1], 4.6],
       [CHAI_SONGKHRAM_SITE[0], CHAI_SONGKHRAM_SITE[1], 0.6],
       [FAIR[0], FAIR[1], 4.0],
       [DRUMS[0], DRUMS[1] + 0.6, 1.6],
     ],
     footprints: [
+      ...PAMOK_TREES_AT.map(([x, z], j) => ({fp: {disc: [x, z, 0.4] as [number, number, number]}, label: `Pa Mok tree ${j}`})),
+      {fp: {disc: [...PAMOK_CHEDI, 0.5] as [number, number, number]}, label: 'Wat Pa Mok chedi'},
       ...WISET_HOUSES.map(([x, z], j) => ({fp: {disc: [x, z, 0.5] as [number, number, number]}, from: 1584, to: 1826, label: `Wiset house ${j}`})),
       ...SHELLS.map(([x, z], j) => ({fp: {disc: [x, z, 0.2] as [number, number, number]}, from: 1940, label: `drum shell ${j}`})),
       ...FINALE_STALLS.map(([x, z], j) => ({fp: {disc: [WAT_MUANG[0] + x, WAT_MUANG[1] + z, 0.4] as [number, number, number]}, from: 2025, label: `Wat Muang stall ${j}`})),
