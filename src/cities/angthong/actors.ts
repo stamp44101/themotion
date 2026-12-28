@@ -319,6 +319,23 @@ const lineDist = (p: P, pts: P[]) => Math.min(...pts.slice(1).map((b, i) => segD
 /** a farm stands clear of the later roads (they are built over the plain in the 1940s-60s) and of the rivers */
 const clearSite = ([x, z]: [number, number, number]) =>
   [R309N, R309S, R3195, R32, R33].every((r) => lineDist([x, z], r) > 1.2) && lineDist([x, z], NOI) > 1.1 && lineDist([x, z], CHAO) > 1.6;
+/** the buffalo herds grazing on the plain (were the engine's `life.buffalo`, same places and years): [x, z, r, count,
+ *  from, to]. Each beast's place in its herd is seeded as the engine seeded it. */
+export const HERDS: [number, number, number, number, number, number][] = [
+  [-30, 10, 3, 4, 1400, 1990],
+  [-18, 34, 3, 4, 1400, 2026],
+  [-36, -18, 3, 3, 1400, 1980],
+];
+export const buffaloAt = (g: number, i: number, t: number, rnd: (seed: string) => number) => {
+  const [hx, hz, hr] = HERDS[g];
+  const a = rnd(`bu${g}-${i}`) * Math.PI * 2;
+  const r = Math.sqrt(rnd(`bur${g}-${i}`)) * hr;
+  const x = hx + Math.cos(a) * r;
+  const z = hz + Math.sin(a) * r;
+  // never in the water
+  if (lineDist([x, z], NOI) < 0.9 || lineDist([x, z], CHAO) < 1.3) return null;
+  return {x: x + Math.sin(t * 0.3 + i) * 0.4, z, rot: a};
+};
 /** the village the muster path runs through: eleven stilt houses facing the path, and the trees round them */
 export const MUSTER_HOUSES: [number, number, number][] = [1.6, 3.4, 5.4, 7.4, 9.4, 11.4, 13.6, 15.8, 18.6, 21.6, 24.6].map((d, j) =>
   besidePath(MUSTER_ROAD, d, (j % 2 ? 1 : -1) * (1.2 + hash(j + 300) * 0.4)),

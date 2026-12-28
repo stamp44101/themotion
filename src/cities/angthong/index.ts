@@ -193,13 +193,8 @@ export const ANGTHONG: CityConfig = {
     // 20 west-south-west of the image, spread 0.8 so the field fills the frame behind it and none comes near the lens
     finaleAt: [WAT_MUANG[0] + 1.2 - 18.8, WAT_MUANG[1] - 6.8],
     finaleSpread: 0.8,
-    life: {
-      buffalo: [
-        {x: -30, z: 10, r: 3, count: 4, from: 1400, to: 1990},
-        {x: -18, z: 34, r: 3, count: 4, from: 1400, to: 2026},
-        {x: -36, z: -18, r: 3, count: 3, from: 1400, to: 1980},
-      ],
-    },
+    // the buffalo herds are drawn by the city (Landmarks.tsx, `Herds`) at the scale of the carts' oxen: the engine's herd
+    // draws each one as an elephant at 0.45, ~3x an ox, and read as giants beside the convoy (lead's review of b2594c9)
     cameraKeys: STORY.cameraKeys,
   },
   Landmarks: AngThongLandmarks,

@@ -1,10 +1,12 @@
 import React from 'react';
+import {random} from 'remotion';
+import {ramp} from '../../lib';
 import {Elephant, HipRoof, SmallChedi, Viharn} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {Cart, Walker} from '../nan/figures';
 import {
   BANK_DIR, BARGES, BUDDHA_H, CARTS, DRUMMERS, FAIR, FAIR_CROWD, FINALE_STALLS, FAIR_DRUM_R, FERRIES, HAULERS, HAUL_DIR, HAUL_FROM, HAUL_TO,
-  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, musterBannerAt, MUSTER_BRIDGE, MUSTER_HOUSES, MUSTER_TREES, MIGRANT_HOUSES, MIGRANT_TREES, MIGRANT_CARTS, MIGRANT_GROUPS, PER_GROUP, migrantAt, migrantCartAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
+  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, musterBannerAt, MUSTER_BRIDGE, MUSTER_HOUSES, MUSTER_TREES, MIGRANT_HOUSES, MIGRANT_TREES, HERDS, buffaloAt, MIGRANT_CARTS, MIGRANT_GROUPS, PER_GROUP, migrantAt, migrantCartAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
   clamp01, drummerAt, fairBoom, fairCrowdAt, ferryAt, festK, floodK, giltK, hash, haulerAt, heroPose, imageAt, leaderAt,
   marcherAt, pairAt, pairLook, pavilionK, porterAt, riceK, ringAt, riseK, scaffoldK, settlerAt, smooth, wisetBoatAt, wisetHouseK,
   workshopK,
@@ -728,6 +730,50 @@ const Farmsteads: React.FC<{th: TH}> = ({th}) => (
     </group>
   </group>
 );
+/** a water buffalo at the size of the carts' oxen (draw it at the carts' scale, 0.38): grey-black, on four legs, swept-back
+ *  horns; nose to +z, hooves on y = 0 */
+const Buffalo: React.FC<{step: number}> = ({step}) => (
+  <group>
+    <mesh position={[0, 0.95, 0]} scale={[0.42, 0.42, 0.82]} castShadow>
+      <sphereGeometry args={[1, 10, 8]} />
+      <meshStandardMaterial color="#4a4644" roughness={1} />
+    </mesh>
+    {[-1, 1].map((sx) =>
+      [-1, 1].map((sz) => (
+        <mesh key={`${sx}${sz}`} position={[sx * 0.24, 0.32, sz * 0.5]} rotation-x={Math.sin(step + sx * sz) * 0.25} castShadow>
+          <cylinderGeometry args={[0.08, 0.07, 0.64, 6]} />
+          <meshStandardMaterial color="#3c3836" roughness={1} />
+        </mesh>
+      )),
+    )}
+    <mesh position={[0, 0.82, 0.95]} scale={[0.2, 0.22, 0.3]} castShadow>
+      <sphereGeometry args={[1, 8, 6]} />
+      <meshStandardMaterial color="#4a4644" roughness={1} />
+    </mesh>
+    {[-1, 1].map((sx) => (
+      <mesh key={sx} position={[sx * 0.26, 1.0, 0.85]} rotation={[0.4, 0, sx * 1.1]}>
+        <coneGeometry args={[0.04, 0.42, 5]} />
+        <meshStandardMaterial color="#d8d0bc" roughness={0.8} />
+      </mesh>
+    ))}
+  </group>
+);
+const Herds: React.FC<{t: number; Y: number; th: TH}> = ({t, Y, th}) => (
+  <group>
+    {HERDS.map(([, , , count, from, to], g) => {
+      const k = ramp(Y, from, from + 5) * (1 - ramp(Y, to, to + 5));
+      if (k <= 0.02) return null;
+      return Array.from({length: count}, (_, i) => {
+        const b = buffaloAt(g, i, t, random);
+        return b ? (
+          <group key={`b${g}-${i}`} position={[b.x, th(b.x, b.z), b.z]} rotation-y={b.rot} scale={0.38 * k}>
+            <Buffalo step={t * 1.5 + i} />
+          </group>
+        ) : null;
+      });
+    })}
+  </group>
+);
 /** the men streaming to the muster behind the banner, 12.6-17 s */
 const Muster: React.FC<{t: number; th: TH}> = ({t, th}) => {
   const b = musterBannerAt(t);
@@ -765,6 +811,7 @@ export const AngThongLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrain
     {t > 3.2 && <PaMok t={t} Y={Y} night={night} />}
     <KhunIn night={night} />
     <Farmsteads th={terrainH} />
+    <Herds t={t} Y={Y} th={terrainH} />
     <Muster t={t} th={terrainH} />
     <PalatChu t={t} th={terrainH} />
     <Move t={t} th={terrainH} />
