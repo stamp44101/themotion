@@ -47,6 +47,7 @@ import {KAMPHAENGPHET} from './cities/kamphaengphet';
 import {TAK} from './cities/tak';
 import {LAMPHUN} from './cities/lamphun';
 import {NONGKHAI} from './cities/nongkhai';
+import {MUKDAHAN} from './cities/mukdahan';
 import {PHRAE} from './cities/phrae';
 import {ROIET} from './cities/roiet';
 import {SONGKHLA} from './cities/songkhla';
@@ -142,6 +143,7 @@ const KamphaengPhet: React.FC = () => <DioramaComposition city={KAMPHAENGPHET} /
 const Tak: React.FC = () => <DioramaComposition city={TAK} />;
 const Lamphun: React.FC = () => <DioramaComposition city={LAMPHUN} />;
 const NongKhai: React.FC = () => <DioramaComposition city={NONGKHAI} />;
+const Mukdahan: React.FC = () => <DioramaComposition city={MUKDAHAN} />;
 const Phrae: React.FC = () => <DioramaComposition city={PHRAE} />;
 const Roiet: React.FC = () => <DioramaComposition city={ROIET} />;
 const Songkhla: React.FC = () => <DioramaComposition city={SONGKHLA} />;
@@ -409,6 +411,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Tak" component={Tak} durationInFrames={(TAK.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Lamphun" component={Lamphun} durationInFrames={(LAMPHUN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="NongKhai" component={NongKhai} durationInFrames={(NONGKHAI.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
+    <Composition id="Mukdahan" component={Mukdahan} durationInFrames={(MUKDAHAN.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Phrae" component={Phrae} durationInFrames={(PHRAE.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Roiet" component={Roiet} durationInFrames={(ROIET.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
     <Composition id="Songkhla" component={Songkhla} durationInFrames={(SONGKHLA.story.duration ?? SECONDS) * FPS} fps={FPS} width={W} height={H} />
