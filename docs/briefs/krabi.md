@@ -131,3 +131,8 @@ slope rose 0.9 units over the river bed.
 stays ≥ 8 units from the river and the landing. Stills are in `krabi_fix/`:
 - 11 s and 14 s, the flagged beat;
 - 56 s and 58.5 s, the end, where เขาพนมเบญจา sits behind the peaks.
+
+**Second fix (lead):** two people stood in the river channel at 11 s, just upstream of the governor's boat. They were that
+boat's own crew. `PlankBoat` spaced canopied crew 0.6 L apart, so with 4 crew the last two stood off the bow. The crew are
+now spread evenly inside the hull, and the boats of the move at 18 s are right too. Stills:
+`krabi_fix/f0330.jpg` and `krabi_fix/f0540.jpg`.

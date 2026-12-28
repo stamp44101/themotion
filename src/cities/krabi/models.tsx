@@ -263,7 +263,8 @@ export const PlankBoat: React.FC<{L?: number; c?: string; canopy?: string; crew?
         </mesh>
       )}
       {Array.from({length: crew}, (_, i) => (
-        <group key={i} position={[0, 0.1, (canopy ? -L * 0.34 : -L * 0.3) + i * (canopy ? L * 0.6 : 0.22)]} scale={0.3}>
+        // the crew sit in the hull, spread evenly from stern to bow (never past the ends, where they would stand in the water)
+        <group key={i} position={[0, 0.1, crew > 1 ? -L * 0.3 + (i * L * 0.6) / (crew - 1) : 0]} scale={0.3}>
           <Figure c={CLOTHES[i % 3]} />
           {i === 0 && (
             <mesh position={[0.4, 0.6, 0]} rotation-z={-0.4 + Math.sin(step * 4) * 0.15}>
