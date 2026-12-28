@@ -142,7 +142,7 @@ export const passengerAt = (i: number, t: number): P => {
 export {STATION};
 
 // ------------------------------------------------------------------ the central mosque (ราว 2527)
-export const mosqueK = (Y: number) => smooth((Y - 1977.5) / 6.5);
+export const mosqueK = (Y: number) => smooth((Y - 1978) / 7);
 export const WORSHIPPERS = 12;
 /** men in white walk up from the south to the mosque for prayer once it stands */
 export const worshipperAt = (i: number, t: number) => {
@@ -215,7 +215,7 @@ export const ACTORS: Actor[] = [
   },
   {id: 'web-roads', during: [26.0, 33.4], size: 6, at: () => [0, 0.3, 0]},
   {id: 'mosque', during: [35.0, 38.4], size: 2.4, tall: 4.6, at: () => [MOSQUE[0], 0.5, MOSQUE[1]]},
-  {id: 'skywalk', during: [42.0, 44.2], size: 1.6, at: (_t, ctx) => [SKYWALK[0], (ctx.ground?.(SKYWALK[0], SKYWALK[1]) ?? 5) + 0.6, SKYWALK[1]]},
+  {id: 'skywalk', during: [42.8, 44.2], size: 1.6, at: (_t, ctx) => [SKYWALK[0], (ctx.ground?.(SKYWALK[0], SKYWALK[1]) ?? 5) + 0.6, SKYWALK[1]]},
   {id: 'park-crowd', during: [45.8, 48.0], size: 1.6, at: () => [KWAN_PARK[0], 0.4, KWAN_PARK[1]]},
   // the callback: the hero's web comes back lit over the real rings and radials, the gilt pillar in its shrine at its centre
   {id: 'lit-web', role: 'callback', during: [48.6, 54.2], size: 4.0, at: () => [0, 0.2, 0]},

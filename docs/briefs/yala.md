@@ -125,3 +125,12 @@ one build. Finale kicker "ราว พ.ศ. 1300 – 2569".
    58, 59 and 59.8 s: max mean-luma step 1.8 (limit 8).
 4. **The landing reads "พ.ศ. 2569"** with no ราว from 2568.5 on (checked in full-size crops at 55.0, 55.4, 55.7 and 56.0 s).
 - Contact sheet `yala_v2_contact.jpg`; `npm run check` 0 errors; soundtrack -16.0 LUFS, -1.6 dBTP.
+
+## v3 ([local] render notes, cloud, 28 Dec 2569)
+- **Frame 1159 (38.63 s):** the counter jumped 2529→2553 in one frame at the mosque/skywalk boundary, so the modern town
+  appeared at once. The mosque beat now runs ราว 2518→2548 and the skywalk beat 2549→2564, so the town grows steadily round the
+  mosque (the skywalk still rises as the counter passes 2559–2563). Consecutive stills 1152–1166: max mean-luma step 2.1.
+- **Frame 1050 (35.0 s):** the mosque's base popped in at full width. The whole building and its pool now grow outward as well
+  as up (from 15% width), over ราว 2521–2528; the clearing is cut at the beat's first year. Consecutive stills 1044–1056: max
+  step 1.4.
+- Stills: `yala_v3_fix_stills.jpg` (34.9, 35.1, 35.4, 38.3, 38.6, 39.1 s). `npm run check` 0 errors.

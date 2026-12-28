@@ -526,7 +526,8 @@ const CentralMosque: React.FC<{Y: number; night: number}> = ({Y, night}) => {
   const glow = night > 0.3 ? night : 0;
   return (
     <group position={[MOSQUE[0], 0, MOSQUE[1]]} rotation-y={-0.4} scale={1.6}>
-      <group scale={[1, k, 1]}>
+      {/* the whole building grows outward as well as up (a slab grown by its height alone pops in at full width) */}
+      <group scale={[0.15 + 0.85 * k, k, 0.15 + 0.85 * k]}>
         <Box p={[0, 0.08, 0]} s={[3.2, 0.16, 2.8]} c="#e8e2d2" />
         <Box p={[0, 0.62, 0]} s={[2.2, 0.95, 2.0]} c="#f4efe2" />
         {[-1, 1].map((s) =>
@@ -570,8 +571,8 @@ const CentralMosque: React.FC<{Y: number; night: number}> = ({Y, night}) => {
         </group>
       </group>
       {/* the long reflecting pool in front (south) of the facade */}
-      <mesh position={[0, 0.04, 2.0]} receiveShadow>
-        <boxGeometry args={[0.8, 0.05, 1.3 * k]} />
+      <mesh position={[0, 0.04, 2.0]} scale={[k, 1, k]} receiveShadow>
+        <boxGeometry args={[0.8, 0.05, 1.3]} />
         <meshStandardMaterial color="#3f8fc0" roughness={0.5} metalness={0.1} />
       </mesh>
     </group>

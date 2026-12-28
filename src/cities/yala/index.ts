@@ -129,7 +129,7 @@ export const YALA: CityConfig = {
       [STATION[0], STATION[1], 2.8, 1893],
       [STATION[0] - 2.0, STATION[1] + 2.6, 2.4, 1893],
       // the mosque's compound (mosque beat), the skywalk's crown (skywalk beat), the park (grow beat)
-      [MOSQUE[0], MOSQUE[1] + 1.0, 3.4, 1977],
+      [MOSQUE[0], MOSQUE[1] + 1.0, 3.4, 1975.2],
       [SKYWALK[0], SKYWALK[1], 1.6, 2015],
       [KWAN_PARK[0], KWAN_PARK[1], 2.2, 1950],
     ],
