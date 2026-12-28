@@ -92,6 +92,40 @@ export const Beater: React.FC = () => (
 // ------------------------------------------------------------------ the great seated image of Wat Muang
 const mix = (a: string, b: string, u: number) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), u).getHexString();
 /** a part that goes up from its own foot (y0), not squashed onto the ground */
+type V3 = [number, number, number];
+const UP = new THREE.Vector3(0, 1, 0);
+/** a capsule from a to b (both ends rounded): one limb segment, so two segments that share a point meet at a joint */
+const Seg: React.FC<{a: V3; b: V3; r: number; children: React.ReactNode}> = ({a, b, r, children}) => {
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const len = d.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize());
+  return (
+    <mesh position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q} castShadow>
+      <capsuleGeometry args={[r, Math.max(0.001, len), 4, 10]} />
+      {children}
+    </mesh>
+  );
+};
+/** a flat band from a to b, w wide and th thick, its face turned toward +z (the robe's sash) */
+const Band: React.FC<{a: V3; b: V3; w: number; th: number; children: React.ReactNode}> = ({a, b, w, th, children}) => {
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const q = new THREE.Quaternion().setFromUnitVectors(UP, d.clone().normalize());
+  return (
+    <mesh position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q}>
+      <boxGeometry args={[w, d.length(), th]} />
+      {children}
+    </mesh>
+  );
+};
+/** the sash's path down the front of the torso (shoulder +x to waist -x), each point just proud of the elliptical
+ *  surface (cylinder r 0.13 at y 0.12 to 0.18 at y 0.42, z scaled 0.7, centre z -0.03), so the band lies on the chest */
+const SASH: V3[] = Array.from({length: 7}, (_, i) => {
+  const u = i / 6;
+  const x = 0.115 - u * 0.23;
+  const y = 0.435 - u * 0.27;
+  const r = 0.13 + 0.05 * (Math.min(0.42, y) - 0.12) / 0.3;
+  return [x, y, -0.03 + 0.7 * Math.sqrt(Math.max(0, r * r - x * x)) + 0.012] as V3;
+});
 const Part: React.FC<{k: number; y0?: number; children: React.ReactNode}> = ({k, y0 = 0, children}) =>
   k < 0.02 ? null : (
     <group position={[0, y0, 0]} scale={[1, k, 1]}>
@@ -163,33 +197,22 @@ export const GreatBuddha: React.FC<{rise: number; gilt: number; flood?: number}>
             <sphereGeometry args={[0.18, 16, 10]} />
             {M}
           </mesh>
-          <mesh position={[-0.07, 0.3, 0.06]} rotation-z={-0.45} scale={[0.04, 0.2, 0.02]}>
-            <boxGeometry args={[1, 1, 1]} />
-            {MD}
-          </mesh>
-        </Part>
-        {/* the arms: the left hand in the lap; the right forearm down over the right knee, fingers to the earth */}
-        <Part k={kArms} y0={0.06}>
-          {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * 0.2, 0.33, -0.01]} rotation={[0.18, 0, s * 0.14]} castShadow>
-              <capsuleGeometry args={[0.044, 0.16, 4, 10]} />
-              {M}
-            </mesh>
+          {/* the sash: one band from the left shoulder (+x) across the chest to the right side of the waist (-x) */}
+          {SASH.slice(1).map((b, i) => (
+            <Band key={i} a={SASH[i]} b={b} w={0.05} th={0.016}>{MD}</Band>
           ))}
-          <mesh position={[-0.1, 0.14, 0.1]} rotation={[0, 0.8, Math.PI / 2]} castShadow>
-            <capsuleGeometry args={[0.038, 0.15, 4, 10]} />
-            {M}
-          </mesh>
-          <mesh position={[-0.02, 0.12, 0.13]} scale={[0.07, 0.025, 0.05]}>
-            <sphereGeometry args={[1, 10, 6]} />
-            {M}
-          </mesh>
-          <mesh position={[0.22, 0.17, 0.12]} rotation={[0.7, 0, 0.12]} castShadow>
-            <capsuleGeometry args={[0.038, 0.16, 4, 10]} />
-            {M}
-          </mesh>
-          <mesh position={[0.24, 0.07, 0.2]} rotation-x={0.5} scale={[0.035, 0.06, 0.02]}>
-            <sphereGeometry args={[1, 8, 6]} />
+        </Part>
+        {/* the arms in ปางมารวิชัย. The image faces +z, so its right is -x: the right arm hangs from the shoulder, bends at
+            the elbow and lays the hand over the right knee, fingers to the earth; the left forearm comes in to the lap and the
+            left hand rests there palm up. Each arm is one chain, shoulder (sunk in the torso) to elbow to wrist. */}
+        <Part k={kArms} y0={0.06}>
+          <Seg a={[-0.17, 0.42, -0.03]} b={[-0.25, 0.24, 0.02]} r={0.045}>{M}</Seg>
+          <Seg a={[-0.25, 0.24, 0.02]} b={[-0.23, 0.14, 0.17]} r={0.038}>{M}</Seg>
+          <Seg a={[-0.23, 0.14, 0.17]} b={[-0.222, 0.08, 0.235]} r={0.026}>{M}</Seg>
+          <Seg a={[0.17, 0.42, -0.03]} b={[0.25, 0.24, 0.02]} r={0.045}>{M}</Seg>
+          <Seg a={[0.25, 0.24, 0.02]} b={[0.07, 0.15, 0.16]} r={0.038}>{M}</Seg>
+          <mesh position={[0.025, 0.147, 0.168]} rotation-y={0.25} scale={[0.058, 0.02, 0.042]} castShadow>
+            <sphereGeometry args={[1, 12, 8]} />
             {M}
           </mesh>
         </Part>

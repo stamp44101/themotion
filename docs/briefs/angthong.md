@@ -156,3 +156,8 @@ Notes for the owner:
   camera looks at Wat Muang from the east (az 76 to 66), so the lanterns rise from 20 units west-south-west of the image
   (`finaleAt` [-58.7, -7.7]) at spread 0.8: a field of small lanterns over the town behind the Buddha and the title, none
   on the statue or near the lens. Luma 1640-1720: max step 3.63. Stills: `angthong_fix/finale_1680/1740/1785.png`.
+- Wat Muang's great Buddha ([local], comment 8142762906): the arms are now connected chains (`Seg`, a capsule between two
+  points): shoulder sunk in the torso, elbow, wrist. The pose is ปางมารวิชัย the right way round (the image faces +z, so
+  its right is -x): the right hand over the right knee, fingers to the earth; the left hand palm up in the lap. The sash
+  is one band from the left shoulder to the right of the waist, laid on the chest's curve (`SASH`). Close stills:
+  `angthong_fix/buddha_1320_close.jpg` (44 s, concrete), `buddha_1740_close.jpg` (58 s, gilt).
