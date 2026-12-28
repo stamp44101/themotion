@@ -250,3 +250,5 @@ The reclining Buddha and its haulers (10-13 s) and the two armies (18-19.5 s) ar
   - The path now bends round its north-east; the nearest cart or walker passes 1.37 from its centre.
   - Neither the viharn nor the old chedi (-34.5, -3.5) was covered by a site disc (each stands 2.6-2.8 off the
     one at +6.8). Both are now in `sites`, and the farms keep off the wat's grounds.
+- Strip: `angthong_buffalo_strip.jpg` (19.9-20.8 s at four stills a second, from 6fbe10a). Light steps over frames
+  580-636: max 4.92.
