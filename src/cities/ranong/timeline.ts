@@ -148,7 +148,7 @@ export const STORY = buildStory({
       kind: 'celebrate',
       t: [47.2, 54.4],
       year: [1998, 2025.5],
-      caption: {t0: 47.3, t1: 52.6, title: 'เมืองฝนแปดแดดสี่', sub: 'ฝนตกปีละกว่า 4,000 มม. เรือประมงออกทะเลยามค่ำ'},
+      caption: {t0: 47.3, t1: 52.6, title: 'เมืองฝนแปดแดดสี่', sub: 'ฝนปีละกว่า 4,000 มม. เรือออกทะเลยามค่ำ'},
       callouts: [{label: 'ดีบุกสร้างเมืองระนอง', dx: 120, dy: -170, p: [CALLBACK_AT[0], 9, CALLBACK_AT[1]], t0: 53.2, t1: 55.6}],
       camera: [RN_IN, RN_MID],
     },

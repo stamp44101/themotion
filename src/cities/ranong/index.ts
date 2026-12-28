@@ -135,6 +135,9 @@ export const RANONG: CityConfig = {
       [FISHPORT[0] + 0.6, FISHPORT[1], 0.9, 1700],
       [CUSTOMS[0] + 0.4, CUSTOMS[1], 0.7, 1700],
       [KAW_JETTY[0] - 0.5, KAW_JETTY[1] - 0.5, 0.8, 1700],
+      // the bank by the fishing port: a tall forest tree there stood right under the caption and hid the pier in the
+      // mangrove shot (44 s, [local]'s note on PR #116)
+      [-14.96, 6.25, 0.45, 1700],
     ],
     // a tin and orchard valley under the hills: no paddy squares
     paddies: [2100, 2101],
