@@ -138,6 +138,17 @@ landing. Every other moment reads "ราว พ.ศ." and keeps moving. `index.
    - Both are declared tall and are ≥ 80 px; the counter is exact on พ.ศ. 2569.
    - The Suvarnabhumi callout gives way to ตึกมหานคร.
 
+## v3 fix ([local]'s pre-render review, 28 Dec 2569)
+- **The canal banks:** the OSM ways of คลองคูเมืองเดิม, คลองบางกอกน้อย and คลองบางกอกใหญ่ ran on to the Chao Phraya's
+  centreline, so the engine drew their bank pieces out across the river (seen at 20.7 s and 34.3 s). `toRiverEdge`
+  (places.ts) now cuts every canal end that lies in the river where it meets the bank, and the Rop Krung moat's water
+  stops there too.
+- **The river glare at 9.7 s:** the engine's water is glossy (roughness 0.12). A matte skin (`MatteRiver`, roughness
+  0.75, a shade darker than the engine's water) now lies on the Chao Phraya just over the engine's surface, inside its
+  banks and under its flecks, so the low sun no longer throws a white glare behind the palace.
+- Stills: docs/briefs/bangkok_v3_fix_stills.jpg (9.7 s, 20.7 s, 34.3 s, 59.8 s). Finale luma: max 2.6 per frame,
+  end frame ≈ 61.6.
+
 ## Liberties in the timing
 - **Charoen Krung (2404)** comes in during the arun run, which reaches 2409 on the counter.
 - **Chakri Maha Prasat (2425)** appears as the rail hold starts, because the counter jumps over 2409→2439.

@@ -19,16 +19,16 @@ export const RIVER: P[] = [
   [15.6, 44.0],
 ];
 /** คลองคูเมืองเดิม (คลองหลอด): the Thonburi-era moat (dug 2314), there from the start */
-export const KHU_DOEM: P[] = [
+const KHU_DOEM_RAW: P[] = [
   [-3.3, -10.3], [-0.8, -7.1], [1.1, -4.9], [1.7, -2.5], [2.2, -0.2], [2.5, 2.7], [2.4, 5.5], [2.6, 8.9], [1.2, 10.7], [-0.4, 13.0],
 ];
 export const KHU_DOEM_W = 0.45;
 /** คลองบางกอกน้อย and คลองบางกอกใหญ่ on the Thonburi side (OSM ways; the in-tile reach) */
-export const BKK_NOI: P[] = [
+const BKK_NOI_RAW: P[] = [
   [-25.8, -26.9], [-24.9, -23.2], [-24.2, -20.6], [-23.1, -18.2], [-21.2, -15.7], [-19.2, -13.7], [-17.2, -12.1], [-15.1, -10.6],
   [-12.4, -9.7], [-8.4, -9.5], [-5.2, -8.1],
 ];
-export const BKK_YAI: P[] = [
+const BKK_YAI_RAW: P[] = [
   [-25.8, 32.4], [-23.7, 33.1], [-20.1, 33.4], [-17.2, 33.0], [-14.6, 32.4], [-11.5, 31.3], [-9.6, 28.6], [-8.5, 23.1], [-7.7, 20.4],
   [-6.7, 17.8], [-5.5, 15.2], [-4.1, 13.0], [-2.3, 11.2],
 ];
@@ -73,6 +73,32 @@ export const nearestOn = (pts: P[], x: number, z: number) => {
   }
   return best;
 };
+
+/** a canal stops at the river's edge: the OSM ways run on to the river's centreline, and the engine draws the canal's bank
+ *  pieces as far as its path goes, out across the Chao Phraya. Cut each end that lies in the river where it meets the bank. */
+export const toRiverEdge = (pts: P[]): P[] => {
+  const edge = RIVER_W / 2;
+  const inRiver = (p: P) => nearestOn(RIVER, p[0], p[1]).d < edge;
+  const cut = (a: P, b: P): P => {
+    // a is on land, b in the river: bisect to the bank
+    let [lo, hi] = [0, 1];
+    for (let i = 0; i < 30; i++) {
+      const m = (lo + hi) / 2;
+      if (inRiver([a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m])) hi = m;
+      else lo = m;
+    }
+    return [a[0] + (b[0] - a[0]) * lo, a[1] + (b[1] - a[1]) * lo];
+  };
+  let out = [...pts];
+  while (out.length > 2 && inRiver(out[out.length - 1]) && inRiver(out[out.length - 2])) out.pop();
+  if (inRiver(out[out.length - 1])) out[out.length - 1] = cut(out[out.length - 2], out[out.length - 1]);
+  while (out.length > 2 && inRiver(out[0]) && inRiver(out[1])) out.shift();
+  if (inRiver(out[0])) out[0] = cut(out[1], out[0]);
+  return out;
+};
+export const KHU_DOEM: P[] = toRiverEdge(KHU_DOEM_RAW);
+export const BKK_NOI: P[] = toRiverEdge(BKK_NOI_RAW);
+export const BKK_YAI: P[] = toRiverEdge(BKK_YAI_RAW);
 
 // ---- Rattanakosin island: the river's east bank from the north mouth of คลองรอบกรุง to its south mouth, then the canal's
 // inner bank back north. The engine's `city` (ground, the house grid) follows it; the wall runs on it (Landmarks.tsx).

@@ -17,7 +17,7 @@ import {
 import {
   AIRPORT, ANANTA, AVENUE_TREES, BAIYOKE, EURO_BLOCKS, BAMRUNG_MUEANG, BTS_SIL, BTS_SUK, CHAKRI, CHAROEN_KRUNG, COVER_S, DEMOCRACY, DUSIT, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, MAHAKAN, MAHANAKHON, MEMORIAL, PALACE, PHRA_SUMEN, PILLAR, RAIL, RD_KLANG, ROP_KRUNG, ROP_W,
-  ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen,
+  ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen, RIVER, RIVER_W, toRiverEdge,
 } from './places';
 
 type P = [number, number];
@@ -91,11 +91,40 @@ const Hero: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+
+/** A matte skin on the Chao Phraya. The engine's water is glossy (roughness 0.12), and in the build beat the low sun threw a
+ * white glare off the river behind the palace. This skin lies just over the engine's water surface (y 0.1), inside its
+ * banks and under its drifting flecks, a shade darker than the engine's water (matte water reads lighter under the sun), at roughness 0.75. */
+const MatteRiver: React.FC = () => {
+  const w = RIVER_W - 0.36;
+  return (
+    <group>
+      {RIVER.slice(1).map((b, i) => {
+        const a = RIVER[i];
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        return (
+          <mesh key={i} position={[(a[0] + b[0]) / 2, 0.0985, (a[1] + b[1]) / 2]} rotation-y={Math.atan2(b[0] - a[0], b[1] - a[1])} receiveShadow>
+            <boxGeometry args={[w, 0.006, L]} />
+            <meshStandardMaterial color="#2a6c9c" roughness={0.75} metalness={0} />
+          </mesh>
+        );
+      })}
+      {RIVER.slice(1, -1).map(([x, z], i) => (
+        <mesh key={`j${i}`} position={[x, 0.0985, z]} receiveShadow>
+          <cylinderGeometry args={[w / 2, w / 2, 0.006, 16]} />
+          <meshStandardMaterial color="#2a6c9c" roughness={0.75} metalness={0} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
 // ------------------------------------------------------------------ the island: moat, walls, forts
 const Moat: React.FC<{Y: number}> = ({Y}) => {
   const k = moatK(Y);
   if (k < 0.01) return null;
-  const pts = head(ROP_KRUNG, k * pathLen(ROP_KRUNG));
+  // the moat's water stops at the river's edge at both mouths
+  const pts = toRiverEdge(head(ROP_KRUNG, k * pathLen(ROP_KRUNG)));
   if (pts.length < 2) return null;
   return (
     <group>
@@ -708,6 +737,7 @@ export const BangkokLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => {
   return (
     <group>
       <Hero t={t} />
+      <MatteRiver />
       <Moat Y={Y} />
       <Walls Y={Y} />
       <Palace Y={Y} glow={glow} />
