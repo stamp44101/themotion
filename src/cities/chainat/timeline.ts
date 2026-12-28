@@ -57,7 +57,7 @@ export const STORY = buildStory({
     ...between(DO_END, BP_IN, 4, 0.4),
     ...between(BP_END, END, 6, 0.5),
     END,
-    [60, DAM[0] - 0.3, 0.5, DAM[1] - 0.15, 12.5, 132, 21, 30],
+    [60, DAM[0] - 0.3, 1.3, DAM[1] - 0.15, 12.5, 132, 21, 30],
   ],
   beats: [
     {

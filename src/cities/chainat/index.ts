@@ -145,8 +145,8 @@ export const CHAINAT: CityConfig = {
     boats: [1321, 2026],
     finale: 'lanterns',
     // behind the dam as the closing camera sees it (it looks from the east-north-east, az ~130°): over the town's west bank
-    finaleAt: [30.4, 26.9],
-    finaleSpread: 0.45,
+    finaleAt: [32.4, 25.3],
+    finaleSpread: 0.42,
     life: {
       buffalo: [
         {x: 10, z: -36, r: 3, count: 4, from: 1321, to: 1990},
