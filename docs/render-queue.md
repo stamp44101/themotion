@@ -40,11 +40,15 @@ Render every 🔁 row at the commit shown, with #136 applied, and upload with `-
 
 The owner asked for fuller middles in six cities ([local]'s comments at 10:08 UTC). Each city filled its empty middle seconds while keeping the cover, story, captions, years, beat times, soundtrack and finale. The lead checked every strip, folded in [local]'s follow-up notes, and each PR has a `[cloud]` comment with the strip. Render the 🔁 rows at the commit shown, with #136 applied, and upload with `--clobber`.
 
+## Round 5 (28 Dec 2026, night)
+
+[local] asked for one more density round on #112, #133, #134 and #135 (comments 13:04-13:10 UTC). Each city fixed its spots in city data only. The lead checked every strip, and [local] passed the stills for #112, #132, #133 and #134. Render the 🔁 rows at the commit shown, with #136 applied, and upload with `--clobber`. #135 still waits for [local]'s look at its v5 stills.
+
 ## Queue
 
 | | PR | City | Branch | Render | Status |
 |---|---|---|---|---|---|
-| 1 | #112 | อ่างทอง | `claude/angthong` | `npm run render:angthong && npm run encode -- angthong` | 🔁 render `4e43213` (on #136, density round) |
+| 1 | #112 | อ่างทอง | `claude/angthong` | `npm run render:angthong && npm run encode -- angthong` | 🔁 render `0f6cf67` (on #136, round 5; stills passed) |
 | 2 | #113 | แม่ฮ่องสอน | `claude/maehongson` | `npm run render:maehongson && npm run encode -- maehongson` | ✅ on release (28 Dec) |
 | 3 | #114 | กระบี่ | `claude/krabi` | `npm run render:krabi && npm run encode -- krabi` | ✅ on release (28 Dec, with #136) |
 | 4 | #115 | มุกดาหาร | `claude/mukdahan` | `npm run render:mukdahan && npm run encode -- mukdahan` | ✅ on release (28 Dec) |
@@ -64,9 +68,9 @@ The owner asked for fuller middles in six cities ([local]'s comments at 10:08 UT
 | 18 | #129 | ปราจีนบุรี | `claude/prachinburi` | `npm run render:prachinburi && npm run encode -- prachinburi` | ✅ on release (28 Dec) |
 | 19 | #130 | ยะลา | `claude/yala` | `npm run render:yala && npm run encode -- yala` | ✅ on release (28 Dec) |
 | 20 | #131 | นราธิวาส | `claude/narathiwat` | `npm run render:narathiwat && npm run encode -- narathiwat` | ✅ on release (28 Dec, with #136) |
-| 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | 🔁 render `7d64664` (on #136, density round) |
-| 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | 🔁 render `86543b6` (on #136, density round) |
-| 23 | #134 | กรุงเทพมหานคร | `claude/bangkok` | `npm run render:bangkok && npm run encode -- bangkok` | 🔁 render `62f1622` (on #136, density round) |
-| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | 🔁 render `6aab0be` (on #136, density round) |
+| 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | 🔁 render `7d64664` (on #136; stills passed) |
+| 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | 🔁 render `f4ba12f` (on #136, round 5; stills passed) |
+| 23 | #134 | กรุงเทพมหานคร | `claude/bangkok` | `npm run render:bangkok && npm run encode -- bangkok` | 🔁 render `8e9c698` (on #136, round 5; stills passed) |
+| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | 🔁 render `816cc3c` (on #136, round 5; stills not yet seen by [local]) |
 
 After this queue the series has all 77 provinces. Old clips rendered before engine fix #111 (white paddy squares) should be re-rendered from `main` when there is time; that is a separate queue.
