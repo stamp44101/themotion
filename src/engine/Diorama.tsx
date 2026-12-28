@@ -1100,7 +1100,8 @@ const SPARK_DIRS = new Array(SPARKS).fill(0).map((_, j) => {
   return [r * Math.cos(a), u, r * Math.sin(a)];
 });
 
-/** One additive point cloud whose positions/colors are rewritten every frame. */
+/** One additive point cloud whose positions/colors are rewritten every frame. Never culled: three.js keeps the
+ * bounding sphere of the first draw, when every point may still wait below ground, and would then hide the cloud. */
 const GlowPoints: React.FC<{n: number; tex: THREE.Texture; size: number; fill: (a: THREE.BufferAttribute, cl: THREE.BufferAttribute) => void}> = ({
   n,
   tex,
@@ -1121,7 +1122,7 @@ const GlowPoints: React.FC<{n: number; tex: THREE.Texture; size: number; fill: (
     cl.needsUpdate = true;
   });
   return (
-    <points geometry={geo}>
+    <points geometry={geo} frustumCulled={false}>
       <pointsMaterial map={tex} vertexColors size={size} sizeAttenuation transparent depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   );
