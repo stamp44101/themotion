@@ -22,7 +22,10 @@ const FD_END: Key = [7.8, 3.4, 0.4, 1.3, 11.5, -4, 33, 30];
 // camp: close on the prince's war elephant from the east-south-east (the pond in front), walking in at the head of the
 // army and halting in the middle of the camp as the tents and banners go up round him and his escort spreads into a guard
 const CM_IN: Key = [9.0, -0.6, 0.7, 2.4, 16, 52, 40, 30];
-const CM_END: Key = [13.0, 0.9, 0.7, 1.75, 12.5, 66, 35, 30];
+const CM_END: Key = [12.6, 0.9, 0.7, 1.75, 12.5, 66, 35, 30];
+// leaving the camp: the drone rises north over the village and the line of the coming stockade, so the standing camp and
+// the marching army slide out of the bottom of the frame before the year jumps
+const CM_OUT: Key = [13.9, -1.5, 0.6, -8.5, 20, 20, 46, 30];
 // wota: Phra Wo and Phra Ta's stockade raised round the town, from the south-west
 const WT_IN: Key = [15.4, -0.4, 0.6, 0.6, 50, -34, 50, 30];
 const WT_END: Key = [18.0, -0.6, 0.6, 0.4, 46, -14, 52, 30];
@@ -55,7 +58,8 @@ export const STORY = buildStory({
   camera: [
     ...between(C1, FD_IN, 4),
     ...between(FD_END, CM_IN, 3),
-    ...between(CM_END, WT_IN, 3),
+    ...between(CM_END, CM_OUT, 4),
+    ...between(CM_OUT, WT_IN, 3),
     ...between(WT_END, FL_IN, 3),
     ...between(FL_END, AN_IN, 3),
     ...between(AN_END, GR_IN, 3),
@@ -92,7 +96,7 @@ export const STORY = buildStory({
       t: [8.4, 14.0],
       year: [1570, 1581],
       caption: {t0: 8.5, title: 'พระนเรศวรพักทัพที่นี่', sub: 'ตามเสด็จพระราชบิดา ประชวรไข้ทรพิษที่นี่'},
-      callouts: [{label: 'หนองบัว', dx: -110, dy: -150, p: [3.1, 0.4, 3.5], t0: 12.0, t1: 13.6}], // the pond's north-west lobe, in the close shot
+      callouts: [{label: 'หนองบัว', dx: -110, dy: -150, p: [3.1, 0.4, 3.5], t0: 11.6, t1: 12.8}], // the pond's north-west lobe, in the close shot
       camera: [CM_IN, CM_END],
     },
     {

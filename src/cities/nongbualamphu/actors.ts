@@ -178,11 +178,11 @@ const offPavilion = ([x, z]: P) => Math.hypot(x - PAVILION[0], z - PAVILION[1]) 
 export const TENTS: P[] = [...ringAt(2.6, 18, 0, 0.9, 0.9), ...ringAt(3.3, 22, 0.5, 0.86, 0.9, 1.2)].filter(offPavilion);
 /** the banners round him */
 export const BANNERS: P[] = ringAt(2.15, 12, 0.25, 0.3, 0.85, 1.3).filter(offPavilion);
-/** the camp goes up round him, then is struck tent by tent as the army marches off (12.5-13.9 s), each folding down in 0.45 s */
-const strikeAt = (i: number) => 12.5 + 0.95 * (((i * 7) % 11) / 10);
-export const tentK = (t: number, i = 0) => {
+/** the camp goes up round him and stays standing while the drone rises north off it (12.6-13.9 s): it is out of the
+ * bottom of the frame by ~13.4 s and only then taken away (13.75-13.9 s), before the year jumps to 2300 */
+export const tentK = (t: number, _i = 0) => {
   const k = beatK('camp', t);
-  return k < 0.28 || k > 1 ? 0 : smooth((k - 0.28) / 0.2) * (1 - smooth((t - strikeAt(i)) / 0.45));
+  return k < 0.28 || k > 1 ? 0 : smooth((k - 0.28) / 0.2) * (1 - smooth((t - 13.75) / 0.15));
 };
 export {CAMP_C};
 

@@ -205,3 +205,15 @@ At 13 s the king, his guard and the tents filled the frame; by 14 s all of it wa
 - **The camera's pull-out starts earlier:** its close key ends at 13.0 s instead of 13.6 s, so the camera is already rising toward the stockade shot as the army leaves. The "หนองบัว" callout stays in frame, and `check_story` (jerk, callouts, actors) passes. The king actor's window now ends at 12.9 s.
 - **Light:** the largest step over frames 380–470 (every frame) is 1.47 luma, at 468→469; luma ranges 75–120.
 - Strip, 13–15.5 s at two stills per second: docs/briefs/nongbualamphu_v4_camp_exit_strip.jpg.
+
+### v4.3 — the camp stays standing until the camera has left it (lead review of 7fb2b2b, 2026-12-28)
+At 7fb2b2b the tents folded down in view as flat shapes on the grass, and the 14 s frame was still the empty spot where the camp had stood.
+- **The camp stays up:** tents, banners and the pavilion no longer fold. The army still turns and marches off screen-left down the lane (unchanged since v4.2).
+- **The camera leaves the camp:**
+  - The close shot now ends at 12.6 s.
+  - A new key `CM_OUT` (13.9 s: target [-1.5, -8.5], dist 20, az 20, el 46) carries the drone north over the village. A projection check (`out/proj.ts`) puts every camp part and soldier out of frame at that key.
+  - The camp slides out of the bottom of the frame by ~13.4 s. It is removed at 13.75–13.9 s and the army fades at 13.65–13.95 s, both out of frame.
+  - By 14.0 s the lower two thirds show the village houses and trees, and the pull-out then carries on to the stockade shot.
+- **Checks:** the "หนองบัว" callout now runs 11.6–12.8 s, while the pond is in frame. `check_story` passes the jerk limit with four eased keys over 12.6–13.9 s.
+- **Light:** the largest step over frames 370–455 (every frame) is 1.61 luma; luma ranges 91–114.
+- Strip, 12.5–15 s at two stills per second: docs/briefs/nongbualamphu_v4_camp_exit_strip.jpg.
