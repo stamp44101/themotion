@@ -11,7 +11,7 @@ import {Monk} from '../saraburi/figures';
 import {
   BANK_CROWD, BARGES, DECK_Y, DIGGERS, FEST_CROWD, JARS, KHLONG_L, LATERAL_AT, LATERAL_N, LATERAL_S, MONK_BOATS, MON_HOUSES,
   OFFER_BOATS, PARTY, POTTERS, RANGSIT_BLOCKS, RED_CARS, SETTLERS, STUDENTS, TU_BLOCKS, WAVE_HOUSES, BOATS, atAlong, bankAt, bankK,
-  bargeAt, bargeK, beatK, PHAHON_X, PHAHON_Z, phahonK, RIBBON, trainK, trainZ, CAMPS, campK, FARMS, farmK, SPOIL, spoilK, TUFTS, tuftK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
+  bargeAt, bargeK, beatK, PHAHON_X, PHAHON_Z, phahonK, RIBBON, trainK, trainZ, CAMPS, campK, EARLY_PLOTS, earlyFarmK, FARMS, farmK, plotK, SPOIL, spoilK, TUFTS, tuftK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
   jarBoatK, jarK, jarPos, kilnK, lateralK, monkAt, monkK, offerAt, offerK, openK, partyAt, partyK, potterAt, potterK, redAt, redK,
   royalAt, royalK, settlerAt, settlerK, smokeK, smooth, studentAt, studentK, tuK, viaductK,
 } from './actors';
@@ -565,11 +565,21 @@ const Field: React.FC<{t: number; Y: number}> = ({t, Y}) => (
         </group>
       );
     })}
-    {FARMS.map((f, i) => {
-      const k = farmK(Y, f.built);
+    {EARLY_PLOTS.map((p, i) => {
+      const k = plotK(t, i);
       if (k < 0.02) return null;
       return (
-        <group key={`f${i}`} position={[f.x, 0, f.z]} rotation-y={f.rot} scale={[1, k, 1]}>
+        <mesh key={`p${i}`} position={[p.x, 0.05, p.z]} rotation-y={p.rot} scale={[p.w * k, 1, p.d * k]} receiveShadow>
+          <boxGeometry args={[1, 0.05, 1]} />
+          <meshStandardMaterial color={p.tone < 0.6 ? '#8fbf4a' : p.tone < 0.85 ? '#a9c95a' : '#cfc36a'} roughness={1} />
+        </mesh>
+      );
+    })}
+    {FARMS.map((f, i) => {
+      const k = Math.max(farmK(Y, f.built), f.early ? earlyFarmK(t, i) : 0);
+      if (k < 0.02) return null;
+      return (
+        <group key={`f${i}`} position={[f.x, 0, f.z]} rotation-y={f.rot} scale={k}>
           {/* a farmhouse on posts facing the canal, and a granary (ยุ้งข้าว) beside it */}
           {[-1, 1].map((sx) => [-1, 1].map((sz) => <Box key={`${sx}${sz}`} p={[sx * 0.2, 0.14, sz * 0.16]} s={[0.05, 0.28, 0.05]} c={TEAK} />))}
           <Box p={[0, 0.42, 0]} s={[0.52, 0.26, 0.42]} c={i % 3 ? TEAK : '#9a7650'} />
@@ -615,7 +625,7 @@ const Rangsit: React.FC<{Y: number}> = ({Y}) => (
       if (k < 0.02) return null;
       const h = b.h * (Y > 1990 ? 1.3 : 1);
       return (
-        <group key={i} position={[b.x, 0, b.z]} scale={[1, k, 1]}>
+        <group key={i} position={[b.x, 0, b.z]} scale={k}>
           <Box p={[0, h / 2, 0]} s={[b.w, h, b.d]} c={i % 4 ? '#e4ddcf' : '#cfc3ad'} />
           <Box p={[0, h + 0.03, 0]} s={[b.w + 0.06, 0.06, b.d + 0.06]} c={i % 3 ? '#8f8a84' : '#a4553a'} />
         </group>
@@ -641,7 +651,8 @@ const Thammasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const bk = smooth((k - b.k0) / 0.45);
         if (bk < 0.02) return null;
         return (
-          <group key={i} position={[b.x, 0, b.z]} scale={[1, bk, 1]}>
+          // the whole building grows from its footprint centre, walls and roof together (never a flat red plate on the ground)
+          <group key={i} position={[b.x, 0, b.z]} scale={bk}>
             <Box p={[0, b.h / 2, 0]} s={[b.w, b.h, b.d]} c="#f0ebe0" />
             <Box p={[0, b.h + 0.04, 0]} s={[b.w + 0.08, 0.08, b.d + 0.08]} c="#b8302c" />
           </group>
@@ -652,7 +663,7 @@ const Thammasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         const dk = smooth((k - 0.4) / 0.45);
         if (dk < 0.02) return null;
         return (
-          <group position={[TU_C[0], 0, TU_C[1]]} scale={[1, dk, 1]}>
+          <group position={[TU_C[0], 0, TU_C[1]]} scale={dk}>
             <Box p={[0, 0.5, 0]} s={[1.6, 1.0, 1.6]} c="#f3eee2" />
             <mesh position={[0, 1.0, 0]} castShadow>
               <sphereGeometry args={[0.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
@@ -810,7 +821,7 @@ export const PathumThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => 
           const k = smooth((Y - b.built) / 12);
           if (k < 0.02) return null;
           return (
-            <group key={i} position={[b.x, 0, b.z]} scale={[1, k, 1]}>
+            <group key={i} position={[b.x, 0, b.z]} scale={k}>
               <Box p={[0, b.h / 2, 0]} s={[b.w, b.h, b.d]} c={i % 3 ? '#e2dacb' : '#cdbfa6'} />
               {b.tile ? (
                 <HipRoof w={b.w + 0.1} l={b.d + 0.1} h={0.22} y={b.h} color={i % 2 ? '#b5553a' : '#8b8f8c'} />

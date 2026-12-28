@@ -325,8 +325,8 @@ export const SPOIL: {x: number; z: number; d: number; s: number}[] = (() => {
 export const spoilK = (t: number, d: number) => smooth((canalD(t) - d - 0.8) / 5) * (1 - smooth((t - 35.6) / 1.4));
 /** farmhouses on posts along the laterals and the main canal, each with its granary, built as the field is farmed (the
  *  company sold the land in plots along the canals) */
-export const FARMS: {x: number; z: number; rot: number; built: number; barn: boolean}[] = (() => {
-  const out: {x: number; z: number; rot: number; built: number; barn: boolean}[] = [];
+export const FARMS: {x: number; z: number; rot: number; built: number; barn: boolean; early: boolean}[] = (() => {
+  const out: {x: number; z: number; rot: number; built: number; barn: boolean; early: boolean}[] = [];
   let n = 0;
   LATERAL_AT.forEach((q, i) => {
     for (const off of [-4.4, -1.8, 1.8, 4.6, 7.6, 10.6]) {
@@ -335,7 +335,7 @@ export const FARMS: {x: number; z: number; rot: number; built: number; barn: boo
       const x = q.x + side * 0.85;
       const z = q.z + off;
       if (!fieldFree(x, z, -0.3) || z > 69.5) continue;
-      out.push({x, z, rot: side > 0 ? Math.PI / 2 : -Math.PI / 2, built: 1893 + i * 1.6 + Math.abs(off) * 0.8 + hash(n) * 3, barn: hash(n + 30) < 0.6});
+      out.push({x, z, rot: side > 0 ? Math.PI / 2 : -Math.PI / 2, built: 1893 + i * 1.6 + Math.abs(off) * 0.8 + hash(n) * 3, barn: hash(n + 30) < 0.6, early: i <= 2 && Math.abs(off) < 2});
     }
   });
   for (let d = 9, m = 0; d < KHLONG_L * 0.72; d += 3.4, m++) {
@@ -345,11 +345,46 @@ export const FARMS: {x: number; z: number; rot: number; built: number; barn: boo
     const x = p.x + Math.cos(p.rot) * side * 1.35;
     const z = p.z - Math.sin(p.rot) * side * 1.35;
     if (!fieldFree(x, z, -0.45)) continue;
-    out.push({x, z, rot: p.rot + (side > 0 ? 0 : Math.PI), built: 1891 + d * 0.12 + hash(n) * 3, barn: hash(n + 30) < 0.5});
+    out.push({x, z, rot: p.rot + (side > 0 ? 0 : Math.PI), built: 1891 + d * 0.12 + hash(n) * 3, barn: hash(n + 30) < 0.5, early: d < 34});
   }
   return out;
 })();
 export const farmK = (Y: number, b: number) => smooth((Y - b) / 12);
+/** the first farmsteads by the canal and the first laterals go up as the dig ends (still 2433 on the counter) */
+export const earlyFarmK = (t: number, i: number) => smooth((t - 29.4 - (i % 5) * 0.08) / 1.2);
+/** the first rice plots, ploughed and planted beside the canal and the first laterals as the dig ends; they hand over to the
+ *  engine's paddies as those fill the grid in the grow beat */
+export const EARLY_PLOTS: {x: number; z: number; w: number; d: number; rot: number; tone: number}[] = (() => {
+  const out: {x: number; z: number; w: number; d: number; rot: number; tone: number}[] = [];
+  let n = 0;
+  const ok = (x: number, z: number) =>
+    fieldFree(x, z, 0.5) &&
+    !CAMPS.some((c) => Math.hypot(x - c.x, z - c.z) < 1.3) &&
+    !FARMS.some((f) => Math.hypot(x - f.x, z - f.z) < 1.2);
+  for (let d = 7; d < 40; d += 1.9) {
+    const p = along(KHLONG, d);
+    for (const off of [-3.4, -2.5, 2.5, 3.4, -4.4, 4.4]) {
+      n++;
+      const x = p.x + Math.cos(p.rot) * off;
+      const z = p.z - Math.sin(p.rot) * off;
+      if (!ok(x, z) || hash(n + 900) < 0.15) continue;
+      out.push({x, z, w: 1.6, d: 0.75, rot: p.rot, tone: hash(n + 910)});
+    }
+  }
+  LATERAL_AT.slice(0, 3).forEach((q) => {
+    for (let dz = -4.6; dz <= 9; dz += 1.0) {
+      for (const dx of [-1.5, 1.5]) {
+        n++;
+        const x = q.x + dx;
+        const z = q.z + dz;
+        if (!ok(x, z) || hash(n + 920) < 0.2) continue;
+        out.push({x, z, w: 1.4, d: 0.8, rot: 0, tone: hash(n + 930)});
+      }
+    }
+  });
+  return out;
+})();
+export const plotK = (t: number, i: number) => smooth((t - 29.2 - (i % 7) * 0.05) / 1.2) * (1 - smooth((t - 33.6 - (i % 5) * 0.2) / 1.3));
 
 /** ถนนพหลโยธิน between the railway and Thammasat, from the campus gate south to Rangsit, and the houses and shophouses that
  *  lined it from the 1950s-70s (the corridor the camera follows from Thammasat to Rangsit) */
