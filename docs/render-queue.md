@@ -21,33 +21,48 @@ npm run render:<slug> && npm run encode -- <slug>
   Re-run check + render + encode, commit to the same branch as stamp44101, push, and note the fix in the PR comment.
 - Do not merge. The owner says "merge" after he has seen the clips; the lead then merges #112–#135 in order.
 
+## Round 2 (28 Dec 2026)
+
+[local]'s comments of 28 Dec were fixed in each city's data and pushed; every PR has a `[cloud] fixed` comment with stills, origin/main merged and `npm run check` at 0 errors. The lead checked each set of stills. Render every row not ✅, top to bottom; for 🔁 rows upload with `--clobber` to replace the old clip. #119 Chaiyaphum: please confirm frame 1030 is no longer black (the cloud render could not reproduce it).
+
+## Round 3 (28 Dec 2026, afternoon)
+
+All of [local]'s comments up to 07:50 UTC are fixed, and the lead checked each set of stills:
+- finale lanterns or bursts placed behind the subject with the new `finaleAt` / `finaleSpread` (PR #136)
+- the mirrored Buddha images (Ang Thong, Amnat Charoen, Narathiwat, Chai Nat)
+- the camera light steps (Satun, Amnat Charoen)
+- the one-frame pops (Sing Buri, Sa Kaeo)
+
+Render every 🔁 row at the commit shown, with #136 applied, and upload with `--clobber`. The ✅ rows are final.
+#136 (engine: finale culling plus `finaleAt`) waits for the owner's "merge" and should go in before the city PRs.
+
 ## Queue
 
 | | PR | City | Branch | Render | Status |
 |---|---|---|---|---|---|
-| 1 | #112 | อ่างทอง | `claude/angthong` | `npm run render:angthong && npm run encode -- angthong` | ☐ |
-| 2 | #113 | แม่ฮ่องสอน | `claude/maehongson` | `npm run render:maehongson && npm run encode -- maehongson` | ☐ |
-| 3 | #114 | กระบี่ | `claude/krabi` | `npm run render:krabi && npm run encode -- krabi` | ☐ |
-| 4 | #115 | มุกดาหาร | `claude/mukdahan` | `npm run render:mukdahan && npm run encode -- mukdahan` | ☐ |
-| 5 | #116 | ระนอง | `claude/ranong` | `npm run render:ranong && npm run encode -- ranong` | ☐ |
-| 6 | #117 | สิงห์บุรี | `claude/singburi` | `npm run render:singburi && npm run encode -- singburi` | ☐ |
-| 7 | #118 | สระแก้ว | `claude/sakaeo` | `npm run render:sakaeo && npm run encode -- sakaeo` | ☐ |
-| 8 | #119 | ชัยภูมิ | `claude/chaiyaphum` | `npm run render:chaiyaphum && npm run encode -- chaiyaphum` | ☐ |
-| 9 | #120 | สตูล | `claude/satun` | `npm run render:satun && npm run encode -- satun` | ☐ |
-| 10 | #121 | ชัยนาท | `claude/chainat` | `npm run render:chainat && npm run encode -- chainat` | ☐ |
-| 11 | #122 | นครนายก | `claude/nakhonnayok` | `npm run render:nakhonnayok && npm run encode -- nakhonnayok` | ☐ |
-| 12 | #123 | พัทลุง | `claude/phatthalung` | `npm run render:phatthalung && npm run encode -- phatthalung` | ☐ |
-| 13 | #124 | อุทัยธานี | `claude/uthaithani` | `npm run render:uthaithani && npm run encode -- uthaithani` | ☐ |
-| 14 | #125 | มหาสารคาม | `claude/mahasarakham` | `npm run render:mahasarakham && npm run encode -- mahasarakham` | ☐ |
-| 15 | #126 | นนทบุรี | `claude/nonthaburi` | `npm run render:nonthaburi && npm run encode -- nonthaburi` | ☐ |
-| 16 | #127 | ชุมพร | `claude/chumphon` | `npm run render:chumphon && npm run encode -- chumphon` | ☐ |
-| 17 | #128 | อำนาจเจริญ | `claude/amnatcharoen` | `npm run render:amnatcharoen && npm run encode -- amnatcharoen` | ☐ |
-| 18 | #129 | ปราจีนบุรี | `claude/prachinburi` | `npm run render:prachinburi && npm run encode -- prachinburi` | ☐ |
-| 19 | #130 | ยะลา | `claude/yala` | `npm run render:yala && npm run encode -- yala` | ☐ |
-| 20 | #131 | นราธิวาส | `claude/narathiwat` | `npm run render:narathiwat && npm run encode -- narathiwat` | ☐ |
-| 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | ☐ |
-| 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | ☐ |
-| 23 | #134 | กรุงเทพมหานคร | `claude/bangkok` | `npm run render:bangkok && npm run encode -- bangkok` | ☐ |
-| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | ☐ |
+| 1 | #112 | อ่างทอง | `claude/angthong` | `npm run render:angthong && npm run encode -- angthong` | 🔁 render `41df774` (on #136) |
+| 2 | #113 | แม่ฮ่องสอน | `claude/maehongson` | `npm run render:maehongson && npm run encode -- maehongson` | ✅ on release (28 Dec) |
+| 3 | #114 | กระบี่ | `claude/krabi` | `npm run render:krabi && npm run encode -- krabi` | 🔁 render `2922040` (on #136) |
+| 4 | #115 | มุกดาหาร | `claude/mukdahan` | `npm run render:mukdahan && npm run encode -- mukdahan` | ✅ on release (28 Dec) |
+| 5 | #116 | ระนอง | `claude/ranong` | `npm run render:ranong && npm run encode -- ranong` | ✅ on release (28 Dec) |
+| 6 | #117 | สิงห์บุรี | `claude/singburi` | `npm run render:singburi && npm run encode -- singburi` | 🔁 render `5e0a5d3` (on #136) |
+| 7 | #118 | สระแก้ว | `claude/sakaeo` | `npm run render:sakaeo && npm run encode -- sakaeo` | 🔁 render `dbc860a` (on #136) |
+| 8 | #119 | ชัยภูมิ | `claude/chaiyaphum` | `npm run render:chaiyaphum && npm run encode -- chaiyaphum` | ✅ on release (28 Dec) |
+| 9 | #120 | สตูล | `claude/satun` | `npm run render:satun && npm run encode -- satun` | 🔁 render `987755d` (on #136) |
+| 10 | #121 | ชัยนาท | `claude/chainat` | `npm run render:chainat && npm run encode -- chainat` | 🔁 render `067e7f6` (on #136) |
+| 11 | #122 | นครนายก | `claude/nakhonnayok` | `npm run render:nakhonnayok && npm run encode -- nakhonnayok` | 🔁 render `b9ce39e` (on #136) |
+| 12 | #123 | พัทลุง | `claude/phatthalung` | `npm run render:phatthalung && npm run encode -- phatthalung` | ✅ on release (28 Dec) |
+| 13 | #124 | อุทัยธานี | `claude/uthaithani` | `npm run render:uthaithani && npm run encode -- uthaithani` | ✅ on release (28 Dec) |
+| 14 | #125 | มหาสารคาม | `claude/mahasarakham` | `npm run render:mahasarakham && npm run encode -- mahasarakham` | ✅ on release (28 Dec) |
+| 15 | #126 | นนทบุรี | `claude/nonthaburi` | `npm run render:nonthaburi && npm run encode -- nonthaburi` | ✅ on release (28 Dec) |
+| 16 | #127 | ชุมพร | `claude/chumphon` | `npm run render:chumphon && npm run encode -- chumphon` | 🔁 render `b206829` (on #136) |
+| 17 | #128 | อำนาจเจริญ | `claude/amnatcharoen` | `npm run render:amnatcharoen && npm run encode -- amnatcharoen` | 🔁 render `ace9fce` (on #136) |
+| 18 | #129 | ปราจีนบุรี | `claude/prachinburi` | `npm run render:prachinburi && npm run encode -- prachinburi` | ✅ on release (28 Dec) |
+| 19 | #130 | ยะลา | `claude/yala` | `npm run render:yala && npm run encode -- yala` | ✅ on release (28 Dec) |
+| 20 | #131 | นราธิวาส | `claude/narathiwat` | `npm run render:narathiwat && npm run encode -- narathiwat` | 🔁 render `70e4f73` (on #136) |
+| 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | 🔁 render `772939d` (on #136) |
+| 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | ✅ on release (28 Dec) |
+| 23 | #134 | กรุงเทพมหานคร | `claude/bangkok` | `npm run render:bangkok && npm run encode -- bangkok` | ✅ on release (28 Dec) |
+| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | ✅ on release (28 Dec) |
 
 After this queue the series has all 77 provinces. Old clips rendered before engine fix #111 (white paddy squares) should be re-rendered from `main` when there is time; that is a separate queue.
