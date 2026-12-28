@@ -149,6 +149,24 @@ landing. Every other moment reads "ราว พ.ศ." and keeps moving. `index.
 - Stills: docs/briefs/bangkok_v3_fix_stills.jpg (9.7 s, 20.7 s, 34.3 s, 59.8 s). Finale luma: max 2.6 per frame,
   end frame ≈ 61.6.
 
+## The middle (the owner's note via [local], 28 Dec 2569: "the middle is too empty")
+- **Rail, 23–27 s (2439):**
+  - Bang Rak's paddies either side of the first line are open ground from the start (`RAIL_FIELDS` clearings, -1e9,
+    so no tree pops). They are drawn as plots in four shades inside earth dikes (`RailPaddies`); no plot lies over a road,
+    and the plots go under the city over 2469–2477.
+  - The camera is close and low (12.5 out, 21–25°) and tracks the train side-on from the east. It opens from the
+    north-east with Hua Lamphong's shed behind the departing train, and holds on the train to the beat's end (26.95 s).
+  - The opening day: 18 figures strung out in loose rows off the shed's east end, and two flagpoles, there only on the
+    held year.
+- **Ratchadamnoen, 27.5–29 s:**
+  - Ratchadamnoen Nok is laid from 2442 (1899, when its construction began), not 2444, so the carriage drives on a built
+    road. Its tree rows grow in with it. (Ratchadamnoen Nok was the first of the three, cut from 2442; the set was built
+    2442–2446: silpa-mag.com/?p=139418, posttoday.com/smart-city/738138.)
+  - The ground on the camera's side of its first reach is kept open (a keep-out for houses and clearings for trees, from
+    the start). A few Dusit garden beds (hedged lawns) stand there, from 2442.
+  - The camera at 28.2 s is higher (34°), so it looks over the trees to the avenue's start.
+- Strip: docs/briefs/bangkok_mid_strip.jpg (22–28.5 s, one still a second).
+
 ## Liberties in the timing
 - **Charoen Krung (2404)** comes in during the arun run, which reaches 2409 on the counter.
 - **Chakri Maha Prasat (2425)** appears as the rail hold starts, because the counter jumps over 2409→2439.

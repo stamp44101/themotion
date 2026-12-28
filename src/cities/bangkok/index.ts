@@ -3,9 +3,9 @@ import type {CityConfig} from '../../engine/types';
 import {BangkokLandmarks} from './Landmarks';
 import {ACTORS} from './actors';
 import {
-  AIRPORT, ANANTA, ARUN_AMARIN, AVENUE_TREES, EURO_BLOCKS, BAIYOKE, BAMRUNG_MUEANG, BKK_NOI, BKK_YAI, CANAL_W, CHAROEN_KRUNG, DEMOCRACY, GOLDEN_MOUNT,
+  AIRPORT, ANANTA, ARUN_AMARIN, AVENUE_TREES, DUSIT_BEDS, EURO_BLOCKS, BAIYOKE, BAMRUNG_MUEANG, BKK_NOI, BKK_YAI, CANAL_W, CHAROEN_KRUNG, DEMOCRACY, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, ISLAND, KHU_DOEM, KHU_DOEM_W, KRUNG_KASEM, LUMPHINI, MAHAKAN, MAHANAKHON, PALACE, PHAYA_THAI,
-  PHETCHABURI, PHLOEN_CHIT, PHRA_SUMEN, PILLAR, PINKLAO_ROAD, RAIL, RAMA1, RAMA4, RATCHADAMRI, RATCHADAMRI_S, RD_KLANG,
+  PHETCHABURI, PHLOEN_CHIT, PHRA_SUMEN, PILLAR, PINKLAO_ROAD, RAIL, RAIL_FIELDS, RAMA1, RAMA4, RATCHADAMRI, RATCHADAMRI_S, RD_KLANG,
   RD_NAI, RD_NOK, RIVER, RIVER_W, ROYAL_PLAZA, SAMPHENG, SANAM_LUANG, SATHORN, SILOM, SUVARNABHUMI, TAKSIN_ROAD, TILE,
   WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, YAOWARAT, type P,
 } from './places';
@@ -27,7 +27,7 @@ const ROADS = [
   ...segs(YAOWARAT, 0.45, 1898.2),
   ...segs(RD_NAI, 0.6, 1899.4),
   ...segs(RD_KLANG, 1.0, 1900.2, 0.05),
-  ...segs(RD_NOK, 1.0, 1901.4, 0.15),
+  ...segs(RD_NOK, 1.0, 1899.2, 0.12),
   ...segs(KRUNG_KASEM, 0.45, 1903),
   ...segs(RAMA4, 0.55, 1904, 0.2),
   ...segs(RAMA1, 0.5, 1905, 0.2),
@@ -122,7 +122,8 @@ export const BANGKOK: CityConfig = {
       // engine work-around (Pattani): a house never abandoned gets gone = Infinity and its fade turns NaN
       abandon: {prob: 1, from: 1e8, spread: 1, rebuild: 1e9, rebuildSpread: 1},
       modern: [1e9, 1],
-      keepOut: [],
+      // the ground south of Ratchadamnoen Nok's first reach stays open (the rama5 shot looks across it at the avenue)
+      keepOut: RD_NOK.slice(0, 4).map(([x, z]) => [x + 0.4, z + 2.5, 1.3] as [number, number, number]),
     },
     villages: {
       // Thonburi's orchards and the river villages (there before the founding), and Bang Kapi to the east
@@ -153,11 +154,15 @@ export const BANGKOK: CityConfig = {
       [SAMPHENG[0], SAMPHENG[1], 2.6, 1782.8],
       // the line and Hua Lamphong (laid on the rail beat), Ratchadamnoen's plaza, the airport
       ...RAIL.map(([x, z]) => [x, z, 1.0, 1895.95] as [number, number, number, number]),
+      // the paddies either side of the line (Bang Rak's fields, open long before it): the rail shot looks across them at the train
+      ...RAIL_FIELDS.map(([x, z]) => [x, z, 1.5, -1e9] as [number, number, number, number]),
       [HUA_LAMPHONG[0], HUA_LAMPHONG[1], 1.4, 1895.95],
       [ANANTA[0], ANANTA[1], 2.6, 1907.5],
       [ROYAL_PLAZA[0], ROYAL_PLAZA[1], 1.4, 1907.5],
       // Ratchadamnoen Nok runs through Dusit's new gardens, not forest
-      ...RD_NOK.map(([x, z]) => [x, z, 2.4, 1899.8] as [number, number, number, number]),
+      ...RD_NOK.map(([x, z], i) => [x, z, 2.4, 1899.1 + i * 0.12] as [number, number, number, number]),
+      // and the open ground south of its first reach (the camera's side at 28 s), so no tree stands before the avenue's start
+      ...RD_NOK.slice(0, 4).map(([x, z]) => [x + 0.4, z + 2.7, 1.7, -1e9] as [number, number, number, number]),
       // open ground east of the pillar (สนามไชย), so the close founding shot looks across it to the river
       [2.2, 1.0, 2.2, -1e9],
       [1.4, -1.6, 1.6, -1e9],
@@ -184,6 +189,7 @@ export const BANGKOK: CityConfig = {
       [25.9, 35.6, 0.6],
     ],
     footprints: [
+      ...DUSIT_BEDS.map(([x, z], j) => ({fp: {disc: [x, z, 0.75] as [number, number, number]}, from: 1899.3, label: `Dusit garden bed ${j}`})),
       ...EURO_BLOCKS.map(([x, z, , year], j) => ({fp: {disc: [x, z, 0.75] as [number, number, number]}, from: year, label: `Ratchadamnoen building ${j}`})),
       ...AVENUE_TREES.map(([x, z], j) => ({fp: {disc: [x, z, 0.12] as [number, number, number]}, from: 1901.6, label: `avenue tree ${j}`})),
     ],

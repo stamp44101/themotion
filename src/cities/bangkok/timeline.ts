@@ -31,10 +31,10 @@ const TR_END: Key = [17.4, 14.0, 0.4, 18.4, 28, 8, 32, 30];
 const AR_IN: Key = [18.6, WAT_ARUN[0], 1.9, WAT_ARUN[1], 28, 104, 20, 30];
 const AR_END: Key = [22.2, WAT_ARUN[0], 2.2, WAT_ARUN[1], 24, 74, 18, 30];
 // rail: the first train pulls out of Hua Lamphong and runs north; from the south-east
-const RA_IN: Key = [23.6, 26.0, 0.5, 6.5, 22, 50, 38, 30];
-const RA_END: Key = [26.6, 27.3, 0.5, -0.4, 23, 60, 38, 30];
+const RA_IN: Key = [23.6, 25.5, 0.4, 8.0, 12.5, 118, 24, 30];
+const RA_END: Key = [26.95, 27.4, 0.4, -0.6, 12.5, 96, 25, 30];
 // rama5: down Ratchadamnoen Nok to the throne hall rising at its end; from behind the procession (south-south-west)
-const R5_IN: Key = [28.2, 14.6, 0.5, -8.2, 16, 14, 24, 30];
+const R5_IN: Key = [28.2, 14.4, 0.5, -7.6, 15, 14, 34, 30];
 const R5_END: Key = [31.6, 19.8, 1.8, -18.6, 24, -19, 20, 30];
 // bridge: the bascule spans lift for the opening, the crowds on the decks; from the south-west across the river
 const BRIDGE_MID: [number, number] = [(MEMORIAL[0][0] + MEMORIAL[1][0]) / 2, (MEMORIAL[0][1] + MEMORIAL[1][1]) / 2];
@@ -66,7 +66,7 @@ export const STORY = buildStory({
     ...between(FO_END, BU_IN, 6),
     ...between(BU_END, TR_IN, 6),
     ...between(TR_END, AR_IN, 6),
-    ...between(AR_END, RA_IN, 6),
+    ...between(AR_END, RA_IN, 8),
     ...between(RA_END, R5_IN, 8),
     ...between(R5_END, BR_IN, 6),
     ...between(BR_END, GR_IN, 6),

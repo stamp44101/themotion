@@ -198,6 +198,26 @@ export const ARUN_AMARIN: P[] = [[-9.6, 5.2], [-11.1, 2.7], [-11.4, -1.9], [-11.
 
 // ---- the railway: Hua Lamphong north toward Bang Sue (drawn by Landmarks.tsx; the engine's rail is a straight axis line)
 export const RAIL: P[] = [[25.4, 9.0], [26.2, 4.5], [27.0, 1.0], [27.9, -2.5], [29.3, -5.6], [31.5, -10.5], [33.1, -15.0], [34.6, -20.0], [36.5, -26.0], [38.3, -32.0]];
+/** the open fields either side of the first line, from Hua Lamphong to Bang Sue's first reach, the rail shot's foreground */
+export const RAIL_FIELDS: [number, number][] = RAIL.slice(0, 5).flatMap((p, i, a) => {
+  if (i === a.length - 1) return [];
+  const q = a[i + 1];
+  // three stations a segment, discs across the line from 3 units west to 7 east
+  return [0, 1 / 3, 2 / 3].flatMap((u) => {
+    const [x, z] = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+    return [-3.0, -1.3, 1.6, 3.4, 5.2, 7.0].map((dx) => [x + dx, z] as [number, number]);
+  });
+});
+/** the paddy plots on those fields, aligned with the line: [x, z, rotation, shade]; none on the line itself */
+export const RAIL_PADDIES: [number, number, number, number][] = RAIL.slice(0, 5).flatMap((p, i, a) => {
+  if (i === a.length - 1) return [];
+  const q = a[i + 1];
+  const rot = Math.atan2(q[0] - p[0], q[1] - p[1]);
+  return [0, 1 / 3, 2 / 3].flatMap((u, j) => {
+    const [x, z] = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+    return [-3.0, -1.4, 1.5, 3.1, 4.7, 6.3].map((dx, k) => [x + dx, z, rot, (i * 7 + j * 3 + k * 5) % 4] as [number, number, number, number]);
+  });
+});
 
 // ---- BTS (5 Dec 2542): the Sukhumvit line in from the north down Phaya Thai to Siam and east; the Silom line from the
 // National Stadium through Siam, down Ratchadamri and Silom to Saphan Taksin
@@ -253,3 +273,16 @@ export const EURO_BLOCKS: [number, number, number, number][] = stations(RD_NOK, 
   const [dx, dz] = [Math.cos(s.rot) * side * 1.55, -Math.sin(s.rot) * side * 1.55];
   return [s.p[0] + dx, s.p[1] + dz, s.rot, 1902.5 + i * 0.9] as [number, number, number, number];
 }).filter(([x, z]) => roadDist([x, z]) > 1.3);
+/** the garden beds, two a block along the first reach of Ratchadamnoen Nok, set back on its south side */
+export const DUSIT_BEDS: [number, number, number][] = RD_NOK.slice(0, 5).flatMap(([x, z], i, a) => {
+  const q = a[Math.min(i + 1, a.length - 1)];
+  const [dx, dz] = [q[0] - x, q[1] - z];
+  const l = Math.hypot(dx, dz) || 1;
+  const rot = Math.atan2(dx, dz) + Math.PI / 2;
+  // across the road's south side (its right, travelling north-east... the +z side here) at 1.6 and 2.9, half a block apart
+  const [nx, nz] = [-dz / l, dx / l];
+  const side = nz > 0 ? 1 : -1;
+  return [1.6, 2.9].flatMap((off) =>
+    [0.25, 0.75].map((u) => [x + dx * u + nx * side * off, z + dz * u + nz * side * off, rot] as [number, number, number]),
+  );
+}).filter(([x, z]) => roadDist([x, z]) > 1.1 && nearestOn(ROP_KRUNG, x, z).d > 1.4 && EURO_BLOCKS.every(([ex, ez]) => Math.hypot(ex - x, ez - z) > 1.4));

@@ -17,7 +17,7 @@ import {
 import {
   AIRPORT, ANANTA, AVENUE_TREES, BAIYOKE, EURO_BLOCKS, BAMRUNG_MUEANG, BTS_SIL, BTS_SUK, CHAKRI, CHAROEN_KRUNG, COVER_S, DEMOCRACY, DUSIT, GOLDEN_MOUNT,
   HUA_LAMPHONG, ICONSIAM, MAHAKAN, MAHANAKHON, MEMORIAL, PALACE, PHRA_SUMEN, PILLAR, RAIL, RD_KLANG, ROP_KRUNG, ROP_W,
-  ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen, RIVER, RIVER_W, toRiverEdge,
+  ROYAL_PLAZA, SAMPHENG, SUVARNABHUMI, WALL_CANAL, WALL_RIVER, WAT_ARUN, WAT_PHO, WAT_PHRA_KAEW, pathLen, DUSIT_BEDS, RAIL_PADDIES, RIVER, roadDist, RIVER_W, toRiverEdge,
 } from './places';
 
 type P = [number, number];
@@ -360,6 +360,31 @@ const Trade: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 };
 
 // ------------------------------------------------------------------ the railway
+/** the opening crowd at Hua Lamphong (station frame: +x is east along the shed, toward the line's start): three loose
+ *  rows a step apart off the shed's east end, facing the track */
+const OPENING_CROWD: [number, number, number][] = Array.from({length: 18}, (_, j) => {
+  const row = Math.floor(j / 6);
+  return [0.85 + row * 0.27 + ((j * 7) % 3) * 0.04, -0.55 + (j % 6) * 0.24 + (row % 2) * 0.1, j % 4 === 0 ? 0 : j % 3 === 0 ? 1 : 3];
+});
+/** Bang Rak's rice fields either side of the first line: plots in four shades of green and gold inside earth dikes */
+const PADDY_C = ['#8fb653', '#a9c35f', '#7da64a', '#c2bf62'];
+// a plot never lies over a road (Bamrung Mueang and Rama IV cross these fields)
+const PADDIES = RAIL_PADDIES.filter(([x, z]) => roadDist([x, z]) > 1.25);
+const RailPaddies: React.FC<{Y: number}> = ({Y}) => {
+  // the fields go under the spreading city between the wars, each plot shrinking into the ground
+  const k = 1 - smooth((Y - 1926) / 8);
+  if (k < 0.02) return null;
+  return (
+  <group>
+    {PADDIES.map(([x, z, rot, c], i) => (
+      <group key={i} position={[x, 0, z]} rotation-y={rot} scale={[k, 1, k]}>
+        <Block p={[0, 0.025, 0]} s={[1.5, 0.05, 1.25]} c="#a08c5e" />
+        <Block p={[0, 0.04, 0]} s={[1.36, 0.05, 1.1]} c={PADDY_C[c]} />
+      </group>
+    ))}
+  </group>
+  );
+};
 const Railway: React.FC<{t: number; Y: number}> = ({t, Y}) => {
   const k = trackK(t, Y);
   if (k < 0.02) return null;
@@ -372,6 +397,22 @@ const Railway: React.FC<{t: number; Y: number}> = ({t, Y}) => {
       <group position={[HUA_LAMPHONG[0], 0, HUA_LAMPHONG[1]]} rotation-y={-0.28}>
         {hallK(Y) < 0.6 && <Block p={[0, 0.18 * stationK(t, Y), 0]} s={[1.2, 0.36 * stationK(t, Y), 0.5]} c="#a07a54" />}
         <StationHall k={hallK(Y)} />
+        {/* the opening day: the court and the crowd strung out along the platform east of the shed, two flagpoles */}
+        {Y > 1895.97 && Y < 1896.5 && (
+          <group>
+            {OPENING_CROWD.map(([x, z, i], j) => (
+              <group key={j} position={[x, 0, z]} rotation-y={Math.PI + Math.sin(j * 1.7) * 0.5} scale={0.22}>
+                <Walker step={0} i={i} still />
+              </group>
+            ))}
+            {[-0.75, 0.75].map((z) => (
+              <group key={z} position={[0.72, 0, z]}>
+                <Block p={[0, 0.4, 0]} s={[0.03, 0.8, 0.03]} c="#e8e2d4" />
+                <Block p={[0.12, 0.72, 0]} s={[0.22, 0.13, 0.01]} c="#b0283a" />
+              </group>
+            ))}
+          </group>
+        )}
       </group>
       {tr && Y < 1897 && (
         <group position={[tr.x, 0.1, tr.z]} rotation-y={tr.rot - Math.PI / 2} scale={1.1}>
@@ -389,7 +430,9 @@ const Railway: React.FC<{t: number; Y: number}> = ({t, Y}) => {
 
 // ------------------------------------------------------------------ Ratchadamnoen: the rows of trees and the European-style buildings
 const Avenue: React.FC<{Y: number}> = ({Y}) => {
-  const tk = smooth((Y - 1901.6) / 1.6);
+  const gk = smooth((Y - 1899.3) / 1.4);
+  // the tree rows are planted as the road is laid (2442 on)
+  const tk = smooth((Y - 1899.5) / 1.6);
   return (
     <group>
       {tk > 0.02 &&
@@ -400,6 +443,20 @@ const Avenue: React.FC<{Y: number}> = ({Y}) => {
               <sphereGeometry args={[0.22, 7, 5]} />
               <meshStandardMaterial color={i % 3 ? '#3f7a3a' : '#4d8a40'} roughness={0.85} flatShading />
             </mesh>
+          </group>
+        ))}
+      {/* Dusit's new garden beds on the open ground south of the avenue's first reach: hedged lawns with a path between */}
+      {gk > 0.02 &&
+        DUSIT_BEDS.map(([x, z, rot], i) => (
+          <group key={`bed${i}`} position={[x, 0, z]} rotation-y={rot} scale={[gk, 1, gk]}>
+            <Block p={[0, 0.04, 0]} s={[1.5, 0.08, 1.0]} c="#3f6e34" />
+            <Block p={[0, 0.06, 0]} s={[1.34, 0.08, 0.84]} c="#7fb15a" />
+            {[-0.42, 0, 0.42].map((dx) => (
+              <mesh key={dx} position={[dx, 0.22, 0]} castShadow>
+                <coneGeometry args={[0.09, 0.32, 6]} />
+                <meshStandardMaterial color="#2f5f2c" roughness={0.85} flatShading />
+              </mesh>
+            ))}
           </group>
         ))}
       {EURO_BLOCKS.map(([x, z, rot, year], i) => (
@@ -738,6 +795,7 @@ export const BangkokLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => {
     <group>
       <Hero t={t} />
       <MatteRiver />
+      <RailPaddies Y={Y} />
       <Moat Y={Y} />
       <Walls Y={Y} />
       <Palace Y={Y} glow={glow} />
