@@ -146,8 +146,9 @@ over the effects. `npm run check` reports 0 errors.
 ## v3: filling the middle (owner via [local], comment 8146753836)
 Strip: `pathumthani_mid_v3_strip.jpg`, one still per second over 25-43 s. Cover, story, captions, years, beat times,
 soundtrack and finale are unchanged.
-- **25-30 s, canal (2433):** the camera arrives at the canal 0.8 s sooner (KL_IN 25.2 s), and the cut starts ~10 units in, so
-  the diggers are in frame from the first second. The crew grows to 34 along the cut, plus 6 at the heads of the
+- **25-30 s, canal (2433):** the cut starts ~10 units in, so the diggers are there the moment the camera arrives (KL_IN 25.8 s, was
+  26.0 s). The camera can't arrive any sooner: at 25.2 s the swing from forest onto the bright plain measured a light step
+  of 8.6. At 25.8 s with a higher move it measures 5.24, so 25.0 s still shows the reed plain on the way in. The crew grows to 34 along the cut, plus 6 at the heads of the
   cross-canals, and 6 company boats follow behind. 1,400 reed clumps and scrub cover the ทุ่ง; they fade in while the
   camera is away at Sam Khok and fade out as the field is farmed. Brown spoil heaps rise beside the cut as the head passes,
   and five camps of three thatched huts stand along it with crews and cook fires.
@@ -158,3 +159,5 @@ soundtrack and finale are unchanged.
 - **42-44 s, leaving Thammasat:** the move lifts so it reads the corridor. It follows ถนนพหลโยธิน (it really runs from
   Thammasat's gate down to Rangsit, east of the railway) and the 1950s-70s houses and shophouses lining it. A red-and-cream
   Northern Line train runs south to Rangsit station.
+- **Light step:** consecutive frames at scale 0.25 over 24.0-44.4 s (613 frames). Max 5.24 (24.9 s, the move onto the plain),
+  mean 0.86; nothing else above 4.9.
