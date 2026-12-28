@@ -317,8 +317,17 @@ const segDist = (p: P, a: P, b: P) => {
 };
 const lineDist = (p: P, pts: P[]) => Math.min(...pts.slice(1).map((b, i) => segDist(p, pts[i], b)));
 /** a farm stands clear of the later roads (they are built over the plain in the 1940s-60s) and of the rivers */
+/** the temple grounds a farm keeps off: Wat Muang (the great image's ground, the old viharn and chedi) */
+const GROUNDS: [number, number, number][] = [
+  [WAT_MUANG[0], WAT_MUANG[1], 6.2],
+  [WAT_MUANG[0] + 7.0, WAT_MUANG[1] + 2.8, 1.8],
+  [WAT_MUANG[0] + 6.6, WAT_MUANG[1] - 2.6, 1.6],
+];
 const clearSite = ([x, z]: [number, number, number]) =>
-  [R309N, R309S, R3195, R32, R33].every((r) => lineDist([x, z], r) > 1.2) && lineDist([x, z], NOI) > 1.1 && lineDist([x, z], CHAO) > 1.6;
+  [R309N, R309S, R3195, R32, R33].every((r) => lineDist([x, z], r) > 1.2) &&
+  lineDist([x, z], NOI) > 1.1 &&
+  lineDist([x, z], CHAO) > 1.6 &&
+  GROUNDS.every(([gx, gz, gr]) => Math.hypot(x - gx, z - gz) > gr);
 /** the buffalo herds grazing on the plain (were the engine's `life.buffalo`, same places and years): [x, z, r, count,
  *  from, to]. Each beast's place in its herd is seeded as the engine seeded it. */
 export const HERDS: [number, number, number, number, number, number][] = [
@@ -362,7 +371,9 @@ export const cartAt = (i: number, t: number) => {
  *  every frame of 19.4-21 s has people moving). Families on foot and two ox-carts on a field path east of the Noi, heading
  *  south-east to join the carts on the track; the path runs a little camera-side of the crossing's line so they sit below
  *  the caption. Footpaths only: no road is built here until 1955 */
-const MIGRANT_PATH: P[] = [[-44.0, 23.0], [-44.3, 20.4], [-43.4, 14.2], [-38.6, 7.8], [-32.6, 1.0], [-27.6, -3.6], [-24.2, -5.2]];
+/** the migrants' field path, east of the Noi to the cart track. It bends round the north-east of the old wat at Wat Muang
+ *  (its viharn stands at (-34.1, 1.9)): the first line ran 0.5 from the viharn and the carts drove through it */
+const MIGRANT_PATH: P[] = [[-44.0, 23.0], [-44.3, 20.4], [-43.4, 14.2], [-38.6, 7.8], [-34.5, 5.2], [-31.0, 2.6], [-27.6, -3.6], [-24.2, -5.2]];
 const MIGRANT_L = lengthOf(MIGRANT_PATH);
 /** the convoy ([local]'s review of 4e43213): 30 ox-carts two abreast across the dry field, ~1.2 apart down the path, each
  *  with its family, two walking beside the cart and two behind it, so every frame from 20.0 s has five or more carts and

@@ -244,3 +244,9 @@ The reclining Buddha and its haulers (10-13 s) and the two armies (18-19.5 s) ar
     each one as an elephant at scale 0.45 (~3x the carts' oxen) and always at y = 0.
   - The three herds are now drawn by the city (`Herds`): same places, years and seeds, a water buffalo the size of
     the oxen (the carts' scale, 0.38), standing on `terrainH`. `life` is gone from the layout.
+- **The old wat at Wat Muang, found while checking 20.4 s.**
+  - The large red-roofed building in the convoy's path is Wat Muang's old viharn, at (-34.1, 1.9). The first
+    migrants' path ran 0.5 from it, so the carts drove through it.
+  - The path now bends round its north-east; the nearest cart or walker passes 1.37 from its centre.
+  - Neither the viharn nor the old chedi (-34.5, -3.5) was covered by a site disc (each stands 2.6-2.8 off the
+    one at +6.8). Both are now in `sites`, and the farms keep off the wat's grounds.

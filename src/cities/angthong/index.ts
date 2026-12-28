@@ -146,6 +146,9 @@ export const ANGTHONG: CityConfig = {
     sites: [
       [WAT_MUANG[0], WAT_MUANG[1], 5.6],
       [WAT_MUANG[0] + 6.8, WAT_MUANG[1], 1.6],
+      // the old wat's viharn and chedi (Landmarks.tsx, WatMuang), 2.8 and 2.6 off that disc: neither was covered
+      [WAT_MUANG[0] + 7.0, WAT_MUANG[1] + 2.8, 1.0],
+      [WAT_MUANG[0] + 6.6, WAT_MUANG[1] - 2.6, 0.6],
       [KHUN_IN[0], KHUN_IN[1], 3.0],
       [PA_MOK_MID[0], PA_MOK_MID[1], 2.4],
       [BANG_CHAK[0], BANG_CHAK[1], 2.2],
