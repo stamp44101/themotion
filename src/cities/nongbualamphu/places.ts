@@ -71,11 +71,30 @@ export const HERO_TOP = 3.3;
 
 // ---- lanes for the moving things
 /** ราว 2106: the settlers from Vientiane come down from the north to the pond */
-export const SETTLER_LANE: P[] = [[-2.5, -38], [-3.2, -26], [-3.8, -16], [-3.4, -10.5], [-2.2, -6], [-0.6, -1.6], [1.2, 1.6]];
+export const SETTLER_LANE: P[] = [[-2.5, -38], [-3.2, -26], [-3.8, -16], [-3.4, -10.5], [-2.2, -6], [-0.2, -2.6], [2.0, -0.4], [3.4, 0.7]];
+/** where each settler stops on the pond's north shore (land, off the water); members 3 and 9 are the ox carts, at the back */
+export const SETTLER_SLOTS: P[] = [
+  [3.0, 1.25], [3.6, 1.65], [4.2, 1.75], [4.4, 0.05], [4.85, 1.6], [5.35, 2.25], [3.4, 0.45], [4.0, 0.95], [4.7, 0.9], [5.65, 0.55],
+  [5.4, 1.35], [6.05, 1.95], [5.1, 0.25], [6.2, 1.1],
+];
 /** 2117: Maha Thammaracha's army with the prince comes up from the south-west to camp by the pond */
-export const ARMY_LANE: P[] = [[-36, 31], [-26, 22], [-16, 13.5], [-8.5, 8.6], [-3.6, 4.6], [-1.6, 2.6]];
-/** the camp: tents round สนามนเรศวร, west of the pond */
-export const CAMP_C: P = [-0.6, 1.2];
+export const ARMY_LANE: P[] = [[-36, 31], [-26, 22], [-16, 13.5], [-8.5, 8.6], [-4.5, 5.4], [0.2, 1.4]];
+/** the camp in สนามนเรศวร, west of the pond: the prince's war elephant halts at its middle (the lane's end) */
+export const CAMP_C: P = [0.2, 1.4];
+/** the camp shot looks at the prince from this azimuth (the camera east-south-east, the pond between it and him) */
+export const CAMP_CAM_AZ = 64;
+/** the settlers' first stilt houses, behind where they stop on the north shore (raised as they arrive, left in 2314) */
+export const FIRST_HUTS: [number, number, number][] = [[3.2, -0.5, 0.3], [5.3, -0.45, -0.2], [6.3, 0.35, 0.5], [6.8, 2.5, 1.1]];
+/** shade trees of the old lakeside town (mango, tamarind, bo): standing from the founding until the modern town replaces them */
+export const TOWN_TREES: [number, number, number][] = [
+  // round the pond's flanks and the north shore where the settlers stop
+  [1.0, 5.3, 1.15], [1.6, 6.5, 0.9], [7.3, 5.5, 1.2], [7.7, 3.0, 1.0], [7.2, 1.3, 0.85], [6.9, -0.6, 1.1], [5.6, -1.2, 0.9],
+  [4.6, -1.0, 1.0],
+  // along the settlers' way in
+  [0.9, -5.6, 1.05], [-3.6, -3.2, 0.9], [-3.2, -6.6, 1.1], [-0.6, -6.9, 0.85],
+  // behind the camp as the camp shot sees it (west and north-west of สนามนเรศวร)
+  [-4.9, -0.4, 1.2], [-4.2, -2.3, 1.0], [-5.4, 1.6, 0.95], [-2.7, -3.4, 0.9], [-5.0, 3.6, 1.05],
+];
 /** 2314: Vientiane's army comes down from the north to the north gate */
 export const ATTACK_LANE: P[] = [[-4.2, -36], [-4.6, -26], [-4.8, -18], [-4.8, -12.6]];
 /** the townspeople leave by the south-east gate toward Don Mot Daeng (Ubon, 130 deg) */

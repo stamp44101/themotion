@@ -15,12 +15,14 @@ type Key = CameraKey;
 // the cover: King Naresuan's war elephant, a giant over the whole tile by the Nong Bua pond, side-on from the south
 const C0: Key = [0, -3, 30, 0, 330, 8, 34, 30];
 const C1: Key = [2.8, -3, 30, 0, 318, 11, 35, 30];
-// found: the settlers from Vientiane come down from the north to the pond, huts going up, from the south-south-west
-const FD_IN: Key = [4.4, -2.0, 0.6, -5.0, 24, 8, 46, 30];
-const FD_END: Key = [8.0, 0.2, 0.6, -0.6, 24, 18, 48, 30];
-// camp: Maha Thammaracha's army and the prince come up from the south-west and camp by the pond, from the south-east
-const CM_IN: Key = [9.8, -3.6, 0.6, 5.0, 26, 70, 44, 30];
-const CM_END: Key = [13.6, -0.4, 0.6, 3.4, 26, 88, 46, 30];
+// found: close on the pond's north shore from the south-south-west, the pond below, the settlers coming in from the upper
+// left and stopping on the shore while the first houses rise and the shade trees stand round
+const FD_IN: Key = [4.4, 1.3, 0.4, -0.7, 15, -18, 44, 30];
+const FD_END: Key = [7.8, 3.3, 0.4, 1.0, 13, -6, 42, 30];
+// camp: close on the prince's war elephant from the east-south-east (the pond in front), walking in at the head of the
+// army and halting in the middle of the camp as the tents and banners go up round him and his escort spreads into a guard
+const CM_IN: Key = [9.0, -0.6, 0.7, 2.4, 16, 52, 40, 30];
+const CM_END: Key = [13.6, 0.9, 0.7, 1.75, 12.5, 66, 35, 30];
 // wota: Phra Wo and Phra Ta's stockade raised round the town, from the south-west
 const WT_IN: Key = [15.4, -0.4, 0.6, 0.6, 50, -34, 50, 30];
 const WT_END: Key = [18.0, -0.6, 0.6, 0.4, 46, -14, 52, 30];
@@ -90,7 +92,7 @@ export const STORY = buildStory({
       t: [8.4, 14.0],
       year: [1570, 1581],
       caption: {t0: 8.5, title: 'พระนเรศวรพักทัพที่นี่', sub: 'ตามเสด็จพระราชบิดา ประชวรไข้ทรพิษที่นี่'},
-      callouts: [{label: 'หนองบัว', dx: -110, dy: -150, p: [POND_C[0], 0.4, POND_C[1]], t0: 12.0, t1: 13.6}],
+      callouts: [{label: 'หนองบัว', dx: -110, dy: -150, p: [3.1, 0.4, 3.5], t0: 12.0, t1: 13.6}], // the pond's north-west lobe, in the close shot
       camera: [CM_IN, CM_END],
     },
     {

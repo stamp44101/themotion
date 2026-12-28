@@ -2,8 +2,8 @@
 import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
-  ARMY_LANE, ATTACK_LANE, BUDDHA, BUDDHA_Y, CAMP_C, FLEE_LANE, GATE_S, GOV, HERO_AT, HERO_S, HERO_TOP, PILGRIM_LANE, POND_C,
-  SETTLER_LANE, SHRINE, SIAM_LANE, STOCKADE,
+  ARMY_LANE, ATTACK_LANE, BUDDHA, BUDDHA_Y, CAMP_C, CAMP_CAM_AZ, FLEE_LANE, GATE_S, GOV, HERO_AT, HERO_S, HERO_TOP, PILGRIM_LANE,
+  POND_C, SETTLER_LANE, SETTLER_SLOTS, SHRINE, SIAM_LANE, STOCKADE, WAT_MAHACHAI, WAT_PHOCHAI,
 } from './places';
 import {STORY} from './timeline';
 
@@ -51,21 +51,68 @@ export {HERO_AT, HERO_S, HERO_TOP};
 
 // ------------------------------------------------------------------ found: the settlers from Vientiane (from frame 0)
 const SETTLER_L = lengthOf(SETTLER_LANE);
-export const SETTLERS = 18;
+export const SETTLERS = SETTLER_SLOTS.length;
 /** two ox carts in the column, at these places in it */
-export const SETTLER_CARTS = [4, 11];
-const settlerHead = (t: number) => SETTLER_L - 14 + 13.7 * smooth((t - 2.6) / 5.6);
-export const settlerAt = (i: number, t: number) => column(SETTLER_LANE, settlerHead(t), i * 0.62);
+export const SETTLER_CARTS = [3, 9];
+const SET_GAP = 0.55;
+const SET_V = 1.7;
+/** distance walked at a steady pace that eases in over 0.8 s from `t0` */
+const walked = (t: number, t0: number, v: number) => {
+  const x = t - t0;
+  return x <= 0 ? 0 : x < 0.8 ? (v * x * x) / 1.6 : v * (x - 0.4);
+};
+/** the column's head keeps a steady pace; each settler leaves the lane at its end and walks to its own place on the shore */
+const settlerHead = (t: number) => SETTLER_L - 3.6 + walked(t, 2.7, SET_V);
+export const settlerAt = (i: number, t: number) => {
+  const d = settlerHead(t) - i * SET_GAP;
+  if (d < 0) return null;
+  if (d <= SETTLER_L) return {...along(SETTLER_LANE, d), still: false};
+  const [ex, ez] = SETTLER_LANE[SETTLER_LANE.length - 1];
+  const [sx, sz] = SETTLER_SLOTS[i];
+  const len = Math.hypot(sx - ex, sz - ez);
+  const e = (d - SETTLER_L) * 0.75;
+  if (e < len) return {x: lerp(ex, sx, e / len), z: lerp(ez, sz, e / len), rot: Math.atan2(sx - ex, sz - ez), still: false};
+  // arrived: stands facing the pond
+  return {x: sx, z: sz, rot: Math.atan2(POND_C[0] - sx, POND_C[1] - sz), still: true};
+};
 export const settlerK = (t: number) => fadeWin(beatK('found', t), 0.1, 0.22);
+/** the first huts go up one after another as the settlers reach the shore (5.2-8.0 s), and are left when the town falls */
+export const hutK = (i: number, t: number, Y: number) =>
+  Y > 1769 ? 1 - smooth((Y - 1771) / 3) : smooth((beatK('found', t) - 0.36 - i * 0.07) / 0.2);
 
-// ------------------------------------------------------------------ camp: the Ayutthaya army and the prince camp by the pond
+// ------------------------------------------------------------------ camp: the prince on his war elephant leads the army in
 const ARMY_L = lengthOf(ARMY_LANE);
-export const armyHead = (t: number) => ARMY_L - 10 + 9.8 * smooth((beatK('camp', t) + 0.1) / 0.7);
-/** the column, strung out: soldiers every 0.5, the three elephants (the prince's with a howdah first) among them */
-export const ARMY_ELEPHANTS = [2.2, 4.6, 7.0];
+/** how far the prince's elephant walks into the shot up the lane's last stretch; he halts at the camp's middle by ~10 s */
+export const KING_WALK = 3.2;
+const walkX = (t: number) => clamp01((beatK('camp', t) + 0.06) / 0.34);
+export const armyHead = (t: number) => ARMY_L - KING_WALK + KING_WALK * smooth(walkX(t));
+/** 0 standing, 1 at full stride (for the legs) */
+export const kingStride = (t: number) => {
+  const x = walkX(t);
+  return 4 * x * (1 - x);
+};
+export const kingAt = (t: number) => along(ARMY_LANE, armyHead(t));
+/** the war elephant model at this scale is ~1.8 long and ~1.4 tall to the king's crown, ~1.9 with the parasol: three soldiers high */
+export const KING_S = 0.43;
+/** the escort round the elephant: where each walks (ahead, right of the heading) and where it stands guard once he halts */
+const ESCORT_WALK: P[] = [[1.35, 0.45], [1.35, -0.45], [0.45, 0.85], [0.45, -0.85], [-0.45, 0.85], [-0.45, -0.85], [-1.3, 0.4], [-1.3, -0.4]];
+const ESCORT_CAMP: P[] = [[2.05, 0.85], [2.05, -0.85], [0.6, 1.55], [0.6, -1.55], [-0.75, 1.55], [-0.75, -1.55], [-1.95, 1.05], [-1.95, -1.05]];
+export const ESCORTS = ESCORT_WALK.length;
+const escortSettle = (t: number) => smooth((beatK('camp', t) - 0.3) / 0.14);
+export const escortAt = (i: number, t: number) => {
+  const k = kingAt(t);
+  const f = escortSettle(t);
+  const a = lerp(ESCORT_WALK[i][0], ESCORT_CAMP[i][0], f);
+  const b = lerp(ESCORT_WALK[i][1], ESCORT_CAMP[i][1], f);
+  const hx = Math.sin(k.rot);
+  const hz = Math.cos(k.rot);
+  return {x: k.x + a * hx + b * hz, z: k.z + a * hz - b * hx, rot: k.rot, still: f > 0.999 && kingStride(t) < 0.02};
+};
+/** the column behind him: soldiers every 0.5 from 2.4 back, the two baggage elephants among them; it halts when he does */
+export const ARMY_ELEPHANTS = [4.2, 6.6];
 export const ARMY_SOLDIERS: number[] = (() => {
   const out: number[] = [];
-  for (let o = 0.6; out.length < 22; o += 0.5) if (!ARMY_ELEPHANTS.some((e) => Math.abs(o - e) < 0.8)) out.push(o);
+  for (let o = 2.4; out.length < 14; o += 0.5) if (!ARMY_ELEPHANTS.some((e) => Math.abs(o - e) < 0.7)) out.push(o);
   return out;
 })();
 export const armyAt = (off: number, t: number) => column(ARMY_LANE, armyHead(t), off);
@@ -75,15 +122,40 @@ export const armyK = (t: number) => {
   const k = beatK('camp', t);
   return k > 1 ? 0 : fadeWin(k, 0.15, 0.2) * campOut(k);
 };
-/** the tents go up round the camp as the column halts; the prince's tent with its white parasol at the middle */
-export const TENTS: P[] = Array.from({length: 14}, (_, i) => {
-  const a = (i / 14) * Math.PI * 2;
-  const r = 1.9 + (i % 2) * 0.5;
-  return [CAMP_C[0] + Math.cos(a) * r * 1.1, CAMP_C[1] + Math.sin(a) * r * 0.9] as P;
-}).filter(([x]) => x < -0.3);
+/** the camp round him: tents on a ring, none between him and the camera, none on the lane the column stands on, none near the pond */
+const HEAD: P = (() => {
+  const [ax, az] = ARMY_LANE[ARMY_LANE.length - 2];
+  const [bx, bz] = ARMY_LANE[ARMY_LANE.length - 1];
+  const l = Math.hypot(bx - ax, bz - az);
+  return [(bx - ax) / l, (bz - az) / l];
+})();
+const CAMV: P = [Math.sin((CAMP_CAM_AZ * Math.PI) / 180), Math.cos((CAMP_CAM_AZ * Math.PI) / 180)];
+/** a ring round him, minus a cone toward the camera, the lane behind him, and anything farther than `back` beyond him as the
+ * camera sees it (that would stand up in the caption band) */
+const ringAt = (r: number, n: number, off: number, camCos: number, laneCos: number, back = 1.5) =>
+  Array.from({length: n}, (_, i) => {
+    const a = ((i + off) / n) * Math.PI * 2;
+    return [Math.sin(a), Math.cos(a)] as P;
+  })
+    .filter(([vx, vz]) => vx * CAMV[0] + vz * CAMV[1] < camCos && -(vx * HEAD[0] + vz * HEAD[1]) < laneCos)
+    .filter(([vx, vz]) => -(vx * CAMV[0] + vz * CAMV[1]) * r < back)
+    .map(([vx, vz]) => [CAMP_C[0] + vx * r, CAMP_C[1] + vz * r] as P)
+    .filter(([x, z]) => Math.hypot(x - POND_C[0], z - POND_C[1]) > 3.0)
+    // and clear of the temples rising in these years
+    .filter(([x, z]) => [WAT_PHOCHAI, WAT_MAHACHAI].every(([wx, wz]) => Math.hypot(x - wx, z - wz) > 1.0));
+/** the prince's pavilion: in front of him and to the right as the camera sees it (the side he faces), clear of him and of
+ * the lane behind him where the column stands */
+export const PAVILION: P = (() => {
+  const right: P = [CAMV[1], -CAMV[0]];
+  return [CAMP_C[0] + right[0] * 1.9 + CAMV[0] * 0.8, CAMP_C[1] + right[1] * 1.9 + CAMV[1] * 0.8];
+})();
+const offPavilion = ([x, z]: P) => Math.hypot(x - PAVILION[0], z - PAVILION[1]) > 0.95;
+export const TENTS: P[] = [...ringAt(2.6, 18, 0, 0.9, 0.9), ...ringAt(3.3, 22, 0.5, 0.86, 0.9, 1.2)].filter(offPavilion);
+/** the banners round him */
+export const BANNERS: P[] = ringAt(2.15, 12, 0.25, 0.3, 0.85, 1.3).filter(offPavilion);
 export const tentK = (t: number) => {
   const k = beatK('camp', t);
-  return k < 0.45 || k > 1 ? 0 : smooth((k - 0.45) / 0.2) * campOut(k);
+  return k < 0.28 || k > 1 ? 0 : smooth((k - 0.28) / 0.2) * campOut(k);
 };
 export {CAMP_C};
 
@@ -217,13 +289,14 @@ export const ACTORS: Actor[] = [
     },
   },
   {
-    id: 'army',
+    // the prince on his war elephant, the subject of the camp beat (~1.8 long, ~1.9 tall with the parasol)
+    id: 'king',
     during: [9.0, 13.6],
-    size: 1.6,
-    minInFrame: 0.6,
+    size: 1.8,
+    minInFrame: 0.8,
     at: (t) => {
-      const p = armyAt(ARMY_ELEPHANTS[0], t);
-      return p && armyK(t) > 0.05 ? [p.x, 0.6, p.z] : null;
+      const p = kingAt(t);
+      return armyK(t) > 0.05 ? [p.x, 0.8, p.z] : null;
     },
   },
   {

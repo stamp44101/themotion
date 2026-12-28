@@ -4,15 +4,15 @@ import type {LandmarkProps} from '../../engine/types';
 import {Elephant, HipRoof, SmallChedi, Viharn, lathe} from '../../engine/parts';
 import {Cart, Walker} from '../nan/figures';
 import {
-  ARMY_ELEPHANTS, ARMY_SOLDIERS, ATTACKERS, BUILDERS, DEFENDERS, FEST_CROWD, FLEERS, FLEE_CARTS, GOV_BLOCKS, OFFICIALS,
+  ARMY_ELEPHANTS, ARMY_SOLDIERS, ATTACKERS, BANNERS, ESCORTS, KING_S, PAVILION, escortAt, hutK, kingAt, kingStride, BUILDERS, DEFENDERS, FEST_CROWD, FLEERS, FLEE_CARTS, GOV_BLOCKS, OFFICIALS,
   CREW_L, PILGRIMS, RING, SETTLERS, SETTLER_CARTS, SIAM_ELEPHANTS, SIAM_SOLDIERS, STALLS, TENTS, anouK, armyAt, armyK, attackerAt,
   buddhaK, builderAt, builderK, callbackK, defenderAt, fallK, festCrowdAt, festK, fleerAt, govK, heroK,
   officialAt, officialK, pilgrimAt, pilgrimK, settlerAt, settlerK, shrineK, siamAt, smokeK, smooth, trunkK, heroStep, stockadeF, stockadeK,
   takenK, templesK, tentK,
 } from './actors';
 import {
-  BUDDHA, CAMP_C, GATE_N, GATE_S, GATE_SE, GOV, LAK_MUEANG, HERO_AT, HERO_S, HERO_TOP, PILGRIM_LANE, POND, POND_C, SHRINE,
-  WAT_MAHACHAI, WAT_PHOCHAI, WAT_SIKHUN,
+  BUDDHA, GATE_N, GATE_S, GATE_SE, GOV, LAK_MUEANG, HERO_AT, HERO_S, HERO_TOP, PILGRIM_LANE, POND, POND_C, SHRINE,
+  FIRST_HUTS, TOWN_TREES, WAT_MAHACHAI, WAT_PHOCHAI, WAT_SIKHUN,
 } from './places';
 
 type P = [number, number];
@@ -311,10 +311,10 @@ const Settlers: React.FC<{t: number}> = ({t}) => {
         if (SETTLER_CARTS.includes(i))
           return (
             <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.32 * k}>
-              <Cart step={t * 0.8} />
+              <Cart step={p.still ? 0 : t * 0.8} />
             </group>
           );
-        return <Person key={i} x={p.x} z={p.z} rot={p.rot} step={t * 1.3 + i * 0.31} i={i} k={k} load={i % 3 === 1} />;
+        return <Person key={i} x={p.x} z={p.z} rot={p.rot} step={t * 1.3 + i * 0.31} i={i} k={k} load={i % 3 === 1} still={p.still} />;
       })}
     </group>
   );
@@ -341,38 +341,36 @@ const Temples: React.FC<{Y: number; night: number}> = ({Y, night}) => {
   );
 };
 
-// ------------------------------------------------------------------ camp: the army of 2117 and its tents
+// ------------------------------------------------------------------ camp: the prince on his war elephant, his escort, the army and the camp
 const Camp: React.FC<{t: number}> = ({t}) => {
   const k = armyK(t);
   const tk = tentK(t);
+  const kp = kingAt(t);
+  const stride = kingStride(t);
   return (
     <group>
+      {k > 0.02 && (
+        // the cover's war elephant, at camp scale: the king with his glaive under the tiered parasol
+        <group position={[kp.x, 0, kp.z]} rotation-y={kp.rot} scale={KING_S * k}>
+          <WarElephant step={Math.sin(t * 4.2) * stride} raise={0} />
+        </group>
+      )}
+      {k > 0.02 &&
+        Array.from({length: ESCORTS}, (_, i) => {
+          const p = escortAt(i, t);
+          return <Person key={`e${i}`} x={p.x} z={p.z} rot={p.rot} step={t * 1.5 + i * 0.4} i={i + 3} k={k} spear still={p.still} />;
+        })}
       {k > 0.02 &&
         ARMY_SOLDIERS.map((o, i) => {
           const p = armyAt(o, t);
-          return p ? <Person key={i} x={p.x} z={p.z} rot={p.rot} step={t * 1.4 + i * 0.27} i={i} k={k} spear={i % 2 === 0} /> : null;
+          return p ? <Person key={i} x={p.x} z={p.z} rot={p.rot} step={t * 1.4 + i * 0.27} i={i} k={k} spear={i % 2 === 0} still={stride < 0.02} /> : null;
         })}
       {k > 0.02 &&
         ARMY_ELEPHANTS.map((o, i) => {
           const p = armyAt(o, t);
           return p ? (
             <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.3 * k}>
-              <Elephant step={Math.sin(t * 4 + i)} howdah={i === 0} />
-              {i === 0 && (
-                // the prince's white tiered parasol over the howdah
-                <group position={[0, 2.9, -0.1]}>
-                  <mesh position={[0, 0.6, 0]}>
-                    <cylinderGeometry args={[0.03, 0.03, 1.4, 6]} />
-                    <meshStandardMaterial color={GOLD} roughness={0.6} />
-                  </mesh>
-                  {[0, 1, 2].map((j) => (
-                    <mesh key={j} position={[0, 0.7 + j * 0.3, 0]}>
-                      <cylinderGeometry args={[0.55 - j * 0.14, 0.62 - j * 0.14, 0.12, 12]} />
-                      <meshStandardMaterial color="#f4f0e4" roughness={0.7} />
-                    </mesh>
-                  ))}
-                </group>
-              )}
+              <Elephant step={Math.sin(t * 4 + i) * stride} howdah={false} />
             </group>
           ) : null;
         })}
@@ -385,14 +383,63 @@ const Camp: React.FC<{t: number}> = ({t}) => {
             </mesh>
           </group>
         ))}
+      {tk > 0.02 &&
+        BANNERS.map(([x, z], i) => (
+          <group key={`b${i}`} scale={[1, tk, 1]}>
+            <Flag p={[x, 0, z]} h={1.25} c={i % 2 ? '#f1ece0' : '#b8322a'} />
+          </group>
+        ))}
       {tk > 0.02 && (
-        // the prince's pavilion at the middle of the camp
-        <group position={[CAMP_C[0], 0, CAMP_C[1]]} scale={[1, tk, 1]}>
+        // the prince's pavilion beyond him
+        <group position={[PAVILION[0], 0, PAVILION[1]]} rotation-y={0.6} scale={[1, tk, 1]}>
           <Box p={[0, 0.22, 0]} s={[0.9, 0.44, 0.7]} c="#f4f0e4" />
           <HipRoof w={1.1} l={0.9} h={0.42} y={0.44} color="#b0362a" />
-          <Flag p={[0.7, 0, 0.5]} h={1.3} c="#b8322a" k={tk} />
         </group>
       )}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ the settlers' first stilt houses on the north shore
+const FirstHuts: React.FC<{t: number; Y: number}> = ({t, Y}) => (
+  <group>
+    {FIRST_HUTS.map(([x, z, r], i) => {
+      const k = hutK(i, t, Y);
+      return k < 0.02 ? null : (
+        <group key={i} position={[x, 0, z]} rotation-y={r} scale={[1, k, 1]}>
+          {[[-0.26, -0.2], [0.26, -0.2], [-0.26, 0.2], [0.26, 0.2]].map(([px, pz], j) => (
+            <Box key={j} p={[px, 0.13, pz]} s={[0.05, 0.26, 0.05]} c={WOOD} />
+          ))}
+          <Box p={[0, 0.38, 0]} s={[0.66, 0.26, 0.5]} c="#a07a52" />
+          <HipRoof w={0.82} l={0.66} h={0.32} y={0.51} color="#b89a5e" />
+        </group>
+      );
+    })}
+  </group>
+);
+
+// ------------------------------------------------------------------ the old town's shade trees (founding to the modern town)
+const TownTrees: React.FC<{Y: number}> = ({Y}) => {
+  const k = 1 - smooth((Y - 1912) / 16);
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {TOWN_TREES.map(([x, z, s], i) => (
+        <group key={i} position={[x, 0, z]} scale={s * k} rotation-y={i * 1.7}>
+          <mesh position={[0, 0.35, 0]} castShadow>
+            <cylinderGeometry args={[0.06, 0.09, 0.7, 6]} />
+            <meshStandardMaterial color="#6b4a2e" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 0.95, 0]} scale={[1, 0.82, 1]} castShadow>
+            <icosahedronGeometry args={[0.55, 0]} />
+            <meshStandardMaterial color={i % 3 ? '#3f7d3c' : '#4a8a3f'} roughness={0.9} flatShading />
+          </mesh>
+          <mesh position={[0.28, 0.78, 0.12]} scale={[1, 0.8, 1]} castShadow>
+            <icosahedronGeometry args={[0.36, 0]} />
+            <meshStandardMaterial color="#3a7238" roughness={0.9} flatShading />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 };
@@ -809,6 +856,8 @@ export const NongBuaLamphuLandmarks: React.FC<LandmarkProps> = ({Y, t, night, te
     <Hero t={t} />
     <Settlers t={t} />
     <Temples Y={Y} night={night} />
+    <TownTrees Y={Y} />
+    <FirstHuts t={t} Y={Y} />
     <Camp t={t} />
     <Stockade t={t} Y={Y} />
     <Fall t={t} />

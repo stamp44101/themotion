@@ -1,10 +1,10 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {NongBuaLamphuLandmarks} from './Landmarks';
-import {ACTORS, TENTS} from './actors';
+import {ACTORS} from './actors';
 import {
   ARMY_LANE, ATTACK_LANE, BUDDHA, CAMP_C, ERAWAN, ERAWAN_H, FLEE_LANE, GOV, GOV_ROAD, LAK_MUEANG, OLD_TOWN, PILGRIM_LANE, POND,
-  POND_C, R210, R228, RING_E, RING_N, RING_W, SETTLER_LANE, SHRINE, SIAM_LANE, STAIR_FOOT, STOCKADE, TILE, WAT_MAHACHAI,
+  POND_C, R210, R228, RING_E, RING_N, RING_W, SETTLER_LANE, SHRINE, SIAM_LANE, STAIR_FOOT, STOCKADE, TILE, FIRST_HUTS, TOWN_TREES, WAT_MAHACHAI,
   WAT_PHOCHAI, WAT_SIKHUN,
 } from './places';
 import {STORY} from './timeline';
@@ -93,7 +93,9 @@ export const NONGBUALAMPHU: CityConfig = {
       modern: [1950, 50],
       keepOut: [
         [SHRINE[0], SHRINE[1], 1.3],
-        [CAMP_C[0], CAMP_C[1], 1.0],
+        // the camp ground (สนามนเรศวร) and the settlers' landing on the north shore stay open
+        [CAMP_C[0], CAMP_C[1], 4.0],
+        [4.6, 1.0, 1.5],
         [WAT_MAHACHAI[0], WAT_MAHACHAI[1], 0.8],
         [LAK_MUEANG[0], LAK_MUEANG[1], 0.4],
         [WAT_SIKHUN[0], WAT_SIKHUN[1], 0.6],
@@ -136,7 +138,8 @@ export const NONGBUALAMPHU: CityConfig = {
       [WAT_SIKHUN[0], WAT_SIKHUN[1], 0.55],
       [WAT_PHOCHAI[0], WAT_PHOCHAI[1], 0.45],
       [BUDDHA[0], BUDDHA[1], 1.4],
-      ...TENTS.map(([x, z]) => [x, z, 0.4] as [number, number, number]),
+      ...TOWN_TREES.map(([x, z, s]) => [x, z, 0.55 * s] as [number, number, number]),
+      ...FIRST_HUTS.map(([x, z]) => [x, z, 0.45] as [number, number, number]),
     ],
     footprints: [
       {fp: {rect: [GOV[0], GOV[1] - 1.0, 7.0, 5.4]}, from: 1990, label: 'government centre'},
@@ -197,7 +200,16 @@ export const NONGBUALAMPHU: CityConfig = {
     ],
     ground: [[1500, '#a6a866'], ...GROUND],
   },
-  // a forest-only opening reads dark: extra sky fill until the town is up (CLAUDE.md)
-  ambient: (Y) => 0.35 * (1 - Math.min(1, Math.max(0, (Y - 1556) / 24))),
+  // a forest-only opening reads dark: extra sky fill until the town is up (CLAUDE.md); plus a fill over the engine's two
+  // nights in these beats (4.9 s, Y ~1558.7, and 10.9 s, Y ~1575.0), so the settlers' landing and the prince in his camp stay in
+  // steady light (as Chanthaburi does; the sky still follows the 6 s day cycle). Both bumps end inside their beats' years.
+  ambient: (Y) => {
+    const base = 0.35 * (1 - Math.min(1, Math.max(0, (Y - 1556) / 24)));
+    const bump = (c: number, half: number, a: number) => {
+      const d = Math.abs(Y - c) / half;
+      return d < 1 ? a * 0.5 * (1 + Math.cos(Math.PI * d)) : 0;
+    };
+    return base + bump(1558.7, 4.4, 0.8) + bump(1575.0, 4.0, 1.5);
+  },
   gloom: () => 0,
 };

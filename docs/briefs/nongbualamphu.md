@@ -169,3 +169,20 @@ pick.
 - Merged `engine/finale-culling`.
 - City data: `finaleAt [8.5, 11.5]`, `finaleSpread 0.4`. The closing camera looks SE at the statue (az 216–222). The lanterns' centre is ~14 units past the statue along that view, and the spread is x ±6, z ±4.4. Even the nearest lantern starts ~7 units behind the statue, so none crosses in front of it or comes near the lens.
 - Stills at 56.0, 58.0 and 59.5 s: docs/briefs/nongbualamphu_v3_finale_stills.jpg.
+
+## v4 — a fuller middle (owner via the lead, [local] comment 8146754892, 2026-12-28)
+The owner compared the clip with Ubon and Lopburi: the covers are fine, the middle is too empty. The cover, story, captions, years, beat times, soundtrack and finale are unchanged; this pass changes city data and landmarks only.
+- **Camp (8.4–14 s), the subject is the prince on his war elephant:**
+  - The cover's WarElephant at camp scale (`KING_S 0.43`, ~1.8 long and ~1.9 tall with the parasol, about three soldiers high) leads the army up the lane's last 3.2 units. He halts by ~10 s in สนามนเรศวร (`CAMP_C [0.2, 1.4]`).
+  - An eight-man escort walks round him and spreads into a guard as he halts. The column and two baggage elephants halt on the lane behind him.
+  - Tents, banners and the pavilion go up round him, kept clear of the lane, the pond, the temples, the cone toward the camera and the caption band behind him.
+  - Houses keep 4.0 units off the camp.
+  - Close camera from the ESE: dist 16 → 12.5, az 52 → 66, with the pond in front. The "หนองบัว" callout points at the pond's north-west lobe, which is in that shot.
+- **Founding (3–8.4 s):**
+  - Closer on the pond's north shore from the SSW: dist 15 → 13.
+  - The settlers' column is shorter and walks at a steady pace. Each settler leaves the lane at its end and stops at its own place on the shore, facing the pond.
+  - Four stilt huts (`FIRST_HUTS`) rise one after another as the settlers arrive (5–8 s); they are left in 2314 (Y 1771–1774).
+  - Hand-placed shade trees (`TOWN_TREES`) stand round the pond, along the way in and behind the camp, until 1912–1928, before the modern roads.
+- **Light:** the engine's 6 s day cycle puts a night at 4.9 s and 10.9 s. A city `ambient` fill over each (Y 1558.7 ± 4.4 and 1575.0 ± 4.0, both inside their beats' years, as Chanthaburi does) keeps the landing and the prince lit. The low point is luma 85.6 against 100–120 around it, and steps are at most ~1 luma per frame (measured on consecutive frames 120/121, 150/151, 270/271, 300/301, 316/317, 330/331, 360/361, 390/391).
+- No new pops: the huts, tents, banners and pavilion grow, the trees shrink inside the grow beat, and the camp is gone before the 2124 → 2300 jump.
+- Strip, one still per second over 4–14 s: docs/briefs/nongbualamphu_v4_mid_strip.jpg. `npm run check`: 0 errors.
