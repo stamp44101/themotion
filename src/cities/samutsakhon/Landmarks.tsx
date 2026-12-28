@@ -146,7 +146,7 @@ const Barge: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
         </mesh>
       </group>
       {b && (
-        <group position={[b.x, 0.1, b.z]} rotation-y={b.rot} scale={0.62 * k}>
+        <group position={[b.x, 0.1, b.z]} rotation-y={b.rot} scale={0.52 * k}>
           <RoyalBarge paddle={b.paddle ? t : undefined} broken={b.broken} />
         </group>
       )}
@@ -154,7 +154,7 @@ const Barge: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
         const e = escortAt(i, t);
         if (!e) return null;
         return (
-          <group key={i} position={[e.x, 0.1, e.z]} rotation-y={e.rot} scale={0.55 * k}>
+          <group key={i} position={[e.x, 0.1, e.z]} rotation-y={e.rot} scale={0.45 * k}>
             <PlankBoat L={1.2} c="#7a2a22" crew={5} paddle={e.paddle ? t + i : undefined} />
           </group>
         );

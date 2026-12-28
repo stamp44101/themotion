@@ -68,7 +68,7 @@ export const KHOKKHAM_OLD: P[] = [
 // v3: the OSM line (way 316667430) zig-zags every 0.5 units, too tight for a 0.75-wide canal with 0.35 banks (the bank
 // pieces overlapped on the bends and lay across the water): smoothed to its course (max 0.9 off the OSM line) with gentle
 // meanders, every bend radius >= 1.08
-export const OLD_W = 0.75; // ~25 m, drawn 6x so the barge reads on it
+export const OLD_W = 1.15; // ~25 m, drawn ~9x (v3) so the barge's hull and oars sit in the water that shows between the banks
 
 // ---- the town (OSM pins)
 export const PILLAR: P = [0, 0]; // ศาลหลักเมืองสมุทรสาคร (origin)

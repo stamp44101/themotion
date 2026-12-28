@@ -137,3 +137,7 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   no near-collinear points. The trees stand back 1.5 from its banks (orchards, not forest), and the barge camera is re-aimed
   at the barge on the new line and raised to 50° so the trees south-east of the canal stay below it.
 - Stills: `samutsakhon_v3_khokkham.jpg` (frames 340, 375, 400, 445).
+- **v3b (the lead):** the barge was wider than the water that shows between the banks (the engine draws 0.35 banks over the
+  water's edges, and the long hull cuts across a bend), so it lay across the bank strip. The old canal is now 1.15 wide (~9×),
+  the barge drawn at 0.52 and the escorts at 0.45 (closer behind it); the bough moved out to the wider outer bank. The โคกขาม
+  callout is anchored on the bend where the prow breaks (42.75, −10.0). The still was replaced with the new frames.

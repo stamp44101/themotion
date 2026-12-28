@@ -96,7 +96,8 @@ export const STORY = buildStory({
       t: [9.3, 15.3],
       year: [1698, 1704.3],
       caption: {t0: 9.4, t1: 15.1, title: 'ตำนานพันท้ายนรสิงห์', sub: 'ราว พ.ศ. 2247 หัวเรือพระที่นั่งหักที่โคกขาม'},
-      callouts: [{label: 'โคกขาม', dx: 120, dy: -150, p: [KHOKKHAM[0] + 3.0, 0.4, KHOKKHAM[1] + 2.3], t0: 12.4, t1: 15.0}],
+      // anchored on the bend where the prow breaks (bargeAt at BREAK_K on KHOKKHAM_OLD: 42.75, -10.0)
+      callouts: [{label: 'โคกขาม', dx: 120, dy: -150, p: [42.75, 0.3, -10.0], t0: 12.4, t1: 15.0}],
       camera: [BG_IN, BG_END],
     },
     {

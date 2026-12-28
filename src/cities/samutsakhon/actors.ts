@@ -141,7 +141,7 @@ export const bargeAt = (t: number) => {
 /** the bough that overhangs the bend where the prow strikes (a little ahead of where the barge stops, on the outer bank) */
 export const BOUGH = (() => {
   const d = bargeD(BREAK_K) + 0.8;
-  const p = beside(KHOKKHAM_OLD, d, 0.55);
+  const p = beside(KHOKKHAM_OLD, d, 0.85);
   return {x: p.x, z: p.z, rot: p.rot};
 })();
 /** the escort boats paddle behind the barge */
@@ -149,7 +149,7 @@ export const ESCORTS = 3;
 export const escortAt = (i: number, t: number) => {
   const k = beatK('barge', t);
   if (k < -0.2 || k > 1.25) return null;
-  const d = bargeD(k) - 1.0 - i * 0.75;
+  const d = bargeD(k) - 0.85 - i * 0.65;
   if (d < 0) return null;
   return {...along(KHOKKHAM_OLD, d), paddle: k < BREAK_K + 0.1};
 };
