@@ -115,5 +115,6 @@ Facts with nothing to show: ลองกอง, แร่ทอง (the slogan);
   mosque is not modelled (its riverside site not verified), so its lights are not shown separately.
 - [local] pre-render notes: the Bang Nara now ends on the coastline, so the engine's river bank strips no longer jut into
   the gulf in front of the finale kolek, which is moored just off the mouth in open water (`CALLBACK_AT` [9.2, -7.1]); the
-  palace shot is re-aimed from the east on the residence (whole at 33.0 s, Tanyong hill on the left); the subs at 18.7,
+  palace shot looks from the land side over the residence to the bay (el 48-52, whole and centred at 33.0 s, no hill in
+  front); the subs at 18.7,
   26.7, 33.0 and 41.0 s cut to one line each. Stills: `docs/briefs/narathiwat_fix/`.

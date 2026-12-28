@@ -35,8 +35,8 @@ const BU_END: Key = [27.9, KHAO_KONG[0] + 0.1, 2.0, KHAO_KONG[1], 12, 86, 24, 30
 // from the south-east over the shore road: the cars come along it from the west and turn up the drive to the residence, the
 // gulf behind it
 const PL_IN: Key = [30.2, 19.2, 1.0, 6.2, 17, 70, 36, 30];
-const PL_MID: Key = [31.9, PALACE[0] - 0.3, 1.3, PALACE[1] + 1.4, 14, 88, 36, 30];
-const PL_END: Key = [33.9, PALACE[0], 1.6, PALACE[1] + 0.4, 12, 96, 34, 30];
+const PL_MID: Key = [31.9, PALACE[0] - 0.2, 1.3, PALACE[1] - 0.6, 19, 46, 48, 30];
+const PL_END: Key = [33.9, PALACE[0], 1.5, PALACE[1] - 1.4, 17, 30, 52, 30];
 // the grow shot: the town spreading along its roads, wide from over the sea, swinging south (สุไหงโก-ลก and the peat swamp
 // at the far edge)
 const GR_IN: Key = [35.8, 6, 1, 20, 170, 176, 40, 30];
