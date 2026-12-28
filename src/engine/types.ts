@@ -121,6 +121,10 @@ export type CityLayout = {
   boats: [number, number];
   /** 'loykrathong' = lanterns + fireworks + candle krathongs drifting on the moat and `krathongPonds`. */
   finale: 'lanterns' | 'fireworks' | 'loykrathong';
+  /** Centre [x, z] of the finale lanterns and fireworks; put it behind the subject of the closing shot. Default [0, 0]. */
+  finaleAt?: [number, number];
+  /** Scales the finale's horizontal spread round finaleAt (1 = lanterns x ±15 z ±11, bursts x ±14 z ±9). Default 1. */
+  finaleSpread?: number;
   krathongPonds?: [number, number, number][];
   /** Street life for the drone dives. Each group is visible from `from` to `to` (years). */
   life?: {
