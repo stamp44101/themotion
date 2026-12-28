@@ -1,6 +1,6 @@
 import type {CityConfig} from '../../engine/types';
 import {ROW_SITES, SamutSakhonLandmarks} from './Landmarks';
-import {ACTORS, BERTHS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
+import {ACTORS, BERTHS, DIG_T0, DIG_T1, GANGS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
 import {
   BAN_LAEM, CANAL_W, CUT, FORT, HERO_AT, KHOKKHAM, KHOKKHAM_OLD, MAHACHAI_CANAL, MARKET, MOUND_R, OLD_W, PIER_MC, RAIL, RAKER_AT, RD35,
   RD_TOWN, SALT_EAST, SALT_WEST, SEA_CLEARINGS, STATION, TALAY_THAI, THACHALOM, THACHIN, THACHIN_W, TILE, TOWN, inSea,
@@ -143,8 +143,15 @@ export const SAMUTSAKHON: CityConfig = {
       ...strip(KHOKKHAM_OLD, 1.5, () => 1530, 0.8),
       // the land along the cut's route was farmed and settled before the dig (open ground either side)
       ...strip(CUT, 3.6, () => 1530, 1.6),
-      // the cut: the trees go as the dig front passes (east to west, inside the canal beat's years)
-      ...strip(CUT, 1.1, (u) => 1704.6 + u * 6.4, 0.8),
+      // v4: the farmland south of the first gang's stretch, which the camera rises over toward the pans (no wood in the lens)
+      // v4: the levy's camp ground south of the first stretch, cleared mid-dig while the camera looks west along the cut (the
+      // wood is ~33 degrees off the frame then); it would fill the lens as the drone turns south to the pans (a 11-luma step)
+      ...[-9.5, -7, -4.5, -2].flatMap((z) => [26, 28.5, 31, 33.5, 36].map((x) => [x, z, 1.9, STORY.yearAt(18.5)] as [number, number, number, number])),
+      // the cut: the trees go as each gang's face passes (every stretch east to west at once, inside the canal beat's years)
+      ...strip(CUT, 1.1, (u) => {
+        const g = Math.min(GANGS - 1, Math.floor(u * GANGS));
+        return STORY.yearAt(DIG_T0 + (u * GANGS - g) * (DIG_T1 - DIG_T0) - 0.1);
+      }, 0.8),
       // the pans, each cleared just before it is made (the salt beat's years)
       ...PANS.map((p) => [p.x, p.z, 1.55, p.year - 0.5] as [number, number, number, number]),
       ...WINDMILLS.map(([x, z]) => [x, z, 0.8, 1791] as [number, number, number, number]),

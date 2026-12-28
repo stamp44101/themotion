@@ -141,3 +141,21 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   water's edges, and the long hull cuts across a bend), so it lay across the bank strip. The old canal is now 1.15 wide (~9×),
   the barge drawn at 0.52 and the escorts at 0.45 (closer behind it); the bough moved out to the wider outer bank. The โคกขาม
   callout is anchored on the bend where the prow breaks (42.75, −10.0). The still was replaced with the new frames.
+
+## v4 (owner via the lead, [local] comment 8146754363: "the middle is too empty")
+- **Canal (16–21 s):** one dig front raced the whole 7.7 km cut in 5.5 s, so the camera trailed it and no digger read. The
+  levy now digs in **7 gangs, every stretch at once** (each face runs west across its own 1.1 km, 15.7 → 20.3 s, and the
+  stretches join into one canal). Per gang: 3 hoeing in the trench at the face, 8 on the banks (diggers on the lip, carriers
+  with two baskets of earth on a shoulder pole walking to the spoil bank and back), and an earth boat poled in the seep water
+  behind the face; spoil banks heap on both sides. 77 figures, drawn at 0.3. The camera stays 12–13.5 out on the first gang's
+  face (dug west from the old canal at โคกขาม), face centred, with the next gangs strung out up the cut, then turns south to
+  the pans (lift 1.1 so the trees stay small).
+- **Salt (from 21.7 s):** the 30-odd pans within 7.5 of the salt camera, their windmills and the rakers (now 12) are made on
+  time at 20.9–21.4 s while the camera is still on the canal (not on the year the counter jumps over; their clearings sit
+  inside the canal beat's years), so the beat opens on worked pans. The salt camera arrives by 22.2 s, 17 out (was 25 at 23 s).
+- The wood south of the first stretch (x 26–36, z −10…−2) is cleared mid-dig (18.5 s, ~33° off the frame then; frame diffs
+  show no pop): as the drone turned south it filled the lens and stepped the light 11–12 a frame. The barge shot is unchanged
+  (frame 300 identical to v3b).
+- Light, v4, frames 444–720 every third frame and 622–668 every frame: max **3.4** a frame (636), darkest 91.9.
+- Not changed: the cover, story, captions, years, beat times, soundtrack and finale.
+- Stills: `samutsakhon_v4_mid_strip.jpg` (one a second, 15–23 s).

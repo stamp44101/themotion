@@ -1,12 +1,13 @@
 // Samut Sakhon's landmarks and moving things; every position comes from actors.ts (checked by check_story).
 import React, {useMemo} from 'react';
+import * as THREE from 'three';
 import type {LandmarkProps} from '../../engine/types';
 import {HipRoof} from '../../engine/parts';
 import {
   BOUGH, CARS, DIGGERS, DUSK_MOUNDS, DUSK_RAKER, ESCORTS, FISH_PORTERS, GODOWN, HEAPS, HERO_ROT, JETTY, MOORED, MOUND_R, OUTBOUND,
   PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk, secondJunk, STOCKADE, STOCKADE_R, STOCKADE_POSTS, postK, hallK,
-  bargeAt, carAt, crustK, digFront, digK, diggerAt, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
-  moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, trainAt, trawlerAt, waterTo,
+  bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
+  moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, trainAt, trawlerAt, earlyK, millK,
 } from './actors';
 import {
   Box, CLOTHES, Coach, Deck, FlatWater, Figure, INDIGO, Junk, Loco, LongTail, PlankBoat, Raker, RoyalBarge, SALT, SEA_C, SaltMound, Shed,
@@ -163,52 +164,62 @@ const Barge: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
   );
 };
 
-// ------------------------------------------------------------------ ราว 2248: คลองมหาชัย dug west from โคกขาม
+// ------------------------------------------------------------------ ราว 2248: คลองมหาชัย dug by the levy, gang by gang
 const SEG = 1.0;
+const EARTH = '#6a5038';
+const SPOIL = '#7a5a3a';
 const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
-  const front = digFront(t);
-  if (front <= 0.02) return null;
-  const water = waterTo(t);
+  if (digFront(t) <= 0.02) return null;
   const k = digK(t);
+  const lag = wetLag(t);
   const [a, b] = CUT;
   const rot = Math.atan2(b[0] - a[0], b[1] - a[1]);
-  const n = Math.ceil(front / SEG);
+  const box = (d0: number, d1: number, y: number, c: string, key: string, wet: boolean) => {
+    const m = along(CUT, (d0 + d1) / 2);
+    return (
+      <mesh key={key} position={[m.x, y, m.z]} rotation-y={rot}>
+        <boxGeometry args={[0.8, 0.03, d1 - d0 + 0.02]} />
+        {wet ? <meshStandardMaterial color={SEA_C} roughness={0.62} metalness={0.05} /> : <meshStandardMaterial color={c} roughness={0.95} />}
+      </mesh>
+    );
+  };
   return (
     <group>
-      {Array.from({length: n}, (_, i) => {
-        const d0 = i * SEG;
-        const d1 = Math.min(front, d0 + SEG);
-        const wet = Math.max(0, Math.min(d1, water) - d0);
-        const dry = d1 - d0 - wet;
-        const m = along(CUT, (d0 + d1) / 2);
-        const y = terrainH(m.x, m.z);
-        const pw = along(CUT, d0 + wet / 2);
-        const pd = along(CUT, d0 + wet + dry / 2);
+      {Array.from({length: GANGS}, (_, g) => {
+        const start = g * GANG_L;
+        const f = faceD(g, t);
+        if (f - start < 0.02) return null;
+        const wetEnd = Math.max(start, f - lag);
+        const mid = along(CUT, (start + f) / 2);
+        const y = terrainH(mid.x, mid.z);
+        const n = Math.ceil((f - start) / SEG);
         return (
-          <group key={i}>
-            {wet > 0.01 && (
-              <mesh position={[pw.x, y + 0.035, pw.z]} rotation-y={rot}>
-                <boxGeometry args={[0.8, 0.03, wet + 0.02]} />
-                <meshStandardMaterial color={SEA_C} roughness={0.62} metalness={0.05} />
-              </mesh>
-            )}
-            {dry > 0.01 && (
-              <mesh position={[pd.x, y + 0.02, pd.z]} rotation-y={rot}>
-                <boxGeometry args={[0.8, 0.03, dry + 0.02]} />
-                <meshStandardMaterial color="#6a5038" roughness={0.95} />
-              </mesh>
-            )}
-            {/* spoil banks of dug earth either side while the dig goes on */}
+          <group key={g}>
+            {wetEnd - start > 0.01 && box(start, wetEnd, y + 0.035, EARTH, 'w', true)}
+            {f - wetEnd > 0.01 && box(wetEnd, f, y + 0.02, EARTH, 'd', false)}
+            {/* spoil banks of dug earth either side, heaped as the stretch is dug (they stay a while after the join) */}
             {k > 0.02 &&
-              [-1, 1].map((s) => {
+              Array.from({length: n}, (_, i) => {
+                const d0 = start + i * SEG;
+                const d1 = Math.min(f, d0 + SEG);
                 const q = along(CUT, (d0 + d1) / 2);
-                return (
-                  <mesh key={s} position={[q.x + Math.cos(rot) * s * 0.62, y, q.z - Math.sin(rot) * s * 0.62]} rotation-y={rot} scale={[0.22, 0.12 * k, (d1 - d0) * 0.5]}>
+                return [-1, 1].map((s) => (
+                  <mesh key={`${i}${s}`} position={[q.x + Math.cos(rot) * s * 0.95, y, q.z - Math.sin(rot) * s * 0.95]} rotation-y={rot} scale={[0.26, 0.16 * k, (d1 - d0) * 0.55]}>
                     <sphereGeometry args={[1, 8, 5]} />
-                    <meshStandardMaterial color="#7a5a3a" roughness={0.95} />
+                    <meshStandardMaterial color={SPOIL} roughness={0.95} />
                   </mesh>
-                );
+                ));
               })}
+            {k > 0.02 &&
+              (() => {
+                const e = earthBoatAt(g, t);
+                if (!e) return null;
+                return (
+                  <group position={[e.x, y + 0.04, e.z]} rotation-y={e.rot} scale={0.5 * k}>
+                    <PlankBoat L={1.1} crew={2} load={SPOIL} paddle={t * 0.6 + g} />
+                  </group>
+                );
+              })()}
           </group>
         );
       })}
@@ -216,15 +227,36 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
         Array.from({length: DIGGERS}, (_, i) => {
           const p = diggerAt(i, t);
           if (!p) return null;
+          const sw = Math.sin(t * 5 + i * 1.7);
           return (
-            <group key={i} position={[p.x, terrainH(p.x, p.z), p.z]} rotation-y={p.rot} scale={0.28 * k}>
-              <Figure c={CLOTHES[(i + 2) % 5]} arm={p.dig ? 0.5 + 0.5 * Math.sin(t * 5 + i) : 0.1} hat={i % 4 === 0 ? '#c8a868' : undefined} />
-              {/* a hoe swung into the bank */}
+            <group key={i} position={[p.x, terrainH(p.x, p.z) + p.y, p.z]} rotation-y={p.rot} scale={0.3 * k}>
+              <Figure c={CLOTHES[(i + 2) % 5]} step={p.carry ? p.step : 0} arm={p.dig ? 0.5 + 0.5 * sw : p.carry ? undefined : 0.1} hat={i % 3 === 0 ? '#c8a868' : undefined} />
+              {/* a hoe swung into the earth */}
               {p.dig && (
-                <mesh position={[0.2, 0.7, 0.2]} rotation-x={0.6 + 0.6 * Math.sin(t * 5 + i)}>
+                <mesh position={[0.2, 0.7, 0.2]} rotation-x={0.6 + 0.6 * sw}>
                   <cylinderGeometry args={[0.025, 0.025, 0.8, 4]} />
                   <meshStandardMaterial color="#8a6a40" />
                 </mesh>
+              )}
+              {/* the shoulder pole and its two baskets of earth (empty on the way back) */}
+              {p.carry && (
+                <>
+                  <Box p={[0, 0.82, 0]} s={[0.04, 0.04, 0.9]} c="#8a6a40" />
+                  {[-1, 1].map((s) => (
+                    <group key={s} position={[0, 0.56, s * 0.42]}>
+                      <mesh>
+                        <cylinderGeometry args={[0.13, 0.1, 0.18, 8, 1, true]} />
+                        <meshStandardMaterial color="#b89058" roughness={0.9} side={THREE.DoubleSide} />
+                      </mesh>
+                      {p.loaded && (
+                        <mesh position={[0, 0.08, 0]} scale={[0.12, 0.06, 0.12]}>
+                          <sphereGeometry args={[1, 8, 5]} />
+                          <meshStandardMaterial color={SPOIL} roughness={0.95} />
+                        </mesh>
+                      )}
+                    </group>
+                  ))}
+                </>
               )}
             </group>
           );
@@ -241,11 +273,11 @@ const Salt: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t,
   // the pans hold the last light: a warm glow that grows as the scene darkens (self-lit, so the finale is not black)
   const glow = d * (0.22 + 0.5 * night);
   const sk = saltK(t);
-  const mills = smooth((Y - 1792) / 6);
+  const rk = earlyK(t) * fadeAfter('salt', t);
   return (
     <group>
       {PANS.map((p, i) => {
-        const k = smooth((Y - p.year) / 6);
+        const k = p.early ? earlyK(t) : smooth((Y - p.year) / 6);
         if (k < 0.02) return null;
         const c = mix(mix(BRINE, SALT, crustK(p, t) * 0.85), DUSK_PAN, d * 0.72);
         const y = terrainH(p.x, p.z);
@@ -256,12 +288,15 @@ const Salt: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t,
           </mesh>
         );
       })}
-      {mills > 0.02 &&
-        WINDMILLS.map(([x, z], i) => (
-          <group key={i} position={[x, terrainH(x, z), z]} rotation-y={0.5 + i * 0.3} scale={0.9 * mills}>
+      {WINDMILLS.map(([x, z], i) => {
+        const mk = millK(i, t, Y);
+        if (mk < 0.02) return null;
+        return (
+          <group key={i} position={[x, terrainH(x, z), z]} rotation-y={0.5 + i * 0.3} scale={0.9 * mk}>
             <Windmill spin={t * (1.6 + 0.2 * (i % 3)) + i} />
           </group>
-        ))}
+        );
+      })}
       {HEAPS.map(([x, z], j) => {
         const k = heapK(j, Y);
         if (k < 0.02) return null;
@@ -271,9 +306,9 @@ const Salt: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t,
           </group>
         );
       })}
-      {sk > 0.02 &&
+      {rk > 0.02 &&
         SALT_RAKERS.map((r, i) => (
-          <group key={i} position={[r.x, terrainH(r.x, r.z), r.z]} rotation-y={r.rot} scale={0.34 * sk}>
+          <group key={i} position={[r.x, terrainH(r.x, r.z), r.z]} rotation-y={r.rot} scale={0.34 * rk}>
             <Raker rake={Math.sin(t * 3.4 + i * 1.3)} c={i % 3 === 1 ? UNDYED : INDIGO} />
           </group>
         ))}

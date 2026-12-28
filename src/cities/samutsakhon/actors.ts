@@ -156,28 +156,80 @@ export const escortAt = (i: number, t: number) => {
 
 // ------------------------------------------------------------------ ราว 2248: digging คลองมหาชัย
 export const CUT_L = lengthOf(CUT);
-/** the dig front runs west from โคกขาม to the Tha Chin across the beat (the camera keeps pace) */
-export const digFront = (t: number) => CUT_L * clamp01((t - 15.7) / 5.5);
-/** water follows the front a little behind it */
-export const waterTo = (t: number) => Math.max(0, digFront(t) - 0.9);
-export const DIGGERS = 16;
-/** diggers strung along both banks just behind the front, working; carriers walk to the spoil banks */
-export const diggerAt = (i: number, t: number) => {
-  const f = digFront(t);
-  if (f <= 0.2) return null;
-  const side = i % 2 ? 1 : -1;
-  const back = 0.2 + Math.floor(i / 2) * 0.38;
-  const d = f - back;
-  if (d < 0) return null;
-  const off = side * (0.45 + 0.12 * ((i >> 1) % 2));
-  const p = beside(CUT, d, off);
-  const done = f >= CUT_L - 0.01;
-  return {x: p.x, z: p.z, rot: p.rot + (side > 0 ? -Math.PI / 2 : Math.PI / 2), dig: !done};
+/** the levy (~30,000 men) dug the cut in gangs, each its own stretch at the same time; every gang's face runs west across
+ *  the beat and the stretches join into one canal at DIG_T1 (v4: one front racing the whole 7.7 km left the camera behind
+ *  it, with no digger readable) */
+export const GANGS = 7;
+export const GANG_L = CUT_L / GANGS;
+export const DIG_T0 = 15.7;
+export const DIG_T1 = 20.3;
+export const digP = (t: number) => clamp01((t - DIG_T0) / (DIG_T1 - DIG_T0));
+/** distance along CUT of gang g's face */
+export const faceD = (g: number, t: number) => GANG_L * (g + digP(t));
+/** how far the water lags behind each face (seep water in the trench); it closes as the stretches join */
+export const wetLag = (t: number) => 0.75 * (1 - smooth((t - (DIG_T1 - 0.4)) / 0.6));
+/** kept for the soundtrack and older callers: the dug length of the cut */
+export const digFront = (t: number) => CUT_L * digP(t);
+export const waterTo = (t: number) => Math.max(0, digFront(t) - wetLag(t));
+/** per gang: FACE_N in the trench at the face, BANK_N on the banks behind it (diggers and basket carriers), one earth boat */
+export const FACE_N = 3;
+export const BANK_N = 8;
+export const DIGGERS = GANGS * (FACE_N + BANK_N);
+export type Digger = {x: number; z: number; y: number; rot: number; dig: boolean; carry: boolean; loaded: boolean; step: number};
+const CUT_ROT = Math.atan2(CUT[1][0] - CUT[0][0], CUT[1][1] - CUT[0][1]);
+export const diggerAt = (i: number, t: number): Digger | null => {
+  const g = Math.floor(i / (FACE_N + BANK_N));
+  const j = i % (FACE_N + BANK_N);
+  if (g >= GANGS) return null;
+  const start = g * GANG_L;
+  const f = faceD(g, t);
+  const done = digP(t) >= 1;
+  if (j < FACE_N) {
+    // in the trench, hoeing the face (the work goes on after the join: they trim the banks)
+    const d = Math.max(start + 0.12, f - 0.18 - 0.12 * j);
+    const p = beside(CUT, d, (j - 1) * 0.24);
+    return {x: p.x, z: p.z, y: -0.06, rot: CUT_ROT, dig: true, carry: false, loaded: false, step: 0};
+  }
+  const b = j - FACE_N;
+  const side = b % 2 ? 1 : -1;
+  const row = b >> 1;
+  const d = f - 0.45 - row * 0.62;
+  if (d < start + 0.05) return null;
+  if (row % 2 === 0) {
+    // a digger on the lip of the trench, facing the water
+    const p = beside(CUT, d, side * 0.5);
+    return {x: p.x, z: p.z, y: 0, rot: CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2), dig: !done, carry: false, loaded: false, step: 0};
+  }
+  // a carrier with two baskets on a shoulder pole, walking from the trench to the spoil bank and back
+  const ph = (t * 0.55 + g * 0.31 + b * 0.17) % 1;
+  const out = ph < 0.5;
+  const u = out ? ph * 2 : 2 - ph * 2;
+  const p = beside(CUT, d + 0.1, side * (0.42 + 0.5 * smooth(u)));
+  const rot = CUT_ROT + (side > 0 ? -Math.PI / 2 : Math.PI / 2) + (out ? Math.PI : 0);
+  return {x: p.x, z: p.z, y: 0, rot, dig: false, carry: true, loaded: out, step: t * 1.8 + b * 0.3};
+};
+/** an earth boat per gang in the flooded stretch behind the face, poled back and forth with baskets of spoil */
+export const earthBoatAt = (g: number, t: number) => {
+  const start = g * GANG_L;
+  const wetEnd = faceD(g, t) - wetLag(t) - 0.5;
+  if (wetEnd - start < 0.9) return null;
+  const ph = (t * 0.18 + g * 0.37) % 1;
+  const u = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+  const d = start + 0.45 + (wetEnd - start - 0.45) * smooth(u);
+  const p = beside(CUT, d, g % 2 ? 0.12 : -0.12);
+  return {x: p.x, z: p.z, rot: CUT_ROT + (ph < 0.5 ? 0 : Math.PI)};
 };
 export const digK = (t: number) => fadeIn('canal', t, 0.8) * fadeAfter('canal', t);
 
 // ------------------------------------------------------------------ the salt pans (นาเกลือ)
-export type Pan = {x: number; z: number; w: number; d: number; year: number; phase: number};
+export type Pan = {x: number; z: number; w: number; d: number; year: number; phase: number; early: boolean};
+/** v4 (owner: the salt beat opened on bare ground): the pans round the salt camera are made before the beat opens, while the
+ *  camera is still on the canal (on time, not on the year the counter jumps over), so the beat opens on worked pans */
+export const SALT_FOCUS: P = [21.2, 18.4];
+export const EARLY_R = 7.5;
+export const EARLY_T = 20.9;
+export const earlyK = (t: number) => smooth((t - EARLY_T) / 0.5);
+const isEarly = (x: number, z: number) => Math.hypot(x - SALT_FOCUS[0], z - SALT_FOCUS[1]) < EARLY_R;
 const panGrid = (b: {x0: number; x1: number; z0: number; z1: number}, seed: number): Pan[] => {
   const out: Pan[] = [];
   const W = 2.3;
@@ -197,7 +249,9 @@ const panGrid = (b: {x0: number; x1: number; z0: number; z1: number}, seed: numb
       if (nearRiver < THACHIN_W / 2 + 2.2) continue;
       // the pans fill outward from the mouth across the salt beat (the counter runs 1790-1880)
       const dist = Math.hypot(x - MOUTH[0], z - MOUTH[1]);
-      out.push({x, z, w: W, d: Dp, year: 1791 + Math.min(80, dist * 1.6 + hash(k) * 10), phase: hash(k * 3 + 1)});
+      const early = isEarly(x, z);
+      // an early pan's year is the canal beat's last (its clearing falls inside years the counter shows)
+      out.push({x, z, w: W, d: Dp, year: early ? 1711.6 : 1791 + Math.min(80, dist * 1.6 + hash(k) * 10), phase: hash(k * 3 + 1), early});
     }
   return out;
 };
@@ -207,7 +261,7 @@ export const crustK = (p: Pan, t: number) => 0.5 + 0.5 * Math.sin(t * 0.35 + p.p
 /** the windmills that lift the sea water into the pans (on the dikes nearest the camera's salt beat, and along the coast) */
 export const WINDMILLS: P[] = ([[17.2, 17.0], [21.5, 15.4], [24.6, 19.0], [19.4, 21.6], [27.8, 16.6], [14.2, 20.6], [30.5, 21.0], [36, 18], [42, 22], [-14, 30], [-22, 32], [-30, 34]] as P[]).filter(([x, z]) => !inSea(x, z + 1.5));
 /** the rakers working the pans in the salt beat */
-export const SALT_RAKERS: {x: number; z: number; rot: number}[] = ([[18.4, 18.2], [20.2, 18.6], [22.8, 17.4], [19.2, 20.2], [23.6, 20.4], [21.2, 16.4], [25.8, 18.4]] as P[]).map(([x, z], i) => ({x, z, rot: -Math.PI / 2 + (i % 2 ? 0.4 : -0.5)}));
+export const SALT_RAKERS: {x: number; z: number; rot: number}[] = ([[18.4, 18.2], [20.2, 18.6], [22.8, 17.4], [19.2, 20.2], [23.6, 20.4], [21.2, 16.4], [25.8, 18.4], [21.0, 17.6], [22.0, 19.4], [20.4, 20.0], [23.2, 18.6], [19.8, 17.0]] as P[]).map(([x, z], i) => ({x, z, rot: -Math.PI / 2 + (i % 2 ? 0.4 : -0.5)}));
 /** small salt heaps in the pans near the camera, raked up through the salt beat; they stay */
 export const HEAPS: P[] = ([[18.9, 17.6], [20.8, 17.9], [22.2, 16.9], [19.8, 19.6], [23.0, 19.9], [24.4, 18.0], [21.6, 20.6], [17.6, 19.3]] as P[]);
 export const heapK = (j: number, Y: number) => smooth((Y - (1796 + j * 9)) / 6);
@@ -372,17 +426,18 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'diggers',
-    during: [16.0, 21.4],
+    during: [16.2, 20.8],
     size: 0.8,
     minInFrame: 0.6,
+    // gang 0's face, the one the camera stays on
     at: (t) => {
-      const d = diggerAt(2, t);
-      return d ? [d.x, 0.3, d.z] : null;
+      const p = beside(CUT, faceD(0, t) - 0.3, 0);
+      return [p.x, 0.3, p.z];
     },
   },
   {
     id: 'salt-rakers',
-    during: [22.2, 26.7],
+    during: [21.8, 26.7],
     size: 0.6,
     minInFrame: 0.6,
     at: () => [SALT_RAKERS[2].x, 0.3, SALT_RAKERS[2].z],
@@ -430,3 +485,7 @@ export const ACTORS: Actor[] = [
   },
 ];
 export {MOUND_R, RAKER_AT};
+
+/** a windmill near the salt camera is up before the beat (with the early pans); the rest rise in the salt beat's years */
+export const millK = (i: number, t: number, Y: number) =>
+  isEarly(WINDMILLS[i][0], WINDMILLS[i][1]) ? earlyK(t) : smooth((Y - 1792) / 6);

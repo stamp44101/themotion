@@ -24,12 +24,15 @@ const PT_END: Key = [8.6, PIER_MC[0] - 0.3, 0.5, PIER_MC[1] - 0.7, 16, -4, 42, 3
 // (v3: aimed at the barge on the smoothed canal, and higher so the trees south-east of the canal stay below the barge)
 const BG_IN: Key = [10.9, KHOKKHAM[0] + 4.7, 0.5, KHOKKHAM[1] + 2.3, 20, 26, 50, 30];
 const BG_END: Key = [14.9, KHOKKHAM[0] + 6.1, 0.5, KHOKKHAM[1] + 2.8, 16, 40, 50, 30];
-// ราว 2248: the dig, the camera running west along the cut with the water filling behind the diggers
-const CN_IN: Key = [17.0, 27, 0.5, -11.4, 30, 20, 56, 30];
-const CN_END: Key = [21.0, 5, 0.5, -1.6, 27, 8, 54, 30];
-// the salt pans east of the mouth: the windmills turning, the fields filling white, the rakers and the salt boats
-const SL_IN: Key = [23.0, 22, 0.3, 18.5, 25, -24, 40, 30];
-const SL_END: Key = [26.4, 20, 0.3, 19.0, 21, -44, 39, 30];
+// ราว 2248: the dig. v4 (owner: "no digger can be seen"): the levy digs in gangs, every stretch at once; the camera stays close
+// on the first gang's face (dug west from the old canal at โคกขาม) with the next gangs strung out beyond it along the cut,
+// then rises away south to the pans as the stretches join and the water runs through
+const CN_IN: Key = [16.4, 35.1, 0.3, -14.9, 13, 72, 48, 30];
+const CN_MID: Key = [18.6, 32.8, 0.3, -13.9, 12, 80, 46, 30];
+const CN_END: Key = [20.6, 30.9, 0.3, -13.0, 13.5, 86, 46, 30];
+// the salt pans east of the mouth: the first pans already made, the rakers at work, the fields filling white
+const SL_IN: Key = [22.2, 21.2, 0.3, 18.2, 17, -24, 40, 30];
+const SL_END: Key = [26.4, 20.2, 0.3, 18.9, 15, -44, 39, 30];
 // ราว 2447: the train pulls in to Mahachai; passengers walk to the pier and the ferry crosses to ท่าฉลอม, seen from the
 // south-west, looking up the line (the train comes toward the lens and stays in frame)
 const RL_IN: Key = [28.4, STATION[0] + 1.4, 0.5, STATION[1] - 0.8, 20, -64, 38, 30];
@@ -57,8 +60,8 @@ export const STORY = buildStory({
   camera: [
     ...between(C1, PT_IN, 4),
     ...between(PT_END, BG_IN, 4, 0.6),
-    ...between(BG_END, CN_IN, 4, 0.3),
-    ...between(CN_END, SL_IN, 4, 0.4),
+    ...between(BG_END, CN_IN, 4, 0.1),
+    ...between(CN_END, SL_IN, 6, 1.1),
     ...between(SL_END, RL_IN, 4, 0.3),
     ...between(RL_END, FL_IN, 4),
     ...between(FL_END, RD_IN, 4, 0.3),
@@ -107,7 +110,7 @@ export const STORY = buildStory({
       t: [15.6, 21.4],
       year: [1704.4, 1712],
       caption: {t0: 15.7, t1: 21.2, title: 'ขุดคลองมหาชัย', sub: 'ราว พ.ศ. 2248 เกณฑ์คนสามหมื่น ขุดคลองลัดตรง'},
-      camera: [CN_IN, CN_END],
+      camera: [CN_IN, CN_MID, CN_END],
     },
     {
       // the salt pans on the coast (a period: families have worked them for over a century, khaosod / TSRI); no year named
