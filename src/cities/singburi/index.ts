@@ -182,6 +182,10 @@ export const SINGBURI: CityConfig = {
     cars: [1950, 2026],
     boats: [1896, 2026],
     finale: 'lanterns',
+    // the lanterns rise from the paddies north of the park, behind the heroes as the closing camera (south, el 21) sees them;
+    // far enough back (~16 units past the monument) that each reads small and none comes near the lens or over the figures
+    finaleAt: [MONUMENT[0] - 2.0, MONUMENT[1] - 16.0],
+    finaleSpread: 0.35,
     life: {
       buffalo: [
         {x: -30, z: 34, r: 3, count: 4, from: 1400, to: 2026},
