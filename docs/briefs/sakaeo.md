@@ -126,3 +126,10 @@ Stills: `sakaeo_v2_contact.jpg`. Soundtrack re-synthesised: −16.0 LUFS, score 
   meadow is open ground, never built on. It rises over 1.2 s with a warm light on its howdah and flank and a soft pool of
   light at its feet. The camera comes from the south-west, so the giant and the ponds stand side by side, and the finial
   stays under the caption.
+
+## Finale lanterns (28 Dec; owner via #136, engine/finale-culling merged)
+The steep close end shot (dist 10, 40° down) never showed the sky, so the last camera key now drops to 12° with fov 40 and
+dist 15 (55.6→60 s, eased; check_story passes). `finaleAt` [26, -2] puts the lanterns over the historical park ~20 units
+west of the prasat, behind it from the closing camera; `finaleSpread` 0.55 keeps them in the park and the frame. They read
+as many small lanterns rising behind the prasat, none over it or near the lens. Stills (56.0, 58.0, 59.5 s):
+`sakaeo_finale_lanterns.jpg`.

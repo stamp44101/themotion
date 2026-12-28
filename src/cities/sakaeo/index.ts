@@ -166,6 +166,10 @@ export const SAKAEO: CityConfig = {
     cars: [1950, 2026],
     boats: [1e9, 1e9],
     finale: 'lanterns',
+    // lanterns rise over the historical park ~20 units west of (behind) the prasat, as the closing camera sees it, and stay
+    // clear of the subject; spread 0.55 keeps them inside the park and the frame
+    finaleAt: [26, -2],
+    finaleSpread: 0.55,
     life: {
       buffalo: [
         {x: -18, z: 16, r: 3, count: 4, from: 1895, to: 1990},

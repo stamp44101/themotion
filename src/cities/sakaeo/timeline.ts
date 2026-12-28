@@ -56,7 +56,8 @@ export const STORY = buildStory({
     ...between(MK_END, PO_IN, 4),
     ...between(PO_END, END, 4),
     END,
-    [60, PRASAT[0] - 0.4, 0.6, PRASAT[1], 11.0, 106, 39, 30],
+    // the last seconds drop low and widen (12 deg, fov 40) so the sky over the park shows the finale lanterns behind the prasat
+    [60, PRASAT[0] - 0.4, 1.6, PRASAT[1], 15.0, 102, 12, 40],
   ],
   beats: [
     {
