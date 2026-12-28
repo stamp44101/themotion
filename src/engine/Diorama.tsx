@@ -1111,7 +1111,7 @@ const GlowPoints: React.FC<{n: number; tex: THREE.Texture; size: number; fill: (
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 4), 4));
     return g;
   }, [n]);
   useLayoutEffect(() => {
@@ -1157,7 +1157,7 @@ const Finale: React.FC<P> = ({c}) => {
               const age = tl - l.t0;
               if (age < 0) a.setXYZ(i, 0, -80, 0);
               else a.setXYZ(i, fx + l.x * fs + Math.sin(age * 1.4 + l.wob) * 0.8 + age * 0.6, 0.8 + age * l.speed, fz + l.z * fs - age * 0.4);
-              cl.setXYZ(i, 1, 0.85, 0.6);
+              cl.setXYZW(i, 1, 0.85, 0.6, 1);
             })
           }
         />
@@ -1181,7 +1181,10 @@ const Finale: React.FC<P> = ({c}) => {
                 const [dx, dy, dz] = SPARK_DIRS[j];
                 a.setXYZ(idx, fx + b.x * fs + dx * r, b.y + dy * r - age * age * 1.6, fz + b.z * fs + dz * r);
                 const f = Math.max(0, 1 - age / 2.2);
-                cl.setXYZ(idx, col.r * f, col.g * f, col.b * f);
+                // the canvas is clear over the sky, so a spark dimmed to black shows as a black dot: hold the colour at 0.3 and
+                // let the last of it go by alpha
+                const dim = Math.max(f, 0.3);
+                cl.setXYZW(idx, col.r * dim, col.g * dim, col.b * dim, Math.min(1, f / 0.3));
               }
             })
           }
@@ -1215,7 +1218,7 @@ const Finale: React.FC<P> = ({c}) => {
               }
               a.setXYZ(i, x, on > 0 ? 0.18 : -80, z);
               const fl = 0.8 + 0.2 * Math.sin(tAbs * 9 + i);
-              cl.setXYZ(i, on * fl, on * 0.75 * fl, on * 0.35 * fl);
+              cl.setXYZW(i, on * fl, on * 0.75 * fl, on * 0.35 * fl, 1);
             });
           }}
         />
