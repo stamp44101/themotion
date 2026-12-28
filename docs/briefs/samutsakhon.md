@@ -129,3 +129,11 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   fleet's engines run to the end. -16.0 LUFS, score +1.8 LU over the effects, ambience 10.8 LU under.
 - Light, v2, measured from consecutive stills: the cover sink (frames 70–120, every frame) max **1.9** a frame; the dusk move
   and the finale (1488–1797 every third frame, then 1660–1670 every frame) max **1.9** a frame; darkest finale frame 89.7.
+
+## v3 ([local]'s pre-render note on PR #135)
+- **Khok Kham canal (2245):** the old canal's OSM line zig-zags every ~0.5 units, so with a 0.75-wide canal and 0.35 banks the
+  engine's bank pieces overlapped on the tight bends, covered the water and lay across the boats. `KHOKKHAM_OLD` is now its
+  course smoothed (Gaussian, max 0.9 off the OSM line) with gentle meanders, every bend radius ≥ 1.08 (the bank needs ≥ 0.73),
+  no near-collinear points. The trees stand back 1.5 from its banks (orchards, not forest), and the barge camera is re-aimed
+  at the barge on the new line and raised to 50° so the trees south-east of the canal stay below it.
+- Stills: `samutsakhon_v3_khokkham.jpg` (frames 340, 375, 400, 445).

@@ -138,6 +138,9 @@ export const SAMUTSAKHON: CityConfig = {
       [-0.6, 2.6, 2.3, 1530],
       // the landing, the jetty and the godown path (the port beat's years)
       ...strip([JETTY[0], [0.9, 0.1], GODOWN], 0.6, () => 1541),
+      // the banks of the old Khok Kham canal were orchards and gardens, not forest: the trees stand back from the water so the
+      // barge reads (the bough it strikes is drawn by Landmarks)
+      ...strip(KHOKKHAM_OLD, 1.5, () => 1530, 0.8),
       // the land along the cut's route was farmed and settled before the dig (open ground either side)
       ...strip(CUT, 3.6, () => 1530, 1.6),
       // the cut: the trees go as the dig front passes (east to west, inside the canal beat's years)

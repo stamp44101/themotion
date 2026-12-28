@@ -21,8 +21,9 @@ const C1: Key = [2.8, 11, 8, 5, 282, COVER_AZ + 3, COVER_EL - 1, 30];
 const PT_IN: Key = [4.6, PIER_MC[0] - 0.4, 0.5, PIER_MC[1] + 0.4, 22, -32, 40, 30];
 const PT_END: Key = [8.6, PIER_MC[0] - 0.3, 0.5, PIER_MC[1] - 0.7, 16, -4, 42, 30];
 // ราว 2247: the royal barge on the winding canal at โคกขาม, seen from the south-east
-const BG_IN: Key = [10.9, KHOKKHAM[0] + 4.4, 0.5, KHOKKHAM[1] + 2.0, 20, 26, 42, 30];
-const BG_END: Key = [14.9, KHOKKHAM[0] + 3.4, 0.5, KHOKKHAM[1] + 1.8, 16, 46, 41, 30];
+// (v3: aimed at the barge on the smoothed canal, and higher so the trees south-east of the canal stay below the barge)
+const BG_IN: Key = [10.9, KHOKKHAM[0] + 4.7, 0.5, KHOKKHAM[1] + 2.3, 20, 26, 50, 30];
+const BG_END: Key = [14.9, KHOKKHAM[0] + 6.1, 0.5, KHOKKHAM[1] + 2.8, 16, 40, 50, 30];
 // ราว 2248: the dig, the camera running west along the cut with the water filling behind the diggers
 const CN_IN: Key = [17.0, 27, 0.5, -11.4, 30, 20, 56, 30];
 const CN_END: Key = [21.0, 5, 0.5, -1.6, 27, 8, 54, 30];
