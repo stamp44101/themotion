@@ -169,6 +169,9 @@ export const NONGBUALAMPHU: CityConfig = {
     cars: [1945, 2026],
     boats: [1e9, 1e9],
     finale: 'lanterns',
+    // the closing camera looks SE at the statue (az 216-222): the lanterns rise ~14 units behind it, over the pond side, as many small lights
+    finaleAt: [8.5, 11.5],
+    finaleSpread: 0.4,
     life: {
       buffalo: [
         {x: -20, z: 12, r: 3, count: 4, from: 1580, to: 1990},

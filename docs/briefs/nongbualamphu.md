@@ -164,3 +164,8 @@ pick.
   - camp-lane clearings 1770, stockade-line clearing 1758;
   - paddies from 1830; the gov road at 1990; the opening's forest ambient clears by 1580.
 - Stills 405–435 and 678–679: docs/briefs/nongbualamphu_v3_f421_stills.jpg. Frames 420 and 421 differ only in the counter, and so do 678 and 679.
+
+## v3.2 — finale lanterns behind the statue (owner via #136, 2026-12-28)
+- Merged `engine/finale-culling`.
+- City data: `finaleAt [8.5, 11.5]`, `finaleSpread 0.4`. The closing camera looks SE at the statue (az 216–222). The lanterns' centre is ~14 units past the statue along that view, and the spread is x ±6, z ±4.4. Even the nearest lantern starts ~7 units behind the statue, so none crosses in front of it or comes near the lens.
+- Stills at 56.0, 58.0 and 59.5 s: docs/briefs/nongbualamphu_v3_finale_stills.jpg.
