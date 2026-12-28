@@ -1,7 +1,7 @@
 import {GROUND} from '../../Scene';
 import type {CityConfig} from '../../engine/types';
 import {AngThongLandmarks} from './Landmarks';
-import {ACTORS, FINALE_STALLS, PAMOK_CHEDI, PAMOK_TREES_AT, SHELLS, WISET_HOUSES, along} from './actors';
+import {ACTORS, FINALE_STALLS, PAMOK_CHEDI, PAMOK_TREES_AT, SHELLS, WISET_HOUSES, MUSTER_HOUSES, MUSTER_TREES, MIGRANT_HOUSES, MIGRANT_TREES, along} from './actors';
 import {
   BANG_CHAK, BANG_KAEO, BANG_KAEO_W, CLASH_B, CHAI_SONGKHRAM, CHAI_SONGKHRAM_SITE, CHAO, CHAO_W, DRUMS, FAIR, HAUL_FROM, HAUL_TO, KHUN_IN, LANDING, MARCH,
   MOVE_TOWN, MOVE_TRACK, NOI, NOI_W, R309N, R309S, R32, R33, R3195, TILE, TOWN, WAT_MUANG, WISET,
@@ -159,6 +159,8 @@ export const ANGTHONG: CityConfig = {
       ...PAMOK_TREES_AT.map(([x, z], j) => ({fp: {disc: [x, z, 0.4] as [number, number, number]}, label: `Pa Mok tree ${j}`})),
       {fp: {disc: [...PAMOK_CHEDI, 0.5] as [number, number, number]}, label: 'Wat Pa Mok chedi'},
       ...WISET_HOUSES.map(([x, z], j) => ({fp: {disc: [x, z, 0.5] as [number, number, number]}, from: 1584, to: 1826, label: `Wiset house ${j}`})),
+      ...[...MUSTER_HOUSES, ...MIGRANT_HOUSES].map(([x, z], j) => ({fp: {disc: [x, z, 0.5] as [number, number, number]}, label: `farm house ${j}`})),
+      ...[...MUSTER_TREES, ...MIGRANT_TREES].map(([x, z], j) => ({fp: {disc: [x, z, 0.45] as [number, number, number]}, label: `farm tree ${j}`})),
       ...SHELLS.map(([x, z], j) => ({fp: {disc: [x, z, 0.2] as [number, number, number]}, from: 1940, label: `drum shell ${j}`})),
       ...FINALE_STALLS.map(([x, z], j) => ({fp: {disc: [WAT_MUANG[0] + x, WAT_MUANG[1] + z, 0.4] as [number, number, number]}, from: 2025, label: `Wat Muang stall ${j}`})),
     ],

@@ -28,7 +28,7 @@ const PM_END: Key = [13.0, HAUL_TO[0] - 0.55, 0.4, HAUL_TO[1] + 0.75, 12.5, -40,
 // both lines, the Thai files low and the Burmese and the elephant above them, all below the caption (fitted per key)
 const PC_IN: Key = [15.0, BANG_CHAK[0] - 1.1, 0.5, BANG_CHAK[1] - 0.4, 14.5, -155, 38, 30];
 const PC_DRILL: Key = [16.3, BANG_CHAK[0] - 1.2, 0.5, BANG_CHAK[1] - 0.1, 13.5, -162, 37, 30];
-const PC_FORM: Key = [17.0, BANG_CHAK[0] - 1.1, 0.5, BANG_CHAK[1] + 0.7, 11, -168, 34, 30];
+const PC_FORM: Key = [17.0, BANG_CHAK[0] - 1.1, 0.5, BANG_CHAK[1] - 0.3, 15.5, -168, 34, 30];
 const PC_MID: Key = [18.0, BANG_CHAK[0] - 1.45, 0.5, BANG_CHAK[1] + 4.4, 20, -168, 33, 30];
 const PC_END: Key = [19.4, BANG_CHAK[0] - 1.45, 0.5, BANG_CHAK[1] + 5.35, 18.5, -168, 33, 30];
 // move: the carts go east across the plain to บ้านแห; the boats ferry the town over to บางแก้ว

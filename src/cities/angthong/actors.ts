@@ -5,6 +5,7 @@ import {droneCamera} from '../../engine/camera';
 import {
   BANG_CHAK, BANK_DIR, BARGE_LANE, CHAI_SONGKHRAM, COVER_AT, COVER_FROM, COVER_R, DRUMS, FAIR, FERRY, HAUL_DIR, HAUL_FROM,
   HAUL_TO, LANDING, MARCH, MOVE_TOWN, CLASH_V, CLASH_B, MOVE_TRACK, NOI_LANE, WAT_MUANG, WISET, WISET_BANK,
+  CHAO, NOI, R309N, R309S, R3195, R32, R33,
 } from './places';
 import {STORY} from './timeline';
 
@@ -143,7 +144,8 @@ export {HAUL_DIR, BANK_DIR, HAUL_FROM, HAUL_TO};
 // ------------------------------------------------------------------ palatchu (2302): the volunteers drill, then march
 export const PAIRS = 16;
 /** the sparring pairs on the field at Bang Chak (กระบี่กระบอง), 4 by 4, each pair facing across 0.5 */
-export const pairAt = (i: number, t: number) => {
+/** where pair i stands on the field once it has walked in, and how far in it is (u) */
+const pairHome = (i: number, t: number) => {
   const k = beatK('palatchu', t);
   const row = Math.floor(i / 4);
   const col = i % 4;
@@ -153,26 +155,27 @@ export const pairAt = (i: number, t: number) => {
   // k 0.2 (15.6 s), then spars
   const arrive = ((i * 5) % 16) * 0.0133;
   const u = smooth((k - (arrive - 0.15)) / 0.15);
-  if (k < arrive - 0.17 || k > 0.62) return null;
   // they come in from the two sides of the frame (the camera looks from az -155, so its right is (-0.906, 0.423)), each
   // from the side its place is on, a little fanned
   const side = (hx - (BANG_CHAK[0] - 1.2)) * -0.906 + (hz - (BANG_CHAK[1] - 0.2)) * 0.423 > 0 ? 1 : -1;
   const a = Math.atan2(0.423 * side, -0.906 * side) + (hash(i + 70) - 0.5) * 0.6;
   const out = 3.5 * (1 - u);
-  const x = hx + Math.cos(a) * out;
-  const z = hz + Math.sin(a) * out;
-  // the field empties by rows as the column forms behind the banner (k 0.36-0.55): each pair walks to the column's tail
-  // and only shrinks into it at the very end (a squashed fade left flat discs on the field)
-  const v = smooth((k - 0.36 - row * 0.03) / 0.1);
-  const tail = along(MARCH, 0.3);
-  const ex = lerp(x, tail.x, v), ez = lerp(z, tail.z, v);
-  const swing = u >= 1 && v <= 0 ? Math.sin(t * 7 + i * 1.3) : 0;
-  // they fade up as they set out (uniformly), and shrink as they reach the column
-  const fade = smooth((k - (arrive - 0.17)) / 0.03) * (1 - smooth((v - 0.7) / 0.3));
-  const leaving = v > 0;
-  // walking they face the way they go: in toward home, or out toward the column's tail
-  const heading = leaving ? Math.atan2(tail.x - x, tail.z - z) : Math.atan2(-Math.cos(a), -Math.sin(a));
-  return {x: ex, z: ez, swing, fade, walking: u < 1 || (leaving && v < 1), heading};
+  return {x: hx + Math.cos(a) * out, z: hz + Math.sin(a) * out, u, a, arrive, row, k};
+};
+/** drill to files ([local]'s review of 4e43213): the pairs do not walk off to the column's tail any more. Each man walks
+ *  straight to his own place in the files, the north row first, so no one crosses anyone: row r fills ranks 6-2r and
+ *  7-2r (the south row, nearest the head, is the front). `formV` is how far row r is from the field into the files. */
+const formV = (row: number, k: number) => smooth((k - 0.345 - row * 0.02) / 0.07);
+/** the marcher a drill man becomes: pair i's man on side s (-1 / 1) */
+export const pairLook = (i: number, s: number) => (2 * (3 - Math.floor(i / 4)) + (s > 0 ? 1 : 0)) * 4 + (i % 4);
+export const pairAt = (i: number, t: number) => {
+  const h = pairHome(i, t);
+  if (h.k < h.arrive - 0.17 || formV(h.row, h.k) > 0) return null;
+  // the sparring stops just before the row falls in, so each man stands at his own place when he sets off
+  const swing = h.u >= 1 ? Math.sin(t * 7 + i * 1.3) * (1 - smooth((h.k - 0.345 - h.row * 0.02 + 0.04) / 0.03)) : 0;
+  // they fade up as they set out (uniformly)
+  const fade = smooth((h.k - (h.arrive - 0.17)) / 0.03);
+  return {x: h.x, z: h.z, swing, fade, walking: h.u < 1, heading: Math.atan2(-Math.cos(h.a), -Math.sin(h.a))};
 };
 const MARCH_L = lengthOf(MARCH);
 /** four files of 12 behind Khun Rong Palat Chu (a short, deep column, so it and the Burmese line fit one close frame) */
@@ -185,14 +188,45 @@ const marchHead = (t: number) => {
   const k = beatK('palatchu', t);
   return 0.6 + (CLASH_V - 0.6) * smooth((k - 0.34) / 0.36) + 1.4 * smooth((k - 0.76) / 0.12);
 };
+/** a place d along the march; behind the muster (d < 0) the column stands due north of it, on the open field (the first
+ *  leg's own line runs east into the Noi) */
+const slotAt = (d: number) => {
+  const p = along(MARCH, Math.max(0, d));
+  return d >= 0 ? p : {x: MARCH[0][0], z: MARCH[0][1] + d, rot: p.rot};
+};
+/** the column: ranks 0-7 are the drilling pairs walking in to their places, ranks 8-11 the men who came in with them and
+ *  stand behind the banner from the start. Everyone is full size on the ground in every frame (a squashed fade-in sank
+ *  the rear rank into the field). */
 export const marcherAt = (i: number, t: number) => {
   const k = beatK('palatchu', t);
-  if (k < 0.32 || k > 1.1) return null;
-  const d = marchHead(t) - 0.7 - Math.floor(i / FILES.length) * RANK;
-  if (d < 0 || d > MARCH_L) return null;
-  const p = along(MARCH, d);
-  const s = FILES[i % FILES.length];
-  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, fade: smooth(d / 0.6)};
+  if (k > 1.1) return null;
+  const rank = Math.floor(i / FILES.length);
+  const f = i % FILES.length;
+  const d = marchHead(t) - 0.7 - rank * RANK;
+  if (d > MARCH_L) return null;
+  const p = slotAt(d);
+  const sx = p.x + Math.cos(p.rot) * FILES[f];
+  const sz = p.z - Math.sin(p.rot) * FILES[f];
+  if (rank < 8) {
+    const row = 3 - (rank >> 1);
+    const v = formV(row, k);
+    if (v <= 0) return null;
+    const h = pairHome(row * 4 + f, t);
+    const hx = h.x + (rank & 1 ? 1 : -1) * 0.75 * 0.34;
+    const x = lerp(hx, sx, v);
+    const z = lerp(h.z, sz, v);
+    // in the files they step all the way, as they always did (the armies, 18-19.5 s, are kept as they were)
+    return {x, z, rot: v < 1 ? Math.atan2(sx - hx, sz - h.z) : p.rot, fade: 1, walking: true};
+  }
+  // the waiting ranks walk up from the north (from the camera's side, out of the bottom of the frame) to their places just
+  // before the column forms, and stand there
+  const arrive = 0.27 + ((i * 7) % 16) * 0.004;
+  if (k < arrive - 0.13) return null;
+  const u = smooth((k - (arrive - 0.12)) / 0.12);
+  const x = sx;
+  const z = sz - 3.2 * (1 - u);
+  const fade = smooth((k - (arrive - 0.13)) / 0.01);
+  return {x, z, rot: u < 1 ? Math.atan2(sx - x, sz - z) : p.rot, fade, walking: u < 1 || k > 0.345};
 };
 /** Khun Rong Palat Chu with the banner: at the muster he stands at the field's north edge facing the men; as the column
  *  forms he walks onto the march and leads it */
@@ -243,17 +277,55 @@ export const elephantAt = (t: number) => {
   const side = -2.0;
   return {x: p.x + Math.cos(p.rot) * side - burmeseShift(t), z: p.z - Math.sin(p.rot) * side, rot: turnRot(p.rot + Math.PI, burmeseTurn(t)), moving: k < 0.7 || k > 0.8};
 };
-/** the men of the villages streaming to the muster at Bang Chak, seen as the camera crosses from Pa Mok (14-15.6 s) */
-const MUSTER_ROAD: P[] = [[-35.0, 38.0], [-47.0, 21.5]];
-export const MUSTER_MEN = 20;
-export const musterManAt = (i: number, t: number) => {
-  if (t < 13.8 || t > 15.8) return null;
-  const d = (t - 13.1) * 3.2 - Math.floor(i / 2) * 0.42;
-  if (d < 0) return null;
-  const p = along(MUSTER_ROAD, d);
-  const s = i % 2 ? 0.17 : -0.17;
-  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot};
+/** the men of the villages streaming to the muster at Bang Chak, seen as the camera crosses from Pa Mok (13.5-15.6 s): a
+ *  footpath from the villages east of the Noi, through a village of stilt houses, over a bamboo footbridge on the Noi, to the
+ *  field. The banner goes ahead of them ([local]'s review of 4e43213: the crossing was flat fields with a tiny group). */
+export const MUSTER_ROAD: P[] = [[-17.6, 52.6], [-23.0, 48.0], [-35.0, 38.0], [-43.5, 26.0], [-45.0, 23.2], [-47.8, 22.4]];
+const MUSTER_L = lengthOf(MUSTER_ROAD);
+/** where the path crosses the Noi (worked out against the river's centreline there), and the path's heading */
+export const MUSTER_BRIDGE = {x: -46.26, z: 22.84, rot: Math.atan2(-2.8, -0.8), len: 1.5};
+export const MUSTER_MEN = 52;
+const musterFront = (t: number) => MUSTER_L - 1.2 + 0.8 * (t - 15.0);
+/** the man in front carries the banner; the rest walk behind him in twos, strung out ~1.5 apart, and reach the field's edge at the
+ *  path's end, where they fade into the crowd. The last of them fade by 16.4 s, small at the top of the frame, before they would stand behind the caption. */
+const musterFade = (t: number, d: number) => (1 - smooth((t - 16.1) / 0.3)) * (1 - smooth((d - (MUSTER_L - 0.5)) / 0.4));
+export const musterBannerAt = (t: number) => {
+  if (t < 12.6 || t > 17.0) return null;
+  const d = musterFront(t);
+  const p = along(MUSTER_ROAD, Math.min(d, MUSTER_L));
+  return {x: p.x, z: p.z, rot: p.rot, fade: musterFade(t, d)};
 };
+export const musterManAt = (i: number, t: number) => {
+  if (t < 12.6 || t > 17.0) return null;
+  const d = musterFront(t) - 0.6 - Math.floor(i / 2) * 1.55 - (i % 2) * 0.3 - hash(i + 380) * 0.3;
+  if (d < 0) return null;
+  const p = along(MUSTER_ROAD, Math.min(d, MUSTER_L));
+  const s = i % 2 ? 0.17 : -0.17;
+  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, fade: musterFade(t, d)};
+};
+/** a point `off` to the side of `path` at distance d along it, and the heading that faces the path */
+const besidePath = (path: P[], d: number, off: number): [number, number, number] => {
+  const p = along(path, d);
+  const x = p.x + Math.cos(p.rot) * off;
+  const z = p.z - Math.sin(p.rot) * off;
+  return [x, z, p.rot + (off > 0 ? -Math.PI / 2 : Math.PI / 2)];
+};
+const segDist = (p: P, a: P, b: P) => {
+  const dx = b[0] - a[0], dz = b[1] - a[1];
+  const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz)));
+  return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dz);
+};
+const lineDist = (p: P, pts: P[]) => Math.min(...pts.slice(1).map((b, i) => segDist(p, pts[i], b)));
+/** a farm stands clear of the later roads (they are built over the plain in the 1940s-60s) and of the rivers */
+const clearSite = ([x, z]: [number, number, number]) =>
+  [R309N, R309S, R3195, R32, R33].every((r) => lineDist([x, z], r) > 1.2) && lineDist([x, z], NOI) > 1.1 && lineDist([x, z], CHAO) > 1.6;
+/** the village the muster path runs through: eleven stilt houses facing the path, and the trees round them */
+export const MUSTER_HOUSES: [number, number, number][] = [1.6, 3.4, 5.4, 7.4, 9.4, 11.4, 13.6, 15.8, 18.6, 21.6, 24.6].map((d, j) =>
+  besidePath(MUSTER_ROAD, d, (j % 2 ? 1 : -1) * (1.2 + hash(j + 300) * 0.4)),
+).filter(clearSite);
+export const MUSTER_TREES: [number, number, number][] = [0.6, 2.4, 4.4, 6.4, 8.4, 10.4, 12.5, 14.7, 17.2, 20.2, 23.0, 26.0, 28.8].map((d, j) =>
+  besidePath(MUSTER_ROAD, d, (j % 2 ? -1 : 1) * (2.1 + hash(j + 320) * 0.6)),
+).filter(clearSite);
 export {BANG_CHAK};
 
 // ------------------------------------------------------------------ move: carts east to บ้านแห, boats over to บางแก้ว
@@ -275,30 +347,53 @@ export const cartAt = (i: number, t: number) => {
  *  the caption. Footpaths only: no road is built here until 1955 */
 const MIGRANT_PATH: P[] = [[-44.0, 23.0], [-44.3, 20.4], [-43.4, 14.2], [-38.6, 7.8], [-32.6, 1.0], [-27.6, -3.6], [-24.2, -5.2]];
 const MIGRANT_L = lengthOf(MIGRANT_PATH);
-export const MIGRANT_GROUPS = 7;
-export const PER_GROUP = 6;
-const migrantFade = (t: number) => smooth((t - 19.8) / 0.3);
-/** the head of group g: strung along the path, walking at 0.5 a second from 19.8 s, halting where the path meets the track */
-const groupHead = (g: number, t: number) => Math.min(MIGRANT_L - 0.3 - (MIGRANT_GROUPS - 1 - g) * 0.4, 1.0 + g * (MIGRANT_L - 2.4) / (MIGRANT_GROUPS - 1) + 0.5 * Math.max(0, t - 19.8));
+/** the convoy ([local]'s review of 4e43213): 30 ox-carts two abreast across the dry field, ~1.2 apart down the path, each
+ *  with its family, two walking beside the cart and two behind it, so every frame from 20.0 s has five or more carts and
+ *  their people in it (the camera is close and fast here and sees only ~6 of the path at a time) */
+export const MIGRANT_GROUPS = 30;
+export const PER_GROUP = 4;
+export const MIGRANT_CARTS = Array.from({length: MIGRANT_GROUPS}, (_, g) => g);
+const migrantFade = (t: number) => smooth((t - 19.8) / 0.25);
+const GROUP_GAP = (MIGRANT_L - 2.4) / (MIGRANT_GROUPS - 1);
+/** the two lanes, either side of the path */
+const laneOff = (g: number) => (g % 2 ? 0.65 : -0.65);
+/** the head of group g: walking at 0.5 a second from 19.8 s, halting in column where the path meets the track */
+const groupStop = (g: number) => MIGRANT_L - 0.3 - (MIGRANT_GROUPS - 1 - g) * GROUP_GAP;
+const groupHead = (g: number, t: number) => Math.min(groupStop(g), 1.0 + g * GROUP_GAP + 0.5 * Math.max(0, t - 19.8));
+const onLane = (g: number, d: number) => {
+  const p = along(MIGRANT_PATH, d);
+  const o = laneOff(g);
+  return {x: p.x + Math.cos(p.rot) * o, z: p.z - Math.sin(p.rot) * o, rot: p.rot};
+};
 export const migrantAt = (j: number, t: number) => {
   if (t < 19.8 || beatK('move', t) > 1.1) return null;
   const g = Math.floor(j / PER_GROUP);
   const m = j % PER_GROUP;
-  // the carts lead groups 2 and 5; the family walks behind, in twos
-  const cartGap = MIGRANT_CARTS.includes(g) ? 1.1 : 0;
   const head = groupHead(g, t);
-  const d = head - cartGap - Math.floor(m / 2) * 0.4;
-  const p = along(MIGRANT_PATH, d);
+  const moving = head < groupStop(g);
+  const c = onLane(g, head - 0.35);
+  if (m < 2) {
+    // beside the cart, a little behind the ox
+    const s = m ? 0.42 : -0.42;
+    const back = 0.35 + m * 0.3;
+    return {x: c.x + Math.cos(c.rot) * s - Math.sin(c.rot) * back, z: c.z - Math.sin(c.rot) * s - Math.cos(c.rot) * back, rot: c.rot, fade: migrantFade(t), moving};
+  }
+  const p = onLane(g, head - 1.5);
   const s = m % 2 ? 0.16 : -0.16;
-  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, fade: migrantFade(t), moving: head < MIGRANT_L - 0.3 - (MIGRANT_GROUPS - 1 - g) * 0.4};
+  return {x: p.x + Math.cos(p.rot) * s, z: p.z - Math.sin(p.rot) * s, rot: p.rot, fade: migrantFade(t), moving};
 };
-export const MIGRANT_CARTS = [2, 5];
 export const migrantCartAt = (c: number, t: number) => {
   if (t < 19.8 || beatK('move', t) > 1.1) return null;
-  const g = MIGRANT_CARTS[c];
-  const head = groupHead(g, t);
-  return {...along(MIGRANT_PATH, head - 0.35), fade: migrantFade(t), moving: head < MIGRANT_L - 0.3 - (MIGRANT_GROUPS - 1 - g) * 0.4};
+  const head = groupHead(c, t);
+  return {...onLane(c, head - 0.35), fade: migrantFade(t), moving: head < groupStop(c)};
 };
+/** the farms along the way: stilt houses facing the path and trees round them */
+export const MIGRANT_HOUSES: [number, number, number][] = [9.0, 13.0, 17.5, 22.0, 26.5, 31.0].map((d, j) =>
+  besidePath(MIGRANT_PATH, d, (j % 2 ? 1 : -1) * (1.5 + hash(j + 340) * 0.4)),
+).filter(clearSite);
+export const MIGRANT_TREES: [number, number, number][] = [7.5, 11.0, 15.0, 19.5, 24.0, 28.5, 33.0].map((d, j) =>
+  besidePath(MIGRANT_PATH, d, (j % 2 ? -1 : 1) * (2.2 + hash(j + 360) * 0.6)),
+).filter(clearSite);
 export const FERRIES = 2;
 export const ferryAt = (i: number, t: number) => {
   const k = beatK('move', t);

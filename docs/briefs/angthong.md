@@ -205,3 +205,34 @@ Kept: the cover, story, captions, years, beat times, soundtrack, finale and the 
     The `migrants` actor follows whichever group the camera is over.
   - The crossing now has no lift (it rose to ~30 out; now ~20).
 - Strip: `angthong_mid_strip2.jpg` (14.5-21 s, two stills a second).
+
+### [local]'s review of 4e43213 (PR #112 comment 8151139457): three short spots
+The reclining Buddha and its haulers (10-13 s) and the two armies (18-19.5 s) are kept exactly as they were.
+- **14.0-14.5 s, the crossing to Wiset Chai Chan.**
+  - The muster path now starts at the villages east of the crossing ((-17.6, 52.6), on the camera's line at 13.75 s).
+  - It runs through a village of stilt houses with trees round them. Houses and trees stand beside the path, off
+    every later road and river, and are registered in the occupancy map as farm footprints.
+  - It crosses the Noi on a bamboo footbridge at (-46.26, 22.84), where it meets the river's centreline, and ends
+    at the field.
+  - 52 men walk it in twos, ~1.5 apart, with a banner bearer ahead of them (0.8 a second). They fade into the
+    crowd at the path's end, and are all gone by 17 s, when the camera has left the path.
+  - Houses and men sit below the caption on the camera's line. Further up the frame the path recedes behind the
+    caption as landscape. The last men fade at the path's end by 16.4 s, before they would stand behind the caption.
+- **16.5-17.5 s, drill to files.**
+  - The drill men no longer walk off to the column's tail. Each walks straight to his own place in the files.
+  - The north row moves first, and row r fills ranks 6-2r and 7-2r, so no one crosses anyone, and the field is
+    empty before the head of the column reaches it.
+  - Ranks 8-11 walk up from the camera's side (out of the bottom of the frame) just before the column forms, and
+    stand behind the banner. Behind the muster point the column stands due north of it. The first leg's own line
+    would run into the Noi.
+  - The drill men spar with spears, lunging in and back, and each wears the look he has in the files, so nothing
+    changes when he falls in. The sparring stops just before his row sets off.
+  - Every man is full size on the ground in every frame. The old fade squashed the rear rank into the field.
+  - Every figure in Palat Chu and the move stands at `terrainH`.
+  - The 17.0 s key is wider (d 11 to 15.5, target 1.0 north) so all 12 ranks and the banner fit the frame. Jerk is
+    within limits.
+- **20.0-20.5 s, the start of the move.**
+  - The camera is close and fast here and sees only ~6 units of the path at a time. So the convoy is 30 ox-carts
+    two abreast across the dry field, ~1.2 apart, each with its family: two beside the cart, two behind.
+  - Five to eight carts are in frame at every moment from 19.9 to 20.75 s.
+  - Stilt houses and trees stand by the path (the same farm footprints, clear of roads and rivers).

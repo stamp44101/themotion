@@ -4,9 +4,9 @@ import type {LandmarkProps} from '../../engine/types';
 import {Cart, Walker} from '../nan/figures';
 import {
   BANK_DIR, BARGES, BUDDHA_H, CARTS, DRUMMERS, FAIR, FAIR_CROWD, FINALE_STALLS, FAIR_DRUM_R, FERRIES, HAULERS, HAUL_DIR, HAUL_FROM, HAUL_TO,
-  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, MIGRANT_CARTS, MIGRANT_GROUPS, PER_GROUP, migrantAt, migrantCartAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
+  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, musterBannerAt, MUSTER_BRIDGE, MUSTER_HOUSES, MUSTER_TREES, MIGRANT_HOUSES, MIGRANT_TREES, MIGRANT_CARTS, MIGRANT_GROUPS, PER_GROUP, migrantAt, migrantCartAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
   clamp01, drummerAt, fairBoom, fairCrowdAt, ferryAt, festK, floodK, giltK, hash, haulerAt, heroPose, imageAt, leaderAt,
-  marcherAt, pairAt, pavilionK, porterAt, riceK, ringAt, riseK, scaffoldK, settlerAt, smooth, wisetBoatAt, wisetHouseK,
+  marcherAt, pairAt, pairLook, pavilionK, porterAt, riceK, ringAt, riseK, scaffoldK, settlerAt, smooth, wisetBoatAt, wisetHouseK,
   workshopK,
 } from './actors';
 import {Beater, GiantDrum, GreatBuddha, RecliningBuddha} from './hero';
@@ -275,7 +275,8 @@ const KhunIn: React.FC<{night: number}> = ({night}) => (
 );
 
 // ------------------------------------------------------------------ Khun Rong Palat Chu's volunteers (2302)
-const PalatChu: React.FC<{t: number}> = ({t}) => {
+type TH = LandmarkProps['terrainH'];
+const PalatChu: React.FC<{t: number; th: TH}> = ({t, th}) => {
   const k = beatK('palatchu', t);
   if (k < -0.12 || k > 1.12) return null;
   const lead = leaderAt(t);
@@ -285,30 +286,19 @@ const PalatChu: React.FC<{t: number}> = ({t}) => {
         const p = pairAt(i, t);
         if (!p || p.fade < 0.02) return null;
         return (
-          <group key={i} position={[p.x, 0, p.z]} scale={PERSON * p.fade}>
+          <group key={i} position={[p.x, th(p.x, p.z), p.z]} scale={PERSON * p.fade}>
+            {/* the volunteers spar with their spears, lunging in and back; each man already wears the look he has in the
+                files he walks into (pairLook), so nothing changes when he falls in */}
             {[-1, 1].map((s) => (
-              <group key={s} position={[s * 0.75, 0, 0]} rotation-y={p.walking ? p.heading : (-s * Math.PI) / 2}>
-                <Walker step={t * 2 + i} i={i + (s > 0 ? 3 : 0)} />
-                {/* the staff, swung */}
-                <mesh position={[0.25, 1.1, 0.3]} rotation-x={0.9 + p.swing * s * 0.6}>
-                  <cylinderGeometry args={[0.035, 0.035, 1.5, 5]} />
-                  <meshStandardMaterial color="#c9a46a" />
-                </mesh>
+              <group key={s} position={[s * (0.75 - 0.16 * Math.max(0, p.swing * s)), 0, 0]} rotation-y={p.walking ? p.heading : (-s * Math.PI) / 2}>
+                <Walker step={p.walking ? t * 2 + i : 0} i={pairLook(i, s)} spear still={!p.walking} />
               </group>
             ))}
           </group>
         );
       })}
-      {Array.from({length: MUSTER_MEN}, (_, i) => {
-        const p = musterManAt(i, t);
-        return p ? (
-          <group key={`m${i}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON}>
-            <Walker step={t * 1.7 + i * 0.29} i={i} spear />
-          </group>
-        ) : null;
-      })}
       {lead && (
-        <group position={[lead.x, 0, lead.z]} rotation-y={lead.rot} scale={PERSON * 1.15}>
+        <group position={[lead.x, th(lead.x, lead.z), lead.z]} rotation-y={lead.rot} scale={PERSON * 1.15}>
           <Walker step={t * 1.6} i={0} spear />
           {/* the banner */}
           <mesh position={[0.35, 1.6, 0]}>
@@ -321,8 +311,8 @@ const PalatChu: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: MARCHERS}, (_, i) => {
         const p = marcherAt(i, t);
         return p ? (
-          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={[PERSON, PERSON * p.fade, PERSON]}>
-            <Walker step={t * 1.6 + i * 0.27} i={i} spear />
+          <group key={i} position={[p.x, th(p.x, p.z), p.z]} rotation-y={p.rot} scale={PERSON * p.fade}>
+            <Walker step={p.walking ? t * 1.6 + i * 0.27 : 0} i={i} spear still={!p.walking} />
           </group>
         ) : null;
       })}
@@ -330,7 +320,7 @@ const PalatChu: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: BURMESE}, (_, i) => {
         const p = burmeseAt(i, t);
         return p ? (
-          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON}>
+          <group key={i} position={[p.x, th(p.x, p.z), p.z]} rotation-y={p.rot} scale={PERSON}>
             <Burmese step={p.moving ? t * 1.5 + i * 0.31 : 0} i={i} />
           </group>
         ) : null;
@@ -384,7 +374,7 @@ const Burmese: React.FC<{step: number; i: number}> = ({step, i}) => {
 };
 
 // ------------------------------------------------------------------ the move to บางแก้ว
-const Move: React.FC<{t: number}> = ({t}) => {
+const Move: React.FC<{t: number; th: TH}> = ({t, th}) => {
   const k = beatK('move', t);
   if (k < -0.1 || k > 1.1) return null;
   return (
@@ -393,7 +383,7 @@ const Move: React.FC<{t: number}> = ({t}) => {
       {MIGRANT_CARTS.map((_, c) => {
         const p = migrantCartAt(c, t);
         return p && p.fade > 0.02 ? (
-          <group key={`mc${c}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.38 * p.fade}>
+          <group key={`mc${c}`} position={[p.x, th(p.x, p.z), p.z]} rotation-y={p.rot} scale={0.38 * p.fade}>
             <Cart step={p.moving ? t * 1.2 + c * 2 : 0} />
           </group>
         ) : null;
@@ -401,7 +391,7 @@ const Move: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: MIGRANT_GROUPS * PER_GROUP}, (_, j) => {
         const p = migrantAt(j, t);
         return p && p.fade > 0.02 ? (
-          <group key={`mg${j}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON * p.fade}>
+          <group key={`mg${j}`} position={[p.x, th(p.x, p.z), p.z]} rotation-y={p.rot} scale={PERSON * p.fade}>
             <Walker step={p.moving ? t * 1.3 + j * 0.37 : 0} i={j + 3} load={j % 4 === 1} still={!p.moving} />
           </group>
         ) : null;
@@ -409,7 +399,7 @@ const Move: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: CARTS}, (_, i) => {
         const p = cartAt(i, t);
         return p ? (
-          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.38}>
+          <group key={i} position={[p.x, th(p.x, p.z), p.z]} rotation-y={p.rot} scale={0.38}>
             <Cart step={p.moving ? t * 1.2 + i : 0} />
           </group>
         ) : null;
@@ -423,7 +413,7 @@ const Move: React.FC<{t: number}> = ({t}) => {
         const x = p.x + Math.cos(p.rot) * s - Math.sin(p.rot) * back;
         const z = p.z - Math.sin(p.rot) * s - Math.cos(p.rot) * back;
         return (
-          <group key={`w${j}`} position={[x, 0, z]} rotation-y={p.rot} scale={PERSON}>
+          <group key={`w${j}`} position={[x, th(x, z), z]} rotation-y={p.rot} scale={PERSON}>
             <Walker step={p.moving ? t * 1.3 + j * 0.4 : 0} i={j + 1} load={j % 3 === 0} still={!p.moving} />
           </group>
         );
@@ -439,7 +429,7 @@ const Move: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: SETTLERS}, (_, i) => {
         const p = settlerAt(i, t);
         return p ? (
-          <group key={i} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON}>
+          <group key={i} position={[p.x, th(p.x, p.z), p.z]} rotation-y={p.rot} scale={PERSON}>
             <Walker step={t * 1.4 + i * 0.3} i={i} load={i % 3 === 0} still={!p.moving} />
           </group>
         ) : null;
@@ -710,14 +700,74 @@ const Fair: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) =>
   );
 };
 
-export const AngThongLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => (
+/** the farms on the plain west of the Chao Phraya: the village on the muster path (seen 13.5-14.5 s) and the farms along the
+ *  migrants' path (20-20.5 s), stilt houses facing the path with trees round them, and the bamboo footbridge where the muster
+ *  path crosses the Noi. Built before the clip opens and still there today (registered in the occupancy map). */
+const Farmsteads: React.FC<{th: TH}> = ({th}) => (
+  <group>
+    {[...MUSTER_HOUSES, ...MIGRANT_HOUSES].map(([x, z, r], j) => (
+      <group key={`fh${j}`} position={[x, th(x, z), z]} rotation-y={r}>
+        <StiltHouse w={0.62 + (j % 3) * 0.06} l={0.8} c={j % 2 ? '#8a6239' : '#7a5533'} roof={j % 3 ? '#a88a52' : '#9c7b45'} />
+      </group>
+    ))}
+    {[...MUSTER_TREES, ...MIGRANT_TREES].map(([x, z], j) => (
+      <group key={`ft${j}`} position={[x, th(x, z), z]} scale={0.9 + (j % 4) * 0.12}>
+        <BankTree />
+      </group>
+    ))}
+    <group position={[MUSTER_BRIDGE.x, 0, MUSTER_BRIDGE.z]} rotation-y={MUSTER_BRIDGE.rot}>
+      <Box p={[0, 0.16, 0]} s={[0.24, 0.04, MUSTER_BRIDGE.len]} c="#b89a62" />
+      {[-1, 1].map((sx) =>
+        [-0.5, 0, 0.5].map((zz) => (
+          <Box key={`${sx}${zz}`} p={[sx * 0.11, 0.08, zz * MUSTER_BRIDGE.len * 0.9]} s={[0.03, 0.2, 0.03]} c="#6b4f2e" />
+        )),
+      )}
+      {[-1, 1].map((sx) => (
+        <Box key={`r${sx}`} p={[sx * 0.12, 0.3, 0]} s={[0.02, 0.02, MUSTER_BRIDGE.len]} c="#8a6d40" />
+      ))}
+    </group>
+  </group>
+);
+/** the men streaming to the muster behind the banner, 12.6-17 s */
+const Muster: React.FC<{t: number; th: TH}> = ({t, th}) => {
+  const b = musterBannerAt(t);
+  if (!b) return null;
+  // on the footbridge the path is 0.16 up
+  const up = (x: number, z: number) =>
+    Math.hypot(x - MUSTER_BRIDGE.x, z - MUSTER_BRIDGE.z) < MUSTER_BRIDGE.len / 2 ? 0.18 : th(x, z);
+  return (
+    <group>
+      {b.fade > 0.02 && (
+        <group position={[b.x, up(b.x, b.z), b.z]} rotation-y={b.rot} scale={PERSON * 1.15 * b.fade}>
+          <Walker step={t * 1.6} i={5} spear />
+          <mesh position={[0.35, 1.6, 0]}>
+            <cylinderGeometry args={[0.03, 0.03, 2.6, 5]} />
+            <meshStandardMaterial color="#5a4128" />
+          </mesh>
+          <Box p={[0.35, 2.6, -0.35]} s={[0.04, 0.5, 0.7]} c="#b0261c" />
+        </group>
+      )}
+      {Array.from({length: MUSTER_MEN}, (_, i) => {
+        const p = musterManAt(i, t);
+        return p && p.fade > 0.02 ? (
+          <group key={`m${i}`} position={[p.x, up(p.x, p.z), p.z]} rotation-y={p.rot} scale={PERSON * p.fade}>
+            <Walker step={t * 1.7 + i * 0.29} i={i} spear={i % 3 !== 2} load={i % 3 === 2} />
+          </group>
+        ) : null;
+      })}
+    </group>
+  );
+};
+export const AngThongLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => (
   <group>
     <Hero t={t} />
     {t > 2.6 && <Wiset t={t} Y={Y} />}
     {t > 3.2 && <PaMok t={t} Y={Y} night={night} />}
     <KhunIn night={night} />
-    <PalatChu t={t} />
-    <Move t={t} />
+    <Farmsteads th={terrainH} />
+    <Muster t={t} th={terrainH} />
+    <PalatChu t={t} th={terrainH} />
+    <Move t={t} th={terrainH} />
     <Rice t={t} Y={Y} />
     <Viharn pos={[CHAI_SONGKHRAM_SITE[0], 0, CHAI_SONGKHRAM_SITE[1]]} k={1} rot={0.6} scale={0.32} />
     <WatMuang t={t} Y={Y} night={night} />
