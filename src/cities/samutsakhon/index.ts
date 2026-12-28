@@ -1,6 +1,6 @@
 import type {CityConfig} from '../../engine/types';
 import {ROW_SITES, SamutSakhonLandmarks} from './Landmarks';
-import {ACTORS, BERTHS, DIG_T0, DIG_T1, GANGS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
+import {ACTORS, BERTHS, campAt, DIG_T0, DIG_T1, GANGS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
 import {
   BAN_LAEM, CANAL_W, CUT, FORT, HERO_AT, KHOKKHAM, KHOKKHAM_OLD, MAHACHAI_CANAL, MARKET, MOUND_R, OLD_W, PIER_MC, RAIL, RAKER_AT, RD35,
   RD_TOWN, SALT_EAST, SALT_WEST, SEA_CLEARINGS, STATION, TALAY_THAI, THACHALOM, THACHIN, THACHIN_W, TILE, TOWN, inSea,
@@ -180,6 +180,8 @@ export const SAMUTSAKHON: CityConfig = {
       disc(STATION, 0.8),
       disc(GODOWN, 0.5),
       disc(STOCKADE, STOCKADE_R + 0.1),
+      // the levy's camps beside the cut (v4)
+      ...Array.from({length: GANGS}, (_, g) => disc(campAt(g), 1.0)),
       disc(FORT, 0.55),
       disc(JETTY[0], 0.3),
       ...SHEDS.map((s) => disc(s, 0.75)),

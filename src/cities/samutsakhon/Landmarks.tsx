@@ -6,7 +6,7 @@ import {HipRoof} from '../../engine/parts';
 import {
   BOUGH, CARS, DIGGERS, DUSK_MOUNDS, DUSK_RAKER, ESCORTS, FISH_PORTERS, GODOWN, HEAPS, HERO_ROT, JETTY, MOORED, MOUND_R, OUTBOUND,
   PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk, secondJunk, STOCKADE, STOCKADE_R, STOCKADE_POSTS, postK, hallK,
-  bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
+  bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, campAt, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
   moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, trainAt, trawlerAt, earlyK, millK,
 } from './actors';
 import {
@@ -224,6 +224,37 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
         );
       })}
       {k > 0.02 &&
+        Array.from({length: GANGS}, (_, g) => {
+          const c = campAt(g);
+          const cy = terrainH(c.x, c.z);
+          return (
+            <group key={`camp${g}`} position={[c.x, cy, c.z]} rotation-y={c.rot} scale={k}>
+              {[-0.55, 0.55].map((dz, s) => (
+                <group key={s} position={[s ? 0.25 : -0.2, 0, dz]} rotation-y={s * 0.4}>
+                  {[[-0.28, -0.2], [0.28, -0.2], [-0.28, 0.2], [0.28, 0.2]].map(([px, pz], q) => (
+                    <Box key={q} p={[px, 0.17, pz]} s={[0.04, 0.34, 0.04]} c="#6a4a2a" />
+                  ))}
+                  <HipRoof w={0.8} l={0.58} h={0.22} y={0.34} color="#b89a5a" />
+                </group>
+              ))}
+              {/* the cooking fire and a pot */}
+              <mesh position={[0.55, 0.06, 0]}>
+                <cylinderGeometry args={[0.08, 0.1, 0.1, 8]} />
+                <meshStandardMaterial color="#3a3a3a" roughness={0.8} />
+              </mesh>
+              <mesh position={[0.55, 0.02, 0]}>
+                <coneGeometry args={[0.07, 0.08, 6]} />
+                <meshBasicMaterial color="#ff9a3a" toneMapped={false} />
+              </mesh>
+              {[0, 1, 2].map((m) => (
+                <group key={m} position={[0.55 + Math.cos(m * 2.1) * 0.3, 0, Math.sin(m * 2.1) * 0.3]} rotation-y={-m * 2.1 - Math.PI / 2} scale={0.3}>
+                  <Figure c={CLOTHES[(g + m) % 5]} arm={m === 1 ? 0.4 + 0.3 * Math.sin(t * 2 + g) : undefined} hat={m === 0 ? '#c8a868' : undefined} />
+                </group>
+              ))}
+            </group>
+          );
+        })}
+      {k > 0.02 &&
         Array.from({length: DIGGERS}, (_, i) => {
           const p = diggerAt(i, t);
           if (!p) return null;
@@ -299,10 +330,11 @@ const Salt: React.FC<{t: number; Y: number; night: number; terrainH: TH}> = ({t,
       })}
       {HEAPS.map(([x, z], j) => {
         const k = heapK(j, Y);
-        if (k < 0.02) return null;
+        if (k < 0.05) return null;
         return (
-          <group key={j} position={[x, terrainH(x, z), z]} scale={[0.32 * k, 0.4 * k, 0.32 * k]}>
-            <SaltMound c={mix(SALT, '#f8d8c0', d * 0.6)} glow={glow * 0.8} />
+          // a steep cone heaped up on the pan's floor, growing whole (v4: a flat base growing out read as a white disc)
+          <group key={j} position={[x, terrainH(x, z) + 0.04, z]} scale={[0.28 * k, 0.55 * k, 0.28 * k]}>
+            <SaltMound c={mix(SALT, '#f8d8c0', d * 0.6)} glow={glow * 0.8} base={false} />
           </group>
         );
       })}

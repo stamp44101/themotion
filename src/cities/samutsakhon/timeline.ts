@@ -24,12 +24,13 @@ const PT_END: Key = [8.6, PIER_MC[0] - 0.3, 0.5, PIER_MC[1] - 0.7, 16, -4, 42, 3
 // (v3: aimed at the barge on the smoothed canal, and higher so the trees south-east of the canal stay below the barge)
 const BG_IN: Key = [10.9, KHOKKHAM[0] + 4.7, 0.5, KHOKKHAM[1] + 2.3, 20, 26, 50, 30];
 const BG_END: Key = [14.9, KHOKKHAM[0] + 6.1, 0.5, KHOKKHAM[1] + 2.8, 16, 40, 50, 30];
+// (the camera aims ~1.2 behind the face, toward the old canal, so the face sits mid-frame with the next gang beyond it)
 // ราว 2248: the dig. v4 (owner: "no digger can be seen"): the levy digs in gangs, every stretch at once; the camera stays close
 // on the first gang's face (dug west from the old canal at โคกขาม) with the next gangs strung out beyond it along the cut,
 // then rises away south to the pans as the stretches join and the water runs through
-const CN_IN: Key = [16.4, 35.1, 0.3, -14.9, 13, 72, 48, 30];
-const CN_MID: Key = [18.6, 32.8, 0.3, -13.9, 12, 80, 46, 30];
-const CN_END: Key = [20.6, 30.9, 0.3, -13.0, 13.5, 86, 46, 30];
+const CN_IN: Key = [15.9, 36.2, 0.3, -15.4, 12.5, 72, 48, 30];
+const CN_MID: Key = [18.4, 33.9, 0.3, -14.35, 12, 80, 46, 30];
+const CN_END: Key = [20.6, 31.8, 0.3, -13.4, 13.5, 86, 46, 30];
 // the salt pans east of the mouth: the first pans already made, the rakers at work, the fields filling white
 const SL_IN: Key = [22.2, 21.2, 0.3, 18.2, 17, -24, 40, 30];
 const SL_END: Key = [26.4, 20.2, 0.3, 18.9, 15, -44, 39, 30];

@@ -159,3 +159,11 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
 - Light, v4, frames 444–720 every third frame and 622–668 every frame: max **3.4** a frame (636), darkest 91.9.
 - Not changed: the cover, story, captions, years, beat times, soundtrack and finale.
 - Stills: `samutsakhon_v4_mid_strip.jpg` (one a second, 15–23 s).
+- **v4b (the lead's review of v4):** at 16 s the frame was mostly bare grass with the first gang small at the right. The dig
+  now starts at 15.0 s (as the barge beat closes; its shot looks east of โคกขาม, away from the cut), the bank rows close up
+  while a stretch is short so the whole gang works from the first second, and each gang has a camp beside its stretch (two
+  thatched shelters, a cooking fire, three men; reserved in the occupancy map). The camera is 12.5 out on the face by 15.9 s,
+  aimed ~1.2 behind it so the face sits mid-frame with the camp beyond. The salt heaps were flat white discs while small (the
+  cone sat under the pan's surface and only its flat base showed): they are now steep cones on the pan floor that grow whole,
+  cast shadows and are gated at k > 0.05. Light over 440–520 every second frame: max **2.3** a frame. Stills:
+  `samutsakhon_v4b_strip.jpg` (15–17 s at 2 a second, and 23 s).

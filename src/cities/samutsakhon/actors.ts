@@ -161,7 +161,9 @@ export const CUT_L = lengthOf(CUT);
  *  it, with no digger readable) */
 export const GANGS = 7;
 export const GANG_L = CUT_L / GANGS;
-export const DIG_T0 = 15.7;
+// the dig begins as the barge beat closes (its shot looks east of โคกขาม, away from the cut), so the first face is under way
+// when the canal caption lands (lead, v4)
+export const DIG_T0 = 15.0;
 export const DIG_T1 = 20.3;
 export const digP = (t: number) => clamp01((t - DIG_T0) / (DIG_T1 - DIG_T0));
 /** distance along CUT of gang g's face */
@@ -193,8 +195,10 @@ export const diggerAt = (i: number, t: number): Digger | null => {
   const b = j - FACE_N;
   const side = b % 2 ? 1 : -1;
   const row = b >> 1;
-  const d = f - 0.45 - row * 0.62;
-  if (d < start + 0.05) return null;
+  // the rows close up while the stretch is short, so the whole gang is at work from the first second (lead, v4)
+  const gap = Math.max(0.22, Math.min(0.62, (f - start - 0.3) / 3));
+  const d = Math.max(start + 0.1, f - 0.4 - row * gap);
+  if (f - start < 0.25) return null;
   if (row % 2 === 0) {
     // a digger on the lip of the trench, facing the water
     const p = beside(CUT, d, side * 0.5);
@@ -220,6 +224,12 @@ export const earthBoatAt = (g: number, t: number) => {
   return {x: p.x, z: p.z, rot: CUT_ROT + (ph < 0.5 ? 0 : Math.PI)};
 };
 export const digK = (t: number) => fadeIn('canal', t, 0.8) * fadeAfter('canal', t);
+/** each gang's camp beside its stretch: two thatched shelters, a cooking fire, men resting (v4: no bare grass by the face) */
+export const campAt = (g: number) => {
+  const p = beside(CUT, g * GANG_L + 1.3, CAMP_SIDE * 1.8);
+  return {x: p.x, z: p.z, rot: p.rot};
+};
+export const CAMP_SIDE = -1;
 
 // ------------------------------------------------------------------ the salt pans (นาเกลือ)
 export type Pan = {x: number; z: number; w: number; d: number; year: number; phase: number; early: boolean};
