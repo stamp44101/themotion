@@ -49,7 +49,9 @@ const NT_END: Key = [47.8, 1.6, 0.4, -10.4, 12, 106, 40, 30];
 const PY_IN: Key = [49.6, CALLBACK_AT[0] - 0.4, 0.6, CALLBACK_AT[1] + 0.6, 16, 100, 28, 30];
 const PY_END: Key = [54.2, CALLBACK_AT[0] - 0.3, 0.7, CALLBACK_AT[1] + 0.5, 11, 116, 24, 30];
 // the finale: in close on the lit callback kolek, so it fills the lower half, the town lit behind it
-const END: Key = [56.8, CALLBACK_AT[0] - 0.2, 0.8, CALLBACK_AT[1] + 0.4, 8.6, 126, 20, 30];
+// tilted up (el 11.5): the kolek stays in the lower half while the sky over the town shows above it for the finale lanterns.
+// The camera stands ~8 out from the boat; the target is ~3.9 beyond it, toward the town (az 126: looking south-west)
+const END: Key = [56.8, CALLBACK_AT[0] - 2.2, 1.0, CALLBACK_AT[1] + 1.6, 13.5, 126, 11.5, 30];
 
 export const STORY = buildStory({
   duration: 60,
@@ -67,7 +69,7 @@ export const STORY = buildStory({
     ...between(NT_END, PY_IN, 4),
     ...between(PY_END, END, 4),
     END,
-    [60, CALLBACK_AT[0] - 0.2, 0.8, CALLBACK_AT[1] + 0.4, 8.2, 130, 20, 30],
+    [60, CALLBACK_AT[0] - 2.1, 1.0, CALLBACK_AT[1] + 1.8, 13.1, 130, 11.5, 30],
   ],
   beats: [
     {

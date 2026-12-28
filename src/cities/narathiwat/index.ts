@@ -193,7 +193,11 @@ export const NARATHIWAT: CityConfig = {
     ringRoadYear: 1e9,
     cars: [1976, 2026],
     boats: [1790, 2026],
-    finale: 'fireworks',
+    // the finale: many small lanterns rising over the town and the hills behind it, ~30 out from the closing camera, so they
+    // stay small, never near the lens, and the kolek (8 out) stands in front of them
+    finale: 'lanterns',
+    finaleAt: [-8.6, 5.9],
+    finaleSpread: 0.35,
     life: {
       buffalo: [
         {x: -14, z: 8.6, r: 2.5, count: 4, from: 1850, to: 1990},

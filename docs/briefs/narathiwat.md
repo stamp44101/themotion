@@ -118,3 +118,8 @@ Facts with nothing to show: ลองกอง, แร่ทอง (the slogan);
   palace shot looks from the land side over the residence to the bay (el 48-52, whole and centred at 33.0 s, no hill in
   front); the subs at 18.7,
   26.7, 33.0 and 41.0 s cut to one line each. Stills: `docs/briefs/narathiwat_fix/`.
+- Finale lanterns (owner: show the finale in every city; engine `finaleAt` / `finaleSpread` from engine/finale-culling):
+  `finale: 'lanterns'`, `finaleAt` [-8.6, 5.9] (over the town and the hills behind it, ~30 out from the closing camera),
+  `finaleSpread` 0.35. The closing camera now tilts up (el 11.5, dist 13.5→13.1) so the sky over the town shows above the
+  kolek, which stays in the lower middle in front of the lanterns. Stills: `docs/briefs/narathiwat_fix/finale_f1680.jpg`,
+  `finale_f1740.jpg`, `finale_f1785.jpg` (56.0, 58.0, 59.5 s).
