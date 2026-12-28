@@ -161,3 +161,13 @@ soundtrack and finale are unchanged.
   Northern Line train runs south to Rangsit station.
 - **Light step:** consecutive frames at scale 0.25 over 24.0-44.4 s (613 frames). Max 5.24 (24.9 s, the move onto the plain),
   mean 0.86; nothing else above 4.9.
+
+### v4 (lead review of 0384041)
+Strip: `pathumthani_mid_v4_strip.jpg`, two stills a second over 24.5-25.5, 30.5-31.5 and 38.5-40 s.
+1. **25.0 s:** the inbound move now passes through a key at 25.0 s (KL_ARR, 44 out, aimed north of the cut). The cut and the
+   nearest camp sit in the lower half while the caption lands, and the move still eases into the close start at 25.8 s.
+2. **31 s:** the first rice plots go in along the canal and the first three laterals from 29.2 s (still 2433 on the counter),
+   and so do the first farmsteads by the canal. They hand over to the engine's paddies from ~33.6 s.
+3. **39 s:** Thammasat's buildings and dome, the Phahonyothin houses, the farmhouses and the Rangsit blocks now grow whole
+   from their footprint (uniform scale), walls and roof together. No flat roof plate shows on the ground any more.
+Light step over frames 730-1200 (471 consecutive frames at scale 0.25): max 4.04 (24.4 s), mean 0.67.
