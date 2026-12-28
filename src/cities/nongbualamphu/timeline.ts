@@ -22,7 +22,7 @@ const FD_END: Key = [7.8, 3.4, 0.4, 1.3, 11.5, -4, 33, 30];
 // camp: close on the prince's war elephant from the east-south-east (the pond in front), walking in at the head of the
 // army and halting in the middle of the camp as the tents and banners go up round him and his escort spreads into a guard
 const CM_IN: Key = [9.0, -0.6, 0.7, 2.4, 16, 52, 40, 30];
-const CM_END: Key = [13.6, 0.9, 0.7, 1.75, 12.5, 66, 35, 30];
+const CM_END: Key = [13.0, 0.9, 0.7, 1.75, 12.5, 66, 35, 30];
 // wota: Phra Wo and Phra Ta's stockade raised round the town, from the south-west
 const WT_IN: Key = [15.4, -0.4, 0.6, 0.6, 50, -34, 50, 30];
 const WT_END: Key = [18.0, -0.6, 0.6, 0.4, 46, -14, 52, 30];

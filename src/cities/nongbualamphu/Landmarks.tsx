@@ -344,7 +344,7 @@ const Temples: React.FC<{Y: number; night: number}> = ({Y, night}) => {
 // ------------------------------------------------------------------ camp: the prince on his war elephant, his escort, the army and the camp
 const Camp: React.FC<{t: number}> = ({t}) => {
   const k = armyK(t);
-  const tk = tentK(t);
+  const tk = tentK(t, 99);
   const kp = kingAt(t);
   const stride = kingStride(t);
   return (
@@ -374,21 +374,25 @@ const Camp: React.FC<{t: number}> = ({t}) => {
             </group>
           ) : null;
         })}
-      {tk > 0.02 &&
-        TENTS.map(([x, z], i) => (
-          <group key={i} position={[x, 0, z]} scale={[1, tk, 1]}>
+      {TENTS.map(([x, z], i) => {
+        const ti = tentK(t, i);
+        return ti < 0.02 ? null : (
+          <group key={i} position={[x, 0, z]} scale={[1, ti, 1]}>
             <mesh position={[0, 0.25, 0]} castShadow>
               <coneGeometry args={[0.42, 0.5, 4]} />
               <meshStandardMaterial color={i % 3 ? '#e8dcc0' : '#c9a46a'} roughness={0.9} flatShading />
             </mesh>
           </group>
-        ))}
-      {tk > 0.02 &&
-        BANNERS.map(([x, z], i) => (
-          <group key={`b${i}`} scale={[1, tk, 1]}>
+        );
+      })}
+      {BANNERS.map(([x, z], i) => {
+        const bi = tentK(t, i + 40);
+        return bi < 0.02 ? null : (
+          <group key={`b${i}`} scale={[1, bi, 1]}>
             <Flag p={[x, 0, z]} h={1.25} c={i % 2 ? '#f1ece0' : '#b8322a'} />
           </group>
-        ))}
+        );
+      })}
       {tk > 0.02 && (
         // the prince's pavilion beyond him
         <group position={[PAVILION[0], 0, PAVILION[1]]} rotation-y={0.6} scale={[1, tk, 1]}>

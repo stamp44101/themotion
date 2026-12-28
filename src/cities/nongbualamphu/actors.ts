@@ -85,13 +85,23 @@ const ARMY_L = lengthOf(ARMY_LANE);
 /** how far the prince's elephant walks into the shot up the lane's last stretch; he halts at the camp's middle by ~10 s */
 export const KING_WALK = 3.2;
 const walkX = (t: number) => clamp01((beatK('camp', t) + 0.06) / 0.34);
-export const armyHead = (t: number) => ARMY_L - KING_WALK + KING_WALK * smooth(walkX(t));
+/** the army breaks camp and marches off back down the lane (screen-left, away from the camera) before the year jumps:
+ * he turns round over 11.4-11.9 s and walks out of the shot, so nothing vanishes in view */
+const TURN = [11.4, 11.9];
+const LEAVE_V = 2.6;
+export const turnF = (t: number) => smooth((t - TURN[0]) / (TURN[1] - TURN[0]));
+const leftBy = (t: number) => walked(t, TURN[1], LEAVE_V);
+const leaveStride = (t: number) => (t < TURN[1] ? 0 : clamp01((t - TURN[1]) / 0.8));
+export const armyHead = (t: number) => ARMY_L - KING_WALK + KING_WALK * smooth(walkX(t)) - leftBy(t);
 /** 0 standing, 1 at full stride (for the legs) */
 export const kingStride = (t: number) => {
   const x = walkX(t);
-  return 4 * x * (1 - x);
+  return Math.max(4 * x * (1 - x), leaveStride(t));
 };
-export const kingAt = (t: number) => along(ARMY_LANE, armyHead(t));
+export const kingAt = (t: number) => {
+  const p = along(ARMY_LANE, armyHead(t));
+  return {...p, laneRot: p.rot, rot: p.rot + Math.PI * turnF(t)};
+};
 /** the war elephant model at this scale is ~1.8 long and ~1.4 tall to the king's crown, ~1.9 with the parasol: three soldiers high */
 export const KING_S = 0.43;
 /** the escort round the elephant: where each walks (ahead, right of the heading) and where it stands guard once he halts */
@@ -99,14 +109,27 @@ const ESCORT_WALK: P[] = [[1.35, 0.45], [1.35, -0.45], [0.45, 0.85], [0.45, -0.8
 const ESCORT_CAMP: P[] = [[2.05, 0.85], [2.05, -0.85], [0.6, 1.55], [0.6, -1.55], [-0.75, 1.55], [-0.75, -1.55], [-1.95, 1.05], [-1.95, -1.05]];
 export const ESCORTS = ESCORT_WALK.length;
 const escortSettle = (t: number) => smooth((beatK('camp', t) - 0.3) / 0.14);
+/** as he turns, each guard walks from his post to his place in the marching order of the way out */
+const escortForm = (t: number) => smooth((t - TURN[0]) / 0.7);
+const inFrame = (k: {x: number; z: number}, rot: number, [a, b]: P) => {
+  const hx = Math.sin(rot);
+  const hz = Math.cos(rot);
+  return [k.x + a * hx + b * hz, k.z + a * hz - b * hx];
+};
 export const escortAt = (i: number, t: number) => {
   const k = kingAt(t);
   const f = escortSettle(t);
-  const a = lerp(ESCORT_WALK[i][0], ESCORT_CAMP[i][0], f);
-  const b = lerp(ESCORT_WALK[i][1], ESCORT_CAMP[i][1], f);
-  const hx = Math.sin(k.rot);
-  const hz = Math.cos(k.rot);
-  return {x: k.x + a * hx + b * hz, z: k.z + a * hz - b * hx, rot: k.rot, still: f > 0.999 && kingStride(t) < 0.02};
+  const post: P = [lerp(ESCORT_WALK[i][0], ESCORT_CAMP[i][0], f), lerp(ESCORT_WALK[i][1], ESCORT_CAMP[i][1], f)];
+  const [px, pz] = inFrame(k, k.laneRot, post);
+  const [wx, wz] = inFrame(k, k.laneRot + Math.PI, ESCORT_WALK[i]);
+  const g = escortForm(t);
+  const moving = g > 0.001 && g < 0.999;
+  return {
+    x: lerp(px, wx, g),
+    z: lerp(pz, wz, g),
+    rot: moving ? Math.atan2(wx - px, wz - pz) : g >= 0.999 ? k.rot : k.laneRot,
+    still: !moving && f > 0.999 && kingStride(t) < 0.02,
+  };
 };
 /** the column behind him: soldiers every 0.5 from 2.4 back, the two baggage elephants among them; it halts when he does */
 export const ARMY_ELEPHANTS = [4.2, 6.6];
@@ -115,12 +138,14 @@ export const ARMY_SOLDIERS: number[] = (() => {
   for (let o = 2.4; out.length < 14; o += 0.5) if (!ARMY_ELEPHANTS.some((e) => Math.abs(o - e) < 0.7)) out.push(o);
   return out;
 })();
-export const armyAt = (off: number, t: number) => column(ARMY_LANE, armyHead(t), off);
-/** the army and its camp are struck over the beat's last second (k 0.82 -> 1): gone before the year jumps to 2300 */
-const campOut = (k: number) => 1 - smooth((k - 0.82) / 0.18);
+export const armyAt = (off: number, t: number) => {
+  const p = column(ARMY_LANE, armyHead(t), off);
+  return p && {...p, rot: p.rot + Math.PI * turnF(t)};
+};
+/** the marching army is out of the shot by ~13.6 s; what is left fades over the last 0.3 s before the year jumps to 2300 */
 export const armyK = (t: number) => {
   const k = beatK('camp', t);
-  return k > 1 ? 0 : fadeWin(k, 0.15, 0.2) * campOut(k);
+  return k > 1 ? 0 : fadeWin(k, 0.15, 0.2) * (1 - smooth((t - 13.65) / 0.3));
 };
 /** the camp round him: tents on a ring, none between him and the camera, none on the lane the column stands on, none near the pond */
 const HEAD: P = (() => {
@@ -153,9 +178,11 @@ const offPavilion = ([x, z]: P) => Math.hypot(x - PAVILION[0], z - PAVILION[1]) 
 export const TENTS: P[] = [...ringAt(2.6, 18, 0, 0.9, 0.9), ...ringAt(3.3, 22, 0.5, 0.86, 0.9, 1.2)].filter(offPavilion);
 /** the banners round him */
 export const BANNERS: P[] = ringAt(2.15, 12, 0.25, 0.3, 0.85, 1.3).filter(offPavilion);
-export const tentK = (t: number) => {
+/** the camp goes up round him, then is struck tent by tent as the army marches off (12.5-13.9 s), each folding down in 0.45 s */
+const strikeAt = (i: number) => 12.5 + 0.95 * (((i * 7) % 11) / 10);
+export const tentK = (t: number, i = 0) => {
   const k = beatK('camp', t);
-  return k < 0.28 || k > 1 ? 0 : smooth((k - 0.28) / 0.2) * campOut(k);
+  return k < 0.28 || k > 1 ? 0 : smooth((k - 0.28) / 0.2) * (1 - smooth((t - strikeAt(i)) / 0.45));
 };
 export {CAMP_C};
 
@@ -291,7 +318,7 @@ export const ACTORS: Actor[] = [
   {
     // the prince on his war elephant, the subject of the camp beat (~1.8 long, ~1.9 tall with the parasol)
     id: 'king',
-    during: [9.0, 13.6],
+    during: [9.0, 12.9],
     size: 1.8,
     minInFrame: 0.8,
     at: (t) => {

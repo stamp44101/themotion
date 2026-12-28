@@ -194,3 +194,14 @@ The lead passed the camp. At 4–5 s the camera was still diving from the cover,
 - **The cover's giant sinks over 0.55 s instead of 1.1 s:** it still starts at 2.9 s on its rumble and is gone by ~3.45 s, so the earlier dive never passes through it.
 - **Light:** steps on consecutive frames 90/91, 100/101, 110/111, 120/121, 150/151, 180/181 and 210/211 are at most 3.2 luma.
 - Strip, 4–7.5 s at two stills per second: docs/briefs/nongbualamphu_v4_found_strip.jpg.
+
+### v4.2 — the army marches off instead of vanishing (lead / [local], PR #132 comment 8148507875, 2026-12-28)
+At 13 s the king, his guard and the tents filled the frame; by 14 s all of it was gone while the camera still looked at the same spot. The camp can't stand past 14 s, because the year jumps to 2300 there.
+- **The army marches off:**
+  - He turns round over 11.4–11.9 s; his guard walks from their posts into marching order round him.
+  - The whole army then walks back down the lane it came by (screen-left, away from the camera) at 2.6 units/s, easing in over 0.8 s.
+  - By ~13.6 s the army has walked out of the shot. The last fade (13.65–13.95 s) is only for whatever is still out of frame.
+- **The camp is struck tent by tent:** each tent and banner folds down over 0.45 s, staggered over 12.5–13.9 s.
+- **The camera's pull-out starts earlier:** its close key ends at 13.0 s instead of 13.6 s, so the camera is already rising toward the stockade shot as the army leaves. The "หนองบัว" callout stays in frame, and `check_story` (jerk, callouts, actors) passes. The king actor's window now ends at 12.9 s.
+- **Light:** the largest step over frames 380–470 (every frame) is 1.47 luma, at 468→469; luma ranges 75–120.
+- Strip, 13–15.5 s at two stills per second: docs/briefs/nongbualamphu_v4_camp_exit_strip.jpg.
