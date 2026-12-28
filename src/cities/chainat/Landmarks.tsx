@@ -271,20 +271,20 @@ const Buddha: React.FC<{H: number}> = ({H}) => {
         <coneGeometry args={[0.03, 0.14, 8]} />
         {gold}
       </mesh>
-      {/* the left arm down the side; the right forearm raised, palm out (ปางห้ามญาติ) */}
-      <mesh position={[-0.15, 0.62, 0]} rotation-z={-0.08} castShadow>
+      {/* the image faces +z, so its own right is -x: the left arm down the side at +x, the RIGHT forearm raised at -x, palm out (ปางห้ามญาติ) */}
+      <mesh position={[0.15, 0.62, 0]} rotation-z={0.08} castShadow>
         <cylinderGeometry args={[0.03, 0.035, 0.36, 6]} />
         {gold}
       </mesh>
-      <mesh position={[0.17, 0.8, 0.04]} rotation-z={0.25} castShadow>
+      <mesh position={[-0.17, 0.8, 0.04]} rotation-z={-0.25} castShadow>
         <cylinderGeometry args={[0.03, 0.035, 0.2, 6]} />
         {gold}
       </mesh>
-      <mesh position={[0.17, 0.82, 0.12]} rotation-x={-1.1} castShadow>
+      <mesh position={[-0.17, 0.82, 0.12]} rotation-x={-1.1} castShadow>
         <cylinderGeometry args={[0.028, 0.03, 0.18, 6]} />
         {gold}
       </mesh>
-      <mesh position={[0.17, 0.92, 0.2]} castShadow>
+      <mesh position={[-0.17, 0.92, 0.2]} castShadow>
         <boxGeometry args={[0.06, 0.09, 0.02]} />
         {gold}
       </mesh>
