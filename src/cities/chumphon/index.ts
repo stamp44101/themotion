@@ -213,6 +213,10 @@ export const CHUMPHON: CityConfig = {
     cars: [1950, 2026],
     boats: [1700, 2026],
     finale: 'lanterns',
+    // the lanterns rise over the gulf behind the shrine and the ship, as the closing camera (west of the shrine, looking
+    // east) sees them: centred ~15 units out to sea, spread narrowed to stay over the water and off the subject
+    finaleAt: [80, 58],
+    finaleSpread: 0.6,
     life: {
       buffalo: [
         {x: -18, z: 8, r: 3, count: 4, from: 1700, to: 1980},
