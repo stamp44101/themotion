@@ -119,3 +119,15 @@ y 16–26 between the far camera and the peaks.
   the river doesn't throw it back at the camera.
 
 **Luma:** measured on consecutive stills, frames 1590–1799, the largest step is 2.5 per frame.
+
+## Fix before render ([local] comment, 28 Dec 2569)
+**What [local] saw:** at 11.0 s (ราว 2415, the old market), a green bank lay across the river, with the old landing's boat
+and a parasol half buried in it.
+
+**Cause:** the skirt of เขาพนมเบญจา. The engine spreads a peak to 1.7 r, which for this peak is 6.1 units. At x 2.4 the
+slope rose 0.9 units over the river bed.
+
+**Fix:** the peak moves to x 6.0 at the north edge, still on its real bearing (11° off its 4°, within 30°), and its foot now
+stays ≥ 8 units from the river and the landing. Stills are in `krabi_fix/`:
+- 11 s and 14 s, the flagged beat;
+- 56 s and 58.5 s, the end, where เขาพนมเบญจา sits behind the peaks.

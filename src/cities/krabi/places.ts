@@ -148,6 +148,8 @@ export const TOWERS: [number, number, number, number][] = [
   [16, -28, 2.6, 0.9],
 ];
 
-// ---- เขาพนมเบญจา (1,397 m, the province's highest peak; summit 8.2792, 98.9342: real 24 km at 4 deg), drawn 4.7 km north at
-// the tile's north edge on its real bearing, at its true height (9.3 units): the big thing behind the swords at the end
-export const BENCHA: [number, number, number, number] = [2.4, -31.5, 9.3, 3.6];
+// ---- เขาพนมเบญจา (1,397 m, the province's highest peak; summit 8.2792, 98.9342: real 24 km at 4 deg), drawn 4.8 km north at
+// the tile's north edge (bearing 11 deg, within 30 of the real 4), at its true height (9.3 units): the big thing behind the
+// swords at the end. Its skirt reaches 1.7 r (6.1 units): x 6.0 keeps it ≥ 8 units from the river and the old landing (at
+// x 2.4 the slope rose 0.9 over the river bed at the old market)
+export const BENCHA: [number, number, number, number] = [6.0, -31.5, 9.3, 3.6];
