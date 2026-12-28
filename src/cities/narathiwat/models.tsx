@@ -308,15 +308,18 @@ export const GoldenBuddha: React.FC<{k: {scaffold: number; base: number; body: n
               {mat(k.gold)}
             </mesh>
           ))}
-          <mesh position={[0.34, 0.56, 0.2]} rotation-x={-0.9}>
-            <capsuleGeometry args={[0.065, 0.24, 4, 8]} />
+          {/* the image faces +z, so its own right is -x. The right forearm runs from the elbow (the foot of the right upper
+              arm, [-0.382, 0.509, -0.033]) forward and up to the hand at the chest, [-0.3, 0.72, 0.3]: a capsule centred
+              between them along that line. The left hand rests in the lap, at +x */}
+          <mesh position={[-0.341, 0.615, 0.134]} rotation-x={1.006} rotation-z={-0.204}>
+            <capsuleGeometry args={[0.065, 0.27, 4, 8]} />
             {mat(k.gold)}
           </mesh>
-          <mesh position={[0.3, 0.7, 0.3]} scale={[0.06, 0.11, 0.05]}>
+          <mesh position={[-0.3, 0.72, 0.3]} scale={[0.06, 0.11, 0.05]}>
             <sphereGeometry args={[1, 8, 6]} />
             {mat(k.gold)}
           </mesh>
-          <mesh position={[-0.1, 0.32, 0.36]} scale={[0.2, 0.06, 0.12]}>
+          <mesh position={[0.1, 0.32, 0.36]} scale={[0.2, 0.06, 0.12]}>
             <sphereGeometry args={[1, 8, 6]} />
             {mat(k.gold)}
           </mesh>
