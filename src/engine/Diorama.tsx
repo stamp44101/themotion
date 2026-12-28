@@ -1100,7 +1100,8 @@ const SPARK_DIRS = new Array(SPARKS).fill(0).map((_, j) => {
   return [r * Math.cos(a), u, r * Math.sin(a)];
 });
 
-/** One additive point cloud whose positions/colors are rewritten every frame. */
+/** One additive point cloud whose positions/colors are rewritten every frame. Never culled: three.js keeps the
+ * bounding sphere of the first draw, when every point may still wait below ground, and would then hide the cloud. */
 const GlowPoints: React.FC<{n: number; tex: THREE.Texture; size: number; fill: (a: THREE.BufferAttribute, cl: THREE.BufferAttribute) => void}> = ({
   n,
   tex,
@@ -1121,7 +1122,7 @@ const GlowPoints: React.FC<{n: number; tex: THREE.Texture; size: number; fill: (
     cl.needsUpdate = true;
   });
   return (
-    <points geometry={geo}>
+    <points geometry={geo} frustumCulled={false}>
       <pointsMaterial map={tex} vertexColors size={size} sizeAttenuation transparent depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   );
@@ -1139,6 +1140,8 @@ const Finale: React.FC<P> = ({c}) => {
   const loy = mode === 'loykrathong';
   const tl = t + (loy ? 6 : 0); // Loy Krathong: lanterns start earlier
   const {city} = c.layout;
+  const [fx, fz] = c.layout.finaleAt ?? [0, 0];
+  const fs = c.layout.finaleSpread ?? 1;
   // krathongs drift around the moat ring (and any extra ponds)
   const ponds = c.layout.krathongPonds ?? [];
   const krathongStart = dur - 12;
@@ -1153,7 +1156,7 @@ const Finale: React.FC<P> = ({c}) => {
             LANTERNS.forEach((l, i) => {
               const age = tl - l.t0;
               if (age < 0) a.setXYZ(i, 0, -80, 0);
-              else a.setXYZ(i, l.x + Math.sin(age * 1.4 + l.wob) * 0.8 + age * 0.6, 0.8 + age * l.speed, l.z - age * 0.4);
+              else a.setXYZ(i, fx + l.x * fs + Math.sin(age * 1.4 + l.wob) * 0.8 + age * 0.6, 0.8 + age * l.speed, fz + l.z * fs - age * 0.4);
               cl.setXYZ(i, 1, 0.85, 0.6);
             })
           }
@@ -1176,7 +1179,7 @@ const Finale: React.FC<P> = ({c}) => {
                 }
                 const r = 11 * (1 - Math.exp(-age * 3));
                 const [dx, dy, dz] = SPARK_DIRS[j];
-                a.setXYZ(idx, b.x + dx * r, b.y + dy * r - age * age * 1.6, b.z + dz * r);
+                a.setXYZ(idx, fx + b.x * fs + dx * r, b.y + dy * r - age * age * 1.6, fz + b.z * fs + dz * r);
                 const f = Math.max(0, 1 - age / 2.2);
                 cl.setXYZ(idx, col.r * f, col.g * f, col.b * f);
               }
