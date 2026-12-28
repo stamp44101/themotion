@@ -10,13 +10,13 @@ import {Smoke} from '../kanchanaburi/figures';
 import {Monk} from '../saraburi/figures';
 import {
   BANK_CROWD, BARGES, DECK_Y, DIGGERS, FEST_CROWD, JARS, KHLONG_L, LATERAL_AT, LATERAL_N, LATERAL_S, MONK_BOATS, MON_HOUSES,
-  OFFER_BOATS, PARTY, POTTERS, RANGSIT_BLOCKS, RED_CARS, SETTLERS, STUDENTS, TU_BLOCKS, WAVE_HOUSES, BOATS, atAlong, bankAt, bankK,
-  bargeAt, bargeK, beatK, PHAHON_X, PHAHON_Z, phahonK, RIBBON, trainK, trainZ, CAMPS, campK, EARLY_PLOTS, earlyFarmK, FARMS, farmK, plotK, SPOIL, spoilK, TUFTS, tuftK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
+  OFFER_BOATS, PARTY, POTTERS, RANGSIT_BLOCKS, RED_CARS, SETTLERS, STUDENTS, TU_BLOCKS, TU_GROUPS, TU_TREES, TU_WALKS, tuBlockK, tuLawnK, WAVE_HOUSES, BOATS, atAlong, bankAt, bankK,
+  bargeAt, bargeK, beatK, PHAHON_X, PHAHON_Z, phahonK, RIBBON, trainK, trainZ, CAMPS, campK, EARLY_PLOTS, FIELD_BOATS, fieldBoatAt, fieldBoatK, fieldLifeK, PLANTERS, PLOUGHS, ploughAt, earlyFarmK, FARMS, farmK, plotK, SPOIL, spoilK, TUFTS, tuftK, CANAL_BOATS, canalBoatAt, canalBoatK, LAMPS, LIGHT_BOATS, lightBoatK, boatAt, boatK, callbackK, callbackOpen, canalD, diggerAt, diggerK, festAt, festK, heroK, houseK, jarBoatAt,
   jarBoatK, jarK, jarPos, kilnK, lateralK, monkAt, monkK, offerAt, offerK, openK, partyAt, partyK, potterAt, potterK, redAt, redK,
   royalAt, royalK, settlerAt, settlerK, smokeK, smooth, studentAt, studentK, tuK, viaductK,
 } from './actors';
 import {
-  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KHLONG_W, KILNS, LATERALS, MOUNDS, POND, POND_R, RAIL_BRIDGE, RAIL_X, RED_STATION, TILE,
+  CALLBACK_H, CALLBACK_STEM, COVER_AT, COVER_H, COVER_STEM, KHLONG, KHLONG_W, KILNS, LATERALS, MOUNDS, POND, POND_R, RAIL_BRIDGE, RAIL_X, RED_STATION, STATION, TILE,
   TIWANON_BRIDGE, TU, TU_C, VIADUCT_X, WAT_SINGH,
 } from './places';
 
@@ -429,7 +429,7 @@ const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         );
       })}
       {/* the Northern Line's bridge over the canal (2439) and Tiwanon's (2505) */}
-      {d > D_RAIL + 0.6 && Y >= 1895 && <Box p={[RAIL_X, 0.16, RAIL_BRIDGE[1]]} s={[0.7, 0.12, 1.3]} c="#5e5a55" />}
+      {d > D_RAIL + 0.6 && Y >= 1895 && <Box p={[RAIL_X, 0.07, RAIL_BRIDGE[1]]} s={[0.56, 0.05, 1.5]} c="#5e5a55" />}
       {d > D_TIWANON + 0.6 && Y >= 1962 && (
         <group position={[TIWANON_BRIDGE[0], 0, TIWANON_BRIDGE[1]]}>
           <Box p={[0, 0.17, 0]} s={[0.62, 0.1, 1.3]} c="#b9b4aa" />
@@ -467,6 +467,17 @@ const Canal: React.FC<{t: number; Y: number}> = ({t, Y}) => {
             <group key={`cb${i}`} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={[0.75 * k, k, k]}>
               <Boat len={1.2} beam={0.18} c="#5b3d24" t={t} rowers={1} />
               <Box p={[0, 0.16, 0.25]} s={[0.16, 0.1, 0.3]} c="#d8c9a0" />
+            </group>
+          );
+        })}
+      {fieldBoatK(t) > 0.02 &&
+        Array.from({length: FIELD_BOATS}, (_, i) => {
+          const p = fieldBoatAt(i, t);
+          const k = fieldBoatK(t);
+          return (
+            <group key={`fb${i}`} position={[p.x, BOAT_Y, p.z]} rotation-y={p.rot} scale={[0.75 * k, k, k]}>
+              <Boat len={1.2} beam={0.18} c={i % 3 ? '#5b3d24' : '#6a4a2c'} t={t} rowers={1} />
+              {i % 2 === 0 && <Box p={[0, 0.17, -0.1]} s={[0.17, 0.12, 0.42]} c="#d8c9a0" />}
             </group>
           );
         })}
@@ -525,6 +536,55 @@ const Tufts: React.FC<{t: number; kind: number}> = ({t, kind}) => {
   );
 };
 const HUT_ROOF = new THREE.ConeGeometry(0.42, 0.34, 4);
+const PLOT_GEO = new THREE.BoxGeometry(1, 0.05, 1);
+const PLOT_COL = EARLY_PLOTS.map((p) => new THREE.Color(p.tone < 0.45 ? '#8fbf4a' : p.tone < 0.75 ? '#a9c95a' : p.tone < 0.9 ? '#cfc36a' : '#7fae5a'));
+/** the first rice plots, one instanced mesh */
+const Plots: React.FC<{t: number}> = ({t}) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    let n = 0;
+    EARLY_PLOTS.forEach((p, i) => {
+      const k = plotK(t, i);
+      if (k < 0.02) return;
+      _o.position.set(p.x, 0.05, p.z);
+      _o.rotation.set(0, p.rot, 0);
+      _o.scale.set(p.w * k, 1, p.d * k);
+      _o.updateMatrix();
+      m.setMatrixAt(n, _o.matrix);
+      m.setColorAt(n, PLOT_COL[i]);
+      n++;
+    });
+    m.count = n;
+    m.instanceMatrix.needsUpdate = true;
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  });
+  return (
+    <instancedMesh ref={ref} args={[PLOT_GEO, undefined, EARLY_PLOTS.length]} frustumCulled={false} receiveShadow>
+      <meshStandardMaterial roughness={1} />
+    </instancedMesh>
+  );
+};
+/** a water buffalo, ~1 unit long: barrel body, low head, swept-back horns */
+const BUF = '#4a4644';
+const Buffalo: React.FC<{step: number}> = ({step}) => {
+  const a = Math.sin(step * Math.PI * 2) * 0.35;
+  return (
+    <group>
+      <Box p={[0, 0.34, 0]} s={[0.3, 0.26, 0.6]} c={BUF} />
+      <Box p={[0, 0.3, 0.38]} s={[0.18, 0.18, 0.22]} c={BUF} />
+      <Box p={[0, 0.41, 0.36]} s={[0.46, 0.04, 0.06]} c="#cfc6b4" />
+      {[-1, 1].map((sx) =>
+        [-1, 1].map((sz) => (
+          <group key={`${sx}${sz}`} position={[sx * 0.1, 0.22, sz * 0.2]} rotation-x={a * sx * sz}>
+            <Box p={[0, -0.1, 0]} s={[0.07, 0.22, 0.07]} c={BUF} />
+          </group>
+        )),
+      )}
+    </group>
+  );
+};
 const Field: React.FC<{t: number; Y: number}> = ({t, Y}) => (
   <group>
     <Tufts t={t} kind={0} />
@@ -565,15 +625,33 @@ const Field: React.FC<{t: number; Y: number}> = ({t, Y}) => (
         </group>
       );
     })}
-    {EARLY_PLOTS.map((p, i) => {
-      const k = plotK(t, i);
+    <Plots t={t} />
+    {PLOUGHS.map((_, i) => {
+      const k = fieldLifeK(t, i);
       if (k < 0.02) return null;
+      const p = ploughAt(i, t);
       return (
-        <mesh key={`p${i}`} position={[p.x, 0.05, p.z]} rotation-y={p.rot} scale={[p.w * k, 1, p.d * k]} receiveShadow>
-          <boxGeometry args={[1, 0.05, 1]} />
-          <meshStandardMaterial color={p.tone < 0.6 ? '#8fbf4a' : p.tone < 0.85 ? '#a9c95a' : '#cfc36a'} roughness={1} />
-        </mesh>
+        <group key={`pl${i}`} position={[p.x, 0.05, p.z]} rotation-y={p.rot} scale={k}>
+          <Buffalo step={t * 2.2 + i} />
+          {/* the plough's beam and the farmer walking behind it */}
+          <Box p={[0, 0.1, -0.42]} s={[0.03, 0.03, 0.4]} c={TEAK} />
+          <group position={[0, 0, -0.72]} scale={0.3}>
+            <Walker step={t * 1.1 + i * 0.3} i={i % 2 ? 1 : 3} />
+          </group>
+        </group>
       );
+    })}
+    {PLANTERS.map((p, i) => {
+      const k = fieldLifeK(t, i + 3);
+      if (k < 0.02) return null;
+      return [-1, 1].map((s) => (
+        <group key={`pt${i}${s}`} position={[p.x + Math.sin(p.rot) * s * 0.35, 0.05, p.z + Math.cos(p.rot) * s * 0.35]} rotation-y={p.rot + i} scale={0.3 * k}>
+          {/* bent over the seedlings */}
+          <group rotation-x={0.32}>
+            <Walker step={0} i={(i + (s > 0 ? 1 : 0)) % 2 ? 1 : 3} still />
+          </group>
+        </group>
+      ));
     })}
     {FARMS.map((f, i) => {
       const k = Math.max(farmK(Y, f.built), f.early ? earlyFarmK(t, i) : 0);
@@ -635,36 +713,80 @@ const Rangsit: React.FC<{Y: number}> = ({Y}) => (
 );
 
 // ------------------------------------------------------------------ Thammasat, Rangsit campus
+const WIN = '#6d7c8c';
+/** the order the campus rises in: the dome first, then the blocks nearest it */
+const TU_ORDER = [3, 4, 2, 1, 0, 5, 6];
+const TU_TREE_GEO = new THREE.IcosahedronGeometry(0.2, 0);
+const TU_TRUNK_GEO = new THREE.CylinderGeometry(0.025, 0.03, 0.22, 5);
+const TuTrees: React.FC<{k: number}> = ({k}) => {
+  const crown = useRef<THREE.InstancedMesh>(null);
+  const trunk = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    TU_TREES.forEach((tr, i) => {
+      const sc = tr.s * k;
+      _o.rotation.set(0, i, 0);
+      _o.position.set(tr.x, 0.05 + 0.33 * sc, tr.z);
+      _o.scale.set(sc, sc * 1.1, sc);
+      _o.updateMatrix();
+      crown.current?.setMatrixAt(i, _o.matrix);
+      _o.position.set(tr.x, 0.05 + 0.11 * sc, tr.z);
+      _o.updateMatrix();
+      trunk.current?.setMatrixAt(i, _o.matrix);
+    });
+    if (crown.current) crown.current.instanceMatrix.needsUpdate = true;
+    if (trunk.current) trunk.current.instanceMatrix.needsUpdate = true;
+  });
+  return (
+    <>
+      <instancedMesh ref={crown} args={[TU_TREE_GEO, undefined, TU_TREES.length]} frustumCulled={false} castShadow>
+        <meshStandardMaterial color="#4f7f3a" flatShading roughness={0.95} />
+      </instancedMesh>
+      <instancedMesh ref={trunk} args={[TU_TRUNK_GEO, undefined, TU_TREES.length]} frustumCulled={false}>
+        <meshStandardMaterial color="#6b4e33" roughness={0.95} />
+      </instancedMesh>
+    </>
+  );
+};
 const Thammasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
-  const k = tuK(t, Y);
+  const lk = tuLawnK(t, Y);
   const sk = studentK(t);
-  if (k < 0.02) return null;
+  if (lk < 0.02) return null;
   return (
     <group>
-      {smooth(k * 1.5) > 0.02 && (
-        <mesh position={[(TU.x0 + TU.x1) / 2, 0.03, (TU.z0 + TU.z1) / 2]} scale={[smooth(k * 1.5), 1, smooth(k * 1.5)]} receiveShadow>
-          <boxGeometry args={[TU.x1 - TU.x0, 0.04, TU.z1 - TU.z0]} />
-          <meshStandardMaterial color="#8fa86a" roughness={0.95} />
-        </mesh>
-      )}
+      <mesh position={[(TU.x0 + TU.x1) / 2, 0.03, (TU.z0 + TU.z1) / 2]} scale={[lk, 1, lk]} receiveShadow>
+        <boxGeometry args={[TU.x1 - TU.x0, 0.04, TU.z1 - TU.z0]} />
+        <meshStandardMaterial color="#8fa86a" roughness={0.95} />
+      </mesh>
+      {/* the walks, pale concrete, laid with the lawn */}
+      {lk > 0.6 &&
+        TU_WALKS.map(([a, b], i) => <Strip key={`w${i}`} a={a} b={[a[0] + (b[0] - a[0]) * lk, a[1] + (b[1] - a[1]) * lk]} w={i === 0 ? 0.7 : 0.26} h={0.02} y={0.06} c="#ddd6c6" />)}
+      <TuTrees k={smooth((lk - 0.3) / 0.7)} />
       {TU_BLOCKS.map((b, i) => {
-        const bk = smooth((k - b.k0) / 0.45);
+        const bk = tuBlockK(t, Y, 1 + TU_ORDER.indexOf(i));
         if (bk < 0.02) return null;
+        const floors = Math.max(2, Math.round(b.h / 0.36));
         return (
-          // the whole building grows from its footprint centre, walls and roof together (never a flat red plate on the ground)
+          // the whole building grows from its footprint centre, walls, window bands and roof together
           <group key={i} position={[b.x, 0, b.z]} scale={bk}>
             <Box p={[0, b.h / 2, 0]} s={[b.w, b.h, b.d]} c="#f0ebe0" />
+            {Array.from({length: floors}, (_, f) => (
+              <Box key={f} p={[0, ((f + 0.55) * b.h) / floors, 0]} s={[b.w + 0.02, Math.min(0.12, (b.h / floors) * 0.38), b.d + 0.02]} c={WIN} />
+            ))}
+            {/* a plinth and the red roof */}
+            <Box p={[0, 0.04, 0]} s={[b.w + 0.06, 0.08, b.d + 0.06]} c="#cfc7b6" />
             <Box p={[0, b.h + 0.04, 0]} s={[b.w + 0.08, 0.08, b.d + 0.08]} c="#b8302c" />
           </group>
         );
       })}
       {/* the dome at the campus's heart, its yellow-red */}
       {(() => {
-        const dk = smooth((k - 0.4) / 0.45);
+        const dk = tuBlockK(t, Y, 0);
         if (dk < 0.02) return null;
         return (
           <group position={[TU_C[0], 0, TU_C[1]]} scale={dk}>
             <Box p={[0, 0.5, 0]} s={[1.6, 1.0, 1.6]} c="#f3eee2" />
+            <Box p={[0, 0.62, 0]} s={[1.62, 0.12, 1.62]} c={WIN} />
+            <Box p={[0, 0.06, 0.95]} s={[0.9, 0.12, 0.3]} c="#d9d2c2" />
             <mesh position={[0, 1.0, 0]} castShadow>
               <sphereGeometry args={[0.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
               <meshStandardMaterial color="#d8a83a" roughness={0.6} />
@@ -677,10 +799,73 @@ const Thammasat: React.FC<{t: number; Y: number}> = ({t, Y}) => {
           const p = studentAt(i, t);
           return (
             <group key={i} position={[p.x, 0.05, p.z]} rotation-y={p.rot} scale={0.26 * sk}>
-              <Walker step={t * 1.5 + i * 0.33} i={i % 2 ? 0 : 1} still={!p.moving} />
+              <Walker step={t * 1.5 + i * 0.33} i={i % 2 ? 0 : 4} still={!p.moving} />
             </group>
           );
         })}
+      {sk > 0.02 &&
+        TU_GROUPS.map((g, i) => (
+          // students in white shirts talking in groups
+          <group key={`g${i}`} position={[g.x, 0.05, g.z]} rotation-y={g.rot} scale={0.26 * sk}>
+            <Walker step={0} i={i % 2 ? 6 : 10} still />
+          </group>
+        ))}
+    </group>
+  );
+};
+
+// ------------------------------------------------------------------ the Northern Line (2439): metre gauge, to the scale of the town
+const RAIL_SLEEPERS = Math.ceil((TILE.z1 - TILE.z0) / 0.42);
+const SLEEPER_GEO = new THREE.BoxGeometry(0.44, 0.035, 0.1);
+const railK = (Y: number) => smooth((Y - 1894) / 2);
+const Track: React.FC<{Y: number}> = ({Y}) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const k = railK(Y);
+  const zEnd = TILE.z0 + (TILE.z1 - TILE.z0) * k;
+  useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    let n = 0;
+    for (let i = 0; i < RAIL_SLEEPERS; i++) {
+      const z = TILE.z0 + 0.2 + i * 0.42;
+      if (z > zEnd || Math.abs(z - RAIL_BRIDGE[1]) < 0.7) continue;
+      _o.position.set(RAIL_X, 0.05, z);
+      _o.rotation.set(0, 0, 0);
+      _o.scale.set(1, 1, 1);
+      _o.updateMatrix();
+      m.setMatrixAt(n++, _o.matrix);
+    }
+    m.count = n;
+    m.instanceMatrix.needsUpdate = true;
+  });
+  if (k < 0.02) return null;
+  return (
+    <group>
+      {/* ballast, then the sleepers and the two rails */}
+      <Strip a={[RAIL_X, TILE.z0]} b={[RAIL_X, zEnd]} w={0.62} h={0.04} y={0.03} c="#8a8478" />
+      <instancedMesh ref={ref} args={[SLEEPER_GEO, undefined, RAIL_SLEEPERS]} frustumCulled={false} receiveShadow>
+        <meshStandardMaterial color="#5a4632" roughness={0.9} />
+      </instancedMesh>
+      {[-0.14, 0.14].map((dx) => (
+        <mesh key={dx} position={[RAIL_X + dx, 0.1, (TILE.z0 + zEnd) / 2]}>
+          <boxGeometry args={[0.035, 0.035, zEnd - TILE.z0]} />
+          <meshStandardMaterial color="#8b8f96" metalness={0.6} roughness={0.4} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+/** Rangsit station (2439), west of the track: a timber hall, its platform and a hip roof */
+const STATION_X = RAIL_X - 1.1;
+const Station: React.FC<{Y: number}> = ({Y}) => {
+  const k = smooth((Y - 1896) / 2);
+  if (k < 0.02) return null;
+  return (
+    <group position={[STATION_X, 0, STATION[1]]} scale={k}>
+      <Box p={[0.55, 0.06, 0]} s={[0.4, 0.12, 3.0]} c="#bdb5a5" />
+      <Box p={[-0.15, 0.34, 0]} s={[0.9, 0.56, 1.9]} c="#ece4d0" />
+      <Box p={[-0.15, 0.3, 0]} s={[0.92, 0.12, 1.92]} c="#8f6a44" />
+      <HipRoof w={1.15} l={2.2} h={0.4} y={0.62} color="#8a3b2a" />
     </group>
   );
 };
@@ -835,6 +1020,8 @@ export const PathumThaniLandmarks: React.FC<LandmarkProps> = ({Y, t, night}) => 
     )}
     <Rangsit Y={Y} />
     <Thammasat t={t} Y={Y} />
+    <Track Y={Y} />
+    <Station Y={Y} />
     <RedLine t={t} />
     <Fest t={t} night={night} />
     <Callback t={t} night={night} />

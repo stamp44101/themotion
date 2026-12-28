@@ -3,7 +3,7 @@ import type {Actor} from '../../engine/actors';
 import {lerp} from '../../lib';
 import {
   CALLBACK_H, CALLBACK_STEM, CHAO, CHAO_W, COVER_AT, COVER_H, COVER_STEM, KHLONG, KILNS, LATERALS, MOUNDS, POND, R346, RAIL_X, RED_STATION, SK_LANDING, STATION, TIWANON, TOWN_LANDING,
-  TU, TU_C, VIADUCT_X,
+  TILE, TU, TU_C, VIADUCT_X,
 } from './places';
 import {STORY} from './timeline';
 
@@ -197,7 +197,7 @@ export const canalD = (t: number) => {
   if (t < STORY.at('canal')[0]) return 0;
   const kc = clamp01(beatK('canal', t));
   const kg = clamp01(beatK('grow', t));
-  return (0.12 * smooth((t - STORY.at('canal')[0]) / 1.0) + 0.33 * smooth(kc / 0.95)) * KHLONG_L + 0.55 * KHLONG_L * smooth(kg / 0.45);
+  return (0.13 * smooth((t - STORY.at('canal')[0] + 0.3) / 0.6) + 0.33 * smooth(kc / 0.95)) * KHLONG_L + 0.55 * KHLONG_L * smooth(kg / 0.45);
 };
 export const canalHead = (t: number) => along(KHLONG, Math.max(0.5, canalD(t)));
 /** the crews: 22 strung out in pairs along the last ~10 units of the cut (hoes at the head, basket carriers to the spoil
@@ -295,7 +295,7 @@ export const TUFTS: {x: number; z: number; kind: number; s: number; ph: number}[
   }
   return out;
 })();
-export const tuftK = (t: number, ph: number) => smooth((t - 21.6) / 1.4) * (1 - smooth((t - 33.2 - ph * 1.6) / 1.3));
+export const tuftK = (t: number, ph: number) => smooth((t - 21.6) / 1.4) * (1 - smooth((t - 30.4 - ph * 1.3) / 1.0));
 /** the diggers' camps beside the cut: thatched huts put up ahead of the head, three to a camp, gone as the field is farmed */
 export const CAMPS: {x: number; z: number; rot: number; d: number; i: number}[] = (() => {
   const out: {x: number; z: number; rot: number; d: number; i: number}[] = [];
@@ -358,33 +358,59 @@ export const EARLY_PLOTS: {x: number; z: number; w: number; d: number; rot: numb
   const out: {x: number; z: number; w: number; d: number; rot: number; tone: number}[] = [];
   let n = 0;
   const ok = (x: number, z: number) =>
-    fieldFree(x, z, 0.5) &&
+    fieldFree(x, z, 0.45) &&
+    z < TILE.z1 - 0.8 &&
     !CAMPS.some((c) => Math.hypot(x - c.x, z - c.z) < 1.3) &&
-    !FARMS.some((f) => Math.hypot(x - f.x, z - f.z) < 1.2);
-  for (let d = 7; d < 40; d += 1.9) {
+    !FARMS.some((f) => Math.hypot(x - f.x, z - f.z) < 1.1);
+  // a close grid of plots on both sides of the canal, each 1.7 x 0.85 with a bund between, out to ~10 units
+  for (let d = 5.5; d < 46; d += 1.9) {
     const p = along(KHLONG, d);
-    for (const off of [-3.4, -2.5, 2.5, 3.4, -4.4, 4.4]) {
-      n++;
-      const x = p.x + Math.cos(p.rot) * off;
-      const z = p.z - Math.sin(p.rot) * off;
-      if (!ok(x, z) || hash(n + 900) < 0.15) continue;
-      out.push({x, z, w: 1.6, d: 0.75, rot: p.rot, tone: hash(n + 910)});
+    for (let off = 1.7; off < 10.5; off += 1.0) {
+      for (const side of [-1, 1]) {
+        n++;
+        const x = p.x + Math.cos(p.rot) * off * side;
+        const z = p.z - Math.sin(p.rot) * off * side;
+        if (!ok(x, z) || hash(n + 900) < 0.06) continue;
+        out.push({x, z, w: 1.7, d: 0.85, rot: p.rot, tone: hash(n + 910)});
+      }
     }
   }
-  LATERAL_AT.slice(0, 3).forEach((q) => {
-    for (let dz = -4.6; dz <= 9; dz += 1.0) {
-      for (const dx of [-1.5, 1.5]) {
+  LATERAL_AT.slice(0, 4).forEach((q) => {
+    for (let dz = -5.4; dz <= 11; dz += 1.0) {
+      for (const dx of [-3.6, -2.4, -1.2, 1.2, 2.4, 3.6]) {
         n++;
         const x = q.x + dx;
         const z = q.z + dz;
-        if (!ok(x, z) || hash(n + 920) < 0.2) continue;
-        out.push({x, z, w: 1.4, d: 0.8, rot: 0, tone: hash(n + 930)});
+        if (!ok(x, z) || out.some((o) => Math.abs(o.x - x) < 1.0 && Math.abs(o.z - z) < 0.7) || hash(n + 920) < 0.08) continue;
+        out.push({x, z, w: 1.1, d: 0.85, rot: 0, tone: hash(n + 930)});
       }
     }
   });
   return out;
 })();
-export const plotK = (t: number, i: number) => smooth((t - 29.2 - (i % 7) * 0.05) / 1.2) * (1 - smooth((t - 33.6 - (i % 5) * 0.2) / 1.3));
+/** ploughing teams in the new plots: a buffalo with a farmer behind it, up and down a plot (on the plot, never the water) */
+export const PLOUGHS = EARLY_PLOTS.filter((_, i) => hash(i + 1300) < 0.09).slice(0, 22);
+export const ploughAt = (i: number, t: number) => {
+  const p = PLOUGHS[i];
+  const u = Math.sin(t * 0.55 + i * 1.7);
+  const ax = Math.sin(p.rot);
+  const az = Math.cos(p.rot);
+  const dir = Math.cos(t * 0.55 + i * 1.7) >= 0 ? 1 : -1;
+  return {x: p.x + ax * u * 0.55, z: p.z + az * u * 0.55, rot: p.rot + (dir > 0 ? 0 : Math.PI), ax, az, dir};
+};
+/** farmers bent over the young rice, transplanting, on other plots */
+export const PLANTERS = EARLY_PLOTS.filter((_, i) => hash(i + 1500) < 0.12).slice(0, 30);
+export const fieldLifeK = (t: number, i: number) => smooth((t - 29.6 - (i % 6) * 0.1) / 0.9) * (1 - smooth((t - 34.0 - (i % 4) * 0.15) / 0.9));
+/** rice and passenger boats ply the finished canal in both directions (mid-channel) */
+export const FIELD_BOATS = 9;
+export const fieldBoatAt = (i: number, t: number) => {
+  const dir = i % 2 ? -1 : 1;
+  const d = 8 + ((i * 5.3 + dir * (t - 29) * 1.1) % 44 + 44) % 44;
+  const p = along(KHLONG, d);
+  return {x: p.x, z: p.z, rot: p.rot + (dir > 0 ? 0 : Math.PI)};
+};
+export const fieldBoatK = (t: number) => fadeWin(t, 29.8, 35.0, 0.8, 0.9);
+export const plotK = (t: number, i: number) => smooth((t - 29.2 - (i % 7) * 0.05) / 1.2) * (1 - smooth((t - 34.0 - (i % 5) * 0.15) / 1.2));
 
 /** ถนนพหลโยธิน between the railway and Thammasat, from the campus gate south to Rangsit, and the houses and shophouses that
  *  lined it from the 1950s-70s (the corridor the camera follows from Thammasat to Rangsit) */
@@ -423,9 +449,68 @@ export const TU_BLOCKS: {x: number; z: number; w: number; d: number; h: number; 
   {x: TU.x0 + 1.4, z: TU.z0 + 4.4, w: 1.2, d: 2.0, h: 1.0, k0: 0.15},
   {x: TU.x0 + 5.8, z: TU.z0 + 4.6, w: 1.6, d: 1.6, h: 2.2, k0: 0.3},
   {x: TU.x0 + 1.6, z: TU.z0 + 7.4, w: 2.0, d: 1.0, h: 1.4, k0: 0.25},
-  {x: TU.x0 + 4.6, z: TU.z0 + 7.6, w: 2.4, d: 1.2, h: 1.2, k0: 0.35},
+  {x: TU.x0 + 5.0, z: TU.z0 + 7.6, w: 2.2, d: 1.2, h: 1.2, k0: 0.35},
 ];
-export const STUDENTS = 16;
+/** each campus building grows whole, in turn, from the moment the counter lands on 2528: five are up by 39.0 s */
+export const TU_T0 = 38.68;
+export const tuBlockK = (t: number, Y: number, order: number) => (Y < 1984 ? 0 : t > STORY.at('tu')[1] ? 1 : smooth((t - TU_T0 - order * 0.05) / 0.3));
+export const tuLawnK = (t: number, Y: number) => (Y < 1984 ? 0 : t > STORY.at('tu')[1] ? 1 : smooth((t - TU_T0 + 0.06) / 0.28));
+/** the campus walks: the middle path from the south gate to the dome, and one from the dome to each building */
+export const TU_PATH_X = TU_C[0] - 0.3;
+export const TU_WALKS: [P, P][] = [
+  [[TU_PATH_X, TU.z1 - 0.05], [TU_PATH_X, TU_C[1]]],
+  ...TU_BLOCKS.map((b): [P, P] => [[TU_C[0], TU_C[1]], [b.x, b.z]]),
+  // a walk round the lawn just inside the campus edge
+  [[TU.x0 + 0.6, TU.z0 + 0.6], [TU.x1 - 0.6, TU.z0 + 0.6]],
+  [[TU.x1 - 0.6, TU.z0 + 0.6], [TU.x1 - 0.6, TU.z1 - 0.6]],
+  [[TU.x1 - 0.6, TU.z1 - 0.6], [TU.x0 + 0.6, TU.z1 - 0.6]],
+  [[TU.x0 + 0.6, TU.z1 - 0.6], [TU.x0 + 0.6, TU.z0 + 0.6]],
+];
+const segD = (x: number, z: number, [a, b]: [P, P]) => {
+  const dx = b[0] - a[0];
+  const dz = b[1] - a[1];
+  const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(x - a[0] - u * dx, z - a[1] - u * dz);
+};
+const inBlock = (x: number, z: number, m: number) =>
+  TU_BLOCKS.some((b) => Math.abs(x - b.x) < b.w / 2 + m && Math.abs(z - b.z) < b.d / 2 + m) || Math.hypot(x - TU_C[0], z - TU_C[1]) < 1.1 + m;
+/** students standing in groups: round the dome's steps, on the lawn and by the buildings (all in white shirts) */
+export const TU_GROUPS: {x: number; z: number; rot: number}[] = (() => {
+  const out: {x: number; z: number; rot: number}[] = [];
+  const spots: [number, number, number][] = [
+    [TU_C[0] - 1.2, TU_C[1] + 1.25, 5], [TU_C[0] + 1.25, TU_C[1] + 1.2, 5], [TU_C[0] + 1.45, TU_C[1] - 0.3, 4], [TU_C[0] - 1.45, TU_C[1] - 0.5, 4],
+    [TU.x0 + 2.5, TU.z0 + 3.0, 4], [TU.x0 + 4.6, TU.z0 + 5.9, 4], [TU.x0 + 3.0, TU.z0 + 6.0, 3], [TU.x0 + 4.7, TU.z0 + 3.2, 4], [TU.x0 + 2.4, TU.z0 + 8.4, 3],
+  ];
+  spots.forEach(([cx, cz, n], g) => {
+    for (let j = 0; j < n; j++) {
+      const a = (j / n) * Math.PI * 2 + g;
+      const x = cx + Math.cos(a) * 0.3;
+      const z = cz + Math.sin(a) * 0.3;
+      if (inBlock(x, z, 0.12)) continue;
+      out.push({x, z, rot: Math.atan2(cx - x, cz - z)});
+    }
+  });
+  return out;
+})();
+/** trees round the lawn and along the walks (never on a walk, a building or a group) */
+export const TU_TREES: {x: number; z: number; s: number}[] = (() => {
+  const out: {x: number; z: number; s: number}[] = [];
+  let n = 0;
+  for (let x = TU.x0 + 0.15; x < TU.x1; x += 0.42)
+    for (let z = TU.z0 + 0.15; z < TU.z1; z += 0.42) {
+      n++;
+      const jx = x + (hash(n + 1700) - 0.5) * 0.16;
+      const jz = z + (hash(n + 1710) - 0.5) * 0.16;
+      const dw = Math.min(...TU_WALKS.map((w) => segD(jx, jz, w)));
+      const edge = Math.min(jx - TU.x0, TU.x1 - jx, jz - TU.z0, TU.z1 - jz);
+      if (dw < 0.22 || inBlock(jx, jz, 0.2) || edge < 0.12 || TU_GROUPS.some((g) => Math.hypot(jx - g.x, jz - g.z) < 0.45)) continue;
+      // a row each side of the walks, and the ring round the lawn
+      if (!(dw < 0.56 || edge < 0.42) || hash(n + 1720) < 0.12) continue;
+      out.push({x: jx, z: jz, s: 0.8 + hash(n + 1730) * 0.4});
+    }
+  return out;
+})();
+export const STUDENTS = 18;
 /** the first students walk up the campus's middle path to the dome at its centre */
 export const studentAt = (i: number, t: number) => {
   const k = beatK('tu', t);
@@ -529,7 +614,7 @@ export const ACTORS: Actor[] = [
   },
   {
     id: 'barge',
-    during: [19.2, 23.2],
+    during: [19.2, 22.4],
     size: 1.4,
     minInFrame: 0.7,
     at: (t) => {

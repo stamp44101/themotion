@@ -63,7 +63,8 @@ export const PATHUMTHANI: CityConfig = {
     peaks: [],
     rivers: [{path: CHAO, width: CHAO_W}],
     bridges: [],
-    rail: {axis: 'z', pos: RAIL_X, open: [1894, 1896], station: STATION, stationYear: 1896},
+    // the Northern Line and Rangsit station are drawn at the town's scale in Landmarks.tsx (Track, Station); their ground is
+    // kept here as footprints, the engine's own rail corridor and station plot
     trains: [],
     noMoat: true,
     noWall: true,
@@ -125,6 +126,8 @@ export const PATHUMTHANI: CityConfig = {
       ...FARMS.map((f, j) => ({fp: {rect: [f.x, f.z, 0.9, 0.9] as [number, number, number, number]}, from: f.early ? 1890 : f.built, label: `farmhouse ${j}`})),
       ...RANGSIT_BLOCKS.map((b, j) => ({fp: {rect: [b.x, b.z, b.w, b.d] as [number, number, number, number]}, from: b.built, label: `rangsit block ${j}`})),
       ...bands([[VIADUCT_X, 72], [VIADUCT_X, RED_STATION[1] - 1.2]], 0.7, 2019, 'red line viaduct'),
+      ...bands([[RAIL_X, TILE.z0], [RAIL_X, TILE.z1]], 4.0, 1894, 'northern line'),
+      {fp: {rect: [RAIL_X - 2.6, STATION[1], 4.4, 6.0] as [number, number, number, number]}, from: 1896, label: 'rangsit station'},
       {fp: {rect: [(TU.x0 + TU.x1) / 2, (TU.z0 + TU.z1) / 2, TU.x1 - TU.x0, TU.z1 - TU.z0] as [number, number, number, number]}, from: 1984, label: 'thammasat rangsit'},
     ],
     openGround: [
