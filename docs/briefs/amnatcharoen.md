@@ -50,7 +50,7 @@ without a sourced exact year reads "ราว พ.ศ." and keeps moving.
 The town is on flat paddy land with one low laterite hill, เขาดานพระบาท (ภูสิงห์–ภูโมก), 2.5 km north of the city pillar,
 where the statue sits on the crown. The old town lies around the pillar, with the district office drawn beside it and
 หนองเม็ก (the town pond, now a park) just south. Route 212 (Ubon–Mukdahan) runs north–south through the east of the town and
-Route 202 east–west. A stream runs east–west across the south of the tile. The tile is 6.8 × 9.2 km at 100 m/unit: origin the
+Route 202 east–west. A stream runs east–west across the south of the tile. The tile is 8 × 8 km at 100 m/unit (the engine draws the ground as a square, so the tile is square): origin the
 pillar, x = east, z = south.
 
 **Two far places**, each drawn at the tile edge on its real bearing (≤ 30° off), with open paddy between it and the town:
@@ -95,7 +95,7 @@ the score +2.9 LU over the effects, ambience −11.7 LU under the score, every e
 into each beat, and nothing sharp above ~2.4 kHz.
 
 Fixed on the first stills before handing them over:
-- The settle shot looked north from beyond the south edge into a white void. The tile now reaches z 46, Ban Kho sits 5 units further in, and the camera looks from the north as it
+- The settle shot looked north from beyond the south edge into a white void. Ban Kho sits 5 units further from the tile's south edge, and the camera looks from the north as it
   follows the column in from the east, at 38 → 32 → 28 out.
 - The province crowd stood in a dense grid. It is now 14 people in a loose arc facing the flags, ~0.6 apart.
 - The officials reached the office in 1.5 s. They now walk the whole beat, with the camera following them up R212.
@@ -113,3 +113,10 @@ Stills: `amnatcharoen_v2_contact.jpg`.
 2. **Ending.** The statue was small among the town lights. The payoff now swings round the crown from the east to the south-west (110° over 5.4 s). `today` comes down the slope to the statue's front, and the end holds close and low (16 out, 9°) on the lit statue on its crown. It fills the lower half, with the town lights behind and the end card on the night sky. Luma across the dusk move, sampled every 5 frames from 1640 to 1680 and in consecutive pairs: the largest step is 2.8 per frame (limit 8), and the lowest level before the finale is 47 (floor 35).
 3. **2551 and 2569 were nearly the same frame.** 2551 is now a high three-quarter view from the east as the camera swings; 2569 is low in front of the statue, on the way down the slope.
 4. **1239 and 1334 share a caption on purpose.** They are one beat (sandstone): the counter runs ราว 1203→1403 while the carvers work and the two images take shape one after the other.
+
+## v2.1 (cloud, 28 Dec): [local]'s pre-render note
+- **2401: field patches floated in the sky past the tile's top-right edge.** Cause: the engine draws the ground as a square
+  as wide as the tile (S = x1 − x0, centred), but the tile was 68 × 92. Paddies, roads and the Mekong past z ±34 were drawn
+  with no ground under them. The tile is now a true 80 × 80 square (x, z −40..40). R212, R202, the stream and the Mekong
+  run out to the new edges, and the settlers' route starts at the east edge, with the column's timing unchanged. The far
+  places keep their bearings (`check_story` geo check passes). Stills: `amnatcharoen_v2_1_contact.jpg`.

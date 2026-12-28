@@ -67,7 +67,8 @@ export const carverAt = (i: number, t: number) => {
 const SETTLE_L = lengthOf(SETTLE_ROUTE);
 export const SETTLE_CARTS = 4;
 export const SETTLERS = 12;
-const settleHead = (t: number) => 7 + (SETTLE_L - 3) * smooth((beatK('settle', t) + 0.05) / 0.78);
+// the route starts at the east edge, 6 units before the first cart's old start
+const settleHead = (t: number) => 13 + (SETTLE_L - 9) * smooth((beatK('settle', t) + 0.05) / 0.78);
 /** a cart (j < SETTLE_CARTS) or a walker in the column, strung out ~1.1 apart */
 export const settlerAt = (i: number, t: number) => {
   const k = beatK('settle', t);
