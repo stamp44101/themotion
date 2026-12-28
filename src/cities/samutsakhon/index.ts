@@ -212,7 +212,9 @@ export const SAMUTSAKHON: CityConfig = {
     highRise: 2000,
     towers: [],
     roads: [
-      ...segs(RD_TOWN, 0.35, 1930),
+      // v5: the old east-bank road was 1930, a year the counter jumps over between the rail and fleet beats (it popped in with
+      // its clearing at 32.16 s, a 7.8 light step on [local]'s render); it is laid while the camera is out on the pans (26.3 s)
+      ...segs(RD_TOWN, 0.35, STORY.yearAt(26.3)),
       ...segs(RD35, 0.6, 1973),
     ],
     ringRoadYear: 1e9,

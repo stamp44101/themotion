@@ -195,3 +195,6 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
     line crosses no water: it runs 0.5+ clear of the canal into the terminus.
   - ~32–33 s: a matte skin over the Tha Chin through the town from 30.6 s to 43.8 s (fading over 0.8 s), as at the canal
     mouth.
+  - The 7.8 light step at 32.16 s came from the old east-bank road: its year was 1930, which the counter jumps over between
+    the rail and fleet beats, so the road and its tree clearing popped in. It is now laid at 26.3 s, while the camera is out
+    on the pans; frame by frame, the step at 32.1–32.2 s is 0.5.
