@@ -236,3 +236,6 @@ The reclining Buddha and its haulers (10-13 s) and the two armies (18-19.5 s) ar
     two abreast across the dry field, ~1.2 apart, each with its family: two beside the cart, two behind.
   - Five to eight carts are in frame at every moment from 19.9 to 20.75 s.
   - Stilt houses and trees stand by the path (the same farm footprints, clear of roads and rivers).
+- Light steps over the three spots: max 5.10 (frames 400-452), 1.24 (488-540), 5.03 (580-636). The camera from 18.0 s
+  on is unchanged.
+- Strip: `angthong_spots_strip.jpg` (the three spots at four stills a second, all from b2594c9).
