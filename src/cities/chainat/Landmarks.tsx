@@ -438,6 +438,9 @@ const DOWN: P = (() => {
 })();
 const Dam: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => {
   const gk = gateK(Y);
+  /** the deck runs out across the crest over the gate years (1955.6-1956.6), ~1.4 s of clip */
+  const deck = Math.max(0.001, gk);
+  const deckAt = (i: number) => smooth((gk - (i / GATES) * 0.85) / 0.15);
   const crane = craneK(Y);
   const ok = openK(t, Y);
   const fk = openingK(t);
@@ -480,14 +483,20 @@ const Dam: React.FC<{t: number; Y: number; night: number}> = ({t, Y, night}) => 
                 <group scale={[1, gk, 1]}>
                   <Box p={[-0.05, DAM_H * 0.42 + lift, 0]} s={[0.08, DAM_H * 0.72, gw - 0.1]} c="#5c6e78" />
                 </group>
-                <Box p={[0.05, DAM_H + 0.18, 0]} s={[0.28, 0.2, gw - 0.12]} c={i % 2 ? '#e8e2d4' : '#ddd6c6'} />
+                {/* each hoist house goes up once the deck has reached its gate */}
+                {deckAt(i) > 0.02 && (
+                  <group position={[0.05, DAM_H + 0.08, 0]} scale={[1, deckAt(i), 1]}>
+                    <Box p={[0, 0.1, 0]} s={[0.28, 0.2, gw - 0.12]} c={i % 2 ? '#e8e2d4' : '#ddd6c6'} />
+                  </group>
+                )}
               </group>
             );
           })}
-          <group position={[mid[0], 0, mid[1]]} rotation-y={CREST_ANG}>
-            <Box p={[0.32, DAM_H + 0.04, 0]} s={[0.36, 0.08, CREST_LEN + 0.2]} c="#a9a59c" />
+          {/* the deck and the hoist beam are laid out from the north abutment across the river (never all at once) */}
+          <group position={[CREST[0][0], 0, CREST[0][1]]} rotation-y={CREST_ANG} scale={[1, 1, deck]}>
+            <Box p={[0.32, DAM_H + 0.04, CREST_LEN / 2]} s={[0.36, 0.08, CREST_LEN + 0.2]} c="#a9a59c" />
             {/* the hoist beam the gates hang from */}
-            <Box p={[0.05, DAM_H + 0.32, 0]} s={[0.2, 0.08, CREST_LEN]} c="#c9c3b4" />
+            <Box p={[0.05, DAM_H + 0.32, CREST_LEN / 2]} s={[0.2, 0.08, CREST_LEN]} c="#c9c3b4" />
           </group>
           {/* the navigation lock on the right (south) bank: two walls running with the river */}
           {[-1, 1].map((s) => {
