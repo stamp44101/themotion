@@ -84,7 +84,7 @@ export const SATUN: CityConfig = {
     ],
     rivers: [{path: MAMBANG, width: MAMBANG_W}],
     // ถนนศุลกานุกูล crosses คลองมำบัง above its mouth on the way to ตำมะลัง (17.9 units along the canal from its head)
-    bridges: [{at: 17.9, year: 1950, modernYear: 1985}],
+    bridges: [{at: 17.9, year: 1983, modernYear: 1992}],
     noMoat: true,
     noWall: true,
     city: {
@@ -181,15 +181,18 @@ export const SATUN: CityConfig = {
     highRise: 2005,
     towers: [],
     roads: [
-      ...segs(RD406, 0.5, 1940),
-      ...segs(RD404, 0.45, 1960),
-      ...segs(RD4051, 0.4, 1965),
-      ...segs(RD_TML, 0.4, 1950),
+      ...segs(RD406, 0.5, 1977),
+      ...segs(RD404, 0.45, 1980),
+      ...segs(RD4051, 0.4, 1982),
+      ...segs(RD_TML, 0.4, 1983),
     ],
     ringRoadYear: 1e9,
-    cars: [1955, 2026],
+    cars: [1978, 2026],
     boats: [1780, 2026],
-    finale: 'fireworks',
+    // many small lanterns rise behind เกาะเขาใหญ่'s spires, as seen from the closing camera (az ≈ -40: behind is north-east)
+    finale: 'lanterns',
+    finaleAt: [KHAOYAI[0] + 1.3 + 0.64 * 12 - 2.4, KHAOYAI[1] - 0.7 - 0.77 * 12],
+    finaleSpread: 0.42,
     life: {
       buffalo: [{x: KHUANDON[0] - 1, z: KHUANDON[1] + 2, r: 2.0, count: 3, from: 1780, to: 1985}],
       people: [],

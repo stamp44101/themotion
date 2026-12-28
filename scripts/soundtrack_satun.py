@@ -4,7 +4,7 @@ legs clicking and its shell scraping as it crawls through the bay, then sinking;
 knocked in for each stilt house; the raja's barge rowed up the canal to the nobat; hammers and saws on Ku Den mansion; the
 Siamese launch, boots and the flag rope, the crowd; the park's longtail, the forest birds and the visitors; a pop per block as
 the town spreads; the speedboats to Ko Lipe; the longtails at the fossil bay, the visitors' voices, the trilobite's clicking
-legs (the cover's callback), the evening insects; fireworks at the end. Ambience is a sequence of places: the open bay, the
+legs (the cover's callback), the evening insects; lanterns rising at the end. Ambience is a sequence of places: the open bay, the
 canal, the town, the river mouth, the island forest, the town again, the open sea, the karst islands at dusk. All code (no
 generated audio); kept under ~2.4 kHz (the owner dislikes sharp highs).
 
@@ -379,8 +379,11 @@ order = [settle, raja, kuden, treaty, tarutao, grow, islands, geopark, today]
 for a_, b_ in zip(order, order[1:]):
     bridge_gap(a_[1] - 0.9, b_[0] + 0.05)
     add(sfx, gong(73, 2.6, 0.2), b_[0], pan=0.05)
-for i in range(6):
-    add(sfx, filt(firework_pop(), "low", 2000), DUR - 4.4 + i * 0.6 + rng.uniform(0, 0.2), pan=rng.uniform(-0.6, 0.6), gain=0.3)
+# the finale's lanterns go up behind เกาะเขาใหญ่: a soft flame whoosh for each wave, a small bell as they lift
+for i in range(8):
+    tt = DUR - 5.0 + i * 0.55 + rng.uniform(0, 0.15)
+    add(sfx, filt(whoosh(0.9, 0.4), "low", 1400), tt, pan=rng.uniform(-0.6, 0.6), gain=0.16)
+    add(sfx, bell(rng.choice([1175, 1319, 1568]), 1.6), tt + 0.2, pan=rng.uniform(-0.5, 0.5), gain=0.05)
 for i in range(4):
     add(music, gong(rng.choice([98, 110, 147]), 2.4, 0.1), DUR - 4.0 + i * 0.8, pan=rng.uniform(-0.5, 0.5))
 music *= MUSIC_GAIN

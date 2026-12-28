@@ -28,7 +28,7 @@ const KD_IN: Key = [16.6, KUDEN[0] + 0.2, 0.6, KUDEN[1] + 0.4, 11, 28, 38, 30];
 const KD_END: Key = [21.0, KUDEN[0], 0.8, KUDEN[1] + 0.2, 9.5, 44, 36, 30];
 // 2452: the Siamese launch lands its officials and the flag goes up in front of the mansion, seen from the south-west
 const TR_IN: Key = [22.8, 0.0, 0.6, 0.3, 13, -30, 40, 30];
-const TR_END: Key = [27.0, 0.8, 0.8, -0.1, 11, -14, 38, 30];
+const TR_END: Key = [26.6, 0.8, 0.8, -0.1, 11, -14, 38, 30];
 // 2517: the park boat lands at อ่าวพันเตมะละกา on เกาะตะรุเตา, seen from the north-west over the sea
 const TT_IN: Key = [29.4, PHANTE[0] + 0.6, 0.5, PHANTE[1], 22, -128, 36, 30];
 const TT_END: Key = [33.2, PHANTE[0] + 1.6, 0.8, PHANTE[1] + 0.2, 19, -112, 34, 30];
@@ -58,7 +58,7 @@ export const STORY = buildStory({
     ...between(SE_END, RJ_IN, 3),
     ...between(RJ_END, KD_IN, 3),
     ...between(KD_END, TR_IN, 3),
-    ...between(TR_END, TT_IN, 6, 0.8),
+    ...between(TR_END, TT_IN, 8, 3.6),
     ...between(TT_END, GR_IN, 4, 0.6),
     ...between(GR_END, IS_IN, 4, 0.5),
     ...between(IS_END, GP_IN, 4, 0.2),

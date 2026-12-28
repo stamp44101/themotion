@@ -112,3 +112,12 @@ Facts with nothing to show: the name from Malay สะตุล (กระท้
    beat's clock).
 4. Contact sheet: `satun_v2_contact.jpg` (the grow and speedboat stills new; the speedboat and shophouse sounds added to the score).
 5. [local]'s pre-render note: the subs at 12, 19, 25 and 31 s wrapped one word onto a second line; each is shortened to one line (≤ 770 px of the 820 px column at 40 px Kanit).
+6. [local]'s check_render on 0df4cc7 (light step 9.9 at 27.49 s, the treaty-to-Tarutao move dropping from the riverside into
+   dark trees): the move leaves the town at 26.6 s (was 27.0) and climbs over the canopy (`between(TR_END, TT_IN, 8, 3.6)`).
+   Measured on consecutive frames 795–860 at 0.25 scale: max mean-luma step 5.7. The brown slab over the steamer at 27.2–27.7 s
+   was the road bridge on Khlong Mambang growing on a year the counter jumps over (1950): the roads (406, 404, 4051, the
+   Tammalang road), the bridge and the cars now come in the grow beat (1977–1983), when the counter moves slowly.
+7. Finale (owner's choice, #136; engine `finaleAt` / `finaleSpread`): many small lanterns rise behind เกาะเขาใหญ่'s spires, as
+   seen from the closing camera (az ≈ −40), `finaleSpread` 0.42; none crosses the spires or comes near the lens. The score's
+   end pops became soft flame whooshes and small bells (−16.0 LUFS). Finale light steps (frames 1620–1799): max 2.5.
+   Stills in `satun_v4/` (t56.0, t58.0, t59.5; f812–f840 across the move).
