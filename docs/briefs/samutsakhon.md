@@ -202,3 +202,10 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
     over 100–1030, every third frame: max 4.3 a frame at 27.5 s. Frame by frame over 26.6–27.6 s it is 4.7 at 27.47 s: the
     drone leaving the bright pans for the hamlets, a camera move. Frame by frame at every counter jump: 2.5 (9.3 s), 2.5
     (15.6 s), 1.8 (21.5 s), 0.5 (32.2 s).
+- **v5b ([local], PR #135 comment 8153879562): the coconut palms read as green letter Ts.** Each frond had its turn round the
+  trunk and its droop as two rotations on one mesh. three.js applies the tilt after the turn, so every frond tilted the same
+  way and the crown read as a single bar. Each palm now has 7 fronds, each in its own group: turned evenly round the top,
+  rising out of the crown in an inner half and drooping outward in an outer half. A cluster of 3 coconuts hangs under the
+  crown. Height (0.72–1.04), lean and turn vary per tree. The canal and salt stills (18 s, 24 s) are pixel-identical to
+  816cc3c. Light at 27.2–27.6 s frame by frame: max 4.9 a frame (4.7 before; the camera move off the pans). Full-size
+  stills: `samutsakhon_v5b_f225.jpg` (7.5 s), `_f825.jpg` (27.5 s), `_f990.jpg` (33.0 s).

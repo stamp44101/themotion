@@ -140,20 +140,48 @@ const StiltHouse: React.FC<{i: number}> = ({i}) => (
     <HipRoof w={0.5} l={0.42} h={0.22} y={0.35} color={ROOFS[i % 3]} />
   </group>
 );
-const Palm: React.FC<{s: number; r: number}> = ({s, r}) => (
-  <group rotation-y={r} scale={s}>
-    <mesh position={[0.04, 0.42, 0]} rotation-z={-0.1}>
-      <cylinderGeometry args={[0.025, 0.035, 0.85, 5]} />
-      <meshStandardMaterial color="#7a6448" roughness={1} />
-    </mesh>
-    {[0, 1, 2, 3, 4, 5, 6].map((q) => (
-      <mesh key={q} position={[0.08, 0.84, 0]} rotation-y={(q / 7) * Math.PI * 2} rotation-x={1.1}>
-        <boxGeometry args={[0.07, 0.4, 0.02]} />
-        <meshStandardMaterial color={q % 2 ? '#4f8a36' : '#5e9a3e'} roughness={0.9} />
-      </mesh>
-    ))}
-  </group>
-);
+/** a coconut palm (v5b, [local]: the crowns read as green letter Ts): a leaning trunk and a crown of 7 fronds spread evenly round
+ *  its top, each turned on its own (a group per frond, so the turn and the droop never share one rotation), rising from the
+ *  crown and drooping outward, with a cluster of coconuts under it; height, lean and turn vary from tree to tree */
+const Palm: React.FC<{s: number; r: number; seed?: number}> = ({s, r, seed = 0}) => {
+  const h = 0.72 + 0.32 * hash(seed * 13 + 1);
+  const lean = 0.06 + 0.16 * hash(seed * 17 + 2);
+  return (
+    <group rotation-y={r} scale={s}>
+      <group rotation-z={-lean}>
+        <mesh position={[0, h / 2, 0]}>
+          <cylinderGeometry args={[0.024, 0.036, h, 5]} />
+          <meshStandardMaterial color="#7a6448" roughness={1} />
+        </mesh>
+        <group position={[0, h, 0]}>
+          {[0, 1, 2, 3, 4, 5, 6].map((q) => (
+            <group key={q} rotation-y={(q / 7) * Math.PI * 2 + hash(seed * 7 + q) * 0.5}>
+              {/* the inner half rises out of the crown, the outer half droops */}
+              <group rotation-x={1.05 + 0.15 * hash(seed + q * 3)}>
+                <mesh position={[0, 0.11, 0]}>
+                  <boxGeometry args={[0.08, 0.22, 0.015]} />
+                  <meshStandardMaterial color={q % 2 ? '#4f8a36' : '#5e9a3e'} roughness={0.9} side={THREE.DoubleSide} />
+                </mesh>
+                <group position={[0, 0.21, 0]} rotation-x={0.75}>
+                  <mesh position={[0, 0.1, 0]}>
+                    <boxGeometry args={[0.065, 0.2, 0.012]} />
+                    <meshStandardMaterial color={q % 2 ? '#467e30' : '#538c38'} roughness={0.9} side={THREE.DoubleSide} />
+                  </mesh>
+                </group>
+              </group>
+            </group>
+          ))}
+          {[0, 1, 2].map((q) => (
+            <mesh key={`c${q}`} position={[Math.cos(q * 2.1) * 0.035, -0.04, Math.sin(q * 2.1) * 0.035]} scale={0.028}>
+              <sphereGeometry args={[1, 6, 5]} />
+              <meshStandardMaterial color="#6a5a2a" roughness={0.8} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+    </group>
+  );
+};
 /** footpaths from each hamlet house to its nearest neighbour (short ones only) */
 const HAMLET_PATHS = HAMLET_HOUSES.flatMap((a, i) => {
   let best = -1;
@@ -187,7 +215,7 @@ const Hamlets: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => (
     })}
     {HAMLET_TREES.map(([x, z], i) => (
       <group key={`t${i}`} position={[x, terrainH(x, z), z]}>
-        <Palm s={0.85 + 0.4 * hash(i * 3)} r={i * 2.3} />
+        <Palm s={0.85 + 0.4 * hash(i * 3)} r={i * 2.3} seed={i} />
       </group>
     ))}
   </group>
@@ -252,18 +280,8 @@ const Village: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH
             ))}
           </group>
         ) : (
-          <group key={`t${i}`} position={[p.x, y, p.z]} rotation-y={i * 2.3} scale={p.s}>
-            {/* a coconut palm: a leaning trunk and a crown of fronds */}
-            <mesh position={[0.04, 0.42, 0]} rotation-z={-0.1}>
-              <cylinderGeometry args={[0.025, 0.035, 0.85, 5]} />
-              <meshStandardMaterial color="#7a6448" roughness={1} />
-            </mesh>
-            {[0, 1, 2, 3, 4, 5, 6].map((q) => (
-              <mesh key={q} position={[0.08, 0.84, 0]} rotation-y={(q / 7) * Math.PI * 2} rotation-x={1.1}>
-                <boxGeometry args={[0.07, 0.4, 0.02]} />
-                <meshStandardMaterial color={q % 2 ? '#4f8a36' : '#5e9a3e'} roughness={0.9} />
-              </mesh>
-            ))}
+          <group key={`t${i}`} position={[p.x, y, p.z]}>
+            <Palm s={p.s} r={i * 2.3} seed={500 + i} />
           </group>
         );
       })}
