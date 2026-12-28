@@ -183,3 +183,25 @@ Kept: the cover, story, captions, years, beat times, soundtrack, finale and the 
 - Camera azimuths are kept on the short way round (Palat Chu written as -160/-138, not 200/222): a 240-322 degree swing
   had tripped the lurch check.
 - Strip: `angthong_mid_strip.jpg` (one still a second over 10-20 s).
+
+### Lead's framing review of the middle (Palat Chu and the crossing)
+- **The muster, 15 s.** The drill men walk in from both sides of the frame to their places round Khun Rong's banner
+  (14.4-15.6 s), then spar. Khun Rong stands with the banner at the field's north edge until the column forms. The camera
+  is on the muster by 15.0 s (d 14.5, az -155). To get there it leaves Pa Mok at 13.0 s (was 13.6); a later departure
+  lurches past 700. The crossing rises (lift 2.0): low and fast, it swept off a village onto bright paddies and the light
+  stepped 8.2 a frame at 14.0 s; the wider view spreads it (max 5.2).
+- **The column, 17 s.** Four files of 12, 0.32 apart (was three of 16, 0.36), so the column is short and deep and fits
+  one close frame with the Burmese. The drill men walk to the column's tail and shrink into it there. Their old fade
+  squashed them in y and left flat discs on the field.
+- **Both lines, 18-19.4 s.**
+  - The Burmese ranks are 0.3 apart, 0.36 deep, with the elephant on their west flank (was behind the line).
+  - They come in from the right edge (k 0.42-0.64), never through the caption band.
+  - The camera (az -168, el 33, d 20 to 18.5) was fitted per key so every man of both lines sits at screen x
+    115-995, y 740-1860. The Thai files are low and left, the Burmese line and elephant above and right.
+- **The crossing, 19.4-21 s.**
+  - The migration is already under way on a field path east of the Noi (it runs ~2 west of the path), from
+    (-44, 23) south-east to the cart track: seven family groups of six and two ox-carts, from 19.8 s.
+  - The path runs slightly camera-side of the crossing's line, so one to three groups are in frame at every moment.
+    The `migrants` actor follows whichever group the camera is over.
+  - The crossing now has no lift (it rose to ~30 out; now ~20).
+- Strip: `angthong_mid_strip2.jpg` (14.5-21 s, two stills a second).

@@ -4,7 +4,7 @@ import type {LandmarkProps} from '../../engine/types';
 import {Cart, Walker} from '../nan/figures';
 import {
   BANK_DIR, BARGES, BUDDHA_H, CARTS, DRUMMERS, FAIR, FAIR_CROWD, FINALE_STALLS, FAIR_DRUM_R, FERRIES, HAULERS, HAUL_DIR, HAUL_FROM, HAUL_TO,
-  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
+  MARCHERS, PAIRS, PORTERS, BURMESE, IMAGE_L, PER_ROPE, ROPES, ROPE_STEP, WATCHERS, burmeseAt, elephantAt, MUSTER_MEN, musterManAt, MIGRANT_CARTS, MIGRANT_GROUPS, PER_GROUP, migrantAt, migrantCartAt, ropeStart, watcherAt, PAMOK_TREES_AT, PAMOK_CHEDI, SETTLERS, SHELLS, STRIKES, WISET_BOATS, WISET_HOUSES, bankK, bargeAt, beatK, callbackK, cartAt,
   clamp01, drummerAt, fairBoom, fairCrowdAt, ferryAt, festK, floodK, giltK, hash, haulerAt, heroPose, imageAt, leaderAt,
   marcherAt, pairAt, pavilionK, porterAt, riceK, ringAt, riseK, scaffoldK, settlerAt, smooth, wisetBoatAt, wisetHouseK,
   workshopK,
@@ -285,9 +285,9 @@ const PalatChu: React.FC<{t: number}> = ({t}) => {
         const p = pairAt(i, t);
         if (!p || p.fade < 0.02) return null;
         return (
-          <group key={i} position={[p.x, 0, p.z]} scale={[PERSON, PERSON * p.fade, PERSON]}>
+          <group key={i} position={[p.x, 0, p.z]} scale={PERSON * p.fade}>
             {[-1, 1].map((s) => (
-              <group key={s} position={[s * 0.75, 0, 0]} rotation-y={(-s * Math.PI) / 2}>
+              <group key={s} position={[s * 0.75, 0, 0]} rotation-y={p.walking ? p.heading : (-s * Math.PI) / 2}>
                 <Walker step={t * 2 + i} i={i + (s > 0 ? 3 : 0)} />
                 {/* the staff, swung */}
                 <mesh position={[0.25, 1.1, 0.3]} rotation-x={0.9 + p.swing * s * 0.6}>
@@ -389,6 +389,23 @@ const Move: React.FC<{t: number}> = ({t}) => {
   if (k < -0.1 || k > 1.1) return null;
   return (
     <group>
+      {/* the migration already under way across the plain, families on foot and two ox-carts, heading for the convoy */}
+      {MIGRANT_CARTS.map((_, c) => {
+        const p = migrantCartAt(c, t);
+        return p && p.fade > 0.02 ? (
+          <group key={`mc${c}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={0.38 * p.fade}>
+            <Cart step={p.moving ? t * 1.2 + c * 2 : 0} />
+          </group>
+        ) : null;
+      })}
+      {Array.from({length: MIGRANT_GROUPS * PER_GROUP}, (_, j) => {
+        const p = migrantAt(j, t);
+        return p && p.fade > 0.02 ? (
+          <group key={`mg${j}`} position={[p.x, 0, p.z]} rotation-y={p.rot} scale={PERSON * p.fade}>
+            <Walker step={p.moving ? t * 1.3 + j * 0.37 : 0} i={j + 3} load={j % 4 === 1} still={!p.moving} />
+          </group>
+        ) : null;
+      })}
       {Array.from({length: CARTS}, (_, i) => {
         const p = cartAt(i, t);
         return p ? (
