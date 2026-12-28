@@ -72,7 +72,7 @@ export const SAKAEO: CityConfig = {
       hx: 10,
       hz: 10,
       outline: OLD_TOWN,
-      // no wall: these years only clear the town's ground, inside the village beat (the counter runs 1888-1915 there)
+      // no wall: these years only clear the town's ground, inside the village beat (the counter runs 1888-1925 there)
       moat: [1892.3, 1892.4],
       wall: [1892.3, 1892.4],
       gates: [1892.3, 1892.4],

@@ -45,7 +45,7 @@ Drawing liberties (all in `places.ts` with comments):
 | Outer laterite wall 126 × 120 m, gallery 42 × 36 m, moats, two libraries, baray 200 × 370 m; the largest Khmer sanctuary in eastern Thailand | layout | en.wiki Sdok Kok Thom; Fine Arts Dept. park pages (via search) | drawn 4× |
 | Restored by the Fine Arts Department 2539–2553; declared a historical park 2560 | span | th.wiki ปราสาทสด๊กก๊อกธม (summary) | the ruin is restored over 1996–2010 CE and lit from 2017 CE; never named |
 | สมเด็จเจ้าพระยามหากษัตริย์ศึก (later Rama I) leads the army to Cambodia, camps at the two ponds, uses their water for พิธีถือน้ำพิพัฒน์สัตยา | **ราว 2323** (th.wiki). A local version has him bathing there on the way back from Siem Reap in 2325: **ขัดแย้ง** | th.wikipedia.org/wiki/จังหวัดสระแก้ว | counter runs ราว 2320→2327, no year named |
-| The village becomes กิ่งอำเภอสระแก้ว under เมืองกบินทร์บุรี | **2452, one source** (th.wiki อำเภอเมืองสระแก้ว) | th.wikipedia.org/wiki/อำเภอเมืองสระแก้ว | counter runs ราว 2431→2458, no year named |
+| The village becomes กิ่งอำเภอสระแก้ว under เมืองกบินทร์บุรี | **2452, one source** (th.wiki อำเภอเมืองสระแก้ว) | th.wikipedia.org/wiki/อำเภอเมืองสระแก้ว | counter runs ราว 2431→2468, no year named |
 | **The Kabin Buri–Aranyaprathet section of the Eastern Line opens through Sa Kaeo** | **ยืนยัน 8 พ.ย. 2469** (1926) | en.wikipedia.org/wiki/Sa_Kaeo_railway_station | **held 2469 ≥ 1 s** |
 | อำเภอสระแก้ว | 23 Jul 2501 | th.wiki อำเภอเมืองสระแก้ว | inside the grow run, not named (a named year would need a hold) |
 | Sa Kaeo holding centre for refugees from Cambodia | Oct 1979 (2522) | en.wiki Sa Kaeo (refugee camp history) | a respectful sub line only, no year |
@@ -68,7 +68,7 @@ Left out on purpose:
 | hero | legend | 0–3.0 | hidden | – | title สระแก้ว / "สระน้ำคู่ที่ทัพสยามแวะพัก" | the giant war elephant walks in, drinks from the east pond, trumpets, sinks |
 | prasat | build | 3.0–8.8 | ราว 1589→1601 | – | "ขอมสร้างปราสาทหินใหญ่" / "สด๊กก๊อกธม จารึกเล่าตระกูลราชครูของกษัตริย์ขอม" | the sanctuary rises part by part (wall, moats, gallery, libraries, tower); masons and elephant sledges; callout ปราสาทสด๊กก๊อกธม |
 | army | procession | 8.8–14.6 | ราว 2320→2327 | – | "ทัพสยามพักที่สระน้ำคู่" / "ทัพไปตีเขมร ใช้น้ำสระนี้ถือน้ำพิพัฒน์สัตยา" (v3: shortened to one line for [local]) | war elephants and spearmen march down from the north-west; the elephants halt at the ponds and drink; tents go up |
-| village | build | 14.6–20.4 | ราว 2431→2458 | – | "ชุมชนรอบสระแก้ว" / "ยกเป็นกิ่งอำเภอสระแก้ว ขึ้นกับเมืองกบินทร์บุรี" | ox carts come in; houses go up; the wat's hall rises; callout วัดสระแก้ว |
+| village | build | 14.6–20.4 | ราว 2431→2468 | – | "ชุมชนรอบสระแก้ว" / "ยกเป็นกิ่งอำเภอสระแก้ว ขึ้นกับเมืองกบินทร์บุรี" | ox carts come in; houses go up; the wat's hall rises; callout วัดสระแก้ว |
 | rail | arrive | 20.4–26.4 | **2469** | **2469 ≥ 1 s** | "รถไฟมาถึงสระแก้ว" / "8 พ.ย. 2469 เปิดทางรถไฟถึงอรัญประเทศ" | the track is laid; the first steam train pulls into the station; the crowd on the platform; callout สถานีสระแก้ว |
 | grow | grow | 26.4–35.0 | 2470→2535 | – | "เมืองโตตามทางรถไฟ" / "ยกเป็นอำเภอ แล้วเปิดค่ายพักพิงผู้หนีภัยสงครามจากกัมพูชา" | wide shot 165→190: the town spreads along the line and Route 33; a second train; callout ป่าปางสีดา มรดกโลก |
 | province | celebrate | 35.0–40.4 | **2536** | **2536 ≥ 1 s** | "สระแก้วเป็นจังหวัดที่ 74" / "1 ธ.ค. 2536 แยกออกจากปราจีนบุรี" | the flag goes up on the square, a crowd, bunting, the new hall |

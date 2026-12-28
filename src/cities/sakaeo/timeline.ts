@@ -94,7 +94,8 @@ export const STORY = buildStory({
       id: 'village',
       kind: 'build',
       t: [14.6, 20.4],
-      year: [1888, 1915],
+      // runs on to 1925 so the counter meets the railway hold (1926) without a jump: what grows in 1916-1925 grows on screen
+      year: [1888, 1925],
       caption: {t0: 14.7, title: 'ชุมชนรอบสระแก้ว', sub: 'ยกเป็นกิ่งอำเภอสระแก้ว ขึ้นกับเมืองกบินทร์บุรี'},
       era: 'รัตนโกสินทร์',
       callouts: [{label: 'วัดสระแก้ว', dx: 110, dy: -150, p: [WAT[0], 0.9, WAT[1]], t0: 18.0, t1: 20.2}],

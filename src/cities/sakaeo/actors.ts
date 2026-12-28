@@ -144,7 +144,7 @@ export const cartAt = (i: number, t: number) => {
   return {...p, moving: u < 1};
 };
 export const cartK = (t: number) => during('village', t, 0.8, 1.2);
-/** วัดสระแก้ว's hall goes up inside the beat (counter 1888-1915) */
+/** วัดสระแก้ว's hall goes up inside the beat (counter 1888-1925) */
 export const watK = (Y: number) => smooth((Y - 1896) / 8);
 
 // ------------------------------------------------------------------ the railway: the track is laid, the first train comes in

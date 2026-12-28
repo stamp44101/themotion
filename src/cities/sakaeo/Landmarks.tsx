@@ -167,12 +167,15 @@ const Callback: React.FC<{t: number}> = ({t}) => {
         {/* the legend returns softly lit: a warm light over the howdah and one on its flank */}
         <pointLight position={[0, 5.2, 1.2]} intensity={c.k * 1.6} distance={9} color="#ffd59a" />
         <pointLight position={[2.4, 2.6, 2.0]} intensity={c.k * 0.9} distance={7} color="#ffcf8a" />
-        {/* a soft warm pool of light on the meadow round its feet (fades with it) */}
-        <mesh position={[0, 0.02, 0.2]} rotation-x={-Math.PI / 2}>
+        <Spray u={c.spray * c.k} t={t} />
+      </group>
+      {/* a soft warm pool of light on the meadow round its feet. It stays on the ground and fades with k (1.2 s) while the
+          giant sinks: inside the sinking group it dropped under the terrain in one frame at 52.6 s */}
+      <group position={[c.x, 0.24, c.z]} rotation-y={COVER_ROT} scale={COVER_S}>
+        <mesh position={[0, 0, 0.2]} rotation-x={-Math.PI / 2}>
           <circleGeometry args={[2.2, 40]} />
           <meshBasicMaterial color="#ffd89a" transparent opacity={c.k * 0.22} depthWrite={false} toneMapped={false} />
         </mesh>
-        <Spray u={c.spray * c.k} t={t} />
       </group>
       <Ripples at={POND_E_C} u={c.k * smooth((c.trunk - 0.4) / 0.4)} t={t} r={1.2} />
     </group>
