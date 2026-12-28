@@ -1,4 +1,5 @@
 import React from 'react';
+import * as THREE from 'three';
 import {Elephant} from '../../engine/parts';
 import type {LandmarkProps} from '../../engine/types';
 import {ramp, smooth} from '../../lib';
@@ -317,6 +318,17 @@ const Heroines: React.FC<{y: number}> = ({y}) => (
 // from the forms that read at a distance: the broad crossed legs, the tapering body, the shoulders
 // and arms, the head with its long ears and the flame of the ushnisha. Local front is +z; ~3 tall.
 const MARBLE = '#f4f2ec';
+/** a capsule from a to b, so two segments that share a point meet at a joint */
+const Limb: React.FC<{a: [number, number, number]; b: [number, number, number]; r: number; children: React.ReactNode}> = ({a, b, r, children}) => {
+  const d = new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+  return (
+    <mesh position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q} castShadow>
+      <capsuleGeometry args={[r, d.length(), 4, 10]} />
+      {children}
+    </mesh>
+  );
+};
 const BigBuddha: React.FC<{y: number; k: number}> = ({y, k}) => {
   if (k <= 0.02) return null;
   const m = <meshStandardMaterial color={MARBLE} roughness={0.55} />;
@@ -346,20 +358,15 @@ const BigBuddha: React.FC<{y: number; k: number}> = ({y, k}) => {
         <sphereGeometry args={[1, 20, 10]} />
         {m}
       </mesh>
-      {/* arms: upper arms down the sides; the right forearm reaches over the right knee to the
-          ground, the left lies in the lap */}
-      {[-1, 1].map((sd) => (
-        <mesh key={`ua${sd}`} position={[sd * 0.6, 1.55, 0.02]} rotation-z={sd * 0.12} castShadow>
-          <capsuleGeometry args={[0.13, 0.62, 4, 10]} />
-          {m}
-        </mesh>
-      ))}
-      <mesh position={[0.72, 1.0, 0.42]} rotation-x={0.9} rotation-z={0.15} castShadow>
-        <capsuleGeometry args={[0.11, 0.55, 4, 10]} />
-        {m}
-      </mesh>
-      <mesh position={[-0.3, 0.98, 0.42]} rotation-z={Math.PI / 2 - 0.3} castShadow>
-        <capsuleGeometry args={[0.11, 0.5, 4, 10]} />
+      {/* arms: the image faces +z, so its right is -x. Each arm is one chain from shoulder to elbow to
+          wrist; the right hand reaches over the right knee to the ground, the left lies in the lap */}
+      <Limb a={[-0.6, 1.95, -0.02]} b={[-0.86, 1.4, 0.12]} r={0.13}>{m}</Limb>
+      <Limb a={[-0.86, 1.4, 0.12]} b={[-0.82, 1.05, 0.56]} r={0.11}>{m}</Limb>
+      <Limb a={[-0.82, 1.05, 0.56]} b={[-0.8, 0.8, 0.75]} r={0.075}>{m}</Limb>
+      <Limb a={[0.6, 1.95, -0.02]} b={[0.86, 1.4, 0.12]} r={0.13}>{m}</Limb>
+      <Limb a={[0.86, 1.4, 0.12]} b={[0.28, 1.14, 0.5]} r={0.11}>{m}</Limb>
+      <mesh position={[0.08, 1.11, 0.56]} scale={[0.2, 0.07, 0.14]} castShadow>
+        <sphereGeometry args={[1, 12, 8]} />
         {m}
       </mesh>
       {/* neck, head, the long ear lobes, the curls and the flame */}
