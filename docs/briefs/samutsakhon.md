@@ -179,3 +179,19 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   within 6.5 of the junction (fading in and out over 0.5 s), and the cut's own water is matte.
   Light over 440–700 (every third frame, every frame over 626–646): max **2.6** a frame. Stills: `samutsakhon_v4c_strip.jpg`
   (15–23 s a second, plus 15.5 and 16.5).
+- **v5 ([local]'s render review, PR #135 comment 8151322667, via the lead; 15–20.5 s and 22–26 s locked):**
+  - 4–8 s: บ้านท่าจีน is a riverside village. There are 20 stilt houses along both banks facing the water: 10 stood before
+    the clip and 10 go up through the port beat. There are 4 stalls with goods at the jetty's foot, 14 porters walking from
+    the jetty's deck where the junk lies alongside, and coconut palms and nipa behind. All of it is on land and clear of
+    the cut, the line, the station, the market, the fort, the shophouse row and the fish sheds. The houses stay as the old
+    riverside community.
+  - The moves at 9, 21 and 27 s: hamlets of stilt houses (185) with palms (286), footpaths and people on the land the drone
+    crosses. They were picked offline with `projectAt` over the clip's keys: each one is in frame during a move and in no
+    frame of 14.95–20.55 s or 21.95–26.05 s. Stills at 15, 16.5, 18, 20, 20.5, 22, 23, 26 s are pixel-identical to 6aab0be
+    (max channel difference 3). The ground the turn crosses at 21.5 s is the top of every salt shot, so nothing can stand
+    there; egrets rise off it instead and fly off west, out of frame before 22 s.
+  - 27.5–29.5 s: the line is laid on the clock from 25.9 s. It reaches the terminus at 27.6 s, as the camera arrives. The
+    station goes up 27.0–27.7 s, passengers wait on its platform from 27.3 s, and the shophouses go up 27.4–29.3 s. The
+    line crosses no water: it runs 0.5+ clear of the canal into the terminus.
+  - ~32–33 s: a matte skin over the Tha Chin through the town from 30.6 s to 43.8 s (fading over 0.8 s), as at the canal
+    mouth.

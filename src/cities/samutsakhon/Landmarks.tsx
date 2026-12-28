@@ -7,13 +7,13 @@ import {
   BOUGH, CARS, DIGGERS, DUSK_MOUNDS, DUSK_RAKER, ESCORTS, FISH_PORTERS, GODOWN, HEAPS, HERO_ROT, JETTY, MOORED, MOUND_R, OUTBOUND,
   PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk, secondJunk, STOCKADE, STOCKADE_R, STOCKADE_POSTS, postK, hallK,
   bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, campAt, BANK_PLANTS, plantK, SPOIL_OFF, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
-  moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, trainAt, trawlerAt, earlyK, millK,
+  moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, stationK, waitK, WAITING, trainAt, HAMLET_HOUSES, HAMLET_TREES, PORT_HOUSES, PORT_STALLS, PORT_TREES, trawlerAt, earlyK, millK,
 } from './actors';
 import {
   Box, CLOTHES, Coach, Deck, Flag, FlatWater, Figure, INDIGO, Junk, Loco, LongTail, PlankBoat, Raker, RoyalBarge, SALT, SEA_C, SaltMound, Shed,
   Shophouse, Trawler, UNDYED, WHITE, Windmill, hash, shapeOf,
 } from './models';
-import {CANAL_W, CUT, FORT, HERO_AT, KHOKKHAM_OLD, MAHACHAI_CANAL, OLD_W, HERO_S, MARKET, MOUND_RX, RAIL, SEA, STATION, type P} from './places';
+import {CANAL_W, CUT, FORT, THACHIN, THACHIN_W, HERO_AT, KHOKKHAM_OLD, MAHACHAI_CANAL, OLD_W, HERO_S, MARKET, MOUND_RX, RAIL, SEA, STATION, type P} from './places';
 
 type TH = LandmarkProps['terrainH'];
 const SEA_SHAPE = shapeOf(SEA);
@@ -127,6 +127,168 @@ const Port: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
   );
 };
 
+// ------------------------------------------------------------------ บ้านท่าจีน: the riverside village (v5)
+const ROOFS = ['#8a7448', '#9a8458', '#7a6440'];
+const WALLS = ['#a88a60', '#9a7a52', '#b89a6e'];
+const StiltHouse: React.FC<{i: number}> = ({i}) => (
+  <group>
+    {/* a stilt house: posts, a raised room, a deck and a thatched hip roof */}
+    {[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[a * 0.17, 0.08, b * 0.13]} s={[0.04, 0.16, 0.04]} c="#5a4632" />))}
+    <Box p={[0, 0.25, -0.03]} s={[0.4, 0.2, 0.3]} c={WALLS[i % 3]} />
+    <Box p={[0, 0.16, 0.2]} s={[0.36, 0.03, 0.16]} c="#8a7050" />
+    <Box p={[0, 0.25, 0.12]} s={[0.1, 0.13, 0.01]} c="#3a2a1e" />
+    <HipRoof w={0.5} l={0.42} h={0.22} y={0.35} color={ROOFS[i % 3]} />
+  </group>
+);
+const Palm: React.FC<{s: number; r: number}> = ({s, r}) => (
+  <group rotation-y={r} scale={s}>
+    <mesh position={[0.04, 0.42, 0]} rotation-z={-0.1}>
+      <cylinderGeometry args={[0.025, 0.035, 0.85, 5]} />
+      <meshStandardMaterial color="#7a6448" roughness={1} />
+    </mesh>
+    {[0, 1, 2, 3, 4, 5, 6].map((q) => (
+      <mesh key={q} position={[0.08, 0.84, 0]} rotation-y={(q / 7) * Math.PI * 2} rotation-x={1.1}>
+        <boxGeometry args={[0.07, 0.4, 0.02]} />
+        <meshStandardMaterial color={q % 2 ? '#4f8a36' : '#5e9a3e'} roughness={0.9} />
+      </mesh>
+    ))}
+  </group>
+);
+/** footpaths from each hamlet house to its nearest neighbour (short ones only) */
+const HAMLET_PATHS = HAMLET_HOUSES.flatMap((a, i) => {
+  let best = -1;
+  let bd = 1e9;
+  HAMLET_HOUSES.forEach((b, j) => {
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (j !== i && d < bd) {
+      bd = d;
+      best = j;
+    }
+  });
+  return best > i && bd < 1.5 ? [{a, b: HAMLET_HOUSES[best], len: bd}] : [];
+});
+const Hamlets: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => (
+  <group>
+    {HAMLET_HOUSES.map(([x, z], i) => (
+      <group key={i} position={[x, terrainH(x, z), z]} rotation-y={(Math.floor(hash(i * 5) * 4) * Math.PI) / 2} scale={0.95 + 0.2 * hash(i)}>
+        <StiltHouse i={i} />
+        {/* someone at most doors: at work in the yard or walking to the neighbours */}
+        {i % 3 === 0 && (
+          <group position={[0.1 + 0.2 * Math.sin(t * 0.7 + i), 0, 0.42]} rotation-y={Math.sin(t * 0.7 + i) > 0 ? 1.4 : -1.7} scale={0.28}>
+            <Figure c={CLOTHES[i % 5]} step={t * 1.5 + i} hat={i % 2 ? '#c8a868' : undefined} />
+          </group>
+        )}
+      </group>
+    ))}
+    {HAMLET_PATHS.map(({a, b, len}, i) => {
+      const x = (a[0] + b[0]) / 2;
+      const z = (a[1] + b[1]) / 2;
+      return <Box key={`p${i}`} p={[x, terrainH(x, z) + 0.012, z]} s={[0.1, 0.02, Math.max(0.05, len - 0.4)]} r={Math.atan2(b[0] - a[0], b[1] - a[1])} c="#b8a678" />;
+    })}
+    {HAMLET_TREES.map(([x, z], i) => (
+      <group key={`t${i}`} position={[x, terrainH(x, z), z]}>
+        <Palm s={0.85 + 0.4 * hash(i * 3)} r={i * 2.3} />
+      </group>
+    ))}
+  </group>
+);
+/** v5: egrets rise off the fields between the hamlets and the pans as the drone turns south over them (21.2-21.9 s), and fly
+ *  off west, out of every frame before the salt beat's shots begin (22 s) */
+const EGRETS = 16;
+const Egrets: React.FC<{t: number}> = ({t}) => {
+  const u = (t - 21.2) / 0.7;
+  if (u < 0 || u > 1) return null;
+  return (
+    <group>
+      {Array.from({length: EGRETS}, (_, i) => {
+        const v = Math.max(0, u - hash(i * 3) * 0.25);
+        const x = 24.5 + (hash(i) - 0.5) * 3 - v * 11;
+        const z = 8.0 + (hash(i * 7) - 0.5) * 2.5 - v * 7;
+        const y = 0.12 + v * v * 5 + v * 1.2;
+        const flap = Math.sin(t * 22 + i * 1.3);
+        const s = 0.32 * (1 - smooth((u - 0.85) / 0.15));
+        return (
+          <group key={i} position={[x, y, z]} rotation-y={-2.2} scale={s}>
+            <Box p={[0, 0, 0]} s={[0.12, 0.1, 0.36]} c="#f6f4ee" />
+            <Box p={[0, 0.06, 0.2]} s={[0.05, 0.06, 0.12]} c="#f6f4ee" />
+            {[-1, 1].map((w) => (
+              <group key={w} position={[w * 0.06, 0.03, 0]} rotation-z={w * (0.2 + 0.7 * flap * Math.min(1, v * 8))}>
+                <Box p={[w * 0.22, 0, 0]} s={[0.44, 0.02, 0.2]} c="#eeece4" />
+              </group>
+            ))}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+const Village: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) => {
+  const sk = fadeIn('port', t, 1.0) * fadeAfter('port', t);
+  return (
+    <group>
+      {PORT_HOUSES.map((h) => {
+        const k = smooth((Y - h.y0) / 1.2);
+        if (k < 0.02) return null;
+        return (
+          <group key={h.i} position={[h.x, terrainH(h.x, h.z), h.z]} rotation-y={h.rot} scale={[h.s, h.s * k, h.s]}>
+            {/* a stilt house: posts, a raised room, a deck to the water and a thatched hip roof */}
+            {[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[a * 0.17, 0.08, b * 0.13]} s={[0.04, 0.16, 0.04]} c="#5a4632" />))}
+            <Box p={[0, 0.25, -0.03]} s={[0.4, 0.2, 0.3]} c={WALLS[h.i % 3]} />
+            <Box p={[0, 0.16, 0.2]} s={[0.36, 0.03, 0.16]} c="#8a7050" />
+            <Box p={[0, 0.25, 0.12]} s={[0.1, 0.13, 0.01]} c="#3a2a1e" />
+            <HipRoof w={0.5} l={0.42} h={0.22} y={0.35} color={ROOFS[h.i % 3]} />
+          </group>
+        );
+      })}
+      {PORT_TREES.map((p, i) => {
+        const y = terrainH(p.x, p.z);
+        return p.nipa ? (
+          <group key={`t${i}`} position={[p.x, y, p.z]} rotation-y={i * 1.7} scale={p.s * 0.8}>
+            {[0, 1, 2, 3, 4, 5].map((q) => (
+              <mesh key={q} position={[0, 0.22, 0]} rotation-y={(q / 6) * Math.PI * 2} rotation-z={0.55 + 0.12 * (q % 2)}>
+                <boxGeometry args={[0.035, 0.5, 0.09]} />
+                <meshStandardMaterial color={q % 2 ? '#5f8f3a' : '#6e9a44'} roughness={0.9} />
+              </mesh>
+            ))}
+          </group>
+        ) : (
+          <group key={`t${i}`} position={[p.x, y, p.z]} rotation-y={i * 2.3} scale={p.s}>
+            {/* a coconut palm: a leaning trunk and a crown of fronds */}
+            <mesh position={[0.04, 0.42, 0]} rotation-z={-0.1}>
+              <cylinderGeometry args={[0.025, 0.035, 0.85, 5]} />
+              <meshStandardMaterial color="#7a6448" roughness={1} />
+            </mesh>
+            {[0, 1, 2, 3, 4, 5, 6].map((q) => (
+              <mesh key={q} position={[0.08, 0.84, 0]} rotation-y={(q / 7) * Math.PI * 2} rotation-x={1.1}>
+                <boxGeometry args={[0.07, 0.4, 0.02]} />
+                <meshStandardMaterial color={q % 2 ? '#4f8a36' : '#5e9a3e'} roughness={0.9} />
+              </mesh>
+            ))}
+          </group>
+        );
+      })}
+      {/* the market at the jetty's foot: awnings over baskets, jars and bolts of cloth off the junks */}
+      {sk > 0.02 &&
+        PORT_STALLS.map((p, i) => (
+          <group key={`s${i}`} position={[p.x, terrainH(p.x, p.z), p.z]} rotation-y={p.rot} scale={sk}>
+            {[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={`${a}${b}`} p={[a * 0.14, 0.15, b * 0.1]} s={[0.025, 0.3, 0.025]} c="#5a4632" />))}
+            <Box p={[0, 0.31, 0]} s={[0.36, 0.02, 0.28]} c={['#c8a040', '#b8582e', '#d8c9a6', '#a8282a'][i]} />
+            <Box p={[0, 0.07, 0]} s={[0.26, 0.04, 0.18]} c="#8a6a40" />
+            {[-0.08, 0, 0.08].map((x, q) => (
+              <mesh key={q} position={[x, 0.13, (q - 1) * 0.04]} scale={[0.04, 0.05, 0.04]}>
+                <sphereGeometry args={[1, 7, 5]} />
+                <meshStandardMaterial color={['#5a6a7a', '#c8a878', '#8a3a2a'][(q + i) % 3]} roughness={0.7} />
+              </mesh>
+            ))}
+            <group position={[0.05, 0, 0.22]} rotation-y={Math.PI} scale={0.27}>
+              <Figure c={CLOTHES[(i + 1) % 5]} hat={i % 2 ? '#c8a868' : undefined} />
+            </group>
+          </group>
+        ))}
+    </group>
+  );
+};
+
 // ------------------------------------------------------------------ ราว 2247: the royal barge at โคกขาม
 const Barge: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
   const k = fadeIn('barge', t, 1.0) * fadeAfter('barge', t);
@@ -165,23 +327,41 @@ const Barge: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
 };
 
 // ------------------------------------------------------------------ ราว 2248: คลองมหาชัย dug by the levy, gang by gang
-/** the old canals' water near the cut's mouth, segment by segment as the engine draws it (box per segment, disc per joint) */
-const MATTE_R = 6.5;
-const MATTE_SEGS: {x: number; z: number; rot: number; w: number; len: number; r?: number}[] = [
-  [MAHACHAI_CANAL.slice(0, MAHACHAI_CANAL.length - 1), CANAL_W],
-  [KHOKKHAM_OLD, OLD_W],
-].flatMap(([pts, w]) => {
-  const P = pts as P[];
-  const W = w as number;
-  const near = (x: number, z: number) => Math.hypot(x - CUT[0][0], z - CUT[0][1]) < MATTE_R;
-  const segs = P.slice(1).map((b, i) => {
-    const a = P[i];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    return {x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, rot: Math.atan2(b[0] - a[0], b[1] - a[1]), w: W - 0.05, len: len + 0.1};
+/** a matte skin over the engine's glossy water near `c` (within R), segment by segment as the engine draws it (a box per
+ *  segment, a disc per joint): the engine's water flares white in the low sun (v4c at the canal mouth, v5 on the Tha Chin) */
+type MatteSeg = {x: number; z: number; rot: number; w: number; len: number; r?: number};
+const matteSegs = (paths: [P[], number][], c: P, R: number): MatteSeg[] =>
+  paths.flatMap(([P, W]) => {
+    const near = (x: number, z: number) => Math.hypot(x - c[0], z - c[1]) < R;
+    const segs = P.slice(1).map((b, i) => {
+      const a = P[i];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return {x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, rot: Math.atan2(b[0] - a[0], b[1] - a[1]), w: W - 0.05, len: len + 0.1};
+    });
+    const joints = P.slice(1, -1).map(([x, z]) => ({x, z, rot: 0, w: 0, len: 0, r: W / 2 - 0.03}));
+    return [...segs, ...joints].filter((m) => near(m.x, m.z));
   });
-  const joints = P.slice(1, -1).map(([x, z]) => ({x, z, rot: 0, w: 0, len: 0, r: W / 2 - 0.03}));
-  return [...segs, ...joints].filter((m) => near(m.x, m.z));
-});
+const MATTE_SEGS = matteSegs([[MAHACHAI_CANAL.slice(0, MAHACHAI_CANAL.length - 1), CANAL_W], [KHOKKHAM_OLD, OLD_W]], CUT[0], 6.5);
+/** the Tha Chin through the town, from the rail beat's end through the fleet and on to the road (v5: a white flare at 33 s) */
+const RIVER_MATTE = matteSegs([[THACHIN, THACHIN_W]], [-2, 2], 14);
+const Matte: React.FC<{segs: MatteSeg[]; k: number}> = ({segs, k}) =>
+  k < 0.01 ? null : (
+    <group>
+      {segs.map((m, i) =>
+        m.r ? (
+          <mesh key={`mj${i}`} position={[m.x, 0.103, m.z]}>
+            <cylinderGeometry args={[m.r, m.r, 0.004, 14]} />
+            <meshStandardMaterial color="#3f8fc0" roughness={0.9} transparent opacity={k} depthWrite={false} />
+          </mesh>
+        ) : (
+          <mesh key={`ms${i}`} position={[m.x, 0.103, m.z]} rotation-y={m.rot}>
+            <boxGeometry args={[m.w, 0.004, m.len]} />
+            <meshStandardMaterial color="#3f8fc0" roughness={0.9} transparent opacity={k} depthWrite={false} />
+          </mesh>
+        ),
+      )}
+    </group>
+  );
 const SEG = 1.0;
 const EARTH = '#6a5038';
 const SPOIL = '#7a5a3a';
@@ -235,24 +415,7 @@ const Canal: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => {
         ))}
       {/* the old canal by the junction gets a matte skin through the canal beat: the engine's glossy water flared white in
           the low sun there (v4c); it fades in and out so the water never changes in one frame */}
-      {MATTE_SEGS.length > 0 &&
-        (() => {
-          const mk = smooth((t - 15.0) / 0.5) * (1 - smooth((t - 21.2) / 0.5));
-          if (mk < 0.01) return null;
-          return MATTE_SEGS.map((m, i) =>
-            m.r ? (
-              <mesh key={`mj${i}`} position={[m.x, 0.103, m.z]}>
-                <cylinderGeometry args={[m.r, m.r, 0.004, 14]} />
-                <meshStandardMaterial color="#3f8fc0" roughness={0.9} transparent opacity={mk} depthWrite={false} />
-              </mesh>
-            ) : (
-              <mesh key={`ms${i}`} position={[m.x, 0.103, m.z]} rotation-y={m.rot}>
-                <boxGeometry args={[m.w, 0.004, m.len]} />
-                <meshStandardMaterial color="#3f8fc0" roughness={0.9} transparent opacity={mk} depthWrite={false} />
-              </mesh>
-            ),
-          );
-        })()}
+      <Matte segs={MATTE_SEGS} k={smooth((t - 15.0) / 0.5) * (1 - smooth((t - 21.2) / 0.5))} />
       {Array.from({length: GANGS}, (_, g) => {
         const start = g * GANG_L;
         const f = faceD(g, t);
@@ -485,8 +648,9 @@ const Fort: React.FC<{Y: number; terrainH: TH}> = ({Y, terrainH}) => {
 
 // ------------------------------------------------------------------ the Tha Chin line, the station, the ferry
 const Rail: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) => {
-  const to = trackTo(Y);
-  const st = smooth((Y - 1903.5) / 1.2);
+  const to = trackTo(t);
+  const st = stationK(t);
+  const wk = waitK(t);
   const tr = trainAt(t, Y);
   const tk = fadeIn('rail', t, 0.4) * fadeAfter('rail', t);
   const fk = ferryK(Y);
@@ -524,6 +688,17 @@ const Rail: React.FC<{t: number; Y: number; terrainH: TH}> = ({t, Y, terrainH}) 
             <HipRoof w={0.6} l={1.4} h={0.26} y={0.44} color="#8a3a2a" />
             <Box p={[0.18, 0.05, 0]} s={[0.12, 0.1, 1.4]} c="#b8ae9a" />
           </group>
+        </group>
+      )}
+      {/* the first passengers wait on the platform for the train */}
+      {wk > 0.02 && (
+        <group position={[STATION[0], terrainH(STATION[0], STATION[1]), STATION[1]]} rotation-y={Math.atan2(RAIL[3][0] - RAIL[2][0], RAIL[3][1] - RAIL[2][1])}>
+          {Array.from({length: WAITING}, (_, i) => (
+            <group key={i} position={[0.17 + (i % 2) * 0.07, 0.1, -0.6 + i * 0.15]} rotation-y={-Math.PI / 2 + (hash(i) - 0.5) * 0.8} scale={0.28 * wk}>
+              <Figure c={CLOTHES[(i + 3) % 5]} hat={i % 3 === 1 ? '#e8e0c8' : undefined} />
+              {i % 3 === 0 && <Box p={[0.18, 0.35, 0]} s={[0.16, 0.18, 0.1]} c="#8a6a40" />}
+            </group>
+          ))}
         </group>
       )}
       {tr && tk > 0.02 &&
@@ -655,10 +830,11 @@ const Dusk: React.FC<{t: number; night: number; terrainH: TH}> = ({t, night, ter
 
 // ------------------------------------------------------------------ old Mahachai's shophouses along the landing (2440s on)
 const ROW: {x: number; z: number; rot: number}[] = Array.from({length: 8}, (_, i) => ({x: 1.9 + (i % 4) * 0.58, z: -0.15 + Math.floor(i / 4) * -0.7 + (i % 4) * 0.3, rot: 0.55}));
-const Row: React.FC<{Y: number; terrainH: TH}> = ({Y, terrainH}) => (
+// v5: the shophouses go up on the clock as the line comes in (27.4-29.3 s), around the station and its waiting passengers
+const Row: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => (
   <group>
     {ROW.map((s, j) => {
-      const k = smooth((Y - (1904 + j * 0.4)) / 1.5);
+      const k = smooth((t - (27.4 + j * 0.24)) / 0.7);
       if (k < 0.02) return null;
       return (
         <group key={j} position={[s.x, terrainH(s.x, s.z), s.z]} rotation-y={s.rot}>
@@ -678,13 +854,17 @@ export const SamutSakhonLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terr
       <Giant t={t} terrainH={terrainH} />
       <Sails t={t} Y={Y} />
       <Port t={t} Y={Y} terrainH={terrainH} />
+      <Village t={t} Y={Y} terrainH={terrainH} />
+      <Hamlets t={t} terrainH={terrainH} />
+      <Egrets t={t} />
       <Barge t={t} terrainH={terrainH} />
       <Canal t={t} terrainH={terrainH} />
       <Salt t={t} Y={Y} night={night} terrainH={terrainH} />
       <Fort Y={Y} terrainH={terrainH} />
       <Rail t={t} Y={Y} terrainH={terrainH} />
-      <Row Y={Y} terrainH={terrainH} />
+      <Row t={t} terrainH={terrainH} />
       <Fleet t={t} Y={Y} night={night} terrainH={terrainH} />
+      <Matte segs={RIVER_MATTE} k={smooth((t - 30.6) / 0.8) * (1 - smooth((t - 43.0) / 0.8))} />
       <RoadCars t={t} terrainH={terrainH} />
       <Dusk t={t} night={night} terrainH={terrainH} />
     </group>

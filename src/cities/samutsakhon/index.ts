@@ -1,6 +1,6 @@
 import type {CityConfig} from '../../engine/types';
 import {ROW_SITES, SamutSakhonLandmarks} from './Landmarks';
-import {ACTORS, BERTHS, campAt, DIG_T0, DIG_T1, GANGS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
+import {ACTORS, BERTHS, HAMLET_HOUSES, HAMLET_TREES, PORT_HOUSES, PORT_STALLS, PORT_TREES, TRACK_T, campAt, DIG_T0, DIG_T1, GANGS, DUSK_MOUNDS, GODOWN, STOCKADE, STOCKADE_R, JETTY, PANS, RAIL_L, SHEDS, TC_JETTY, WINDMILLS, along, lengthOf} from './actors';
 import {
   BAN_LAEM, CANAL_W, CUT, FORT, HERO_AT, KHOKKHAM, KHOKKHAM_OLD, MAHACHAI_CANAL, MARKET, MOUND_R, OLD_W, PIER_MC, RAIL, RAKER_AT, RD35,
   RD_TOWN, SALT_EAST, SALT_WEST, SEA_CLEARINGS, STATION, TALAY_THAI, THACHALOM, THACHIN, THACHIN_W, TILE, TOWN, inSea,
@@ -152,13 +152,17 @@ export const SAMUTSAKHON: CityConfig = {
         const g = Math.min(GANGS - 1, Math.floor(u * GANGS));
         return STORY.yearAt(DIG_T0 + (u * GANGS - g) * (DIG_T1 - DIG_T0) - 0.1);
       }, 0.8),
+      // v5: the hamlets' houses stand in their own yards (picked out of every canal and salt frame)
+      ...HAMLET_HOUSES.map(([x, z]) => [x, z, 0.5, -1e9] as [number, number, number, number]),
       // the pans, each cleared just before it is made (the salt beat's years)
       ...PANS.map((p) => [p.x, p.z, 1.55, p.year - 0.5] as [number, number, number, number]),
       ...WINDMILLS.map(([x, z]) => [x, z, 0.8, 1791] as [number, number, number, number]),
       // the track and the station, as the line is laid (inside the rail beat's years)
-      ...strip(RAIL, 0.6, (u) => 1901 + u * 3.5, 0.9),
-      [STATION[0], STATION[1], 1.0, 1903.4],
-      [MARKET[0], MARKET[1] - 0.6, 0.9, 1905],
+      // v5: the line is laid on the clock (TRACK_T), the trees going just ahead of it; the station's and the market's ground
+      // as they go up (27.0 s, 27.3 s)
+      ...strip(RAIL, 0.6, (u) => STORY.yearAt(TRACK_T[0] - 0.1 + u * (TRACK_T[1] - TRACK_T[0])), 0.9),
+      [STATION[0], STATION[1], 1.0, STORY.yearAt(26.9)],
+      [MARKET[0], MARKET[1] - 0.6, 0.9, STORY.yearAt(27.3)],
       [FORT[0], FORT[1], 0.7, 1826],
       ...SHEDS.map((s) => [s.x, s.z, 0.9, 1950.2] as [number, number, number, number]),
       [TC_JETTY[0][0], TC_JETTY[0][1], 0.5, 1903.5],
@@ -186,6 +190,12 @@ export const SAMUTSAKHON: CityConfig = {
       disc(JETTY[0], 0.3),
       ...SHEDS.map((s) => disc(s, 0.75)),
       ...ROW_SITES.map((s) => disc(s, 0.32)),
+      // บ้านท่าจีน's stilt houses, stalls and palms (v5)
+      ...PORT_HOUSES.map((h) => disc(h, 0.3 * h.s)),
+      ...PORT_STALLS.map((h) => disc(h, 0.22)),
+      ...PORT_TREES.map((h) => disc(h, 0.12)),
+      ...HAMLET_HOUSES.map((h) => disc(h, 0.32)),
+      ...HAMLET_TREES.map((h) => disc(h, 0.12)),
       ...DUSK_MOUNDS.map((p) => disc(p, 0.5)),
       ...BERTHS.map((b) => disc(b, 0.3)),
     ],
