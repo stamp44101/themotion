@@ -142,3 +142,10 @@ Notes for the owner:
   below the caption line. It sinks over 2.55–3.55 s; the camera starts moving at 3.0 s. The strike rings are scaled to it.
 - Wat Muang: the counter reads ราว through 2533–2551. The image rises over 2533–2548 and is gilt by 2551, inside the beat's
   own years.
+
+## [local]'s pre-render note (28 Dec)
+- 29.0 s, the rice barges: the hulls (0.9 wide, 2.8 long, 0.18 off the centreline) were wider than the river on the bend, so
+  the banks cut them and only their dark rims showed above the water. They now ride the centreline at scale 0.9 (0.6 wide,
+  1.9 long, inside the 0.85 of open channel between the banks), sit on the water (y 0.1, the water's top), and have a plank
+  deck and the arched rattan roof (its half-cylinder was facing down). Stills: `angthong_fix/rice_840.png`, `rice_870.png`,
+  `rice_915.png`.

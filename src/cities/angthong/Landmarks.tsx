@@ -311,9 +311,14 @@ const RiceBarge: React.FC = () => (
       <sphereGeometry args={[1, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
       <meshStandardMaterial color="#4a3020" roughness={0.75} side={2} />
     </mesh>
+    {/* the deck: planks across the open hull, so the river's surface never shows inside it */}
+    <mesh position={[0, 0.115, 0]} scale={[0.32, 1, 1.0]}>
+      <cylinderGeometry args={[1, 1, 0.02, 14]} />
+      <meshStandardMaterial color="#6b4a2c" roughness={0.85} />
+    </mesh>
     {/* the arched rattan roof over the paddy */}
     <mesh position={[0, 0.2, -0.1]} rotation-x={Math.PI / 2} scale={[0.3, 1, 0.26]} castShadow>
-      <cylinderGeometry args={[1, 1, 1.3, 10, 1, true, -Math.PI / 2, Math.PI]} />
+      <cylinderGeometry args={[1, 1, 1.3, 10, 1, true, Math.PI / 2, Math.PI]} />
       <meshStandardMaterial color="#d6b878" roughness={0.9} side={2} />
     </mesh>
     <Box p={[0, 0.26, 0.72]} s={[0.4, 0.08, 0.3]} c="#d8c48a" />
@@ -329,7 +334,9 @@ const Rice: React.FC<{t: number; Y: number}> = ({t, Y}) => {
         Array.from({length: BARGES}, (_, i) => {
           const p = bargeAt(i, t);
           return p ? (
-            <group key={i} position={[p.x + (i % 2 ? 0.18 : -0.18), 0.04, p.z]} rotation-y={p.rot} scale={1.35}>
+            // on the centreline at 0.9 ([local], 29 s): at 1.35 and 0.18 off the line the hull (0.9 wide, 2.8 long) was wider than
+            // the 1.2 river on the bend and the banks cut it; now it is 0.6 wide and 1.9 long, inside the channel
+            <group key={i} position={[p.x, 0.1, p.z]} rotation-y={p.rot} scale={0.9}>
               <RiceBarge />
             </group>
           ) : null;
