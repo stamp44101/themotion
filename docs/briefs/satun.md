@@ -74,10 +74,10 @@ Facts with nothing to show: the name from Malay สะตุล (กระท้
 |---|---|---|---|---|---|---|
 | hero | legend | 0–3.0 | 2339–2342 | – | (title card) | the giant trilobite crawling, legs rippling, antennae sweeping |
 | settle | build | 3.0–9.0 | 2346–2356 (caption to 6.5 s) | – | กำเนิดเมืองมำบังสาครา / ราว พ.ศ. 2351 ชาวมลายูตั้งบ้านริมคลองมำบัง | 4 perahu paddle up the canal; 8 stilt houses rise on the west bank; settlers carry loads |
-| raja | procession | 9.3–15.2 | 2382–2391 | – | ขบวนแห่เจ้าเมืองสตูล / ราว พ.ศ. 2386 ร.3 ตั้งตนกูมูฮัมหมัดอาเก็บครองเมือง | the royal barge rowed up the canal with escorts; the raja and retinue under yellow parasols walk to the istana between lines of people |
-| kuden | build | 15.5–21.3 | 2438–2446 | – | คฤหาสน์รอรับเสด็จ ร.5 / ราว พ.ศ. 2441 เจ้าเมืองสร้างไว้ แต่ไม่ได้เสด็จมาประทับ | the mansion rises in its scaffold; 8 builders carry timbers (callout คฤหาสน์กูเด็น) |
-| treaty | arrive | 21.6–27.4 | 2452 | **2452** | สตูลอยู่กับสยาม / 10 มี.ค. 2452 ไทรบุรีไปเป็นของอังกฤษ สตูลยังเป็นของไทย | the Siamese launch lands 6 officials in white; the crowd gathers; the white-elephant flag goes up in front of the mansion |
-| tarutao | discover | 27.7–33.4 | 2517 | **2517** | อุทยานแห่งชาติตะรุเตา / 19 เม.ย. 2517 เกาะที่เคยเป็นทัณฑสถาน กลายเป็นอุทยานทะเล | the park's longtail to the new pier at อ่าวพันเตมะละกา; the park office; visitors walk up from the pier |
+| raja | procession | 9.3–15.2 | 2382–2391 | – | ขบวนแห่เจ้าเมืองสตูล / ราว พ.ศ. 2386 ร.3 ตั้งตนกูมูฮัมหมัดเป็นเจ้าเมือง | the royal barge rowed up the canal with escorts; the raja and retinue under yellow parasols walk to the istana between lines of people |
+| kuden | build | 15.5–21.3 | 2438–2446 | – | คฤหาสน์รอรับเสด็จ ร.5 / ราว พ.ศ. 2441 สร้างรอรับเสด็จ แต่ไม่ได้เสด็จมา | the mansion rises in its scaffold; 8 builders carry timbers (callout คฤหาสน์กูเด็น) |
+| treaty | arrive | 21.6–27.4 | 2452 | **2452** | สตูลอยู่กับสยาม / 10 มี.ค. 2452 ไทรบุรีไปอังกฤษ สตูลยังอยู่กับไทย | the Siamese launch lands 6 officials in white; the crowd gathers; the white-elephant flag goes up in front of the mansion |
+| tarutao | discover | 27.7–33.4 | 2517 | **2517** | อุทยานแห่งชาติตะรุเตา / 19 เม.ย. 2517 เกาะทัณฑสถานเก่า เป็นอุทยานทะเล | the park's longtail to the new pier at อ่าวพันเตมะละกา; the park office; visitors walk up from the pier |
 | grow | grow | 33.7–41.0 | 2518–2540 | – | เมืองสตูลขยายตัว / บ้านเรือนแผ่จากคลองมำบัง ตามถนนสู่ทุกทิศ | close over the town (dist 30): the shophouse rows and the market go up down the main street, the mosque's dome rises (callout มัสยิดกลางสตูล); then pulling back to 102 as it spreads along its roads to ปากบารา and ควนโดน |
 | islands | arrive | 41.3–46.0 | 2541–2559 | – | เรือเร็วสู่เกาะหลีเป๊ะ / จากท่าเรือปากบารา สู่ทะเลอันดามัน | seen from behind ปากบารา's pier: 5 speedboats leave one after another, strung out past เกาะเขาใหญ่ toward อาดัง, ราวี and หลีเป๊ะ on the horizon (callout เกาะหลีเป๊ะ) |
 | geopark | celebrate | 46.3–52.6 | 2561 | **2561** | อุทยานธรณีโลกสตูล / เม.ย. 2561 ยูเนสโกรับรอง เป็นแห่งแรกของไทย | the fossil bay at golden hour: visitors at the trilobite in the rock (callout ไทรโลไบต์ 470 ล้านปี), longtails pulled in and circling |
@@ -111,3 +111,4 @@ Facts with nothing to show: the name from Malay สะตุล (กระท้
 3. Also: every fade is ≥ 1 s; the park's pier and the sails no longer change on years the counter jumps over (they run on the
    beat's clock).
 4. Contact sheet: `satun_v2_contact.jpg` (the grow and speedboat stills new; the speedboat and shophouse sounds added to the score).
+5. [local]'s pre-render note: the subs at 12, 19, 25 and 31 s wrapped one word onto a second line; each is shortened to one line (≤ 770 px of the 820 px column at 40 px Kanit).
