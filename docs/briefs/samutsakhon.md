@@ -198,3 +198,7 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   - The 7.8 light step at 32.16 s came from the old east-bank road: its year was 1930, which the counter jumps over between
     the rail and fleet beats, so the road and its tree clearing popped in. It is now laid at 26.3 s, while the camera is out
     on the pans; frame by frame, the step at 32.1–32.2 s is 0.5.
+  - Strip `samutsakhon_v5_strip.jpg`: 4–9.5, 20.5–22, 26.5–30 and 31.5–34 s, two stills a second, all from d8f8935. Light
+    over 100–1030, every third frame: max 4.3 a frame at 27.5 s. Frame by frame over 26.6–27.6 s it is 4.7 at 27.47 s: the
+    drone leaving the bright pans for the hamlets, a camera move. Frame by frame at every counter jump: 2.5 (9.3 s), 2.5
+    (15.6 s), 1.8 (21.5 s), 0.5 (32.2 s).
