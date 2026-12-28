@@ -152,3 +152,7 @@ Notes for the owner:
 - Lead's follow-up (same still): Wat Chai Songkhram's viharn, drawn at the OSM pin 1.0 from the Chao Phraya's centreline,
   straddled the bank strip and reached into the water. It is now drawn at `CHAI_SONGKHRAM_SITE` [-4.31, 7.84], 0.9 inland
   square off the river (~180 m, a drawing liberty); its clearing and site moved with it. The pin itself (geo audit) is unchanged.
+- Finale lanterns (owner via #136, engine `finaleAt`/`finaleSpread` merged from `engine/finale-culling`): the closing
+  camera looks at Wat Muang from the east (az 76 to 66), so the lanterns rise from 20 units west-south-west of the image
+  (`finaleAt` [-58.7, -7.7]) at spread 0.8: a field of small lanterns over the town behind the Buddha and the title, none
+  on the statue or near the lens. Luma 1640-1720: max step 3.63. Stills: `angthong_fix/finale_1680/1740/1785.png`.

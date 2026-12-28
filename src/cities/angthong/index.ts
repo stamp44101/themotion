@@ -175,6 +175,10 @@ export const ANGTHONG: CityConfig = {
     cars: [1950, 2026],
     boats: [1820, 2026],
     finale: 'lanterns',
+    // the lanterns rise behind the reclining Buddha at Wat Muang, as the closing camera (az 76 to 66, from the east) sees it:
+    // 20 west-south-west of the image, spread 0.8 so the field fills the frame behind it and none comes near the lens
+    finaleAt: [WAT_MUANG[0] + 1.2 - 18.8, WAT_MUANG[1] - 6.8],
+    finaleSpread: 0.8,
     life: {
       buffalo: [
         {x: -30, z: 10, r: 3, count: 4, from: 1400, to: 1990},
