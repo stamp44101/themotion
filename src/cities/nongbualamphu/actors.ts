@@ -69,7 +69,12 @@ export const ARMY_SOLDIERS: number[] = (() => {
   return out;
 })();
 export const armyAt = (off: number, t: number) => column(ARMY_LANE, armyHead(t), off);
-export const armyK = (t: number) => fadeWin(beatK('camp', t), 0.15, 0.2);
+/** the army and its camp are struck over the beat's last second (k 0.82 -> 1): gone before the year jumps to 2300 */
+const campOut = (k: number) => 1 - smooth((k - 0.82) / 0.18);
+export const armyK = (t: number) => {
+  const k = beatK('camp', t);
+  return k > 1 ? 0 : fadeWin(k, 0.15, 0.2) * campOut(k);
+};
 /** the tents go up round the camp as the column halts; the prince's tent with its white parasol at the middle */
 export const TENTS: P[] = Array.from({length: 14}, (_, i) => {
   const a = (i / 14) * Math.PI * 2;
@@ -78,7 +83,7 @@ export const TENTS: P[] = Array.from({length: 14}, (_, i) => {
 }).filter(([x]) => x < -0.3);
 export const tentK = (t: number) => {
   const k = beatK('camp', t);
-  return k < 0.45 || k > 1.25 ? 0 : smooth((k - 0.45) / 0.2) * (1 - smooth((k - 1.05) / 0.2));
+  return k < 0.45 || k > 1 ? 0 : smooth((k - 0.45) / 0.2) * campOut(k);
 };
 export {CAMP_C};
 
@@ -149,7 +154,7 @@ export {GATE_S};
 export const shrineK = (Y: number) => smooth((Y - 1955) / 14);
 /** the big Buddha on Tham Erawan's cliff: no year found, shown from the grow beat */
 export const buddhaK = (Y: number) => smooth((Y - 1972) / 14);
-export const templesK = (Y: number) => smooth((Y - 1572) / 14);
+export const templesK = (Y: number) => smooth((Y - 1571) / 9);
 
 // ------------------------------------------------------------------ prov: the provincial government centre
 export const govK = (t: number, Y: number) => (Y < 1992.5 ? 0 : Y > 1994 ? 1 : smooth((beatK('prov', t) + 0.04) / 0.6));

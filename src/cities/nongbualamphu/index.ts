@@ -86,8 +86,10 @@ export const NONGBUALAMPHU: CityConfig = {
     gates: [],
     houses: {
       // a few huts with the settlers, filling through the middle beats; most deserted when Vientiane takes the town
-      built: [1556, 300],
-      abandon: {prob: 0.55, from: 1771, spread: 3, rebuild: 1790, rebuildSpread: 80},
+      // every year that grows something is one the counter runs through (it jumps 2124 -> 2300 and 2322 -> 2370):
+      // the town is built by 1580, half abandoned in 1771-74, rebuilt through the grow beat
+      built: [1556, 24],
+      abandon: {prob: 0.55, from: 1771, spread: 3, rebuild: 1830, rebuildSpread: 60},
       modern: [1950, 50],
       keepOut: [
         [SHRINE[0], SHRINE[1], 1.3],
@@ -101,7 +103,7 @@ export const NONGBUALAMPHU: CityConfig = {
     villages: {
       // no village between the town and Tham Erawan (open ground and forest there)
       centers: [[-24, 6], [16, 20], [24, -14], [-14, 26], [28, 8], [-26, -30], [6, -30], [-2, 28], [30, -32], [-12, -20]],
-      built: [1600, 300],
+      built: [1558, 22],
     },
     forestCity: 1556,
     clearings: [
@@ -112,11 +114,11 @@ export const NONGBUALAMPHU: CityConfig = {
       // the Ayutthaya army's way up from the south-west
       ...alongPath(ARMY_LANE, 1.0, 1.8, 1500),
       // Vientiane's road down from the north, the way out to the south-east, the Siamese road from the south
-      ...alongPath(ATTACK_LANE, 1.0, 1.5, 1700),
-      ...alongPath(FLEE_LANE, 1.0, 1.6, 1700),
-      ...alongPath(SIAM_LANE, 1.0, 1.8, 1700),
+      ...alongPath(ATTACK_LANE, 1.0, 1.5, 1770),
+      ...alongPath(FLEE_LANE, 1.0, 1.6, 1770),
+      ...alongPath(SIAM_LANE, 1.0, 1.8, 1770),
       // the ground round the stockade
-      ...alongPath([...STOCKADE, STOCKADE[0]], 0.8, 1.0, 1700),
+      ...alongPath([...STOCKADE, STOCKADE[0]], 0.8, 1.0, 1758),
       // Tham Erawan's foot and stair
       [STAIR_FOOT[0], STAIR_FOOT[1], 1.6, -1e9],
       ...alongPath(PILGRIM_LANE, 0.6, 0.9, -1e9),
@@ -125,7 +127,7 @@ export const NONGBUALAMPHU: CityConfig = {
       // the government centre's ground
       [GOV[0], GOV[1], 4.2, 1980],
     ],
-    paddies: [1580, 1900],
+    paddies: [1830, 1900],
     sites: [
       ...pondSites,
       [SHRINE[0], SHRINE[1], 1.0],
@@ -161,7 +163,7 @@ export const NONGBUALAMPHU: CityConfig = {
       ...segs(RING_W, 0.6, 1985, 0.3),
       ...segs(RING_E, 0.6, 1986, 0.3),
       ...segs(RING_N, 0.6, 1987, 0.3),
-      ...segs(GOV_ROAD, 0.5, 1992.5),
+      ...segs(GOV_ROAD, 0.5, 1990),
     ],
     ringRoadYear: 1e9,
     cars: [1945, 2026],
@@ -193,6 +195,6 @@ export const NONGBUALAMPHU: CityConfig = {
     ground: [[1500, '#a6a866'], ...GROUND],
   },
   // a forest-only opening reads dark: extra sky fill until the town is up (CLAUDE.md)
-  ambient: (Y) => 0.35 * (1 - Math.min(1, Math.max(0, (Y - 1556) / 200))),
+  ambient: (Y) => 0.35 * (1 - Math.min(1, Math.max(0, (Y - 1556) / 24))),
   gloom: () => 0,
 };

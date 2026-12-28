@@ -154,3 +154,13 @@ pick.
 - Sound: the cover is the elephant's heavy footfalls on its stride, its trumpet, a gong and a rumble as it sinks. The callback is
   a shimmer and a far trumpet. Still -16.0 LUFS, with the score +1.7 LU over the effects.
 - Contact sheet v3: [nongbualamphu_v3_contact.jpg](nongbualamphu_v3_contact.jpg).
+
+## v3.1 — frame 421 fix ([local] render, 2026-12-28)
+[local] found that at frame 421 (14.03 s) the counter jumps 2124 → 2300 (CE 1581 → 1757) and houses popped in among Naresuan's camp, which was still standing.
+- The camp (tents, pavilion, army) is now struck over the beat's last second (camp k 0.82 → 1.0) and is gone by frame 419. Before, the tents faded from k 1.05 to 1.25, past the cut.
+- Nothing grows on a year the counter jumps over (1581 → 1757 and 1779 → 1827):
+  - houses `built [1556,24]` (the town is up by 1580); rebuild after 1771 now from 1830 over 60 years, inside the grow beat;
+  - outlying houses `[1558,22]`; temples 1571–1580;
+  - camp-lane clearings 1770, stockade-line clearing 1758;
+  - paddies from 1830; the gov road at 1990; the opening's forest ambient clears by 1580.
+- Stills 405–435 and 678–679: docs/briefs/nongbualamphu_v3_f421_stills.jpg. Frames 420 and 421 differ only in the counter, and so do 678 and 679.

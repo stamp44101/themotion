@@ -328,8 +328,8 @@ const Temples: React.FC<{Y: number; night: number}> = ({Y, night}) => {
     <group>
       <Viharn pos={[WAT_MAHACHAI[0], 0, WAT_MAHACHAI[1]]} k={k} rot={Math.PI / 2} scale={0.42} />
       <SmallChedi pos={[WAT_MAHACHAI[0] - 0.75, 0, WAT_MAHACHAI[1] + 0.2]} scale={0.32} k={k} color="#efe6cf" glow={night * 0.3} />
-      <Viharn pos={[WAT_SIKHUN[0], 0, WAT_SIKHUN[1]]} k={smooth((Y - 1600) / 14)} rot={Math.PI / 2} scale={0.36} />
-      <Viharn pos={[WAT_PHOCHAI[0], 0, WAT_PHOCHAI[1]]} k={smooth((Y - 1610) / 14)} rot={0} scale={0.32} />
+      <Viharn pos={[WAT_SIKHUN[0], 0, WAT_SIKHUN[1]]} k={smooth((Y - 1573) / 7)} rot={Math.PI / 2} scale={0.36} />
+      <Viharn pos={[WAT_PHOCHAI[0], 0, WAT_PHOCHAI[1]]} k={smooth((Y - 1574) / 6)} rot={0} scale={0.32} />
       {/* the city pillar's small shrine */}
       {k > 0.02 && (
         <group position={[LAK_MUEANG[0], 0, LAK_MUEANG[1]]} scale={[1, k, 1]}>
