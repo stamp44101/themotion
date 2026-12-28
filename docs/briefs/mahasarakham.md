@@ -92,3 +92,9 @@ missed the settlers (camera now follows the column). Contact sheet: `mahasarakha
 - **2408 across two stills is one beat** (`found`, 8.8–14.6 s): the caravan from Roi Et arrives, then the pillar shrine goes up.
   It has one caption and one held year by design.
 - Contact sheet: `mahasarakham_v2_contact.jpg`.
+
+## v3 ([local]'s pre-render note on PR #125)
+- The site at z = 3.96 km stood on the tile's brown side: its clearings ran past the edge, and the edge crossed the bottom of
+  the close shots. Champa Si and Phra That Na Dun moved inward to z = 3.2 km (drawn bearing 184–198° vs the real 188°), and open
+  ground now starts at z = 1.4 km, leaving 1.8 km of fields between them and the town. Stills: `mahasarakham_v3/f165, f1095,
+  f1290, f1530, f1710.png`.
