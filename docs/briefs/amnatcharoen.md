@@ -120,3 +120,10 @@ Stills: `amnatcharoen_v2_contact.jpg`.
   with no ground under them. The tile is now a true 80 × 80 square (x, z −40..40). R212, R202, the stream and the Mekong
   run out to the new edges, and the settlers' route starts at the east edge, with the column's timing unchanged. The far
   places keep their bearings (`check_story` geo check passes). Stills: `amnatcharoen_v2_1_contact.jpg`.
+
+## v2.2 (cloud, 28 Dec): check_render on [local]'s render
+- **Light step 11.6 at 8.57 s (limit 8).** The camera flew low from the hill over the cover's big bright clearing and
+  straight into dark forest on its way to Ban Kho. The move is now lifted (`between(SA_END, SE_IN, 6, 1.2)`, the drone
+  rising to ~2.2× its distance mid-move), so each frame takes in clearing and forest together. Measured on consecutive
+  stills across frames 222–300: max step 4.9. Jerk stays within `check_story`. Strip: `amnatcharoen_v2_2_luma.jpg`
+  (frames 230, 250, 265, 285).
