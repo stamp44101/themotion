@@ -3,11 +3,15 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import type {LandmarkProps} from '../../engine/types';
 import {HipRoof} from '../../engine/parts';
+import {riverLength, riverPointAt} from '../../engine/river';
+import type {CityLayout, PathRiver} from '../../engine/types';
+import {random} from 'remotion';
+import {ramp} from '../../lib';
 import {
   BOUGH, CARS, DIGGERS, DUSK_MOUNDS, DUSK_RAKER, ESCORTS, FISH_PORTERS, GODOWN, HEAPS, HERO_ROT, JETTY, MOORED, MOUND_R, OUTBOUND,
   PANS, PASSENGERS, PORTERS, RAIL_L, RAKER_AT, ROAD_CARS, SAILS, SALT_BOATS, SALT_RAKERS, SHEDS, TC_JETTY, WINDMILLS, along, arrivingJunk, secondJunk, STOCKADE, STOCKADE_R, STOCKADE_POSTS, postK, hallK,
   bargeAt, carAt, crustK, digFront, digK, diggerAt, earthBoatAt, campAt, BANK_PLANTS, plantK, SPOIL_OFF, faceD, GANG_L, GANGS, wetLag, duskK, escortAt, fadeAfter, fadeIn, ferryAt, ferryK, fishPorterAt, fleetK, heapK, heroK,
-  moundK, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, stationK, waitK, WAITING, trainAt, HAMLET_HOUSES, HAMLET_TREES, PORT_HOUSES, PORT_STALLS, PORT_TREES, trawlerAt, earlyK, millK,
+  moundK, projD, outboundAt, passengerAt, porterAt, rakeK, roadCarAt, saltBoatAt, saltK, smooth, trackTo, stationK, waitK, WAITING, trainAt, HAMLET_HOUSES, HAMLET_TREES, PORT_HOUSES, PORT_STALLS, PORT_TREES, trawlerAt, earlyK, millK,
 } from './actors';
 import {
   Box, CLOTHES, Coach, Deck, Flag, FlatWater, Figure, INDIGO, Junk, Loco, LongTail, PlankBoat, Raker, RoyalBarge, SALT, SEA_C, SaltMound, Shed,
@@ -864,11 +868,48 @@ const Row: React.FC<{t: number; terrainH: TH}> = ({t, terrainH}) => (
 );
 export const ROW_SITES = ROW;
 
+// ------------------------------------------------------------------ the river's own boats (v5c)
+/** [local] (comment 8173956484): the engine's generic boats loop the whole Tha Chin, so from 2516 one passed through the Rama II
+ *  deck. They are drawn here instead, with the engine's own seeds, speeds and lanes, kept to the river below the bridge (from
+ *  1.6 past the deck's crossing to 2 short of the mouth) and turning back at each end instead of wrapping (a boat is the
+ *  same either way round, so the turn never shows) */
+const TC_RIVER: PathRiver = {path: THACHIN, width: THACHIN_W};
+const NO_L = {} as CityLayout;
+const TC_LEN = riverLength(NO_L, TC_RIVER);
+const BRIDGE_D = projD(THACHIN, [-12.95, 0.6]);
+const BOAT_A0 = BRIDGE_D + 1.6;
+const BOAT_A1 = TC_LEN - 2;
+const RIVER_BOATS = Array.from({length: 6}, (_, i) => ({
+  at: random(`boz${i}`) * Math.max(0, TC_LEN - 6) + Math.min(3, TC_LEN / 2),
+  sp: (random(`bos${i}`) < 0.5 ? -1 : 1) * (1.5 + random(`bov${i}`) * 2),
+  off: (random(`boo${i}`) - 0.5) * THACHIN_W * 0.5,
+}));
+const RiverBoats: React.FC<{t: number; Y: number}> = ({t, Y}) => {
+  const k = ramp(Y, 1545, 1645) * (1 - ramp(Y, 2026, 2046));
+  if (k <= 0.02) return null;
+  const W = BOAT_A1 - BOAT_A0;
+  return (
+    <group>
+      {RIVER_BOATS.map((b, i) => {
+        const u = (((b.at + t * b.sp * 4) % (2 * W)) + 2 * W) % (2 * W);
+        const p = riverPointAt(NO_L, TC_RIVER, BOAT_A0 + (u < W ? u : 2 * W - u), b.off);
+        return (
+          <mesh key={i} position={[p.x, 0.15, p.z]} rotation-y={Math.PI / 2 - p.angle} scale={k} castShadow>
+            <boxGeometry args={[0.45, 0.2, 1.6]} />
+            <meshStandardMaterial color="#6a4a2e" />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
 export const SamutSakhonLandmarks: React.FC<LandmarkProps> = ({Y, t, night, terrainH}) => {
   const sea = useMemo(() => SEA_SHAPE, []);
   return (
     <group>
       <FlatWater shape={sea} />
+      <RiverBoats t={t} Y={Y} />
       <Giant t={t} terrainH={terrainH} />
       <Sails t={t} Y={Y} />
       <Port t={t} Y={Y} terrainH={terrainH} />

@@ -219,7 +219,8 @@ export const SAMUTSAKHON: CityConfig = {
     ],
     ringRoadYear: 1e9,
     cars: [1973.05, 2026],
-    boats: [1545, 2026],
+    // v5c: the engine's boats loop the whole first river, under the Rama II deck; Landmarks draws them (RiverBoats), kept below it
+    boats: [1e9, 1e9],
     // no engine lanterns or fireworks: the payoff is the lit fleet and the pans at dusk (their glow would fill the close lens)
     finale: 'none' as unknown as 'lanterns',
     life: {
