@@ -1,0 +1,145 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "City pillar shrine (origin)",
+    "source": "OSM node 13469348767"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2741955,
+     13.5451781
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Mahachai railway station",
+    "source": "OSM node 674670262"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.276623,
+     13.5462511
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Mahachai market",
+    "source": "OSM node 1102897666"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2762867,
+     13.5453937
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Mahachai ferry pier",
+    "source": "OSM node 1183546146"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2750367,
+     13.544287
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Tha Chalom ferry pier",
+    "source": "OSM node 1183545590"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2745241,
+     13.5418371
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ban Laem station (Tha Chalom)",
+    "source": "OSM node 1183545603"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2700042,
+     13.5419156
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Talay Thai market",
+    "source": "OSM way 1207412717 (centroid)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.2562553,
+     13.5498091
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Wat Khok Kham",
+    "source": "OSM way 591311242 (centroid)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.3428295,
+     13.5691191
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Phanthai Norasing shrine",
+    "source": "OSM way 1475547207 (centroid)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.3787404,
+     13.5329752
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Tha Chin river mouth",
+    "source": "OSM coastline (natural=coastline), the river mouth"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.279,
+     13.50575
+    ]
+   }
+  }
+ ]
+}
