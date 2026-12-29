@@ -209,3 +209,10 @@ Facts with nothing to show: the rename to สมุทรสาคร (no year);
   crown. Height (0.72–1.04), lean and turn vary per tree. The canal and salt stills (18 s, 24 s) are pixel-identical to
   816cc3c. Light at 27.2–27.6 s frame by frame: max 4.9 a frame (4.7 before; the camera move off the pans). Full-size
   stills: `samutsakhon_v5b_f225.jpg` (7.5 s), `_f825.jpg` (27.5 s), `_f990.jpg` (33.0 s).
+- **v5c ([local], PR #135 comment 8173956484): at ~41.5 s a generic boat passed through the Rama II deck.** The engine's boats
+  loop the whole first river (the Tha Chin), so they crossed the bridge's line. Engine boats are off (`boats: [1e9, 1e9]`) and
+  Landmarks draws the same six boats (the engine's seeds, speeds, lanes, size and fade-in) on the Tha Chin below the bridge
+  only: from 1.6 past the deck's crossing (51.1 along the river, the one place RD35 crosses it) to 2 short of the mouth.
+  They turn back at each end instead of wrapping (a boat box is the same either way round). Stills at 18 s and 24 s are
+  pixel-identical to dbccd32. Light over 1200–1290, every frame: max 1.8 a frame. Strip `samutsakhon_v5c_bridge.jpg`
+  (40.5–42.5 s, from 51169b4).
