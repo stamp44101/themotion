@@ -118,7 +118,7 @@ export const STORY = buildStory({
       year: {hold: 1815},
       caption: {t0: 18.7, title: 'ชาวมอญถวายบัวแด่ ร.2', sub: 'พระราชทานนามเมืองว่า ประทุมธานี พ.ศ. 2358'},
       era: 'รัตนโกสินทร์',
-      callouts: [{label: 'เรือพระที่นั่ง', dx: 110, dy: -150, p: [SK_LANDING[0] + 1.4, 0.8, SK_LANDING[1] + 0.6], t0: 20.6, t1: 23.0}],
+      callouts: [{label: 'เรือพระที่นั่ง', dx: 110, dy: -150, p: [SK_LANDING[0] + 2.1, 0.5, SK_LANDING[1] - 0.6], t0: 21.3, t1: 23.0}],
       camera: [RN_IN, RN_END],
     },
     {
