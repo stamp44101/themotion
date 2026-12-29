@@ -68,9 +68,9 @@ The owner asked for fuller middles in six cities ([local]'s comments at 10:08 UT
 | 18 | #129 | ปราจีนบุรี | `claude/prachinburi` | `npm run render:prachinburi && npm run encode -- prachinburi` | ✅ on release (28 Dec) |
 | 19 | #130 | ยะลา | `claude/yala` | `npm run render:yala && npm run encode -- yala` | ✅ on release (28 Dec) |
 | 20 | #131 | นราธิวาส | `claude/narathiwat` | `npm run render:narathiwat && npm run encode -- narathiwat` | ✅ on release (28 Dec, with #136) |
-| 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | ✅ on release (`7d64664`, 29 Dec); callout fix coming |
-| 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | ✅ on release (`f4ba12f`, 29 Dec); callout fix coming |
+| 21 | #132 | หนองบัวลำภู | `claude/nongbualamphu` | `npm run render:nongbualamphu && npm run encode -- nongbualamphu` | 🔁 render `9495f4c` (on #136; Erawan callout below the caption) |
+| 22 | #133 | ปทุมธานี | `claude/pathumthani` | `npm run render:pathumthani && npm run encode -- pathumthani` | 🔁 render `b558dbc` (on #136; barge callout on the canopy) |
 | 23 | #134 | กรุงเทพมหานคร | `claude/bangkok` | `npm run render:bangkok && npm run encode -- bangkok` | ✅ on release (`8e9c698`, 29 Dec) |
-| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | ✅ on release (`dbccd32`, 29 Dec); boat fix coming |
+| 24 | #135 | สมุทรสาคร | `claude/samutsakhon` | `npm run render:samutsakhon && npm run encode -- samutsakhon` | 🔁 render `ff8916f` (on #136; no boat under the Rama II deck) |
 
 After this queue the series has all 77 provinces. Old clips rendered before engine fix #111 (white paddy squares) should be re-rendered from `main` when there is time; that is a separate queue.
