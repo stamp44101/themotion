@@ -217,3 +217,11 @@ At 7fb2b2b the tents folded down in view as flat shapes on the grass, and the 14
 - **Checks:** the "หนองบัว" callout now runs 11.6–12.8 s, while the pond is in frame. `check_story` passes the jerk limit with four eased keys over 12.6–13.9 s.
 - **Light:** the largest step over frames 370–455 (every frame) is 1.61 luma; luma ranges 91–114.
 - Strip, 12.5–15 s at two stills per second: docs/briefs/nongbualamphu_v4_camp_exit_strip.jpg.
+
+### v4.4 — the Erawan callout clears the caption ([local] render of 7d64664, PR #132 comment 8173957395, 2026-12-29)
+At ~44.5 s the "ถ้ำเอราวัณ" leader ran up through the caption to an anchor on the hill's crown.
+- **New anchor:** the cliff face just behind and above the big Buddha (`BUDDHA - 0.7 x, BUDDHA_Y + 2.4, BUDDHA - 0.4 z`), where the cave opens. The model has no separate cave mouth, and the real cave entrance (OSM node 2483460698) opens behind the Buddha's terrace.
+- **New label position:** to the right of the anchor and lower still (dx 130, dy 70).
+- **Result:** anchor, leader and label all sit below the caption's last line (~37% of frame height) from 43.8 to 46.2 s, and `check_story` keeps the anchor in frame.
+- Nothing else changed.
+- Strip at 43.5 / 44.0 / 44.5 / 45.0 / 45.5 s: docs/briefs/nongbualamphu_v4_erawan_callout_strip.jpg.

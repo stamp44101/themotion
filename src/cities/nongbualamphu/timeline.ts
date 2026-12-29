@@ -154,7 +154,9 @@ export const STORY = buildStory({
       t: [41.4, 46.6],
       year: [1994, 2006],
       caption: {t0: 41.5, title: 'พระใหญ่หน้าผาถ้ำเอราวัณ', sub: 'อำเภอนาวัง ฉากในตำนานนางผมหอม'},
-      callouts: [{label: 'ถ้ำเอราวัณ', dx: 110, dy: -150, p: [ERAWAN[0] + 1.2, 7.6, ERAWAN[1]], t0: 43.8, t1: 46.2}],
+      // the cave opens in the cliff behind the big Buddha: the anchor sits on that face (below the caption band), the label
+      // to the right of the Buddha and lower still, so the leader never crosses the caption
+      callouts: [{label: 'ถ้ำเอราวัณ', dx: 130, dy: 70, p: [BUDDHA[0] - 0.7, BUDDHA_Y + 2.4, BUDDHA[1] - 0.4], t0: 43.8, t1: 46.2}],
       camera: [ER_IN, ER_END],
     },
     {
